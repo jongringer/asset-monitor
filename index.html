@@ -415,18 +415,18 @@
     background:#2FBF71;padding:.55em .8em;border-radius:99px;letter-spacing:-.01em}
   .ibp .ibx{all:unset;flex:0 0 auto;cursor:pointer;font:900 .68em/1 var(--font);color:#79828D;padding:.35em .3em}
 
-  /* ───────── ☀️ 낮 / 🌙 밤 테마 토글 (헤더 오른쪽 · + 추가 옆) ───────── */
-  .thm{flex:0 0 auto;display:flex;gap:.06em;padding:.16em;border-radius:99px;
-    background:#12181E;border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
-  .thm button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.14em;
-    font-size:.74em;font-weight:900;letter-spacing:-.01em;color:#8B939D;line-height:1.1;
-    padding:.7em .62em;min-height:3.6em;border-radius:99px;
-    transition:background .16s ease,color .16s ease,box-shadow .16s ease}
-  .thm button i{font-style:normal;font-size:1.05em;line-height:1;filter:saturate(1.05)}
-  .thm button.on{color:#0B0F14;background:linear-gradient(180deg,#F2F6FB 0%,#C6D3E4 100%);
-    box-shadow:0 1px 2px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.7)}
-  .thm button:active{background:rgba(255,255,255,.12)}
-  .thm button.on:active{background:linear-gradient(180deg,#DDE6F1 0%,#B4C3D6 100%)}
+  /* ───────── 🌗 낮·밤 단일 아이콘 버튼 (헤더 오른쪽 · + 추가 왼쪽) ─────────
+     버튼 1개만 둔다. 지금 테마 아이콘(밤 🌙 / 낮 ☀️)을 보여 주고, 누르면 낮 ↔ 밤으로 바뀐다.
+     크기는 + 추가 버튼과 같은 높이(font-size .94em · 2.9em = 390px 폭에서 약 43px)의 원형. */
+  .thm{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;font-size:.94em;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:2.9em;min-width:2.9em;height:2.9em;min-height:2.9em;border-radius:50%;
+    background:#12181E;border:1px solid var(--edge);
+    box-shadow:0 1px 3px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.045);
+    -webkit-tap-highlight-color:transparent;
+    transition:background .16s ease,border-color .16s ease,transform .1s ease}
+  .thm i{font-style:normal;font-size:1.32em;line-height:1;filter:saturate(1.06) drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+  .thm:active{background:#1B232C;transform:scale(.94)}
 
   /* ═════════ ☀️ 낮 모드 (Day) — 크림 아이보리 바탕 · 화이트 카드 · 딥 브라운 글씨 ═════════ */
   html[data-theme="day"]{color-scheme:light}
@@ -460,13 +460,10 @@
   html[data-theme="day"] .bar{background:rgba(120,100,70,.14)}
   html[data-theme="day"] .bar > i{background:linear-gradient(90deg,#D8CDB9,#8B7A60)}
   html[data-theme="day"] .barmeta{color:#8A7F70}
-  html[data-theme="day"] .thm{background:#FFFFFF;border-color:rgba(120,100,70,.16);
-    box-shadow:0 1px 2px rgba(120,100,70,.07)}
-  html[data-theme="day"] .thm button{color:#7A6E5E}
-  html[data-theme="day"] .thm button.on{color:#3A2A06;background:linear-gradient(180deg,#FFF4D8 0%,#F7DEA3 100%);
-    box-shadow:0 1px 2px rgba(150,110,30,.22),inset 0 1px 0 #fff}
-  html[data-theme="day"] .thm button:active{background:rgba(120,100,70,.10)}
-  html[data-theme="day"] .thm button.on:active{background:linear-gradient(180deg,#FFEDC4 0%,#EFD28F 100%)}
+  html[data-theme="day"] .thm{background:#FFFFFF;border-color:rgba(120,100,70,.20);
+    box-shadow:0 1px 3px rgba(120,100,70,.16),inset 0 1px 0 #FFF}
+  html[data-theme="day"] .thm i{filter:saturate(1.08) drop-shadow(0 1px 1px rgba(120,100,70,.26))}
+  html[data-theme="day"] .thm:active{background:#F2EBDD}
   html[data-theme="day"] .addbtn{border-color:#1E58AE;
     background:linear-gradient(180deg,#3F7BD8 0%,#2558A8 100%);
     box-shadow:0 2px 10px rgba(37,88,168,.30),inset 0 1px 0 rgba(255,255,255,.28)}
@@ -664,10 +661,7 @@
         <div class="ttl">주요 자산 현황 · <span id="cnt">28</span></div>
       </div>
       <div class="hright">
-        <div class="thm" id="thm" role="group" aria-label="낮·밤 테마">
-          <button type="button" data-theme="day" aria-pressed="false" title="낮 모드"><i aria-hidden="true">☀️</i>낮</button>
-          <button type="button" data-theme="night" class="on" aria-pressed="true" title="밤 모드"><i aria-hidden="true">🌙</i>밤</button>
-        </div>
+        <button class="thm" id="thm" type="button" aria-label="밤 모드 — 누르면 낮 모드로 전환" aria-pressed="false" title="밤 모드 · 누르면 낮으로"><i aria-hidden="true">🌙</i></button>
         <button class="addbtn" id="addbtn" type="button" aria-label="종목 추가">+ 추가</button>
       </div>
     </div>
@@ -1199,13 +1193,13 @@
     if(save){ try{ localStorage.setItem(TH_KEY, day ? "day" : "night"); }catch(e){} }
     var m = document.querySelector('meta[name="theme-color"]');
     if(m) m.setAttribute("content", pal().meta);
-    var box = document.getElementById("thm");
-    if(box){
-      Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){
-        var on = b.getAttribute("data-theme") === (day ? "day" : "night");
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
+    var btn = document.getElementById("thm");
+    if(btn){
+      var ic = btn.querySelector("i");
+      if(ic) ic.textContent = day ? "☀️" : "🌙";          // 지금 테마 아이콘을 그대로 보여 준다
+      btn.setAttribute("aria-pressed", day ? "true" : "false");
+      btn.setAttribute("aria-label", (day ? "낮 모드" : "밤 모드") + " — 누르면 " + (day ? "밤" : "낮") + " 모드로 전환");
+      btn.setAttribute("title", (day ? "낮 모드" : "밤 모드") + " · 누르면 " + (day ? "밤" : "낮") + "으로");
     }
     // SVG는 색이 글자에 박혀 있어서 다시 그린다
     try{ SPKC = {}; redrawSparks(); }catch(e){}
@@ -5601,16 +5595,13 @@
   fit();
   setTimeout(fit, 300);
 
-  /* ───────── ☀️ 낮 / 🌙 밤 토글 ───────── */
+  /* ───────── 🌗 낮·밤 단일 아이콘 버튼 ───────── */
   (function(){
-    var box = document.getElementById("thm");
-    applyTheme(themeName(), false);          // 저장값과 버튼 상태를 맞춘다
-    if(!box) return;
-    box.addEventListener("click", function(e){
-      var t = e.target;
-      while(t && t !== box && !(t.getAttribute && t.getAttribute("data-theme"))) t = t.parentNode;
-      if(!t || t === box) return;
-      applyTheme(t.getAttribute("data-theme"), true);
+    var btn = document.getElementById("thm");
+    applyTheme(themeName(), false);          // 저장값과 아이콘을 맞춘다
+    if(!btn) return;
+    btn.addEventListener("click", function(){
+      applyTheme(themeName() === "day" ? "night" : "day", true);   // 한 번 누르면 낮 ↔ 밤
     });
   })();
 })();
