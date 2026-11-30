@@ -4,7 +4,7 @@
    - GitHub Pages 는 Cache-Control: max-age=600 을 주므로, 페이지(HTML)·precache 요청은
      cache: 'no-store' 로 브라우저 HTTP 캐시를 우회한다.
    - CACHE 이름을 올리면 activate 단계에서 이전 캐시를 즉시 삭제한다(v1 → v2). */
-const CACHE = 'asset-monitor-v2';
+const CACHE = 'asset-monitor-v3';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg'];
 
 const INDEX_URL = new URL('./index.html', self.location.href).href;
