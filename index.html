@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="자산 변동률">
 <meta name="format-detection" content="telephone=no">
-<meta name="build" content="2026-11-30-day-night">
+<meta name="build" content="2026-11-30-day-bold">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
 <meta name="description" content="S&amp;P500·US500 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·WTI·브렌트유·미국채 10년물·사우디 타다울(TASI)·비트코인·이더리움·원달러 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)까지 48개 자산의 3년내 최고점 대비 변동률과 월봉·주봉·일봉 추이 그래프를 10초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
@@ -122,7 +122,7 @@
   .row.open::before{background:var(--open);box-shadow:0 0 6px rgba(47,191,113,.25)}
 
   .top{display:flex;align-items:center;gap:.08em;min-width:0}
-  .nm{flex:1 1 auto;min-width:0;font-size:.96em;font-weight:700;color:#FFFFFF;letter-spacing:-.025em;
+  .nm{flex:1 1 auto;min-width:0;font-size:1.06em;font-weight:700;color:#FFFFFF;letter-spacing:-.025em;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* 출처 배지(xyz·OKX): 노안에서도 읽히게 글씨·패딩을 키우고 색으로 출처를 구분한다.
      xyz = 보라 계열(어두운 바탕 + 보라 테두리), OKX = 채운 에메랄드 + 짙은 글씨(가장 또렷) */
@@ -502,9 +502,11 @@
   html[data-theme="day"] .pct.flat{color:#8A8175}
   html[data-theme="day"] .ath{color:#7E7364}
   html[data-theme="day"] .ath b{color:#5B5348}
-  html[data-theme="day"] .dc{color:#9A9084}
-  html[data-theme="day"] .dc.up{color:#D9383A}
-  html[data-theme="day"] .dc.down{color:#2563EB}
+  /* 낮 모드 전일/24h: 크림 바탕에서 라벨·%가 또렷하게 읽히도록 살짝 키우고 잉크를 더 진하게 (밤 모드는 그대로) */
+  html[data-theme="day"] .dc{font-size:1.24em;font-weight:900;color:#5B5245}
+  html[data-theme="day"] .dc small{font-size:.79em;font-weight:900;opacity:1;letter-spacing:.005em}
+  html[data-theme="day"] .dc.up{color:#C62828}
+  html[data-theme="day"] .dc.down{color:#1565C0}
   html[data-theme="day"] .row.newhigh .ath b{color:#A9720F}
   html[data-theme="day"] .spk{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.58));
     box-shadow:inset 0 0 0 1px rgba(120,100,70,.14),0 1px 2px rgba(120,100,70,.05)}
