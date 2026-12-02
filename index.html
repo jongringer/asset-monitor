@@ -2916,6 +2916,14 @@
   }
 
   function renderAll(){ ORDER.forEach(function(id){ renderRow(BY[id]); }); }
+  /* 한 출처가 늦다고 목록 전체가 그 출처를 기다리지 않게 — 값이 오는 대로 바로 그린다
+     (예전엔 모든 출처를 Promise.all로 기다린 뒤 한 번에 그려서, 느린 한 곳(코스피랩·네이버)
+     때문에 전 종목이 그만큼 회색으로 머물렀다). 80ms 디바운스로 여러 번 그리기를 합칩니다. */
+  var renderT = 0;
+  function renderSoon(){
+    if(renderT) return;
+    renderT = setTimeout(function(){ renderT = 0; try{ renderAll(); }catch(e){} }, 80);
+  }
 
   function setStatus(kind, txt){
     $("#stxt").textContent = txt;
@@ -4940,38 +4948,38 @@
     }
 
     var tasks = [
-      race(getIndices(), 14000).then(function(n){ res.idx = n; }).catch(function(){ res.idx = 0; }),
-      race(getKorea(), 13000).then(function(n){ res.kr = n; }).catch(function(){ res.kr = 0; }),
-      race(getAsia(), 13000).then(function(n){ res.asia = n; }).catch(function(){ res.asia = 0; }),
-      race(getCrypto(), 14000).then(function(n){ res.coin = n; }).catch(function(){ res.coin = 0; }),
-      race(getXyz(), 9000).then(function(n){ res.xyz = n; }).catch(function(){ res.xyz = 0; })
+      race(getIndices(), 14000).then(function(n){ res.idx = n; renderSoon(); }).catch(function(){ res.idx = 0; }),
+      race(getKorea(), 13000).then(function(n){ res.kr = n; renderSoon(); }).catch(function(){ res.kr = 0; }),
+      race(getAsia(), 13000).then(function(n){ res.asia = n; renderSoon(); }).catch(function(){ res.asia = 0; }),
+      race(getCrypto(), 14000).then(function(n){ res.coin = n; renderSoon(); }).catch(function(){ res.coin = 0; }),
+      race(getXyz(), 9000).then(function(n){ res.xyz = n; renderSoon(); }).catch(function(){ res.xyz = 0; })
     ];
     if(hasOkx){
-      tasks.push(race(getOkx(), 12000).then(function(n){ res.okx = n; }).catch(function(){ res.okx = 0; }));
+      tasks.push(race(getOkx(), 12000).then(function(n){ res.okx = n; renderSoon(); }).catch(function(){ res.okx = 0; }));
     }
     if(hasInv){
-      tasks.push(race(getInvQuotes(), 20000).then(function(n){ res.inv = n; }).catch(function(){ res.inv = 0; }));
+      tasks.push(race(getInvQuotes(), 20000).then(function(n){ res.inv = n; renderSoon(); }).catch(function(){ res.inv = 0; }));
     }
     if(hasTe){
-      tasks.push(race(getTeQuotes(), 16000).then(function(n){ res.te = n; }).catch(function(){ res.te = 0; }));
+      tasks.push(race(getTeQuotes(), 16000).then(function(n){ res.te = n; renderSoon(); }).catch(function(){ res.te = 0; }));
     }
     if(krNow){
-      tasks.push(race(getStocks(), 13000).then(function(n){ res.stk = n; }).catch(function(){ res.stk = 0; }));
+      tasks.push(race(getStocks(), 13000).then(function(n){ res.stk = n; renderSoon(); }).catch(function(){ res.stk = 0; }));
     }else{
-      tasks.push(race(kospilab(), 20000).then(function(n){ res.kp = n; }).catch(function(){ res.kp = 0; }));
+      tasks.push(race(kospilab(), 20000).then(function(n){ res.kp = n; renderSoon(); }).catch(function(){ res.kp = 0; }));
       /* 마감 후·주말에도 사용자 추가 국내주식은 네이버 종가로 채운다
          (예전엔 장중에만 받아서 저녁·주말엔 맨 아래 종목이 늘 — · 회색이었다) */
       if(hasNvCustom){
-        tasks.push(race(getStocks(), 12000).then(function(n){ res.stkc = n; }).catch(function(){ res.stkc = 0; }));
+        tasks.push(race(getStocks(), 12000).then(function(n){ res.stkc = n; renderSoon(); }).catch(function(){ res.stkc = 0; }));
       }
     }
     // 코스피200 야간선물: 프록시(jina) 부담을 줄이려 25초 간격으로만 받는다(가격은 화면에서 계속 재렌더)
     if(!state.k200 || (Date.now() - (state.k200.t||0)) > 25000){
-      tasks.push(race(getK200(), 11000).then(function(n){ res.k200 = n; }).catch(function(){ res.k200 = 0; }));
+      tasks.push(race(getK200(), 11000).then(function(n){ res.k200 = n; renderSoon(); }).catch(function(){ res.k200 = 0; }));
     }
     // 사우디 TASI: Yahoo(YSYMS에 포함)가 90초 넘게 값을 못 주면 investing.com 종가로 대신 채운다
     if(!state.tasi || (Date.now() - (state.tasi.t||0)) > 90000){
-      tasks.push(race(tasiInvesting(), 9000).then(function(n){ res.sa = n; }).catch(function(){ res.sa = 0; }));
+      tasks.push(race(tasiInvesting(), 9000).then(function(n){ res.sa = n; renderSoon(); }).catch(function(){ res.sa = 0; }));
     }
 
     Promise.all(tasks).then(function(){
@@ -6515,7 +6523,9 @@
   /* 실측 검증용(?debug) — 콘솔에서 분봉 상태를 들여다본다. 일반 방문에는 노출되지 않는다. */
   if(DBG) window.__am = function(){
     return {TF:TF, MIV:MIV, HISTS:HISTS, MINB:MINB, MINF:MINF, MINFAIL:MINFAIL, BARS:BARS, CV:CV,
-            PERF:PF, HISTS_T:HISTS_T, NET:{on:NET.on, wait:NET.wait.length}};
+            PERF:PF, HISTS_T:HISTS_T, NET:{on:NET.on, wait:NET.wait.length},
+            ASSETS:ASSETS.map(function(a){ return {id:a.id, yahoo:a.yahoo, nv:a.nvCode, yhV:a.yhV, px:(state[a.id]&&state[a.id].px)||null}; }),
+            YSYMS:YSYMS.slice()};
   };
 
   /* ───────── 시작 ───────── */
