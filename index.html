@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="build" content="2026-11-30-glint-silk7">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
-<meta name="description" content="S&amp;P500·US500 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·WTI·브렌트유·미국채 10년물·사우디 타다울(TASI)·비트코인·이더리움·원달러 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)까지 48개 자산의 3년내 최고점 대비 변동률과 월봉·주봉·일봉 추이 그래프를 10초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
+<meta name="description" content="S&amp;P500·US500 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·WTI·브렌트유·미국채 10년물·사우디 타다울(TASI)·비트코인·이더리움·원달러 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)까지 48개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 10초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
 <meta property="og:description" content="48개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종 + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종)의 3년내 최고점 대비 변동률 실시간 모니터">
 <meta property="og:type" content="website">
@@ -67,6 +67,18 @@
     box-shadow:0 1px 2px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.65)}
   .tfs button:active{background:rgba(255,255,255,.12)}
   .tfs button.on:active{background:linear-gradient(180deg,#D8E2EE 0%,#AEBECF 100%)}
+  /* 분봉 간격 서브 칩 바 — 분봉을 고를 때만 나온다(1분·5분·10분·30분 · 노안 맞춤 14px 이상) */
+  .mivbar{display:flex;align-items:center;gap:.3em;margin:0 0 .42em}
+  .mivbar[hidden]{display:none}
+  .mivbar .mivl{flex:0 0 auto;font-size:.62em;font-weight:900;letter-spacing:.1em;color:var(--dim2);margin-right:.12em}
+  .mivbar button{all:unset;cursor:pointer;flex:1 1 0;text-align:center;font-size:.9em;font-weight:900;
+    color:#9AA4B0;padding:.6em 0;border-radius:9px;line-height:1.2;letter-spacing:.01em;
+    border:1px solid rgba(255,255,255,.12);background:#151A21;
+    transition:background .14s ease,color .14s ease,border-color .14s ease}
+  .mivbar button.on{color:#0B0F14;border-color:#CBD8E7;background:linear-gradient(180deg,#E9F0F8 0%,#BFCFE1 100%);
+    box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+  .mivbar button:active{background:#1E262F}
+  .mivbar button.on:active{background:linear-gradient(180deg,#D9E3EF 0%,#B0C0D2 100%)}
   .tfr{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;justify-content:flex-end;gap:.7em}
   .tfh{flex:0 1 auto;min-width:0;text-align:right;font-size:.66em;font-weight:700;letter-spacing:.02em;
     color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
@@ -392,6 +404,16 @@
     border-color:#CBD8E7;box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
   .cvseg button:active{background:#1E262F}
   .cvseg button.on:active{background:linear-gradient(180deg,#D9E3EF 0%,#B0C0D2 100%)}
+  /* 확대 차트 안 분봉 간격 칩 (분봉일 때만) */
+  .cvmiv{display:flex;gap:.3em;margin-top:.4em}
+  .cvmiv[hidden]{display:none}
+  .cvmiv button{all:unset;cursor:pointer;flex:1 1 0;text-align:center;font-size:.9em;font-weight:900;
+    color:#9AA4B0;padding:.56em 0;border-radius:.5em;letter-spacing:.02em;
+    border:1px solid rgba(255,255,255,.12);background:#101419}
+  .cvmiv button.on{color:#0B0F14;border-color:#CBD8E7;background:linear-gradient(180deg,#E9F0F8 0%,#BFCFE1 100%);
+    box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+  .cvmiv button:active{background:#1E262F}
+  .cvmiv button.on:active{background:linear-gradient(180deg,#D9E3EF 0%,#B0C0D2 100%)}
   /* 봉 정보 표: 날짜·시가·고가·저가·종가·거래량을 3열 2행으로 크게 */
   .cvohlc{display:grid;grid-template-columns:repeat(3,1fr);gap:.16em .4em;margin-top:.55em;
     padding:.42em .5em;border-radius:.5em;background:#101419;border:1px solid rgba(255,255,255,.07)}
@@ -492,6 +514,16 @@
     box-shadow:0 1px 3px rgba(70,55,35,.34),inset 0 1px 0 rgba(255,255,255,.16)}
   html[data-theme="day"] .tfs button:active{background:rgba(120,100,70,.12)}
   html[data-theme="day"] .tfs button.on:active{background:linear-gradient(180deg,#4A4034 0%,#2C261E 100%)}
+  html[data-theme="day"] .mivbar .mivl{color:#8B7F6E}
+  html[data-theme="day"] .mivbar button{color:#6E655A;background:#FFFFFF;border-color:rgba(120,100,70,.18);
+    box-shadow:0 1px 2px rgba(120,100,70,.06)}
+  html[data-theme="day"] .mivbar button.on{color:#FFFFFF;border-color:#241F19;
+    background:linear-gradient(180deg,#3E362C 0%,#241F19 100%);box-shadow:0 1px 3px rgba(70,55,35,.34)}
+  html[data-theme="day"] .mivbar button:active{background:#F2EBDD}
+  html[data-theme="day"] .cvmiv button{color:#6E655A;background:#FFFFFF;border-color:rgba(120,100,70,.18)}
+  html[data-theme="day"] .cvmiv button.on{color:#FFFFFF;border-color:#241F19;
+    background:linear-gradient(180deg,#3E362C 0%,#241F19 100%)}
+  html[data-theme="day"] .cvmiv button:active{background:#F2EBDD}
   html[data-theme="day"] .tfh{color:#8A7F70}
   html[data-theme="day"] .clock{color:#3A332B}
   html[data-theme="day"] .clock .tz{color:#A2988A}
@@ -710,6 +742,7 @@
   <header>
     <div class="tfb">
       <div class="tfs" id="tfs" role="group" aria-label="차트 봉 단위">
+        <button type="button" data-tf="min" aria-pressed="false">분봉</button>
         <button type="button" data-tf="1d" aria-pressed="false">일봉</button>
         <button type="button" data-tf="1wk" aria-pressed="false">주봉</button>
         <button type="button" data-tf="1mo" class="on" aria-pressed="true">월봉</button>
@@ -718,6 +751,13 @@
         <span class="tfh" id="tfh">최근 3년</span>
         <div class="clock"><span id="clock">--:--:--</span><span class="tz">KST</span></div>
       </div>
+    </div>
+    <div class="mivbar" id="mivbar" role="group" aria-label="분봉 간격" hidden>
+      <span class="mivl">오늘</span>
+      <button type="button" data-miv="1" aria-pressed="false">1분</button>
+      <button type="button" data-miv="5" aria-pressed="false">5분</button>
+      <button type="button" data-miv="10" aria-pressed="false">10분</button>
+      <button type="button" data-miv="30" aria-pressed="false">30분</button>
     </div>
     <div class="hrow">
       <div class="hleft">
@@ -838,9 +878,16 @@
         <span class="cvchg2" id="cvChg">—</span>
       </div>
       <div class="cvseg" id="cvSeg" role="group" aria-label="차트 봉 단위">
+        <button type="button" data-tf="min">분봉</button>
         <button type="button" data-tf="1d">일봉</button>
         <button type="button" data-tf="1wk">주봉</button>
         <button type="button" data-tf="1mo">월봉</button>
+      </div>
+      <div class="cvmiv" id="cvMiv" role="group" aria-label="분봉 간격" hidden>
+        <button type="button" data-miv="1">1분</button>
+        <button type="button" data-miv="5">5분</button>
+        <button type="button" data-miv="10">10분</button>
+        <button type="button" data-miv="30">30분</button>
       </div>
       <div class="cvohlc" id="cvOhlc">
         <div class="cvo"><span>날짜</span><b id="cvD">—</b></div>
@@ -2113,11 +2160,16 @@
   var TF_META = {                       // keep = 마지막(진행 중) 봉까지 포함해 남길 봉 개수
     "1mo": {label:"월봉", hint:"최근 3년",   range:"3y",  iv:"1mo", emKlt:103, emLmt:40, invTF:"Monthly", months:36, keep:37, hlIv:"1M"},
     "1wk": {label:"주봉", hint:"최근 1년",   range:"1y",  iv:"1wk", emKlt:102, emLmt:55, invTF:"Weekly",  months:14, keep:53, hlIv:"1w"},
-    "1d":  {label:"일봉", hint:"최근 3개월", range:"3mo", iv:"1d",  emKlt:101, emLmt:66, invTF:"Daily",   months:4,  keep:64, hlIv:"1d"}
+    "1d":  {label:"일봉", hint:"최근 3개월", range:"3mo", iv:"1d",  emKlt:101, emLmt:66, invTF:"Daily",   months:4,  keep:64, hlIv:"1d"},
+    /* 분봉 — 일봉 앞에 온다. 미니 그래프·캔들은 '오늘(최근 세션)' 흐름만 그린다. */
+    "m1":  {label:"분봉", hint:"오늘",  min:1,  keep:600, emKlt:1,  emLmt:600, invTF:"PT1M",  hlIv:"1m"},
+    "m5":  {label:"분봉", hint:"오늘",  min:5,  keep:400, emKlt:5,  emLmt:400, invTF:"PT5M",  hlIv:"5m"},
+    "m10": {label:"분봉", hint:"오늘",  min:10, keep:400, emKlt:5,  emLmt:400, invTF:"PT5M",  hlIv:"5m"},
+    "m30": {label:"분봉", hint:"오늘",  min:30, keep:260, emKlt:30, emLmt:260, invTF:"PT30M", hlIv:"30m"}
   };
   var TF = "1mo";                        // 현재 봉 단위(기본 월봉)
-  var HISTS = {"1mo":{}, "1wk":{}, "1d":{}};     // 봉 단위별 히스토리 — 전환해도 서로 섞이지 않는다
-  var HISTS_T = {"1mo":0, "1wk":0, "1d":0};      // 봉 단위별 마지막 수신 시각
+  var HISTS = {"1mo":{}, "1wk":{}, "1d":{}, "m1":{}, "m5":{}, "m10":{}, "m30":{}};     // 봉 단위별 히스토리 — 전환해도 서로 섞이지 않는다
+  var HISTS_T = {"1mo":0, "1wk":0, "1d":0, "m1":0, "m5":0, "m10":0, "m30":0};      // 봉 단위별 마지막 수신 시각
   var HIST = HISTS["1mo"], histAt = 0, SPKC = {};
   function tfMeta(tf){ return TF_META[tf] || TF_META["1mo"]; }
   function histKey(tf){ return HIST_KEY + tf; }
@@ -2157,17 +2209,34 @@
     {n:"cors.lol",   f:function(u){ return "https://api.cors.lol/?url=" + encodeURIComponent(u); }, ms:7000},
     {n:"direct",     f:function(u){ return u; }, ms:6000}
   ];
-  function histGet(u){
+  /* 프록시 체인을 그대로 쓰되 파싱을 밖으로 뺀 판 — 네이버 분봉처럼 JSON '배열'로 오는 응답에 쓴다.
+     ok를 주면 그 검증(파싱)까지 통과한 응답만 쓰고, 실패하면 원래처럼 다음 경로로 넘어간다. */
+  function histText(u, ms, ok){
     var i = 0;
     function next(){
       if(i >= HROUTES.length) return Promise.reject(new Error("all hist routes failed"));
       var r = HROUTES[i++];
-      return getText(r.f(u), r.ms).then(jsonLoose).catch(function(e){
+      return getText(r.f(u), (ms && ms < r.ms) ? ms : r.ms).then(function(txt){
+        if(!txt) throw new Error("empty");
+        return ok ? ok(txt) : txt;
+      }).catch(function(e){
         if(DBG) dg("h:" + r.n + " x");
         return next();
       });
     }
     return next();
+  }
+  function histGet(u){
+    return histText(u, 0, jsonLoose);
+  }
+  /* 배열 응답("[{...},{...}]") — 프록시가 앞뒤에 안내문을 붙여도 배열만 뽑아낸다 */
+  function jsonArr(txt){
+    if(!txt) throw new Error("empty");
+    var i = txt.indexOf("["), j = txt.lastIndexOf("]");
+    if(i < 0 || j < i) throw new Error("not json");
+    var a = JSON.parse(txt.slice(i, j + 1));
+    if(!Array.isArray(a)) throw new Error("not array");
+    return a;
   }
 
   // 봉 종가 → ((종가 - 3년내 최고점) / 최고점) * 100  (그래프의 0% 기준선과 같은 좌표)
@@ -2245,7 +2314,7 @@
     HISTS[tf][id] = v; HISTS_T[tf] = Date.now(); histSave(tf);
     if(tf === TF){
       SPKC[id] = null;
-      try{ drawSpark(BY[id], pctOf(BY[id], state[id] && state[id].px)); }catch(e){}
+      try{ drawSpark(BY[id], sparkLive(BY[id], state[id] && state[id].px)); }catch(e){}
       tfUI();
     }
   }
@@ -2462,6 +2531,7 @@
   /* 지금 보고 있는 봉 단위의 히스토리를 빠짐없이 채운다 */
   function loadHistFor(tf){
     tf = tf || TF;
+    if(isMin(tf)){ loadMin(true); return; }      // 분봉은 소스별 분봉 수집기로
     loadHist(tf);
     loadHistCSI(tf);
     loadHistTASI(tf);
@@ -2487,41 +2557,60 @@
     });
   }
 
-  /* ── 봉 단위 버튼(일봉·주봉·월봉) ── */
+  /* ── 봉 단위 버튼(분봉 · 일봉 · 주봉 · 월봉) ── */
   function tfUI(){
     var box = document.getElementById("tfs");
     if(box){
       var bs = box.querySelectorAll("button[data-tf]");
       for(var i=0;i<bs.length;i++){
-        var on = bs[i].getAttribute("data-tf") === TF;
+        var dtf = bs[i].getAttribute("data-tf");
+        var on = (dtf === "min") ? isMin(TF) : (dtf === TF);
         bs[i].classList.toggle("on", on);
         bs[i].setAttribute("aria-pressed", on ? "true" : "false");
       }
     }
+    var mbar = document.getElementById("mivbar");           // 분봉일 때만 나오는 간격 칩(1·5·10·30분)
+    if(mbar){
+      mbar.hidden = !isMin(TF);
+      var cs = mbar.querySelectorAll("button[data-miv]");
+      for(var j=0;j<cs.length;j++){
+        var on2 = isMin(TF) && Number(cs[j].getAttribute("data-miv")) === minMiv(TF);
+        cs[j].classList.toggle("on", on2);
+        cs[j].setAttribute("aria-pressed", on2 ? "true" : "false");
+      }
+    }
     var h = document.getElementById("tfh");
     if(h){
-      var n = 0, map = HISTS[TF] || {};
-      ORDER.some(function(id){ var v = map[id]; if(v && v.length > 1){ n = v.length; return true; } return false; });
-      h.textContent = tfMeta(TF).hint + (n ? " · " + n + "봉" : " · " + tfMeta(TF).label);
+      if(isMin(TF)){
+        var mm = HISTS[TF] || {}, mc = 0;
+        ORDER.some(function(id){ var v = mm[id]; if(v && v.length > 1){ mc = v.length; return true; } return false; });
+        h.textContent = mc ? (mc + "봉") : "오늘";
+      }else{
+        var n = 0, map = HISTS[TF] || {};
+        ORDER.some(function(id){ var v = map[id]; if(v && v.length > 1){ n = v.length; return true; } return false; });
+        h.textContent = tfMeta(TF).hint + (n ? " · " + n + "봉" : " · " + tfMeta(TF).label);
+      }
     }
   }
   function setTF(tf){
     if(!TF_META[tf] || tf === TF) return;
     TF = tf;
     try{ localStorage.setItem(TF_KEY, tf); }catch(e){}
-    HIST = HISTS[tf];                        // 그 봉 단위 캐시로 갈아탄다
+    if(isMin(tf)){ MIV = minMiv(tf); try{ localStorage.setItem(MIV_KEY, String(MIV)); }catch(e){} }
+    HIST = HISTS[tf] || (HISTS[tf] = {});     // 그 봉 단위 캐시로 갈아탄다
     histAt = HISTS_T[tf] || 0;
     SPKC = {};                               // 캐시가 없던 봉은 이 자리에서 다시 그린다
-    ORDER.forEach(function(id){ try{ drawSpark(BY[id], pctOf(BY[id], state[id] && state[id].px)); }catch(e){} });
+    ORDER.forEach(function(id){ try{ drawSpark(BY[id], sparkLive(BY[id], state[id] && state[id].px)); }catch(e){} });
     tfUI();
-    loadHistFor(tf);
+    if(isMin(tf)) loadMin(true); else loadHistFor(tf);
   }
 
-  function sparkDomain(v){
+  function sparkDomain(v, minSpan){
     var mn = 0, mx = 0;
     for(var i=0;i<v.length;i++){ if(v[i] < mn) mn = v[i]; if(v[i] > mx) mx = v[i]; }
     var hi = Math.max(0, mx), lo = Math.min(0, mn), span = hi - lo;
-    if(span < 10){ lo = hi - 10; span = 10; }     // 변동이 작아도 노이즈가 증폭되지 않게
+    var need = minSpan || 10;
+    if(span < need){ lo = hi - need; span = need; }   // 변동이 작아도 노이즈가 증폭되지 않게
     var padT = span*0.10, padB = span*0.08;
     return {top:hi+padT, total:span+padT+padB};
   }
@@ -2530,8 +2619,17 @@
     if(px==null || !isFinite(px)) return null;
     return (Number(px) - a.ath) / a.ath * 100;
   }
+  /* 미니 그래프의 현재가 점 — 분봉일 때는 '오늘 첫 봉 종가'를 0%로 둔 오늘 등락률로 환산한다.
+     (전광판의 3년내 최고점 대비 %는 봉 단위와 상관없이 그대로 둔다) */
+  function sparkLive(a, px){
+    if(a && isMin(TF)){
+      var base = minBaseOf(a);
+      if(base > 0 && px != null && isFinite(px)) return (Number(px) / base - 1) * 100;
+    }
+    return pctOf(a, px);
+  }
   function redrawSparks(){
-    ORDER.forEach(function(id){ drawSpark(BY[id], pctOf(BY[id], state[id] && state[id].px)); });
+    ORDER.forEach(function(id){ drawSpark(BY[id], sparkLive(BY[id], state[id] && state[id].px)); });
   }
 
   /* 미니 그래프: 3년 월별 흐름. 전월 대비 오른 구간 = 빨강, 내린 구간 = 파랑.
@@ -2567,7 +2665,7 @@
     var c = SPKC[a.id];
     if(!c || c.arr !== v || c.empty){
       var P = pal();
-      var dm = sparkDomain(v), inner = SPK_H - 2*SPK_PAD;
+      var dm = sparkDomain(v, isMin(TF) ? 0.3 : 10), inner = SPK_H - 2*SPK_PAD;
       var yf = function(val){
         var yy = SPK_PAD + (dm.top - val)/dm.total*inner;
         return Math.max(1, Math.min(SPK_H-1, yy));
@@ -2690,7 +2788,7 @@
       dcEl.className = "dc " + (ch>0.001 ? "up" : (ch<-0.001 ? "down" : ""));
     }
 
-    try{ drawSpark(a, pct); }catch(e){}
+    try{ drawSpark(a, sparkLive(a, px)); }catch(e){}
   }
 
   function renderAll(){ ORDER.forEach(function(id){ renderRow(BY[id]); }); }
@@ -4737,6 +4835,9 @@
       busy = false;
       nextAt = Date.now() + CYCLE;
       cache();
+      // 분봉일 때: 60초마다 분봉을 다시 받고(마지막 봉은 10초마다 현재가로 이어진다), 열린 확대 차트도 같이 맞춘다
+      if(isMin(TF)){ try{ loadMin(false); }catch(e){} }
+      if(CV_OPEN && isMin(CV.tf)){ try{ minModalRefresh(); }catch(e){} }
     });
   }
 
@@ -4782,7 +4883,8 @@
       var t = e.target, b = (t && t.closest) ? t.closest("button[data-tf]") : null;
       if(!b) return;
       var tf = b.getAttribute("data-tf");
-      if(tf === TF) return;
+      if(tf === "min") tf = "m" + MIV;                  // 분봉은 지난에 고른 간격으로, 칩 바에서 바꾼다
+      if(tf === TF){ tfUI(); return; }
       try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
       setTF(tf);
     });
@@ -4814,13 +4916,16 @@
     if(!sec) return "";
     var d = new Date(sec * 1000);
     var s = String(d.getFullYear()).slice(2) + "." + pad2(d.getMonth() + 1);
+    if(isMin(tf)) return s + "." + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
     if(tf !== "1mo") s += "." + pad2(d.getDate());
     return s;
   }
-  function cvDayFull(sec){
+  function cvDayFull(sec, tf){
     if(!sec) return "—";
     var d = new Date(sec * 1000);
-    return String(d.getFullYear()).slice(2) + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
+    var s = String(d.getFullYear()).slice(2) + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
+    if(isMin(tf)) s += " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    return s;
   }
   function cvVol(v){
     if(v == null || !isFinite(v) || v <= 0) return "—";
@@ -4845,6 +4950,7 @@
   /* 봉이 속한 기간: 월=연.월 · 일=연.월.일 · 주=월요일 시작 주(UTC 기준) */
   function cvPeriod(sec, tf){
     if(sec == null || !isFinite(sec)) return null;
+    if(isMin(tf)) return "M" + Math.floor(Number(sec) / (minMiv(tf) * 60));
     var d = new Date(Number(sec) * 1000);
     var y = d.getUTCFullYear(), m = d.getUTCMonth(), day = d.getUTCDate();
     if(tf === "1mo") return y + "." + (m + 1);
@@ -4854,6 +4960,7 @@
   }
   /* 지금이 속한 기간의 시작 시각 — 진행 중인 봉을 새로 붙일 때 라벨로 쓴다 */
   function cvNowStart(tf){
+    if(isMin(tf)){ var sec = minMiv(tf) * 60; return Math.floor(Date.now() / 1000 / sec) * sec; }
     var d = new Date(), t0 = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
     if(tf === "1mo") return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) / 1000;
     if(tf === "1wk") return (t0 - ((new Date(t0).getUTCDay() + 6) % 7) * 86400000) / 1000;
@@ -5066,7 +5173,8 @@
     var key = tf + "|" + a.id;
     if(CV.req[key]) return CV.req[key];
     var p;
-    if(a.hl) p = cvHlBars(a, tf);
+    if(isMin(tf)) p = minBarsFor(a, tf).then(function(r){ return r.bars; });   // 분봉: 소스별 분봉 봉
+    else if(a.hl) p = cvHlBars(a, tf);
     else if(a.okx && !a.histSym) p = cvOkxBars(a, tf);              // OKX에서 추가한 종목(기초자산 매핑이 없을 때)
     else if(a.te) p = cvTeBars(a, tf);                           // TradingEconomics·SunSirs에서 추가한 종목
     else if(a.inv) p = cvInvIdBars(a, tf);                       // investing.com에서 추가한 종목
@@ -5139,9 +5247,20 @@
     if(!box) return;
     var bs = box.querySelectorAll("button[data-tf]");
     for(var i = 0; i < bs.length; i++){
-      var on = bs[i].getAttribute("data-tf") === CV.tf;
+      var dtf = bs[i].getAttribute("data-tf");
+      var on = (dtf === "min") ? isMin(CV.tf) : (dtf === CV.tf);
       bs[i].classList.toggle("on", on);
       bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var mbar = document.getElementById("cvMiv");        // 분봉일 때만 나오는 간격 칩
+    if(mbar){
+      mbar.hidden = !isMin(CV.tf);
+      var cs = mbar.querySelectorAll("button[data-miv]");
+      for(var j = 0; j < cs.length; j++){
+        var on2 = isMin(CV.tf) && Number(cs[j].getAttribute("data-miv")) === minMiv(CV.tf);
+        cs[j].classList.toggle("on", on2);
+        cs[j].setAttribute("aria-pressed", on2 ? "true" : "false");
+      }
     }
   }
   /* 봉 하나의 날짜·시가·고가·저가·종가·거래량을 위쪽 표에 크게 보여 준다 */
@@ -5159,7 +5278,7 @@
     var prev = i > 0 ? b.c[i - 1] : null;
     var cls = "";
     if(prev != null && b.c[i] != null) cls = b.c[i] > prev ? "up" : (b.c[i] < prev ? "down" : "");
-    cvSet("cvD", cvDayFull(b.t[i]));
+    cvSet("cvD", cvDayFull(b.t[i], CV.tf));
     cvSet("cvO", nf(b.o[i], dec));
     cvSet("cvH", nf(b.h[i], dec));
     cvSet("cvL", nf(b.l[i], dec));
@@ -5353,7 +5472,9 @@
     }, function(){
       if(!CV_OPEN || CV.tf !== tf) return;
       cvLoad(false);
-      cvHint("차트를 불러오지 못했습니다 · 잠시 뒤 다시 열어 주세요", true);
+      if(isMin(tf)) cvHint(minSrcOf(a) === "te" ? "이 종목은 일별 시세만 제공됩니다 · 분봉 미지원"
+                                                  : "분봉을 불러오지 못했습니다 · 잠시 뒤 다시 열어 주세요", true);
+      else cvHint("차트를 불러오지 못했습니다 · 잠시 뒤 다시 열어 주세요", true);
     });
   }
 
@@ -5362,7 +5483,7 @@
     if(!a || CV_OPEN) return;                    // 이미 열려 있으면 중복 열림만 막는다
     CV_OPEN = true;
     CV.id = id; CV.tf = TF; CV.sel = -1; CV.vs = 0; CV.ve = 0;
-    CV.at = Date.now(); CV.closing = 0;
+    CV.at = Date.now(); CV.closing = 0; CV.minAt = 0;
     var el = document.getElementById("cv");
     if(!el){ CV_OPEN = false; return; }
     el.classList.add("on");
@@ -5433,9 +5554,27 @@
       var b = e.target && e.target.closest ? e.target.closest("button[data-tf]") : null;
       if(!b) return;
       var tf = b.getAttribute("data-tf");
+      if(tf === "min") tf = "m" + MIV;                 // 분봉은 지난에 고른 간격으로, 아래 칩에서 바꾼다
       if(!TF_META[tf] || tf === CV.tf) return;
       try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
-      CV.tf = tf; CV.sel = -1; CV.vs = 0; CV.ve = 0;
+      CV.tf = tf; CV.sel = -1; CV.vs = 0; CV.ve = 0; CV.minAt = 0;
+      cvSegUI();
+      cvHint("핀치 확대 · 탭 시점 · 위쪽 밀면 닫기", false);
+      cvLoad(true); cvStrip(); cvDraw(); cvEnsure();
+    });
+    var mb = document.getElementById("cvMiv");           // 확대 차트 안 분봉 간격
+    if(mb) mb.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("button[data-miv]") : null;
+      if(!b) return;
+      var n = Number(b.getAttribute("data-miv"));
+      if(MIVS.indexOf(n) < 0) return;
+      try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
+      MIV = n;
+      try{ localStorage.setItem(MIV_KEY, String(n)); }catch(err){}
+      var tf = "m" + n;
+      setTF(tf);                                         // 목록도 같은 간격으로 맞춘다
+      if(CV.tf === tf) return;
+      CV.tf = tf; CV.sel = -1; CV.vs = 0; CV.ve = 0; CV.minAt = 0;
       cvSegUI();
       cvHint("핀치 확대 · 탭 시점 · 위쪽 밀면 닫기", false);
       cvLoad(true); cvStrip(); cvDraw(); cvEnsure();
@@ -5590,6 +5729,399 @@
     window.addEventListener("resize", redraw);
     if(window.visualViewport) window.visualViewport.addEventListener("resize", redraw);
   })();
+
+  /* ───────── 분봉 (1분 · 5분 · 10분 · 30분) ─────────
+     "오늘 하루 변화를 보는 건 분봉" — 일봉 앞에 분봉을 두고, 고른 간격으로 각 자산의
+     '오늘(최근 세션)' 흐름을 미니 그래프와 확대 캔들 차트에 그린다.
+     · 전광판의 '3년내 최고점 대비 변동률' %는 분봉에서도 3년 기준 그대로다.
+     · 미니 그래프는 그 세션의 첫 봉 종가를 0%로 둔 오늘의 등락률로 그린다(0% 점선 = 오늘 출발점).
+     · 10분봉은 네이티브 10분 간격이 없는 소스가 많아 5분봉(없으면 1분봉)을 정확한
+       10분 단위 OHLCV(시가=첫 봉, 고가=최대, 저가=최소, 종가=끝 봉, 거래량=합)로 리샘플링한다.
+     · 일별 시계열만 주는 소스(TradingEconomics·SunSirs)는 0값·크래시 없이 '분봉 미지원'으로 안내한다. */
+  var MIVS = [1, 5, 10, 30];
+  var MIV_KEY = "apm.min.v1";
+  var MIV = (function(){ try{ var v = parseInt(localStorage.getItem(MIV_KEY) || "", 10); return MIVS.indexOf(v) >= 0 ? v : 5; }catch(e){ return 5; } })();
+  var MIN_TTL = 60 * 1000;        // 분봉을 다시 받는 간격(마지막 봉은 10초마다 현재가로 이어진다)
+  var MINF = {};                  // tf → {id: {t,o,h,l,c,v}}  최근 세션 봉
+  var MINB = {};                  // tf → {id: 그 세션 첫 봉 종가}
+  var MINA = {};                  // tf → 마지막 수집 시각
+  var MINRUN = {};                // tf → 수집 중
+  var MINFAIL = {};               // id → 1 (분봉 미지원·실패)
+  function isMin(tf){ return /^m(1|5|10|30)$/.test(String(tf || "")); }
+  function minMiv(tf){ var n = parseInt(String(tf || "").slice(1), 10); return MIVS.indexOf(n) >= 0 ? n : MIV; }
+  /* 오늘 등락률의 0% 기준 — 그 세션 첫 봉 종가 */
+  function minBaseOf(a){
+    var m = MINB[TF];
+    if(m && m[a.id] > 0) return m[a.id];
+    var b = (BARS[TF] || {})[a.id];           // 확대 차트에서 먼저 받아 둔 봉이 있으면 그 첫 종가
+    return (b && b.c && b.c.length && b.c[0] > 0) ? b.c[0] : null;
+  }
+
+  /* 봉 배열 정리: 시간 오름차순(최신 봉이 앞에 오는 응답은 뒤집는다) · 숫자만 · 같은 시각은 한 봉으로 */
+  function minClean(b){
+    if(!b || !b.c) return null;
+    var rows = [], i, n = b.c.length;
+    for(i = 0; i < n; i++){
+      var cc = barNum(b.c[i]); if(cc == null) continue;
+      var ts = (b.t && b.t[i] != null && isFinite(b.t[i])) ? Math.round(Number(b.t[i])) : null;
+      if(ts == null) continue;
+      var oo = barNum(b.o && b.o[i]); if(oo == null) oo = cc;
+      var hh = barNum(b.h && b.h[i]); if(hh == null) hh = Math.max(oo, cc);
+      var ll = barNum(b.l && b.l[i]); if(ll == null) ll = Math.min(oo, cc);
+      var vv = (b.v && b.v[i] != null && isFinite(b.v[i]) && Number(b.v[i]) >= 0) ? Number(b.v[i]) : null;
+      rows.push({t:ts, o:oo, h:Math.max(hh, oo, cc), l:Math.min(ll, oo, cc), c:cc, v:vv});
+    }
+    if(rows.length < 2) return null;
+    if(rows[0].t > rows[rows.length - 1].t) rows.reverse();
+    var out = {t:[], o:[], h:[], l:[], c:[], v:[]}, prev = null;
+    for(i = 0; i < rows.length; i++){
+      var r = rows[i], k = out.t.length - 1;
+      if(k >= 0 && r.t <= out.t[k]){                 // 같은 시각이 두 줄로 오면 한 봉으로 합친다
+        out.h[k] = Math.max(out.h[k], r.h);
+        out.l[k] = Math.min(out.l[k], r.l);
+        out.c[k] = r.c;
+        if(r.v != null) out.v[k] = (out.v[k] || 0) + r.v;
+        prev = r.c;
+        continue;
+      }
+      out.t.push(r.t);
+      out.o.push(r.o == null ? (prev == null ? r.c : prev) : r.o);
+      out.h.push(r.h); out.l.push(r.l); out.c.push(r.c); out.v.push(r.v);
+      prev = r.c;
+    }
+    return out.c.length >= 2 ? out : null;
+  }
+  /* 5분봉 → 10분봉 리샘플링: 정확한 10분 단위 OHLCV */
+  function minResample(b, miv){
+    if(!b || !b.c || b.c.length < 2) return b;
+    var sec = miv * 60, out = {t:[], o:[], h:[], l:[], c:[], v:[]}, i, key, k;
+    for(i = 0; i < b.c.length; i++){
+      key = Math.floor(b.t[i] / sec) * sec;
+      k = out.t.length - 1;
+      if(k < 0 || out.t[k] !== key){
+        out.t.push(key); out.o.push(b.o[i]); out.h.push(b.h[i]); out.l.push(b.l[i]);
+        out.c.push(b.c[i]); out.v.push(b.v[i] == null ? null : b.v[i]);
+      }else{
+        out.h[k] = Math.max(out.h[k], b.h[i]);
+        out.l[k] = Math.min(out.l[k], b.l[i]);
+        out.c[k] = b.c[i];
+        out.v[k] = (out.v[k] == null && b.v[i] == null) ? null : ((out.v[k] || 0) + (b.v[i] || 0));
+      }
+    }
+    return out.c.length >= 2 ? out : null;
+  }
+  /* 최근 N시간만 남긴다(24시간 시장의 5분봉 응답이 여러 날에 걸칠 때) */
+  function minTail(b, hours){
+    if(!b || !b.c || b.c.length < 2) return b;
+    var cut = b.t[b.t.length - 1] - hours * 3600, i = 0;
+    while(i < b.t.length - 1 && b.t[i] < cut) i++;
+    if(i <= 0) return b;
+    return {t:b.t.slice(i), o:b.o.slice(i), h:b.h.slice(i), l:b.l.slice(i), c:b.c.slice(i), v:b.v.slice(i)};
+  }
+  /* 세션 첫 봉 종가를 0%로 둔 등락률 계열(소수 셋째 자리까지) */
+  function minSeriesOf(b){
+    if(!b || !b.c || b.c.length < 2) return null;
+    var base = b.c[0], v = [], i, c;
+    if(!(base > 0)) return null;
+    for(i = 0; i < b.c.length; i++){
+      c = b.c[i];
+      if(!(c > 0)) continue;
+      v.push(Math.round((c / base - 1) * 100000) / 1000);
+    }
+    return v.length >= 2 ? {v:v, base:base} : null;
+  }
+  /* 어느 소스에서 분봉을 받을지 */
+  function okxInst(a){
+    if(!a) return null;
+    if(a.okx) return a.okx;
+    if(a.id === "btc") return "BTC-USDT-SWAP";           // 코인: 24시간 분봉이 이어지는 OKX 선물
+    if(a.id === "eth") return "ETH-USDT-SWAP";
+    return null;
+  }
+  function minSrcOf(a){
+    if(!a) return "none";
+    if(a.hl) return "hl";
+    if(okxInst(a)) return "okx";
+    if(a.te) return "te";                                 // TradingEconomics·SunSirs: 일별 시계열만
+    if(a.inv) return "inv";
+    if(a.id === "csi300") return "em";                    // 동방재부
+    if(a.id === "tasi" || a.id === "k200") return "inv";  // investing.com
+    if(nvKlineSym(a)) return "nv";                        // 코스피·코스닥·삼성전자·SK하이닉스·NAVER·네이버 추가
+    if(a.yahoo || a.histSym) return "yh";
+    return "none";
+  }
+  function minWin(miv){ return miv === 1 ? 6 * 3600 : (miv === 5 ? 25 * 3600 : 30 * 3600); }
+
+  /* 하이퍼리퀴드 xyz — candleSnapshot(1m·5m·30m · 10분은 5분봉에서) */
+  function minHlBars(a, miv){
+    var iv = (miv === 10 ? "5m" : miv + "m"), end = Date.now(), win = minWin(miv);
+    var body = JSON.stringify({type:"candleSnapshot", req:{coin:a.hl, interval:iv, startTime:end - win * 1000, endTime:end}});
+    return postText(HL_URL, body, 15000).then(function(txt){
+      var d = JSON.parse(txt);
+      if(!Array.isArray(d) || d.length < 2) throw new Error("no candles");
+      var b = minClean({
+        t: d.map(function(x){ return Math.floor(Number(x.t) / 1000); }),
+        o: d.map(function(x){ return Number(x.o); }), h: d.map(function(x){ return Number(x.h); }),
+        l: d.map(function(x){ return Number(x.l); }), c: d.map(function(x){ return Number(x.c); }),
+        v: d.map(function(x){ return Number(x.v); })
+      });
+      if(!b) throw new Error("no candles");
+      return miv === 10 ? minResample(b, 10) : b;
+    });
+  }
+  /* OKX 무기한 선물 — market/candles(1m·5m·30m · 10분은 5분봉에서) */
+  function minOkxBars(a, miv){
+    var iv = (miv === 10 ? "5m" : miv + "m");
+    return okxGet(OKX_API + "/market/candles?instId=" + encodeURIComponent(okxInst(a)) +
+                  "&bar=" + iv + "&limit=300&_=" + Date.now(), 9000).then(function(rows){
+      if(!Array.isArray(rows) || rows.length < 2) throw new Error("no candles");
+      var asc = rows.slice().reverse();
+      var b = minClean({
+        t: asc.map(function(r){ return Math.floor(Number(r[0]) / 1000); }),
+        o: asc.map(function(r){ return okxNum(r[1]); }), h: asc.map(function(r){ return okxNum(r[2]); }),
+        l: asc.map(function(r){ return okxNum(r[3]); }), c: asc.map(function(r){ return okxNum(r[4]); }),
+        v: asc.map(function(r){ return okxNum(r[5]); })
+      });
+      if(!b) throw new Error("no candles");
+      return miv === 10 ? minResample(b, 10) : b;
+    });
+  }
+  /* 동방재부(CSI 300) — klt 1·5·30분(10분은 5분봉에서), 라벨은 베이징 시각(+08:00) */
+  function emMinTs(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(String(s || ""));
+    if(!m) return null;
+    return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3], (+(m[4] || 0)) - 8, +(m[5] || 0)) / 1000);
+  }
+  function minEmBars(miv){
+    var klt = (miv === 10 ? 5 : miv), lmt = miv === 1 ? 600 : (miv === 30 ? 260 : 500);
+    var url = "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300" +
+      "&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f56&klt=" + klt + "&fqt=1&end=20500101&lmt=" + lmt + "&_=" + Date.now();
+    return histGet(url).then(function(d){
+      var k = d && d.data && d.data.klines;
+      if(!Array.isArray(k) || k.length < 2) throw new Error("no bars");
+      var lastDay = String(k[k.length - 1]).slice(0, 10), T=[], O=[], H=[], L=[], C=[], V=[];
+      k.forEach(function(s){
+        var p = String(s).split(",");
+        if(String(p[0]).slice(0, 10) !== lastDay) return;      // 최근 세션만
+        T.push(emMinTs(p[0])); O.push(parseFloat(p[1])); C.push(parseFloat(p[2]));
+        H.push(parseFloat(p[3])); L.push(parseFloat(p[4])); V.push(parseFloat(p[5]));
+      });
+      var b = minClean({t:T, o:O, h:H, l:L, c:C, v:V});
+      if(!b) throw new Error("no bars");
+      return miv === 10 ? minResample(b, 10) : b;
+    });
+  }
+  /* 네이버 증권 — api.stock.naver.com 분봉(1분). 지수·종목 모두 같은 모양(시·고·저·종·거래량) */
+  function nvKstHm(d){                                        // KST 기준 YYYYMMDDHHMM
+    var t = new Date(d.getTime() + 9 * 3600000);
+    var m = t.getUTCMonth() + 1, dd = t.getUTCDate(), hh = t.getUTCHours(), mi = t.getUTCMinutes();
+    return String(t.getUTCFullYear()) + (m < 10 ? "0" : "") + m + (dd < 10 ? "0" : "") + dd +
+           (hh < 10 ? "0" : "") + hh + (mi < 10 ? "0" : "") + mi;
+  }
+  function nvTs(s){                                            // "20261202090000" (KST) → 초
+    var m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})/.exec(String(s || ""));
+    if(!m) return null;
+    return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3], (+m[4]) - 9, +m[5]) / 1000);
+  }
+  function nvIsIdx(a){
+    var s = nvKlineSym(a) || "";
+    return !!(a.nvIdx || a.id === "kospi" || a.id === "kosdaq" || /^[A-Z][A-Z0-9.]*$/.test(s));
+  }
+  function minNvBars(a){
+    var sym = nvKlineSym(a);
+    if(!sym) return Promise.reject(new Error("no nv symbol"));
+    var now = new Date(), from = new Date(now.getTime() - 4 * 86400000);
+    var url = "https://api.stock.naver.com/chart/domestic/" + (nvIsIdx(a) ? "index" : "item") + "/" +
+      encodeURIComponent(sym) + "/minute?startDateTime=" + nvKstHm(from) + "&endDateTime=" + nvKstHm(now) + "&_=" + Date.now();
+    return histText(url, 15000, jsonArr).then(function(rows){
+      if(!Array.isArray(rows) || rows.length < 2) throw new Error("no nv minute");
+      var lastDay = String(rows[rows.length - 1].localDateTime || "").slice(0, 8);
+      var T=[], O=[], H=[], L=[], C=[], V=[];
+      rows.forEach(function(r){
+        var s = String(r.localDateTime || "");
+        if(s.slice(0, 8) !== lastDay) return;                   // 최근 세션만
+        var ts = nvTs(s); if(ts == null) return;
+        T.push(ts); O.push(Number(r.openPrice)); H.push(Number(r.highPrice));
+        L.push(Number(r.lowPrice)); C.push(Number(r.currentPrice));
+        V.push(r.accumulatedTradingVolume == null ? null : Number(r.accumulatedTradingVolume));
+      });
+      var b = minClean({t:T, o:O, h:H, l:L, c:C, v:V});
+      if(!b) throw new Error("no nv bars");
+      return b;
+    });
+  }
+  /* investing.com (사우디 TASI·코스피200 야간선물·추가 종목) — PT1M·PT5M·PT30M */
+  function minInvBars(base, miv){
+    var tfId = miv === 1 ? "PT1M" : ((miv === 5 || miv === 10) ? "PT5M" : "PT30M");
+    var now = new Date(), from = new Date(now.getTime() - 3 * 86400000);
+    var url = base + "?start-date=" + invDate(from) + "&end-date=" + invDate(now) +
+              "&time-frame=" + tfId + "&add-missing-rows=false&_=" + Date.now();
+    return invGet(url, 9000).then(function(d){
+      var rows = d && d.data;
+      if(!Array.isArray(rows) || rows.length < 3) throw new Error("no inv minute");
+      var T=[], O=[], H=[], L=[], C=[], V=[], seen = {}, uniq = 0;
+      rows.slice().reverse().forEach(function(r){
+        var ts = invRowTs(r); if(ts == null) return;
+        if(!seen[ts]){ seen[ts] = 1; uniq++; }
+        T.push(ts);
+        O.push(invNum(r.last_openRaw != null ? r.last_openRaw : r.last_open));
+        H.push(invNum(r.last_maxRaw != null ? r.last_maxRaw : r.last_max));
+        L.push(invNum(r.last_minRaw != null ? r.last_minRaw : r.last_min));
+        C.push(invNum(r.last_closeRaw != null ? r.last_closeRaw : r.last_close));
+        V.push(invNum(r.volumeRaw != null ? r.volumeRaw : r.volume));
+      });
+      if(uniq < T.length * 0.8) throw new Error("inv daily only");   // 시각이 모두 같으면 일별만 온 것
+      var b = minClean({t:T, o:O, h:H, l:L, c:C, v:V});
+      if(!b) throw new Error("no inv bars");
+      b = minTail(b, 26);
+      return miv === 10 ? minResample(b, 10) : b;
+    });
+  }
+  /* Yahoo — chart 1d·interval(1m·5m·30m · 10분은 5분봉에서) */
+  function minYhIv(miv){ return miv === 10 ? "5m" : (miv + "m"); }
+  function minYhBars(sym, miv){
+    if(!sym) return Promise.reject(new Error("no symbol"));
+    return histText("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) +
+      "?range=1d&interval=" + minYhIv(miv) + "&includePrePost=false&_=" + Date.now(), 20000, jsonLoose).then(function(d){
+      var r = d && d.chart && d.chart.result && d.chart.result[0];
+      var q = r && r.indicators && r.indicators.quote && r.indicators.quote[0];
+      if(!r || !q || !q.close || q.close.length < 2) throw new Error("no bars");
+      var b = minClean({t:(r.timestamp || []).map(Number), o:q.open || [], h:q.high || [], l:q.low || [], c:q.close || [], v:q.volume || []});
+      if(!b) throw new Error("no bars");
+      return miv === 10 ? minResample(b, 10) : b;
+    });
+  }
+  /* 종목 하나의 분봉 봉 — 소스별로 나눠 받는다 */
+  function minBarsFor(a, tf){
+    var miv = minMiv(tf), src = minSrcOf(a);
+    var p;
+    if(src === "te") return Promise.reject(new Error("te daily only"));
+    if(src === "none") return Promise.reject(new Error("no min source"));
+    if(src === "hl") p = minHlBars(a, miv);
+    else if(src === "okx") p = minOkxBars(a, miv);
+    else if(src === "em") p = minEmBars(miv);
+    else if(src === "inv") p = minInvBars(a.id === "tasi" ? INV_TASI : (a.id === "k200" ? INV_K200 : invBase(a)), miv);
+    else if(src === "nv") p = minNvBars(a).then(function(b){ return miv === 1 ? b : minResample(b, miv); });
+    else p = minYhBars(a.histSym || a.yahoo, miv);
+    return p.then(function(b){
+      var bb = minClean(b);
+      if(!bb) throw new Error("no bars");
+      bb = minTail(bb, miv === 1 ? 8 : 30);
+      delete MINFAIL[a.id];
+      return {bars:bb, src:src};
+    });
+  }
+  /* 받은 봉 → 미니 그래프 계열 + 확대 차트 봉(BARS) + 현재가 기준 */
+  function minApply(a, tf, bars){
+    var s = minSeriesOf(bars);
+    if(!s) throw new Error("no series");
+    (HISTS[tf] || (HISTS[tf] = {}))[a.id] = s.v;
+    (MINF[tf] || (MINF[tf] = {}))[a.id] = bars;
+    (MINB[tf] || (MINB[tf] = {}))[a.id] = s.base;
+    try{ barsPut(tf, a.id, bars); }catch(e){}
+    if(tf === TF){
+      SPKC[a.id] = null;
+      try{ drawSpark(a, sparkLive(a, state[a.id] && state[a.id].px)); }catch(e){}
+    }
+  }
+  /* Yahoo는 spark로 20개씩 묶어 한 번에 — 24종이면 2번이면 끝난다 */
+  function minLoadYh(tf){
+    var miv = minMiv(tf), iv = minYhIv(miv), list = [];
+    ASSETS.forEach(function(a){ if(minSrcOf(a) === "yh") list.push(a); });
+    var batches = [], i;
+    for(i = 0; i < list.length; i += 20) batches.push(list.slice(i, i + 20));
+    var chain = Promise.resolve();
+    batches.forEach(function(part){
+      chain = chain.then(function(){
+        var syms = part.map(function(a){ return a.histSym || a.yahoo; });
+        return histText("https://query1.finance.yahoo.com/v8/finance/spark?symbols=" + encodeURIComponent(syms.join(",")) +
+          "&range=1d&interval=" + iv + "&_=" + Date.now(), 20000, jsonLoose).then(function(d){
+          part.forEach(function(a){
+            var node = d && d[a.histSym || a.yahoo];
+            if(!node || !node.close) return;
+            var b = minClean({t:(node.timestamp || []).map(Number), c:node.close});
+            if(!b) return;
+            if(miv === 10) b = minResample(b, 10);
+            if(!b) return;
+            try{ minApply(a, tf, minTail(b, miv === 1 ? 8 : 30)); }catch(e){}
+          });
+        });
+      }).catch(function(e){ if(DBG) dg("minyh x"); });
+    });
+    return chain;
+  }
+  /* 나머지 소스는 3개씩 나눠 부른다(프록시·API 부담 최소화) */
+  function minLoadRest(tf, list){
+    return new Promise(function(resolve){
+      if(!list.length) return resolve();
+      var i = 0, running = 0;
+      function one(a){
+        running++;
+        minBarsFor(a, tf).then(function(r){
+          try{ minApply(a, tf, r.bars); }catch(e){ MINFAIL[a.id] = 1; }
+        }, function(){ MINFAIL[a.id] = 1; }).then(function(){
+          running--; next();
+        });
+      }
+      function next(){
+        if(i >= list.length && running === 0) return resolve();
+        while(running < 3 && i < list.length){ one(list[i++]); }
+      }
+      next();
+    });
+  }
+  function loadMin(force){
+    var tf = TF;
+    if(!isMin(tf)) return;
+    if(MINRUN[tf]) return;
+    if(!force && MINA[tf] && (Date.now() - MINA[tf]) < MIN_TTL) return;
+    MINRUN[tf] = 1;
+    MINA[tf] = Date.now();
+    var rest = [];
+    ASSETS.forEach(function(a){ var s = minSrcOf(a); if(s !== "yh" && s !== "te" && s !== "none") rest.push(a); });
+    Promise.all([minLoadYh(tf), minLoadRest(tf, rest)]).then(function(){
+      MINRUN[tf] = 0; MINA[tf] = Date.now();
+      if(tf === TF){ SPKC = {}; redrawSparks(); tfUI(); }
+      if(DBG) dg("min " + tf + " ok");
+    }, function(){
+      MINRUN[tf] = 0;
+    });
+  }
+
+  /* 열린 확대 차트의 분봉을 60초마다 새로 받는다(확대·패닝 위치는 그대로 두고 다시 그린다) */
+  function minModalRefresh(){
+    var a = BY[CV.id];
+    if(!a || !CV_OPEN || !isMin(CV.tf)) return;
+    if(CV.minAt && (Date.now() - CV.minAt) < MIN_TTL) return;
+    CV.minAt = Date.now();
+    var tf = CV.tf;
+    minBarsFor(a, tf).then(function(r){
+      if(!CV_OPEN || !a || CV.tf !== tf) return;
+      barsPut(tf, a.id, r.bars);
+      try{ cvStrip(); cvDraw(); }catch(e){}
+    }, function(){});
+  }
+
+  /* ── 분봉 UI: 간격 칩 바 · 봉 단위 버튼 ── */
+  (function wireMin(){
+    var bar = document.getElementById("mivbar");
+    if(bar) bar.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("button[data-miv]") : null;
+      if(!b) return;
+      var n = Number(b.getAttribute("data-miv"));
+      if(MIVS.indexOf(n) < 0) return;
+      try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
+      MIV = n;
+      try{ localStorage.setItem(MIV_KEY, String(n)); }catch(err){}
+      var tf = "m" + n;
+      if(TF !== tf) setTF(tf); else tfUI();
+    });
+  })();
+
+  /* 실측 검증용(?debug) — 콘솔에서 분봉 상태를 들여다본다. 일반 방문에는 노출되지 않는다. */
+  if(DBG) window.__am = function(){
+    return {TF:TF, MIV:MIV, HISTS:HISTS, MINB:MINB, MINF:MINF, MINFAIL:MINFAIL, BARS:BARS, CV:CV};
+  };
 
   /* ───────── 시작 ───────── */
   loadPrefs();                     // 삭제한 종목 · 사용자가 추가한 종목
