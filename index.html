@@ -6124,7 +6124,8 @@
     (HISTS[tf] || (HISTS[tf] = {}))[a.id] = s.v;
     (MINF[tf] || (MINF[tf] = {}))[a.id] = bars;
     (MINB[tf] || (MINB[tf] = {}))[a.id] = s.base;
-    try{ barsPut(tf, a.id, bars); }catch(e){}
+    /* 확대 차트에서 진짜 OHLCV를 받아 둔 종목은 종가만 있는 봉으로 덮어쓰지 않는다 */
+    if(!MODF[tf + "|" + a.id]){ try{ barsPut(tf, a.id, bars); }catch(e){} }
     if(tf === TF){
       SPKC[a.id] = null;
       try{ drawSpark(a, sparkLive(a, state[a.id] && state[a.id].px)); }catch(e){}
