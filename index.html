@@ -6205,13 +6205,14 @@
   function minLoadYh(base, full){
     var miv = minMiv(base), iv = minYhIv(miv), list = [];
     ASSETS.forEach(function(a){ if(minSrcOf(a) === "yh") list.push(a); });
-    var batches = [], i;
-    for(i = 0; i < list.length; i += 20) batches.push(list.slice(i, i + 20));
+    /* 1분봉은 한 묶음을 8종으로 작게 나눈다(20종씩이면 응답이 400KB라 프록시가 자주 막힌다) */
+    var bs = (miv === 1) ? 8 : 20, batches = [], i;
+    for(i = 0; i < list.length; i += bs) batches.push(list.slice(i, i + bs));
     var got = 0;
-    /* 1분봉은 5일치가 너무 커서(20종 700KB) 3일치 — 주말을 낀 월요일도 금요일 세션이 들어온다 */
+    /* 1분봉은 5일치가 너무 커서 3일치 — 주말을 낀 월요일도 금요일 세션이 들어온다 */
     var fullRange = (miv === 1) ? "3d" : "5d";
     function run(range, subset){
-      var before = got, parts = subset ? chunk(subset, 20) : batches;
+      var before = got, parts = subset ? chunk(subset, bs) : batches;
       return Promise.all(parts.map(function(part){
         var syms = part.map(function(a){ return a.histSym || a.yahoo; });
         return histText("https://query1.finance.yahoo.com/v8/finance/spark?symbols=" + encodeURIComponent(syms.join(",")) +
