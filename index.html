@@ -5075,6 +5075,15 @@
     var live = (s && s.px != null && isFinite(s.px) && Number(s.px) > 0) ? Number(s.px) : null;
     if(live == null) return src;
     var i = src.c.length - 1;
+    /* 분봉: 원천이 조금 늦게 와도(지연 15~20분) 차트가 '지금'까지 이어지게, 마지막 봉이 최근 60분 안이면
+       현재가로 이번 봉을 하나 더 붙인다(일봉에서 진행 중 봉을 현재가로 얹는 것과 같은 규칙). */
+    if(isMin(tf) && cvPeriod(src.t[i], tf) !== cvPeriod(Date.now() / 1000, tf) &&
+       (Date.now() / 1000 - src.t[i]) < 3600){
+      var oc = barNum(src.c[i]) || live;
+      return {t:src.t.concat([cvNowStart(tf)]), o:src.o.concat([oc]),
+              h:src.h.concat([Math.max(oc, live)]), l:src.l.concat([Math.min(oc, live)]),
+              c:src.c.concat([live]), v:src.v.concat([null])};
+    }
     if(cvPeriod(src.t[i], tf) !== cvPeriod(Date.now() / 1000, tf)) return src;   // 지난 기간 봉은 손대지 않는다
     var o = barNum(src.o[i]) || live, c = src.c.slice(), h = src.h.slice(), l = src.l.slice();
     c[i] = live;
