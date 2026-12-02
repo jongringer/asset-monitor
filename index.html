@@ -2636,7 +2636,8 @@
      마지막 구간(직전 월 → 현재가)도 같은 규칙으로 색이 바뀐다. */
   /* 다른 봉 단위에 미리 받아 둔 계열 — 새 봉 단위 데이터가 도착하기 전까지 흐리게 대신 보여 준다 */
   function histGhost(id){
-    var order = ["1mo","1wk","1d"];
+    /* 분봉에서는 다른 분봉 간격을 먼저 보여 준다(같은 '오늘' 축이라 훨씬 덜 어긋난다) */
+    var order = isMin(TF) ? ["m1","m5","m10","m30"].filter(function(t){ return t !== TF; }) : ["1mo","1wk","1d"];
     for(var i=0;i<order.length;i++){
       var tf = order[i];
       if(tf === TF) continue;
@@ -5760,16 +5761,17 @@
   /* 봉 배열 정리: 시간 오름차순(최신 봉이 앞에 오는 응답은 뒤집는다) · 숫자만 · 같은 시각은 한 봉으로 */
   function minClean(b){
     if(!b || !b.c) return null;
-    var rows = [], i, n = b.c.length;
+    var rows = [], i, n = b.c.length, prevClose = null;
     for(i = 0; i < n; i++){
       var cc = barNum(b.c[i]); if(cc == null) continue;
       var ts = (b.t && b.t[i] != null && isFinite(b.t[i])) ? Math.round(Number(b.t[i])) : null;
       if(ts == null) continue;
-      var oo = barNum(b.o && b.o[i]); if(oo == null) oo = cc;
+      var oo = barNum(b.o && b.o[i]); if(oo == null) oo = (prevClose != null ? prevClose : cc);   // 시가가 빈 봉은 직전 종가로
       var hh = barNum(b.h && b.h[i]); if(hh == null) hh = Math.max(oo, cc);
       var ll = barNum(b.l && b.l[i]); if(ll == null) ll = Math.min(oo, cc);
       var vv = (b.v && b.v[i] != null && isFinite(b.v[i]) && Number(b.v[i]) >= 0) ? Number(b.v[i]) : null;
       rows.push({t:ts, o:oo, h:Math.max(hh, oo, cc), l:Math.min(ll, oo, cc), c:cc, v:vv});
+      prevClose = cc;
     }
     if(rows.length < 2) return null;
     if(rows[0].t > rows[rows.length - 1].t) rows.reverse();
