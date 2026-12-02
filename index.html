@@ -2218,6 +2218,7 @@
   function routeUp(n){ delete ROUTEDOWN[n]; }
   /* 한 경로를 시도한다. 429(한도)는 '잠깐 쉬라'는 뜻이라 조금 기다렸다 같은 경로를 한 번 더 쓰고,
      진짜 실패(차단·타임아웃)만 20초 회로차단한다 — 멀쩡한 경로를 오래 건너뛰어 전체가 느려지지 않게. */
+  var RETRY_AT = {};              // 경로별 429 재시도 시각(30초에 한 번만 두 번째 시도)
   function histTry(r, u, ms, ok, again){
     return getText(r.f(u), (ms && ms < r.ms) ? ms : r.ms).then(function(txt){
       if(!txt) throw new Error("empty");
@@ -2226,12 +2227,18 @@
       return v;
     }).catch(function(e){
       var msg = String((e && e.message) || "");
-      if(!again && msg.indexOf("429") >= 0){
-        return new Promise(function(res){ setTimeout(res, 700); })
-          .then(function(){ return histTry(r, u, ms, ok, true); });
-      }
+      var limited = msg.indexOf("429") >= 0;
+      if(limited){
+        /* 한도는 '잠깐 쉬라'는 뜻 — 30초에 한 번만 같은 경로를 다시 시도하고,
+           그동안은 다른 경로로 넘어간다(같은 곳을 줄줄이 두드려 429를 키우지 않게). */
+        if(!again && !(RETRY_AT[r.n] > Date.now() - 30000)){
+          RETRY_AT[r.n] = Date.now();
+          return new Promise(function(res){ setTimeout(res, 800); })
+            .then(function(){ return histTry(r, u, ms, ok, true); });
+        }
+        routeDown(r.n, 8000);
+      }else routeDown(r.n);
       if(DBG) dg("h:" + r.n + " x");
-      if(msg.indexOf("429") < 0) routeDown(r.n);
       throw e;
     });
   }
