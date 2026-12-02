@@ -6229,8 +6229,8 @@
     var bs = (miv === 1) ? 8 : 20, batches = [], i;
     for(i = 0; i < list.length; i += bs) batches.push(list.slice(i, i + bs));
     var got = 0;
-    /* 1분봉은 5일치가 너무 커서 3일치 — 주말을 낀 월요일도 금요일 세션이 들어온다 */
-    var fullRange = (miv === 1) ? "3d" : "5d";
+    /* 1분봉은 응답이 커서 처음엔 2일치, 빠진 종목만 5일치로 보충한다(주말을 낀 월요일 대비) */
+    var fullRange = (miv === 1) ? "2d" : "5d";
     function run(range, subset){
       var before = got, parts = subset ? chunk(subset, bs) : batches;
       return Promise.all(parts.map(function(part){
@@ -6254,7 +6254,7 @@
     return run(full ? fullRange : "1d").then(function(n){
       if(n === 0 && !full) return run(fullRange);                       // 오늘 봉이 비면(휴장·마감) 며칠치로
       var miss = list.filter(function(a){ return !(MINF[base] && MINF[base][a.id]); });
-      if(n > 0 && miss.length && miss.length <= 20) return run(fullRange, miss);   // 일부만 빈 종목 보충
+      if(n > 0 && miss.length && miss.length <= 20) return run("5d", miss);   // 일부만 빈 종목은 5일치로 보충
       return n;
     });
   }
