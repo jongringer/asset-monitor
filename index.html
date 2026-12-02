@@ -2214,8 +2214,27 @@
   /* 실패한 프록시는 잠시 건너뛴다 — 한 곳이 429/차단이면 같은 곳을 48종이 줄줄이 다시 두드려
      앱 전체(국내 시세 포함)가 느려지던 문제를 막는다. */
   var ROUTEDOWN = {};
-  function routeDown(n){ ROUTEDOWN[n] = Date.now() + 45000; }
+  function routeDown(n, ms){ ROUTEDOWN[n] = Date.now() + (ms || 20000); }
   function routeUp(n){ delete ROUTEDOWN[n]; }
+  /* 한 경로를 시도한다. 429(한도)는 '잠깐 쉬라'는 뜻이라 조금 기다렸다 같은 경로를 한 번 더 쓰고,
+     진짜 실패(차단·타임아웃)만 20초 회로차단한다 — 멀쩡한 경로를 오래 건너뛰어 전체가 느려지지 않게. */
+  function histTry(r, u, ms, ok, again){
+    return getText(r.f(u), (ms && ms < r.ms) ? ms : r.ms).then(function(txt){
+      if(!txt) throw new Error("empty");
+      var v = ok ? ok(txt) : txt;
+      routeUp(r.n);
+      return v;
+    }).catch(function(e){
+      var msg = String((e && e.message) || "");
+      if(!again && msg.indexOf("429") >= 0){
+        return new Promise(function(res){ setTimeout(res, 700); })
+          .then(function(){ return histTry(r, u, ms, ok, true); });
+      }
+      if(DBG) dg("h:" + r.n + " x");
+      if(msg.indexOf("429") < 0) routeDown(r.n);
+      throw e;
+    });
+  }
   function histText(u, ms, ok){
     var i = 0, skipped = 0, forced = false;
     function next(){
@@ -2227,16 +2246,7 @@
       var r = HROUTES[i];
       i++;
       if(ROUTEDOWN[r.n] > Date.now()){ skipped++; return next(); }   // 방금 실패한 곳은 건너뛴다
-      return getText(r.f(u), (ms && ms < r.ms) ? ms : r.ms).then(function(txt){
-        if(!txt) throw new Error("empty");
-        var v = ok ? ok(txt) : txt;
-        routeUp(r.n);
-        return v;
-      }).catch(function(e){
-        if(DBG) dg("h:" + r.n + " x");
-        routeDown(r.n);
-        return next();
-      });
+      return histTry(r, u, ms, ok, false).catch(function(){ return next(); });
     }
     return next();
   }
@@ -2616,7 +2626,8 @@
     SPKC = {};                               // 캐시가 없던 봉은 이 자리에서 다시 그린다
     ORDER.forEach(function(id){ try{ drawSpark(BY[id], sparkLive(BY[id], state[id] && state[id].px)); }catch(e){} });
     tfUI();
-    if(isMin(tf)) loadMin(true); else loadHistFor(tf);
+    if(isMin(tf)){ minPaint(tf); loadMin(true); }   // 캐시로 즉시 그리고, 없는 종목만 받는다
+    else loadHistFor(tf);
   }
 
   function sparkDomain(v, minSpan){
@@ -5493,7 +5504,8 @@
       if(!CV_OPEN || CV.tf !== tf) return;
       cvLoad(false);
       if(isMin(tf)) cvHint(minSrcOf(a) === "te" ? "이 종목은 일별 시세만 제공됩니다 · 분봉 미지원"
-                                                  : "분봉을 불러오지 못했습니다 · 잠시 뒤 다시 열어 주세요", true);
+                                 : (minSrcOf(a) === "inv" ? "분봉 시세를 받지 못했습니다 · 일봉으로 봐 주세요"
+                                 : "분봉을 불러오지 못했습니다 · 잠시 뒤 다시 열어 주세요"), true);
       else cvHint("차트를 불러오지 못했습니다 · 잠시 뒤 다시 열어 주세요", true);
     });
   }
@@ -6004,10 +6016,11 @@
       return miv === 10 ? minResample(b, 10) : b;
     });
   }
-  /* Yahoo — chart 1d·interval(1m·5m·30m · 10분은 5분봉에서)
-     Yahoo는 장 마감 뒤 '종가 하나짜리 봉'(시=고=저=종, 거래량 0)을 마지막에 붙여 준다.
-     그 봉은 캔들·시가/고가/저가 표를 어지럽히므로 지우고 현재가는 점선·가격칩으로만 보여 준다. */
-  function minYhIv(miv){ return miv === 10 ? "5m" : (miv + "m"); }
+  /* Yahoo — chart range=5d · interval(1분은 1m · 5·10·30분은 5m)
+     range=1d는 장 마감 뒤·휴장일·일부 지수에서 빈 배열이 와 그래프가 비었다. 며칠치를 받아
+     '마지막 거래일(최근 세션)'만 남기면 어느 시간대에 열어도 그래프가 채워진다.
+     Yahoo는 마감 뒤 '종가 하나짜리 봉'(시=고=저=종, 거래량 0)을 붙여 주므로 그것도 지운다. */
+  function minYhIv(miv){ return miv === 1 ? "1m" : "5m"; }
   function minDropStub(b){
     if(!b || !b.c || b.c.length < 4) return b;
     var i = b.c.length - 1;
@@ -6016,20 +6029,31 @@
     if(v != null && v > 0) return b;
     return {t:b.t.slice(0, i), o:b.o.slice(0, i), h:b.h.slice(0, i), l:b.l.slice(0, i), c:b.c.slice(0, i), v:b.v.slice(0, i)};
   }
+  /* 마지막 세션만 남긴다 — 봉 사이가 크게 벌어지는 곳(장 마감·휴장)에서 끊는다 */
+  function minLastSession(b, step){
+    if(!b || !b.t || b.t.length < 2) return b;
+    var lim = Math.max(step * 10, 30 * 60), i = b.t.length - 1, cut = i;
+    while(cut > 0 && (b.t[cut] - b.t[cut - 1]) <= lim) cut--;
+    if(cut <= 0) return b;
+    return {t:b.t.slice(cut), o:b.o.slice(cut), h:b.h.slice(cut), l:b.l.slice(cut), c:b.c.slice(cut), v:b.v.slice(cut)};
+  }
   function minYhBars(sym, miv){
     if(!sym) return Promise.reject(new Error("no symbol"));
     return histText("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) +
-      "?range=1d&interval=" + minYhIv(miv) + "&includePrePost=false&_=" + Date.now(), 20000, jsonLoose).then(function(d){
+      "?range=5d&interval=" + minYhIv(miv) + "&includePrePost=false&_=" + Date.now(), 14000, jsonLoose).then(function(d){
       var r = d && d.chart && d.chart.result && d.chart.result[0];
       var q = r && r.indicators && r.indicators.quote && r.indicators.quote[0];
       if(!r || !q || !q.close || q.close.length < 2) throw new Error("no bars");
       var b = minClean({t:(r.timestamp || []).map(Number), o:q.open || [], h:q.high || [], l:q.low || [], c:q.close || [], v:q.volume || []});
       if(!b) throw new Error("no bars");
       b = minDropStub(b);
-      return miv === 10 ? minResample(b, 10) : b;
+      b = minLastSession(b, miv * 60);
+      b = minTail(b, 26);
+      if(!b || b.c.length < 2) throw new Error("no bars");
+      return miv === 1 ? b : minResample(b, miv);
     });
   }
-  /* 종목 하나의 분봉 봉 — 소스별로 나눠 받는다 */
+  /* 종목 하나의 분봉 봉 — 소스별로 나눠 받는다(항상 그 간격의 봉으로 돌려준다) */
   function minBarsFor(a, tf){
     var miv = minMiv(tf), src = minSrcOf(a);
     var p;
@@ -6038,13 +6062,21 @@
     if(src === "hl") p = minHlBars(a, miv);
     else if(src === "okx") p = minOkxBars(a, miv);
     else if(src === "em") p = minEmBars(miv);
-    else if(src === "inv") p = minInvBars(a.id === "tasi" ? INV_TASI : (a.id === "k200" ? INV_K200 : invBase(a)), miv);
+    else if(src === "inv"){
+      p = minInvBars(a.id === "tasi" ? INV_TASI : (a.id === "k200" ? INV_K200 : invBase(a)), miv)
+        .catch(function(e){                       // investing.com이 막히면 Yahoo 봉으로 (사우디 TASI 등)
+          if(a.histSym || a.yahoo) return minYhBars(a.histSym || a.yahoo, miv);
+          throw e;
+        });
+    }
     else if(src === "nv") p = minNvBars(a).then(function(b){ return miv === 1 ? b : minResample(b, miv); });
     else p = minYhBars(a.histSym || a.yahoo, miv);
     return p.then(function(b){
       var bb = minClean(b);
       if(!bb) throw new Error("no bars");
-      bb = minTail(bb, miv === 1 ? 8 : 30);
+      bb = minLastSession(bb, miv * 60);
+      bb = minTail(bb, miv === 1 ? 8 : 26);
+      if(!bb || bb.c.length < 2) throw new Error("no bars");
       delete MINFAIL[a.id];
       return {bars:bb, src:src};
     });
@@ -6080,76 +6112,182 @@
       try{ drawSpark(a, sparkLive(a, state[a.id] && state[a.id].px)); }catch(e){}
     }
   }
-  /* Yahoo는 spark로 20개씩 묶어 한 번에 — 24종이면 2번이면 끝난다 */
-  function minLoadYh(tf){
-    var miv = minMiv(tf), iv = minYhIv(miv), list = [];
+
+  /* ── 간격 사이 캐시 재사용 ─────────────────────────────────────────────
+     한 번 받은 봉에서 더 큰 간격을 즉시 만든다(5분 → 10·30분, 1분 → 5·10·30분).
+     버튼을 누르면 네트워크를 기다리지 않고 이 캐시로 바로 그린다. */
+  function minDerive(a, tf){
+    var miv = minMiv(tf);
+    var own = (MINF[tf] || {})[a.id];
+    if(own && own.c && own.c.length > 2) return own;
+    for(var i = 0; i < MIVS.length; i++){
+      if(MIVS[i] >= miv) continue;
+      var src = (MINF["m" + MIVS[i]] || {})[a.id];
+      if(!src || !src.c || src.c.length < 2) continue;
+      var r = minResample(src, miv);
+      if(r && r.c.length > 2) return r;
+    }
+    return null;
+  }
+  function minBaseTf(tf){ return minMiv(tf) === 1 ? "m1" : "m5"; }   // 네트워크로 받는 기준 간격
+  /* 지금 고른 간격을 캐시에서 즉시 그린다(0.1초 안) */
+  function minPaint(tf){
+    if(!isMin(tf)) return 0;
+    var n = 0;
+    ORDER.forEach(function(id){
+      var a = BY[id]; if(!a) return;
+      var b = minDerive(a, tf);
+      if(!b) return;
+      try{ minApply(a, tf, b); n++; }catch(e){}
+    });
+    SPKC = {};
+    redrawSparks();
+    tfUI();
+    return n;
+  }
+  var paintT = 0;
+  function paintSoon(){
+    if(paintT) return;
+    paintT = setTimeout(function(){ paintT = 0; minPaint(TF); }, 220);
+  }
+  function minPut(a, base, bars){
+    if(!bars || !bars.c || bars.c.length < 2) return;
+    (MINF[base] || (MINF[base] = {}))[a.id] = bars;
+    if(bars.c[0] > 0) (MINB[base] || (MINB[base] = {}))[a.id] = bars.c[0];
+    MINAT[a.id] = Date.now();
+    delete MINFAIL[a.id];
+    if(TF === base){ try{ minApply(a, TF, bars); }catch(e){} }
+    else if(isMin(TF)) paintSoon();
+  }
+  /* 앱을 열자마자 저장된 분봉으로 먼저 그린다(백그라운드에서 곧 새로 받는다) */
+  var MINLS = "apm.min.v2.";
+  function minSaveLS(base){
+    try{
+      var d = MINF[base] || {}, out = {}, any = 0;
+      Object.keys(d).forEach(function(id){
+        var b = d[id];
+        if(!b || !b.c || b.c.length < 2) return;
+        out[id] = b; any++;
+      });
+      if(!any) return;
+      localStorage.setItem(MINLS + base, JSON.stringify({t:Date.now(), d:out}));
+      try{ localStorage.removeItem(MINLS + (base === "m1" ? "m5" : "m1")); }catch(e){}
+    }catch(e){}
+  }
+  function minRestoreLS(){
+    var got = 0;
+    MIVS.forEach(function(m){
+      var k = "m" + m;
+      try{
+        var c = JSON.parse(localStorage.getItem(MINLS + k) || "null");
+        if(!c || !c.d || (Date.now() - (c.t || 0)) > 12 * 3600 * 1000) return;
+        MINF[k] = MINF[k] || {}; MINB[k] = MINB[k] || {};
+        Object.keys(c.d).forEach(function(id){
+          var b = c.d[id];
+          if(!b || !b.c || b.c.length < 2) return;
+          MINF[k][id] = b;
+          if(b.c[0] > 0) MINB[k][id] = b.c[0];
+          got++;
+        });
+      }catch(e){}
+    });
+    return got;
+  }
+
+  function chunk(list, n){
+    var out = [], i;
+    for(i = 0; i < list.length; i += n) out.push(list.slice(i, i + n));
+    return out;
+  }
+  /* Yahoo는 spark로 20개씩 — 24종이면 두 묶음(동시에).
+     처음 받을 때는 range=5d(며칠치)로 '마지막 거래일'까지 확실히 채우고,
+     10초·60초 갱신에는 range=1d(오늘)만 받아 통신량을 1/5로 줄인다(오늘 봉이 비면 5d로 다시). */
+  function minLoadYh(base, full){
+    var miv = minMiv(base), iv = minYhIv(miv), list = [];
     ASSETS.forEach(function(a){ if(minSrcOf(a) === "yh") list.push(a); });
     var batches = [], i;
     for(i = 0; i < list.length; i += 20) batches.push(list.slice(i, i + 20));
-    var chain = Promise.resolve();
-    batches.forEach(function(part){
-      chain = chain.then(function(){
+    var got = 0;
+    /* 1분봉은 5일치가 너무 커서(20종 700KB) 3일치 — 주말을 낀 월요일도 금요일 세션이 들어온다 */
+    var fullRange = (miv === 1) ? "3d" : "5d";
+    function run(range, subset){
+      var before = got, parts = subset ? chunk(subset, 20) : batches;
+      return Promise.all(parts.map(function(part){
         var syms = part.map(function(a){ return a.histSym || a.yahoo; });
         return histText("https://query1.finance.yahoo.com/v8/finance/spark?symbols=" + encodeURIComponent(syms.join(",")) +
-          "&range=1d&interval=" + iv + "&_=" + Date.now(), 20000, jsonLoose).then(function(d){
+          "&range=" + range + "&interval=" + iv + "&_=" + Date.now(), 15000, jsonLoose).then(function(d){
           part.forEach(function(a){
             var node = d && d[a.histSym || a.yahoo];
             if(!node || !node.close) return;
             var b = minClean({t:(node.timestamp || []).map(Number), c:node.close});
             if(!b) return;
-            if(miv === 10) b = minResample(b, 10);
-            if(!b) return;
-            try{ minApply(a, tf, minTail(b, miv === 1 ? 8 : 30)); }catch(e){}
+            b = minLastSession(b, miv * 60);
+            b = minTail(b, miv === 1 ? 8 : 26);
+            if(!b || b.c.length < 2) return;
+            minPut(a, base, b);
+            got++;
           });
-        });
-      }).catch(function(e){ if(DBG) dg("minyh x"); });
+        }).catch(function(e){ if(DBG) dg("minyh x"); });
+      })).then(function(){ return got - before; });
+    }
+    return run(full ? fullRange : "1d").then(function(n){
+      if(n === 0 && !full) return run(fullRange);                       // 오늘 봉이 비면(휴장·마감) 며칠치로
+      var miss = list.filter(function(a){ return !(MINF[base] && MINF[base][a.id]); });
+      if(n > 0 && miss.length && miss.length <= 20) return run(fullRange, miss);   // 일부만 빈 종목 보충
+      return n;
     });
-    return chain;
   }
-  /* 나머지 소스는 3개씩 나눠 부른다(프록시·API 부담 최소화) */
+  /* 나머지 소스는 5개씩 나눠 받고, 실패한 것만 조금 기다렸다 한 번 더 시도한다 */
   var MINAT = {};                 // 종목별 마지막 수집 시각(무거운 소스는 3분에 한 번)
   var MINREST_TTL = 180 * 1000;
-  function minLoadRest(tf, list){
+  function minLoadRest(base, list){
     var now = Date.now(), pick = [];
     list.forEach(function(a){
-      if(MINF[tf] && MINF[tf][a.id] && (now - (MINAT[a.id] || 0)) < MINREST_TTL) return;
+      if(MINF[base] && MINF[base][a.id] && (now - (MINAT[a.id] || 0)) < MINREST_TTL) return;
       pick.push(a);
     });
-    return new Promise(function(resolve){
-      list = pick;
-      if(!list.length) return resolve();
-      var i = 0, running = 0;
-      function one(a){
-        running++;
-        MINAT[a.id] = Date.now();
-        minBarsFor(a, tf).then(function(r){
-          try{ minApply(a, tf, r.bars); }catch(e){ MINFAIL[a.id] = 1; }
-        }, function(){ MINFAIL[a.id] = 1; }).then(function(){
-          running--; next();
-        });
-      }
-      function next(){
-        if(i >= list.length && running === 0) return resolve();
-        while(running < 3 && i < list.length){ one(list[i++]); }
-      }
-      next();
+    function pass(arr, conc){
+      var i = 0, running = 0, fails = [];
+      return new Promise(function(resolve){
+        if(!arr.length) return resolve(fails);
+        function one(a){
+          running++;
+          minBarsFor(a, base).then(function(r){ minPut(a, base, r.bars); },
+            function(){ MINFAIL[a.id] = 1; fails.push(a); }).then(function(){ running--; next(); });
+        }
+        function next(){
+          if(i >= arr.length && running === 0) return resolve(fails);
+          while(running < conc && i < arr.length) one(arr[i++]);
+        }
+        next();
+      });
+    }
+    return pass(pick, 3).then(function(fails){
+      if(!fails.length) return;
+      return new Promise(function(res){ setTimeout(res, 2000); })
+        .then(function(){ return pass(fails, 2); });
     });
   }
   function loadMin(force){
     var tf = TF;
     if(!isMin(tf)) return;
-    if(MINRUN[tf]) return;
-    if(!force && MINA[tf] && (Date.now() - MINA[tf]) < MIN_TTL) return;
-    MINRUN[tf] = 1;
-    MINA[tf] = Date.now();
+    var base = minBaseTf(tf);
+    if(MINRUN[base]) return;
+    if(!force && MINA[base] && (Date.now() - MINA[base]) < MIN_TTL) return;
+    MINRUN[base] = 1;
+    MINA[base] = Date.now();
     var rest = [];
     ASSETS.forEach(function(a){ var s = minSrcOf(a); if(s !== "yh" && s !== "te" && s !== "none") rest.push(a); });
-    Promise.all([minLoadYh(tf), minLoadRest(tf, rest)]).then(function(){
-      MINRUN[tf] = 0; MINA[tf] = Date.now();
-      if(tf === TF){ SPKC = {}; redrawSparks(); tfUI(); }
-      if(DBG) dg("min " + tf + " ok");
+    var full = !!force || !MINA[base] || !Object.keys(MINF[base] || {}).length;
+    Promise.all([minLoadYh(base, full), minLoadRest(base, rest)]).then(function(){
+      MINRUN[base] = 0; MINA[base] = Date.now();
+      minPaint(TF);
+      minSaveLS(base);
+      tfUI();
+      if(DBG) dg("min " + base + " ok");
     }, function(){
-      MINRUN[tf] = 0;
+      MINRUN[base] = 0;
+      minPaint(TF);
     });
   }
 
@@ -6194,12 +6332,14 @@
   ORDER = ASSETS.map(function(a){ return a.id; });
   computeMarkets();
   try{ var _tf = localStorage.getItem(TF_KEY); if(_tf && TF_META[_tf]) TF = _tf; }catch(e){}   // 마지막에 고른 봉 단위
-  HIST = HISTS[TF];
+  HIST = HISTS[TF] || (HISTS[TF] = {});
   histRestore(TF);                 // 그 봉 단위의 저장된 히스토리 캐시를 먼저
+  if(isMin(TF)) minRestoreLS();    // 저장해 둔 분봉으로 앱을 열자마자 먼저 그린다
   histAt = HISTS_T[TF] || 0;
   tfUI();
   ordRestore();                    // 저장된 사용자 순서가 있으면 먼저 되살리고 그 순서로 그린다
   buildList();
+  if(isMin(TF)) minPaint(TF);      // 저장된 분봉을 즉시 (네트워크는 바로 뒤에 병렬로)
   $("#cnt").textContent = ASSETS.length;
   restore();
   $("#clock").textContent = kstTime();
