@@ -2267,7 +2267,8 @@
   var HEMA = {};                  // 경로별 최근 응답 시간 — 빨리 답하는 경로를 먼저 쓴다
   function routeRank(r){
     if(ROUTEDOWN[r.n] > Date.now()) return 1e9;          // 방금 실패한 곳은 맨 뒤
-    return HEMA[r.n] || r.ms;                            // 아직 모르는 곳은 제한시간 순
+    if(HEMA[r.n] != null) return HEMA[r.n];              // 성공한 적 있는 경로는 그 응답 시간대로
+    return (r.n === "jina") ? 1 : 3000;                  // 아직 모르는 경로는 기본 경로 뒤에(먼저 두드려 보지 않게)
   }
   function histTry(r, u, ms, ok, again, pri){
     var t0 = Date.now();
@@ -4373,7 +4374,7 @@
     var got = 0;
     return Promise.all(chunk(syms, 20).map(function(ch){
       return histText("https://query1.finance.yahoo.com/v8/finance/spark?symbols=" + encodeURIComponent(ch.join(",")) +
-        "&range=1d&interval=1d&_=" + Date.now(), 8000, jsonLoose, 1).then(function(d){
+        "&range=1d&interval=1d&_=" + Date.now(), 8000, jsonLoose, 0).then(function(d){
         need.forEach(function(a){
           if(a.yhV) return;
           var pick = null;
