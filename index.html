@@ -5228,7 +5228,7 @@
     else p = cvYhBars(a, tf);
     CV.req[key] = p.then(function(b){
       delete CV.req[key];
-      if(b) barsPut(tf, a.id, b);
+      if(b){ barsPut(tf, a.id, b); if(isMin(tf)) MODF[tf + "|" + a.id] = 1; }
       return b;
     }, function(e){ delete CV.req[key]; throw e; });
     return CV.req[key];
@@ -5505,6 +5505,8 @@
     var a = BY[CV.id]; if(!a) return;
     var tf = CV.tf, b = (BARS[tf] || {})[CV.id];
     var have = !!(b && b.c && b.c.length > 1);
+    /* 목록의 분봉은 Yahoo spark(종가만)로 그린 경우가 많다 — 확대 캔들은 진짜 OHLCV로 한 번 받아 그린다 */
+    if(have && isMin(tf) && !MODF[tf + "|" + CV.id] && MINQ[minBaseTf(tf) + "|" + CV.id] === "c") have = false;
     /* 한국 종목의 분봉: 목록은 Yahoo 봉(장중 15분 지연)으로 그리므로, 확대 차트는 네이버 실시간 분봉으로
        한 번 더 받아 그린다(30초 안에 이미 받았으면 그대로, 네이버가 막히면 10분간 Yahoo 봉). */
     if(have && isMin(tf) && nvKlineSym(a) && !(NVCOOL[a.id] > Date.now()) &&
@@ -6166,8 +6168,9 @@
     if(paintT) return;
     paintT = setTimeout(function(){ paintT = 0; minPaint(TF); }, 220);
   }
-  function minPut(a, base, bars){
+  function minPut(a, base, bars, q){
     if(!bars || !bars.c || bars.c.length < 2) return;
+    MINQ[base + "|" + a.id] = (q || "o");
     (MINF[base] || (MINF[base] = {}))[a.id] = bars;
     if(bars.c[0] > 0) (MINB[base] || (MINB[base] = {}))[a.id] = bars.c[0];
     MINAT[a.id] = Date.now();
@@ -6241,7 +6244,7 @@
             b = minLastSession(b, miv * 60);
             b = minTail(b, miv === 1 ? 8 : 26);
             if(!b || b.c.length < 2) return;
-            minPut(a, base, b);
+            minPut(a, base, b, "c");            // spark는 종가만 준다 → 캔들 모달에서 OHLCV를 따로 받는다
             got++;
           });
         }).catch(function(e){ if(DBG) dg("minyh x"); });
@@ -6256,6 +6259,7 @@
   }
   /* 나머지 소스는 5개씩 나눠 받고, 실패한 것만 조금 기다렸다 한 번 더 시도한다 */
   var MINAT = {};                 // 종목별 마지막 수집 시각(무거운 소스는 3분에 한 번)
+  var MINQ = {}, MODF = {};       // 봉 품질: "c"=종가만(spark) · "o"=OHLCV / MODF=모달에서 OHLCV를 받아 둠
   var MINREST_TTL = 180 * 1000;
   function minLoadRest(base, list){
     var now = Date.now(), pick = [];
