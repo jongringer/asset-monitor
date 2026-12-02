@@ -2,6 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><title>asset-monitor test seed</title></head>
 <body>
 <pre id="out">seeding…</pre>
+<pre id="probe"></pre>
 <script>
 (function(){
   function nv(code, name, ath, athDate){
@@ -20,19 +21,50 @@
     nv("247540","에코프로비엠",      468000,"25.12.03 장중"),
     nv("010060","OCI홀딩스",         142000,"26.08.11 장중")
   ];
-  try{
-    localStorage.setItem("assetMonitor.custom.v1", JSON.stringify(customs));
-    localStorage.removeItem("assetMonitor.deleted.v1");
-    localStorage.removeItem("assetMonitor.order.v1");
-    var q = (location.search.match(/[?&]keep=1/) ? true : false);
-    if(!q){
-      Object.keys(localStorage).forEach(function(k){
-        if(k.indexOf("apm.") === 0) localStorage.removeItem(k);
-      });
-    }
-    document.getElementById("out").textContent = "seeded " + customs.length + " custom, cleared=" + (!q);
-  }catch(e){ document.getElementById("out").textContent = "ERR " + e; }
+  if(/[?&]nostore=1/.test(location.search) === false){
+    try{
+      localStorage.setItem("assetMonitor.custom.v1", JSON.stringify(customs));
+      localStorage.removeItem("assetMonitor.deleted.v1");
+      localStorage.removeItem("assetMonitor.order.v1");
+      var q = (location.search.match(/[?&]keep=1/) ? true : false);
+      if(!q){
+        Object.keys(localStorage).forEach(function(k){
+          if(k.indexOf("apm.") === 0) localStorage.removeItem(k);
+        });
+      }
+      document.getElementById("out").textContent = "seeded " + customs.length + " custom, cleared=" + (!q);
+    }catch(e){ document.getElementById("out").textContent = "ERR " + e; }
+  }
   if(/[?&]go=1/.test(location.search)) location.replace("../?debug");
+  if(/[?&]probe=1/.test(location.search)){
+    (async function(){
+      var T = "https://query1.finance.yahoo.com/v8/finance/spark?symbols=AAPL,MSFT,NVDA,^GSPC,GC=F,CL=F,KRW=X,005930.KS&range=1d&interval=1d";
+      var NV = "https://polling.finance.naver.com/api/realtime/domestic/stock/005930,009540,247540,010060?_=" + Date.now();
+      var SK = "https://api.finance.naver.com/siseJson.naver?symbol=009540&requestType=1&startTime=20231101&endTime=20261202&timeframe=month";
+      var routes = {
+        jina:      function(u){ return "https://r.jina.ai/" + u; },
+        codetabs:  function(u){ return "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(u); },
+        allorigins:function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
+        corslol:   function(u){ return "https://api.cors.lol/?url=" + encodeURIComponent(u); },
+        direct:    function(u){ return u; }
+      };
+      var out = [];
+      for(var target of [["YH", T], ["NVPOLL", NV], ["SISE", SK]]){
+        for(var k of Object.keys(routes)){
+          var t0 = performance.now(), line = target[0] + " " + k + " ";
+          try{
+            var c = new AbortController(), to = setTimeout(function(){ c.abort(); }, 9000);
+            var r = await fetch(routes[k](target[1]), {signal:c.signal, cache:"no-store", mode:"cors", credentials:"omit"});
+            var txt = await r.text();
+            clearTimeout(to);
+            line += r.status + " " + Math.round(performance.now()-t0) + "ms len=" + txt.length;
+          }catch(e){ line += "ERR " + String(e).slice(0,40) + " " + Math.round(performance.now()-t0) + "ms"; }
+          out.push(line);
+          document.getElementById("probe").textContent = out.join("\n");
+        }
+      }
+    })();
+  }
 })();
 </script>
 </body></html>
