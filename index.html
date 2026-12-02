@@ -1380,6 +1380,9 @@
 
   /* 주소 뒤에 ?debug=1 을 붙이면 각 데이터 경로의 시도 결과·소요시간을 하단에 표시 */
   var DBG = /[?&]debug/.test(location.search);
+  /* 실측용 표시(?debug 전용) — 종목별로 가격·미니 그래프가 처음 그려진 시각(페이지를 연 뒤 ms) */
+  var PF = {px:{}, sp:{}};
+  function pf(k, id){ if(!DBG) return; if(PF[k][id] == null) PF[k][id] = Math.round(performance.now()); }
   /* ?krmode=open|closed — 장중/마감 화면을 시간과 무관하게 미리 보는 검증용 스위치 */
   /* ?krmode=pre|open|after|closed — 한국장 단계를 시간과 무관하게 미리 보는 검증용 스위치 */
   var FORCE_KR = (function(){ var m = /[?&]krmode=(pre|open|after|closed)/.exec(location.search); return m ? m[1] : null; })();
@@ -1651,12 +1654,44 @@
     return state[a.id] || null;
   }
 
-  function getText(url, ms){
-    var ctl = new AbortController();
+  function getText(url, ms, extCtl){
+    var ctl = extCtl || new AbortController();
     var timer = setTimeout(function(){ ctl.abort(); }, ms);
     return fetch(url, {signal:ctl.signal, cache:"no-store", mode:"cors", credentials:"omit"})
       .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
       .then(function(t){ clearTimeout(timer); return t; }, function(e){ clearTimeout(timer); throw e; });
+  }
+
+  /* ───────── 요청 스케줄러 ─────────────────────────────────────────────
+     시세·봉은 프록시(r.jina.ai 등)를 거친다. 한 곳에 요청이 몰리면 429(한도)로
+     줄줄이 느려지고, 미리 받기·다른 봉 단위 요청이 지금 화면 로딩을 밀어낸다.
+     그래서 네트워크 요청을 한 줄에 세워 두고
+        0 = 지금 보고 있는 봉·시세(가장 급함)
+        1 = 보조(확대 차트 · 사용자 종목 심볼 확인)
+        2 = 미리 받기(보고 있지 않은 봉 단위)  ← 급한 요청이 있으면 자리를 비켜 준다
+     순서로 내보낸다. 동시에 4개까지만 나가므로 한 경로가 429로 막혀도 다른
+     요청이 함께 멈추지 않고, 미리 받기는 화면 로딩을 늦추지 못한다. */
+  var NET = {wait:[], on:0, max:4, seq:0};
+  function netPump(){
+    if(!NET.wait.length) return;
+    NET.wait.sort(function(a, b){ return (a.pri - b.pri) || (a.seq - b.seq); });
+    while(NET.on < NET.max && NET.wait.length){
+      var j = NET.wait[0], urgent = false, i;
+      for(i=0;i<NET.wait.length;i++){ if(NET.wait[i].pri < 2){ urgent = true; break; } }
+      if(j.pri >= 2 && (urgent || NET.on >= 2)) break;     // 미리 받기는 급한 것부터 비켜 준다
+      NET.wait.shift(); NET.on++; (j.res)();
+    }
+  }
+  function netFree(){ NET.on = Math.max(0, NET.on - 1); netPump(); }
+  function netRun(pri, fn){
+    pri = (pri === 2) ? 2 : (pri === 1 ? 1 : 0);
+    return new Promise(function(res){
+      NET.wait.push({pri:pri, seq:NET.seq++, res:res});
+      netPump();
+    }).then(function(){
+      return Promise.resolve().then(fn).then(function(v){ netFree(); return v; },
+        function(e){ netFree(); throw e; });
+    });
   }
   function jsonLoose(txt){        // 프록시가 앞뒤에 안내문을 붙여도 JSON만 뽑아낸다
     if(!txt) throw new Error("empty");
@@ -1731,6 +1766,12 @@
             var cur = state[a.id];
             if(cur && cur.px!=null && (now - cur.t) < 180000) return;
           }
+          /* 사용자 추가 국내주식: 네이버 시세(장중 실시간·마감 후 종가)가 최신이면
+             야후의 직전 종가로 덮지 않는다(장중에 하루 전 값으로 돌아가는 것 방지) */
+          if(a.nvCode){
+            var ck = state[a.id];
+            if(ck && ck.px!=null && (now - (ck.t||0)) < 180000) return;
+          }
           var node = d[a.yahoo];
           if(!node) return;
           var px = (node.close && node.close.length) ? node.close[node.close.length-1] : null;
@@ -1778,15 +1819,17 @@
     var v = parseFloat(String(s==null ? "" : s).replace(/,/g,""));
     return isFinite(v) ? v : null;
   }
-  function nvFirst(list, target){
-    return new Promise(function(resolve, reject){
-      var left = list.length, dead = 0;
-      if(!left) return reject(new Error("empty group"));
-      list.forEach(function(ri){
-        var r = NV_ROUTES[ri];
-        getText(r.f(target), r.ms).then(jsonLoose).then(resolve, function(e){
-          if(DBG) dg("nv" + r.n + ":" + ((e&&e.message)||e));
-          if(++dead === left) reject(e || new Error("nv group failed"));
+  function nvFirst(list, target, pri){
+    return netRun(pri, function(){
+      return new Promise(function(resolve, reject){
+        var left = list.length, dead = 0;
+        if(!left) return reject(new Error("empty group"));
+        list.forEach(function(ri){
+          var r = NV_ROUTES[ri];
+          getText(r.f(target), r.ms).then(jsonLoose).then(resolve, function(e){
+            if(DBG) dg("nv" + r.n + ":" + ((e&&e.message)||e));
+            if(++dead === left) reject(e || new Error("nv group failed"));
+          });
         });
       });
     });
@@ -1999,18 +2042,20 @@
     {n:"direct",     f:function(u){ return u; },                                                              ms:5000}
   ];
   var NK = null;                      // 마지막으로 받은 야간 세션 상태
-  function k200Get(){
-    var target = K200_URL + "?_=" + Date.now();
-    var i = 0;
-    function next(){
-      if(i >= K200_ROUTES.length) return Promise.reject(new Error("all k200 routes failed"));
-      var r = K200_ROUTES[i++];
-      return getText(r.f(target), r.ms).then(jsonLoose).catch(function(e){
-        if(DBG) dg("k200:" + r.n + " x");
-        return next();
-      });
-    }
-    return next();
+  function k200Get(pri){
+    return netRun(pri, function(){
+      var target = K200_URL + "?_=" + Date.now();
+      var i = 0;
+      function next(){
+        if(i >= K200_ROUTES.length) return Promise.reject(new Error("all k200 routes failed"));
+        var r = K200_ROUTES[i++];
+        return getText(r.f(target), r.ms).then(jsonLoose).catch(function(e){
+          if(DBG) dg("k200:" + r.n + " x");
+          return next();
+        });
+      }
+      return next();
+    });
   }
   function getK200(){
     var t0 = Date.now();
@@ -2219,22 +2264,30 @@
   /* 한 경로를 시도한다. 429(한도)는 '잠깐 쉬라'는 뜻이라 조금 기다렸다 같은 경로를 한 번 더 쓰고,
      진짜 실패(차단·타임아웃)만 20초 회로차단한다 — 멀쩡한 경로를 오래 건너뛰어 전체가 느려지지 않게. */
   var RETRY_AT = {};              // 경로별 429 재시도 시각(30초에 한 번만 두 번째 시도)
-  function histTry(r, u, ms, ok, again){
+  var HEMA = {};                  // 경로별 최근 응답 시간 — 빨리 답하는 경로를 먼저 쓴다
+  function routeRank(r){
+    if(ROUTEDOWN[r.n] > Date.now()) return 1e9;          // 방금 실패한 곳은 맨 뒤
+    return HEMA[r.n] || r.ms;                            // 아직 모르는 곳은 제한시간 순
+  }
+  function histTry(r, u, ms, ok, again, pri){
+    var t0 = Date.now();
     return getText(r.f(u), (ms && ms < r.ms) ? ms : r.ms).then(function(txt){
       if(!txt) throw new Error("empty");
       var v = ok ? ok(txt) : txt;
       routeUp(r.n);
+      HEMA[r.n] = HEMA[r.n] ? Math.round(HEMA[r.n]*0.7 + (Date.now()-t0)*0.3) : (Date.now()-t0);
       return v;
     }).catch(function(e){
       var msg = String((e && e.message) || "");
       var limited = msg.indexOf("429") >= 0;
       if(limited){
-        /* 한도는 '잠깐 쉬라'는 뜻 — 30초에 한 번만 같은 경로를 다시 시도하고,
-           그동안은 다른 경로로 넘어간다(같은 곳을 줄줄이 두드려 429를 키우지 않게). */
-        if(!again && !(RETRY_AT[r.n] > Date.now() - 30000)){
+        /* 429는 '잠깐 쉬라'는 뜻 — 지금 화면에 필요한 요청(pri 0)만 30초에 한 번
+           같은 경로를 다시 시도하고, 나머지는 다른 경로로 넘긴다(같은 곳을 줄줄이
+           두드려 429를 키우지 않게). */
+        if(!again && !pri && !(RETRY_AT[r.n] > Date.now() - 30000)){
           RETRY_AT[r.n] = Date.now();
           return new Promise(function(res){ setTimeout(res, 800); })
-            .then(function(){ return histTry(r, u, ms, ok, true); });
+            .then(function(){ return histTry(r, u, ms, ok, true, pri); });
         }
         routeDown(r.n, 8000);
       }else routeDown(r.n);
@@ -2242,23 +2295,30 @@
       throw e;
     });
   }
-  function histText(u, ms, ok){
-    var i = 0, skipped = 0, forced = false;
+  /* 경로를 빨리 답하는 순서로 시도한다(첫 경로가 느리면 제한시간만큼 기다리던 문제). */
+  function histText(u, ms, ok, pri){
+    return netRun(pri, function(){ return histTextNow(u, ms, ok, pri); });
+  }
+  function histTextNow(u, ms, ok, pri){
+    var list = [], i;
+    for(i=0;i<HROUTES.length;i++) list.push(i);
+    list.sort(function(a, b){ return routeRank(HROUTES[a]) - routeRank(HROUTES[b]); });
+    var at = 0, skipped = 0, forced = false;
     function next(){
-      if(i >= HROUTES.length){
+      if(at >= list.length){
         if(!forced && skipped >= HROUTES.length){             // 전부 쉬는 중이면 한 번은 그대로 시도
-          forced = true; ROUTEDOWN = {}; i = 0; skipped = 0;
+          forced = true; ROUTEDOWN = {}; at = 0; skipped = 0;
         }else return Promise.reject(new Error("all hist routes failed"));
       }
-      var r = HROUTES[i];
-      i++;
+      var r = HROUTES[list[at]];
+      at++;
       if(ROUTEDOWN[r.n] > Date.now()){ skipped++; return next(); }   // 방금 실패한 곳은 건너뛴다
-      return histTry(r, u, ms, ok, false).catch(function(){ return next(); });
+      return histTry(r, u, ms, ok, false, pri).catch(function(){ return next(); });
     }
     return next();
   }
-  function histGet(u){
-    return histText(u, 0, jsonLoose);
+  function histGet(u, pri){
+    return histText(u, 0, jsonLoose, pri);
   }
   /* 배열 응답("[{...},{...}]") — 프록시가 앞뒤에 안내문을 붙여도 배열만 뽑아낸다 */
   function jsonArr(txt){
@@ -2350,39 +2410,46 @@
     }
   }
 
-  function loadHist(tf){
+  function loadHist(tf, pri){
     tf = tf || TF;
     var map = HISTS[tf] || (HISTS[tf] = {});
     var miss = ASSETS.some(function(a){ return histSym(a) && !map[a.id]; });
     if(!miss && HISTS_T[tf] && (Date.now() - HISTS_T[tf]) < HIST_TTL) return;
     if(histBusy[tf]) return;                       // 같은 봉 단위를 두 번 부르지 않는다
     histBusy[tf] = 1;
-    var batches = histBatches(), bi = 0, n = 0;
+    var batches = histBatches(), bi = 0, n = 0, running = 0, ended = false;
     function done(){
+      if(ended) return; ended = true;
       histBusy[tf] = 0;
-      if(!n){ if(DBG) dg("hist fail"); loadHistOne(tf); return; }
+      if(!n){ if(DBG) dg("hist fail"); loadHistOne(tf, pri); return; }
       var rest = ASSETS.some(function(a){ return histSym(a) && !a.fxSym && !map[a.id]; });
-      if(rest) loadHistOne(tf);      // 못 받은 심볼은 하나씩 chart로 보충
+      if(rest) loadHistOne(tf, pri);      // 못 받은 심볼은 하나씩 chart로 보충
     }
+    /* 묶음 3개를 줄 세워 하나씩 기다리면 마지막 종목이 그만큼 늦다 — 세 묶음까지 같이 보낸다
+       (56종목이면 묶음이 3개라 맨 아래 종목도 거의 같은 시점에 채워진다). */
     function step(){
-      if(bi >= batches.length) return done();
-      var u = histURL(batches[bi++], tf);
-      histGet(u).then(function(d){ n += histApply(d, tf); }, function(){
-        if(DBG) dg("hist b" + bi + " fail");
-      }).then(step);
+      if(ended) return;
+      if(bi >= batches.length && running === 0) return done();
+      while(running < 3 && bi < batches.length){
+        var u = histURL(batches[bi++], tf);
+        running++;
+        histGet(u, pri).then(function(d){ n += histApply(d, tf); }, function(){
+          if(DBG) dg("hist b" + bi + " fail");
+        }).then(function(){ running--; step(); });
+      }
     }
     step();
   }
   /* CSI 300: Yahoo `000300.SS`는 range=3y·interval=1mo에도 봉을 1개만 준다.
      동방재부(Eastmoney) 봉(klt 103=월·102=주·101=일)을 받아 최근 구간만 쓴다. */
-  function loadHistCSI(tf){
+  function loadHistCSI(tf, pri){
     tf = tf || TF;
     if(!BY.csi300 || histBusy[tf + "csi"]) return;
     var m = tfMeta(tf);
     var url = "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300" +
       "&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f56&klt=" + m.emKlt + "&fqt=1&end=20500101&lmt=" + m.emLmt;
     histBusy[tf + "csi"] = 1;
-    histGet(url).then(function(d){
+    histGet(url, pri).then(function(d){
       var k = d && d.data && d.data.klines;
       if(!Array.isArray(k) || !k.length) throw new Error("no klines");
       var rows = k.slice(-m.keep), closes = [], tms = [], op = [], hi = [], lo = [], vo = [];
@@ -2432,22 +2499,24 @@
     if(!m) return null;
     return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3], 7) / 1000);   // 중국장 마감 무렵(15:00 CST)
   }
-  function invGet(url, ms){
-    var ctl = new AbortController();
-    var timer = setTimeout(function(){ ctl.abort(); }, ms || 8000);
-    return fetch(url, {signal:ctl.signal, cache:"no-store", mode:"cors", credentials:"omit",
-        headers:{"domain-id":"www", "accept":"application/json"}})
-      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
-      .then(function(t){ clearTimeout(timer); return jsonLoose(t); },
-            function(e){ clearTimeout(timer); throw e; });
+  function invGet(url, ms, pri){
+    return netRun(pri, function(){
+      var ctl = new AbortController();
+      var timer = setTimeout(function(){ ctl.abort(); }, ms || 8000);
+      return fetch(url, {signal:ctl.signal, cache:"no-store", mode:"cors", credentials:"omit",
+          headers:{"domain-id":"www", "accept":"application/json"}})
+        .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
+        .then(function(t){ clearTimeout(timer); return jsonLoose(t); },
+              function(e){ clearTimeout(timer); throw e; });
+    });
   }
   /* investing.com 히스토리: 봉 단위별 기간을 넉넉히 잡아 받은 뒤 최근 봉만 남긴다(내림차순 응답 → 뒤집어 오름차순) */
-  function invHistRows(base, tf, ms){
+  function invHistRows(base, tf, ms, pri){
     var m = tfMeta(tf), now = new Date();
     var from = new Date(now.getFullYear(), now.getMonth() - m.months, 1);
     var url = base + "?start-date=" + invDate(from) + "&end-date=" + invDate(now) +
               "&time-frame=" + m.invTF + "&add-missing-rows=false&_=" + Date.now();
-    return invGet(url, ms || 9000).then(function(d){
+    return invGet(url, ms || 9000, pri).then(function(d){
       var rows = d && d.data;
       if(!Array.isArray(rows) || rows.length < 6) throw new Error("no rows");
       var c = [], t = [], o = [], hi = [], lo = [], vo = [];
@@ -2463,12 +2532,12 @@
     });
   }
   var tasiHistTry = 0;
-  function loadHistTASI(tf){
+  function loadHistTASI(tf, pri){
     tf = tf || TF;
     if(!BY.tasi || histBusy[tf + "tasi"]) return;
     if(HISTS[tf].tasi && HISTS_T[tf] && (Date.now() - HISTS_T[tf]) < HIST_TTL) return;
     histBusy[tf + "tasi"] = 1;
-    invHistRows(INV_TASI, tf).then(function(r){
+    invHistRows(INV_TASI, tf, 0, pri).then(function(r){
       var v = histSeries(BY.tasi, r.c);
       if(!v) throw new Error("no series");
       barsPut(tf, "tasi", r);
@@ -2502,12 +2571,12 @@
      3년내 최고점(1,535.00)도 같은 API의 일별 고가 최대값(747거래일, 2026-06-18)에서 확정했다. */
   var INV_K200 = "https://api.investing.com/api/financialdata/historical/8987";
   var k200HistTry = 0;
-  function loadHistK200(tf){
+  function loadHistK200(tf, pri){
     tf = tf || TF;
     if(!BY.k200 || histBusy[tf + "k200"]) return;
     if(HISTS[tf].k200 && HISTS_T[tf] && (Date.now() - HISTS_T[tf]) < HIST_TTL) return;
     histBusy[tf + "k200"] = 1;
-    invHistRows(INV_K200, tf).then(function(r){
+    invHistRows(INV_K200, tf, 0, pri).then(function(r){
       var v = histSeries(BY.k200, r.c);
       if(!v) throw new Error("no series");
       barsPut(tf, "k200", r);
@@ -2521,7 +2590,7 @@
   }
   var histBusy = {"1mo":0, "1wk":0, "1d":0};
   var histOnePass = {"1mo":0, "1wk":0, "1d":0};
-  function loadHistOne(tf){
+  function loadHistOne(tf, pri){
     tf = tf || TF;
     var m = tfMeta(tf), map = HISTS[tf] || (HISTS[tf] = {});
     var list = ASSETS.filter(function(a){ return histSym(a) && !a.fxSym && !map[a.id]; });   // 환율 환산 행은 단일 심볼 폴백에서 뺀다
@@ -2535,7 +2604,7 @@
         if(left){
           histOnePass[tf]++;
           if(DBG) dg("hist retry " + tf + " " + histOnePass[tf]);
-          setTimeout(function(){ loadHistOne(tf); }, 20000);
+          setTimeout(function(){ loadHistOne(tf, pri); }, 20000);
         }else histOnePass[tf] = 0;
       }
     }
@@ -2544,7 +2613,7 @@
       var a = list[i++];
       var u = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(histSym(a)) +
         "?range=" + m.range + "&interval=" + m.iv + "&_=" + Date.now();
-      histGet(u).then(function(d){
+      histGet(u, pri).then(function(d){
         var r = d && d.chart && d.chart.result && d.chart.result[0];
         var q = r && r.indicators && r.indicators.quote && r.indicators.quote[0];
         var v = histSeries(a, (q && q.close) || []);
@@ -2560,32 +2629,51 @@
     step();
   }
   /* 지금 보고 있는 봉 단위의 히스토리를 빠짐없이 채운다 */
-  function loadHistFor(tf){
+  function loadHistFor(tf, pri){
     tf = tf || TF;
     if(isMin(tf)){ loadMin(true); return; }      // 분봉은 소스별 분봉 수집기로
-    loadHist(tf);
-    loadHistCSI(tf);
-    loadHistTASI(tf);
-    loadHistK200(tf);
+    loadHist(tf, pri);
+    loadHistCSI(tf, pri);
+    loadHistTASI(tf, pri);
+    loadHistK200(tf, pri);
     custom.forEach(function(c, k){
-      if(c.hl && !HISTS[tf][c.id]) setTimeout(function(){ loadHLHist(c, tf); }, k*250);
-      if(c.okx && !c.histSym && c.ath > 0 && !HISTS[tf][c.id]) setTimeout(function(){ loadOkxHist(c, tf); }, 200 + k*250);
-      if(c.inv && !HISTS[tf][c.id]) setTimeout(function(){ loadInvHist(c, tf); }, 300 + k*250);
-      if(c.te && !HISTS[tf][c.id]) setTimeout(function(){ teHist(c, tf); }, 300 + k*250);
-      if(c.nvCode && !HISTS[tf][c.id]) setTimeout(function(){ loadNvHist(c, tf); }, 600 + k*250);
+      /* 야후 심볼이 붙은 종목(기본·국내주식 모두)은 위 묶음 요청에 이미 함께 실렸다.
+          심볼이 없는 네이버 종목만 개별 수집(종목마다 한 번) — 그마저도 뒤로 미루지 않고
+          바로 시작해 목록 맨 아래에서 오래 기다리지 않게 한다. */
+      if(c.nvCode && !c.yahoo && !HISTS[tf][c.id]) setTimeout(function(){ loadNvHist(c, tf, pri); }, 200 + k*120);
+      if(c.hl && !HISTS[tf][c.id]) setTimeout(function(){ loadHLHist(c, tf); }, k*120);
+      if(c.okx && !c.histSym && c.ath > 0 && !HISTS[tf][c.id]) setTimeout(function(){ loadOkxHist(c, tf); }, 120 + k*120);
+      if(c.inv && !HISTS[tf][c.id]) setTimeout(function(){ loadInvHist(c, tf); }, 180 + k*120);
+      if(c.te && !HISTS[tf][c.id]) setTimeout(function(){ teHist(c, tf); }, 180 + k*120);
     });
   }
 
-  /* 지금 보지 않는 봉 단위도 미리 받아 둔다(탭이 보일 때만 · 캐시가 없거나 6시간 지났을 때만) */
+  /* 지금 보지 않는 봉 단위도 미리 받아 둔다 — 화면에 보이는 봉·시세가 먼저다.
+     한 번에 한 봉 단위만, 그것도 지금 화면 로딩(10초 갱신·현재 봉)이 바쁘지 않을 때만
+     낮은 우선순위(2)로 보낸다. 예전엔 15초·45초에 두 봉 단위를 동시에 보내
+     프록시가 429로 막히며 정작 보고 있는 목록까지 느려졌다. */
+  var PF_AT = 0, PF_BUSY = {};
+  function tfNeed(tf){
+    var map = HISTS[tf] || {};
+    if(!HISTS_T[tf] || (Date.now() - HISTS_T[tf]) > HIST_TTL) return true;
+    return ASSETS.some(function(a){ return (histSym(a) || a.hl || a.inv || (a.nvCode && !a.yahoo) || a.te) && !map[a.id]; });
+  }
   function prefetchHist(){
-    if(document.visibilityState !== "visible") return;
-    ["1mo","1wk","1d"].forEach(function(tf){
-      if(tf === TF) return;
-      var map = HISTS[tf] || {};
-      var need = !HISTS_T[tf] || (Date.now() - HISTS_T[tf]) > HIST_TTL ||
-        ASSETS.some(function(a){ return (histSym(a) || a.hl || a.inv || a.nvCode || a.te) && !map[a.id]; });
-      if(need) loadHistFor(tf);
-    });
+    if(document.visibilityState !== "visible" || busy || histBusy[TF]) return;
+    var tf = null, i, list = ["1mo","1wk","1d"];
+    for(i=0;i<list.length;i++){
+      if(list[i] !== TF && !PF_BUSY[list[i]] && tfNeed(list[i])){ tf = list[i]; break; }
+    }
+    if(!tf) return;
+    PF_AT = Date.now(); PF_BUSY[tf] = 1;
+    loadHistFor(tf, 2);
+    (function wait(n){                        // 그 봉 수집이 끝나면 다음 봉으로
+      setTimeout(function(){
+        if((histBusy[tf] || histBusy[tf + "tasi"] || histBusy[tf + "k200"]) && n < 20) return wait(n + 1);
+        PF_BUSY[tf] = 0;
+        prefetchHist();
+      }, 2000);
+    })(0);
   }
 
   /* ── 봉 단위 버튼(분봉 · 일봉 · 주봉 · 월봉) ── */
@@ -2629,11 +2717,12 @@
     try{ localStorage.setItem(TF_KEY, tf); }catch(e){}
     if(isMin(tf)){ MIV = minMiv(tf); try{ localStorage.setItem(MIV_KEY, String(MIV)); }catch(e){} }
     HIST = HISTS[tf] || (HISTS[tf] = {});     // 그 봉 단위 캐시로 갈아탄다
+    histRestore(tf);                         // 그 봉 단위의 저장 캐시(앞서 미리 받아 둔 것)도 먼저 그린다
     histAt = HISTS_T[tf] || 0;
     SPKC = {};                               // 캐시가 없던 봉은 이 자리에서 다시 그린다
     ORDER.forEach(function(id){ try{ drawSpark(BY[id], sparkLive(BY[id], state[id] && state[id].px)); }catch(e){} });
     tfUI();
-    if(isMin(tf)){ minPaint(tf); loadMin(true); }   // 캐시로 즉시 그리고, 없는 종목만 받는다
+    if(isMin(tf)){ minPaint(tf); loadMin(false); }   // 캐시로 즉시 그리고, 없는 종목만 받는다
     else loadHistFor(tf);
   }
 
@@ -2697,6 +2786,7 @@
     }
     var c = SPKC[a.id];
     if(!c || c.arr !== v || c.empty){
+      if(!ghost) pf("sp", a.id);          // 그 봉 단위의 진짜 계열이 온 시각(다른 봉의 임시 그림 제외)
       var P = pal();
       var dm = sparkDomain(v, isMin(TF) ? 0.3 : 10), inner = SPK_H - 2*SPK_PAD;
       var yf = function(val){
@@ -2792,6 +2882,7 @@
     }
 
     var px = Number(s.px);
+    pf("px", a.id);
     var hasAth = a.ath > 0;
     var isNew = hasAth && px > a.ath;             // 3년내 최고점 갱신 시 자동 반영
     var pct = hasAth ? (px - a.ath) / a.ath * 100 : null;   // 미니 그래프의 0% 기준과 동일
@@ -4200,7 +4291,8 @@
         var cat = String(x.category || "");
         if(cat !== "stock" && cat !== "index") return;
         out.push({code:String(x.code), name:String(x.name),
-                  isIdx:(cat === "index"), type:String(x.typeName || x.typeCode || "")});
+                  isIdx:(cat === "index"), type:String(x.typeName || x.typeCode || ""),
+                  market:String(x.typeName || "")});
       });
       nvAcCache[q] = out.slice(0, 30);
       return nvAcCache[q];
@@ -4227,7 +4319,7 @@
     var now = new Date(), from = new Date(now.getFullYear()-3, now.getMonth(), now.getDate());
     var url = "https://api.finance.naver.com/siseJson.naver?symbol=" + encodeURIComponent(a.nvCode) +
       "&requestType=1&startTime=" + nvYmd(from) + "&endTime=" + nvYmd(now) + "&timeframe=day&_=" + Date.now();
-    return nvKlineGet(url, 18000).then(function(b){
+    return nvKlineGet(url, 0).then(function(b){
       var best = 0, bt = 0, i;
       for(i=0;i<b.h.length;i++){
         var h = b.h[i];
@@ -4247,19 +4339,75 @@
     });
   }
   /* 종목 추가: 이름·코드가 확실치 않으면 자동완성으로 이름을 먼저 확인한다 */
-  function addNaver(code, name, isIdx){
+  /* ── 네이버에서 추가한 국내주식의 Yahoo 심볼(.KS/.KQ) ─────────────────
+     야후 심볼이 있으면 시세와 일·주·월·분봉이 기본 종목과 **같은 묶음 요청**에 함께 실려
+     목록 맨 아래 종목도 다른 종목과 같은 시점에 채워진다(네이버 시세는 실시간 보강으로 남긴다).
+     예전에는 야후 심볼이 없어 종목마다 네이버 시세를 따로 받았고, 요청 순서도 맨 뒤로 밀려
+     늘 회색(— · 대기)이었다. 저장된 예전 종목도 한 번의 요청으로 확인해 바로잡는다. */
+  var KR_SUF = {"KOSDAQ":".KQ", "코스닥":".KQ", "KOSPI":".KS", "코스피":".KS", "유가증권":".KS"};
+  function krYahooGuess(code, isIdx, market){
+    if(isIdx || !code) return null;
+    var s = KR_SUF[String(market || "").replace(/\s/g, "")];
+    return s ? code + s : null;
+  }
+  function krYhCandidates(a){ return [a.nvCode + ".KS", a.nvCode + ".KQ"]; }
+  function krYhResolve(only){
+    var need = (only ? [only] : ASSETS).filter(function(a){
+      return a && a.nvCode && !a.nvIdx && !a.yhV && a.src !== "kp";
+    });
+    if(!need.length) return Promise.resolve(0);
+    var syms = [];
+    need.forEach(function(a){
+      var c = krYhCandidates(a);
+      syms.push(a.yahoo || c[0]);
+      syms.push(a.yahoo === c[0] ? c[1] : c[0]);
+    });
+    var got = 0;
+    return Promise.all(chunk(syms, 20).map(function(ch){
+      return histText("https://query1.finance.yahoo.com/v8/finance/spark?symbols=" + encodeURIComponent(ch.join(",")) +
+        "&range=1d&interval=1d&_=" + Date.now(), 8000, jsonLoose, 1).then(function(d){
+        need.forEach(function(a){
+          if(a.yhV) return;
+          var pick = null;
+          krYhCandidates(a).forEach(function(s){
+            if(pick) return;
+            var node = d && d[s];
+            var last = (node && node.close && node.close.length) ? node.close[node.close.length-1] : null;
+            if(last != null && isFinite(last) && last > 0) pick = s;
+          });
+          if(pick){ a.yahoo = pick; a.yhV = 1; got++; }
+        });
+      }, function(){});
+    })).then(function(){
+      if(!got) return 0;
+      savePrefs();
+      try{ applyAssets(); }catch(e){}
+      /* 방금 붙은 종목의 지금 봉 그래프는 이 자리에서 한 번에(한 요청) 채운다 */
+      try{
+        if(!isMin(TF)){
+          var sy = need.filter(function(a){ return a.yhV; }).map(function(a){ return a.yahoo; });
+          if(sy.length) histGet(histURL(sy, TF), 0).then(function(d){ histApply(d, TF); }, function(){});
+        }
+      }catch(e){}
+      return got;
+    });
+  }
+  function addNaver(code, name, isIdx, market){
     code = String(code||"").toUpperCase();
     if(!code){ nvMsg("종목 코드를 확인해 주세요.", true); return; }
     var id = "n:" + code;
     if(BY[id]){ nvMsg("이미 목록에 있는 종목입니다.", true); return; }
     var known = (name && String(name).trim()) || "";
-    function put(nm, idx){
+    function put(nm, idx, mkt){
       var def = {id:id, custom:true, name:(nm || code), nvCode:code, nvIdx:!!idx, cat:pickCat(idx ? "idx" : "stock"),
-                 mkt:"kr", src:"nst", nxt:!idx, yahoo:null, ath:0, athDate:"",
+                 mkt:"kr", src:"nst", nxt:!idx, yahoo:krYahooGuess(code, idx, mkt), ath:0, athDate:"",
                  dec:(idx ? 2 : 0), cur:"", chgLabel:"전일"};
       custom.push(def); ORDER.push(def.id);
       savePrefs(); rebuild();
       nvMsg(def.name + " · 3년 최고점을 조회하는 중…");
+      /* Yahoo 심볼(.KS/.KQ)이 붙었는지 확인 — 붙으면 시세·봉이 기본 종목과 같은
+         묶음 요청에 실려 목록 맨 아래에서도 늦지 않는다 */
+      krYhResolve(def);
       loadNvMeta(def).then(function(){
         renderNvList(); renderNvQuick();
         nvMsg(def.name + " 추가됨 · " + CATS[catOf(def)] + (def.ath > 0 ? " · 3년 최고 " + nf(def.ath, def.dec) + " (" + def.athDate + ")" : ""));
@@ -4268,23 +4416,23 @@
         if(DBG) dg("nvm x");
       });
     }
-    if(known){ put(known, isIdx); return; }
+    if(known){ put(known, isIdx, market); return; }
     nvMsg("종목 이름을 확인하는 중…");
     nvSearch(code).then(function(list){
       var hit = null;
       for(var k=0;k<list.length;k++){ if(list[k].code === code){ hit = list[k]; break; } }
       if(!hit && !known){ nvMsg("네이버 증권에서 " + code + " 종목을 찾지 못했습니다. 이름으로 검색해 보세요.", true); return; }
-      put(hit ? hit.name : code, hit ? hit.isIdx : isIdx);
-    }).catch(function(){ put(code, isIdx); });
+      put(hit ? hit.name : code, hit ? hit.isIdx : isIdx, hit ? hit.market : "");
+    }).catch(function(){ put(code, isIdx, market); });
   }
   /* 네이버 종목의 봉 단위 히스토리(미니 그래프) */
-  function loadNvHist(a, tf){
+  function loadNvHist(a, tf, pri){
     tf = tf || TF;
     if(!a || !a.nvCode) return;
     var key = "nv" + a.id + tf;
     if(histBusy[key]) return;
     histBusy[key] = 1;
-    cvNvBars(a, tf).then(function(b){
+    cvNvBars(a, tf, pri).then(function(b){
       var v = histSeries(a, b.c);
       if(!v) throw new Error("no series");
       barsPut(tf, a.id, b);
@@ -4350,7 +4498,7 @@
   function pickNvRow(i){
     var r = NV_ROWS[i];
     if(!r) return;
-    addNaver(r.code, r.name, r.isIdx);
+    addNaver(r.code, r.name, r.isIdx, r.market);
   }
 
   function dragPick(e){
@@ -4782,12 +4930,13 @@
     if(busy && Date.now() - busyAt < 45000) return;   // 45초 넘게 멈춘 갱신은 버리고 새로 시작
     busy = true; busyAt = Date.now();
     var krNow = krLiveNow();        // 장중이면 삼성전자·SK하이닉스는 네이버 현재가, 마감이면 KOSPILAB 예상가
-    var res = {idx:0, coin:0, kp:0, kr:0, stk:0, asia:0, sa:0, k200:0, xyz:0, okx:0, inv:0, te:0};
-    var hasInv = false, hasTe = false, hasOkx = false;
+    var res = {idx:0, coin:0, kp:0, kr:0, stk:0, stkc:0, asia:0, sa:0, k200:0, xyz:0, okx:0, inv:0, te:0};
+    var hasInv = false, hasTe = false, hasOkx = false, hasNvCustom = false;
     for(var q=0;q<ASSETS.length;q++){
       if(ASSETS[q].inv) hasInv = true;
       if(ASSETS[q].te) hasTe = true;
       if(ASSETS[q].okx) hasOkx = true;
+      if(ASSETS[q].nvCode && !ASSETS[q].nvIdx) hasNvCustom = true;
     }
 
     var tasks = [
@@ -4810,6 +4959,11 @@
       tasks.push(race(getStocks(), 13000).then(function(n){ res.stk = n; }).catch(function(){ res.stk = 0; }));
     }else{
       tasks.push(race(kospilab(), 20000).then(function(n){ res.kp = n; }).catch(function(){ res.kp = 0; }));
+      /* 마감 후·주말에도 사용자 추가 국내주식은 네이버 종가로 채운다
+         (예전엔 장중에만 받아서 저녁·주말엔 맨 아래 종목이 늘 — · 회색이었다) */
+      if(hasNvCustom){
+        tasks.push(race(getStocks(), 12000).then(function(n){ res.stkc = n; }).catch(function(){ res.stkc = 0; }));
+      }
     }
     // 코스피200 야간선물: 프록시(jina) 부담을 줄이려 25초 간격으로만 받는다(가격은 화면에서 계속 재렌더)
     if(!state.k200 || (Date.now() - (state.k200.t||0)) > 25000){
@@ -5141,23 +5295,30 @@
     if(out.c.length < 2) throw new Error("no nv bars");
     return out;
   }
-  function nvKlineGet(url){
-    // 프록시는 한 곳이 막혀도 다른 곳은 살아 있다 — 동시에 걸어 두고 가장 빨리 온 값을 쓴다
-    return new Promise(function(resolve, reject){
-      var left = NV_ROUTES.length, done = false;
-      NV_ROUTES.forEach(function(r){
-        getText(r.f(url), r.ms + 5000).then(nvKlineRows).then(function(b){
-          if(done) return;
-          done = true; resolve(b);
-        }, function(){
-          if(--left <= 0 && !done) reject(new Error("all nv kline routes failed"));
+  function nvKlineGet(url, pri){
+    // 프록시는 한 곳이 막혀도 다른 곳은 살아 있다 — 동시에 걸어 두고 가장 빨리 온 값을 쓴다.
+    // 한 곳이 먼저 답하면 나머지는 즉시 끊는다(안 끊으면 종목마다 5개 꼴로 요청이 쌓여
+    // 프록시 한도(429)를 종목 수만큼 잡아먹는다).
+    return netRun(pri, function(){
+      return new Promise(function(resolve, reject){
+        var left = NV_ROUTES.length, done = false, ctls = [];
+        NV_ROUTES.forEach(function(r){
+          var c = new AbortController(); ctls.push(c);
+          getText(r.f(url), r.ms + 5000, c).then(nvKlineRows).then(function(b){
+            if(done) return;
+            done = true;
+            ctls.forEach(function(x){ try{ x.abort(); }catch(e){} });
+            resolve(b);
+          }, function(){
+            if(--left <= 0 && !done) reject(new Error("all nv kline routes failed"));
+          });
         });
       });
     });
   }
   /* 네이버는 봉 단위별 시세(timeframe=day|week|month)를 직접 주고 라벨도 정확하다.
      주·월봉은 네이버가 묶은 값을 그대로 쓰고, 없으면 cvAgg가 안전한 값으로 다듬는다. */
-  function cvNvBars(a, tf){
+  function cvNvBars(a, tf, pri){
     var sym = nvKlineSym(a), now = new Date();
     if(!sym) return Promise.reject(new Error("no nv symbol"));
     var months = (tf === "1mo") ? 40 : (tf === "1wk" ? 18 : 6);
@@ -5166,7 +5327,7 @@
     var url = "https://api.finance.naver.com/siseJson.naver?symbol=" + encodeURIComponent(sym) +
       "&requestType=1&startTime=" + nvYmd(from) + "&endTime=" + nvYmd(now) +
       "&timeframe=" + ntf + "&_=" + Date.now();
-    return nvKlineGet(url).then(function(b){ return cvAgg(b, tf, a); });
+    return nvKlineGet(url, pri).then(function(b){ return cvAgg(b, tf, a); });
   }
   function cvEmBars(a, tf){
     var m = tfMeta(tf);
@@ -6232,24 +6393,32 @@
     /* 1분봉은 응답이 커서 처음엔 2일치, 빠진 종목만 5일치로 보충한다(주말을 낀 월요일 대비) */
     var fullRange = (miv === 1) ? "2d" : "5d";
     function run(range, subset){
-      var before = got, parts = subset ? chunk(subset, bs) : batches;
-      return Promise.all(parts.map(function(part){
-        var syms = part.map(function(a){ return a.histSym || a.yahoo; });
-        return histText("https://query1.finance.yahoo.com/v8/finance/spark?symbols=" + encodeURIComponent(syms.join(",")) +
-          "&range=" + range + "&interval=" + iv + "&_=" + Date.now(), 15000, jsonLoose).then(function(d){
-          part.forEach(function(a){
-            var node = d && d[a.histSym || a.yahoo];
-            if(!node || !node.close) return;
-            var b = minClean({t:(node.timestamp || []).map(Number), c:node.close});
-            if(!b) return;
-            b = minLastSession(b, miv * 60);
-            b = minTail(b, miv === 1 ? 8 : 26);
-            if(!b || b.c.length < 2) return;
-            minPut(a, base, b, "c");            // spark는 종가만 준다 → 캔들 모달에서 OHLCV를 따로 받는다
-            got++;
-          });
-        }).catch(function(e){ if(DBG) dg("minyh x"); });
-      })).then(function(){ return got - before; });
+      var before = got, parts = subset ? chunk(subset, bs) : batches, pi = 0, running = 0;
+      return new Promise(function(res){
+        function next(){
+          if(pi >= parts.length && running === 0) return res();
+          while(running < 2 && pi < parts.length){          // 한꺼번에 다 보내면 429로 전체가 밀린다
+            var part = parts[pi++];
+            running++;
+            var syms = part.map(function(a){ return a.histSym || a.yahoo; });
+            histText("https://query1.finance.yahoo.com/v8/finance/spark?symbols=" + encodeURIComponent(syms.join(",")) +
+              "&range=" + range + "&interval=" + iv + "&_=" + Date.now(), 15000, jsonLoose, 0).then(function(d){
+              part.forEach(function(a){
+                var node = d && d[a.histSym || a.yahoo];
+                if(!node || !node.close) return;
+                var b = minClean({t:(node.timestamp || []).map(Number), c:node.close});
+                if(!b) return;
+                b = minLastSession(b, miv * 60);
+                b = minTail(b, miv === 1 ? 8 : 26);
+                if(!b || b.c.length < 2) return;
+                minPut(a, base, b, "c");            // spark는 종가만 준다 → 캔들 모달에서 OHLCV를 따로 받는다
+                got++;
+              });
+            }, function(e){ if(DBG) dg("minyh x"); }).then(function(){ running--; next(); });
+          }
+        }
+        next();
+      }).then(function(){ return got - before; });
     }
     return run(full ? fullRange : "1d").then(function(n){
       if(n === 0 && !full) return run(fullRange);                       // 오늘 봉이 비면(휴장·마감) 며칠치로
@@ -6345,7 +6514,8 @@
 
   /* 실측 검증용(?debug) — 콘솔에서 분봉 상태를 들여다본다. 일반 방문에는 노출되지 않는다. */
   if(DBG) window.__am = function(){
-    return {TF:TF, MIV:MIV, HISTS:HISTS, MINB:MINB, MINF:MINF, MINFAIL:MINFAIL, BARS:BARS, CV:CV};
+    return {TF:TF, MIV:MIV, HISTS:HISTS, MINB:MINB, MINF:MINF, MINFAIL:MINFAIL, BARS:BARS, CV:CV,
+            PERF:PF, HISTS_T:HISTS_T, NET:{on:NET.on, wait:NET.wait.length}};
   };
 
   /* ───────── 시작 ───────── */
@@ -6355,6 +6525,9 @@
   computeMarkets();
   try{ var _tf = localStorage.getItem(TF_KEY); if(_tf && TF_META[_tf]) TF = _tf; }catch(e){}   // 마지막에 고른 봉 단위
   HIST = HISTS[TF] || (HISTS[TF] = {});
+  /* 봉 단위 캐시를 전부 되살린다 — 어느 봉을 고르든 열자마자 그래프가 그려지고
+     네트워크는 그 위에 최신화만 한다(예전엔 마지막에 고른 봉 하나만 되살렸다). */
+  ["1mo","1wk","1d"].forEach(function(t){ if(t !== TF) histRestore(t); });
   histRestore(TF);                 // 그 봉 단위의 저장된 히스토리 캐시를 먼저
   if(isMin(TF)) minRestoreLS();    // 저장해 둔 분봉으로 앱을 열자마자 먼저 그린다
   histAt = HISTS_T[TF] || 0;
@@ -6367,9 +6540,12 @@
   $("#clock").textContent = kstTime();
   renderMarket();
   refresh();
+  /* 사용자 추가 국내주식에 야후 심볼이 없으면(예전에 추가한 종목) 지금 한 번의 요청으로 붙인다.
+     붙는 즉시 시세·봉이 기본 종목과 같은 묶음에 실려 맨 아래에서도 늦지 않는다. */
+  setTimeout(function(){ krYhResolve(); }, 150);
   setTimeout(function(){ loadHistFor(TF); }, 600);   // 봉 단위 히스토리는 첫 실시간 조회 뒤 백그라운드로 1회
-  setTimeout(function(){ prefetchHist(); }, 15000);   // 다른 봉 단위도 조용히 미리 받아 두어 전환이 즉시 되게
-  setTimeout(function(){ prefetchHist(); }, 45000);
+  setTimeout(function(){ prefetchHist(); }, 20000);  // 다른 봉 단위는 화면이 안정된 뒤 한 봉씩만
+  setInterval(function(){ if(!PF_AT || Date.now() - PF_AT > 120000) prefetchHist(); }, 60000);
   // 사용자가 추가한 하이퍼리퀴드 xyz 종목: 히스토리·최고점을 다시 채운다(캐시가 없거나 상장후 고점이 비었을 때)
   custom.forEach(function(c, k){
     if(c.hl && (!(c.ath > 0) || !HISTS[TF][c.id])) setTimeout(function(){ loadHLMeta(c); }, 2200 + k*300);
