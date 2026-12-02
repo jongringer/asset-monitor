@@ -2211,16 +2211,30 @@
   ];
   /* 프록시 체인을 그대로 쓰되 파싱을 밖으로 뺀 판 — 네이버 분봉처럼 JSON '배열'로 오는 응답에 쓴다.
      ok를 주면 그 검증(파싱)까지 통과한 응답만 쓰고, 실패하면 원래처럼 다음 경로로 넘어간다. */
+  /* 실패한 프록시는 잠시 건너뛴다 — 한 곳이 429/차단이면 같은 곳을 48종이 줄줄이 다시 두드려
+     앱 전체(국내 시세 포함)가 느려지던 문제를 막는다. */
+  var ROUTEDOWN = {};
+  function routeDown(n){ ROUTEDOWN[n] = Date.now() + 45000; }
+  function routeUp(n){ delete ROUTEDOWN[n]; }
   function histText(u, ms, ok){
-    var i = 0;
+    var i = 0, skipped = 0, forced = false;
     function next(){
-      if(i >= HROUTES.length) return Promise.reject(new Error("all hist routes failed"));
-      var r = HROUTES[i++];
+      if(i >= HROUTES.length){
+        if(!forced && skipped >= HROUTES.length){             // 전부 쉬는 중이면 한 번은 그대로 시도
+          forced = true; ROUTEDOWN = {}; i = 0; skipped = 0;
+        }else return Promise.reject(new Error("all hist routes failed"));
+      }
+      var r = HROUTES[i];
+      i++;
+      if(ROUTEDOWN[r.n] > Date.now()){ skipped++; return next(); }   // 방금 실패한 곳은 건너뛴다
       return getText(r.f(u), (ms && ms < r.ms) ? ms : r.ms).then(function(txt){
         if(!txt) throw new Error("empty");
-        return ok ? ok(txt) : txt;
+        var v = ok ? ok(txt) : txt;
+        routeUp(r.n);
+        return v;
       }).catch(function(e){
         if(DBG) dg("h:" + r.n + " x");
+        routeDown(r.n);
         return next();
       });
     }
@@ -5174,7 +5188,7 @@
     var key = tf + "|" + a.id;
     if(CV.req[key]) return CV.req[key];
     var p;
-    if(isMin(tf)) p = minBarsFor(a, tf).then(function(r){ return r.bars; });   // 분봉: 소스별 분봉 봉
+    if(isMin(tf)) p = minBarsModal(a, tf);                                    // 분봉: 소스별 분봉 봉(한국은 네이버 우선)
     else if(a.hl) p = cvHlBars(a, tf);
     else if(a.okx && !a.histSym) p = cvOkxBars(a, tf);              // OKX에서 추가한 종목(기초자산 매핑이 없을 때)
     else if(a.te) p = cvTeBars(a, tf);                           // TradingEconomics·SunSirs에서 추가한 종목
@@ -5463,7 +5477,12 @@
   function cvEnsure(){
     var a = BY[CV.id]; if(!a) return;
     var tf = CV.tf, b = (BARS[tf] || {})[CV.id];
-    if(b && b.c && b.c.length > 1){ cvLoad(false); cvFit(); cvStrip(); cvDraw(); return; }
+    var have = !!(b && b.c && b.c.length > 1);
+    /* 한국 종목의 분봉: 목록은 Yahoo 봉(장중 15분 지연)으로 그리므로, 확대 차트는 네이버 실시간 분봉으로
+       한 번 더 받아 그린다(30초 안에 이미 받았으면 그대로, 네이버가 막히면 10분간 Yahoo 봉). */
+    if(have && isMin(tf) && nvKlineSym(a) && !(NVCOOL[a.id] > Date.now()) &&
+       !(NVMIN_AT[a.id] && (Date.now() - NVMIN_AT[a.id]) < 30000)) have = false;
+    if(have){ cvLoad(false); cvFit(); cvStrip(); cvDraw(); return; }
     cvLoad(true);
     cvStrip();
     cvFetch(a, tf).then(function(){
@@ -5848,7 +5867,13 @@
     if(a.inv) return "inv";
     if(a.id === "csi300") return "em";                    // 동방재부
     if(a.id === "tasi" || a.id === "k200") return "inv";  // investing.com
-    if(nvKlineSym(a)) return "nv";                        // 코스피·코스닥·삼성전자·SK하이닉스·NAVER·네이버 추가
+    if(nvKlineSym(a)){
+      /* 코스피·코스닥·삼성전자·SK하이닉스·NAVER는 Yahoo 분봉(^KS11·005930.KS …)을 쓴다.
+         네이버 분봉 API를 5종씩 60초마다 프록시로 부르면 네이버·프록시가 막혀
+         국내 시세까지 밀리는 일이 생긴다(2026-12-02 사용자 제보). 네이버 분봉은
+         확대 차트를 열 때만 한 번씩 부른다(minBarsModal). */
+      return (a.yahoo || a.histSym) ? "yh" : "nv";        // 네이버에서 추가한 종목(Yahoo 심볼 없음)만 네이버 분봉
+    }
     if(a.yahoo || a.histSym) return "yh";
     return "none";
   }
@@ -6024,6 +6049,24 @@
       return {bars:bb, src:src};
     });
   }
+  /* 확대 차트용 분봉 — 한국 종목만 네이버 분봉을 먼저 부른다(장중 실시간·1분).
+     한 번 실패하면 10분 동안은 부르지 않고 Yahoo 봉으로 그린다(국내 시세 경로를 막지 않게). */
+  var NVCOOL = {}, NVMIN_AT = {};
+  function minBarsModal(a, tf){
+    var miv = minMiv(tf);
+    if(nvKlineSym(a) && miv >= 1 && !(NVCOOL[a.id] > Date.now())){
+      return minNvBars(a).then(function(b){
+        var r = (miv === 1) ? b : minResample(b, miv);
+        if(!r) throw new Error("no nv bars");
+        NVMIN_AT[a.id] = Date.now();
+        return r;
+      }).catch(function(e){
+        NVCOOL[a.id] = Date.now() + 10 * 60 * 1000;
+        return minYhBars(a.histSym || a.yahoo, miv);
+      });
+    }
+    return minBarsFor(a, tf).then(function(r){ return r.bars; });
+  }
   /* 받은 봉 → 미니 그래프 계열 + 확대 차트 봉(BARS) + 현재가 기준 */
   function minApply(a, tf, bars){
     var s = minSeriesOf(bars);
@@ -6064,12 +6107,21 @@
     return chain;
   }
   /* 나머지 소스는 3개씩 나눠 부른다(프록시·API 부담 최소화) */
+  var MINAT = {};                 // 종목별 마지막 수집 시각(무거운 소스는 3분에 한 번)
+  var MINREST_TTL = 180 * 1000;
   function minLoadRest(tf, list){
+    var now = Date.now(), pick = [];
+    list.forEach(function(a){
+      if(MINF[tf] && MINF[tf][a.id] && (now - (MINAT[a.id] || 0)) < MINREST_TTL) return;
+      pick.push(a);
+    });
     return new Promise(function(resolve){
+      list = pick;
       if(!list.length) return resolve();
       var i = 0, running = 0;
       function one(a){
         running++;
+        MINAT[a.id] = Date.now();
         minBarsFor(a, tf).then(function(r){
           try{ minApply(a, tf, r.bars); }catch(e){ MINFAIL[a.id] = 1; }
         }, function(){ MINFAIL[a.id] = 1; }).then(function(){
