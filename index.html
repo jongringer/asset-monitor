@@ -4367,8 +4367,8 @@
     var syms = [];
     need.forEach(function(a){
       var c = krYhCandidates(a);
-      syms.push(a.yahoo || c[0]);
-      syms.push(a.yahoo === c[0] ? c[1] : c[0]);
+      if(a.yahoo === c[1]) syms.push(c[1], c[0]);      // 이미 .KQ로 잡혀 있으면 그쪽을 먼저
+      else syms.push(c[0], c[1]);                     // .KS·.KQ 둘 다 확인해야 코스닥 종목을 놓치지 않는다
     });
     var got = 0;
     return Promise.all(chunk(syms, 20).map(function(ch){
@@ -6521,9 +6521,16 @@
   })();
 
   /* 실측 검증용(?debug) — 콘솔에서 분봉 상태를 들여다본다. 일반 방문에는 노출되지 않는다. */
+  if(DBG){
+    window.__ERRS = [];
+    window.addEventListener("error", function(e){ try{ window.__ERRS.push(String((e && e.message) || e)); }catch(x){} });
+    window.addEventListener("unhandledrejection", function(e){
+      try{ window.__ERRS.push("rej: " + String((e.reason && e.reason.message) || e.reason)); }catch(x){}
+    });
+  }
   if(DBG) window.__am = function(){
     return {TF:TF, MIV:MIV, HISTS:HISTS, MINB:MINB, MINF:MINF, MINFAIL:MINFAIL, BARS:BARS, CV:CV,
-            PERF:PF, HISTS_T:HISTS_T, NET:{on:NET.on, wait:NET.wait.length},
+            PERF:PF, HISTS_T:HISTS_T, NET:{on:NET.on, wait:NET.wait.length}, ERRS:window.__ERRS || [],
             ASSETS:ASSETS.map(function(a){ return {id:a.id, yahoo:a.yahoo, nv:a.nvCode, yhV:a.yhV, px:(state[a.id]&&state[a.id].px)||null}; }),
             YSYMS:YSYMS.slice()};
   };
