@@ -5979,8 +5979,18 @@
       return miv === 10 ? minResample(b, 10) : b;
     });
   }
-  /* Yahoo — chart 1d·interval(1m·5m·30m · 10분은 5분봉에서) */
+  /* Yahoo — chart 1d·interval(1m·5m·30m · 10분은 5분봉에서)
+     Yahoo는 장 마감 뒤 '종가 하나짜리 봉'(시=고=저=종, 거래량 0)을 마지막에 붙여 준다.
+     그 봉은 캔들·시가/고가/저가 표를 어지럽히므로 지우고 현재가는 점선·가격칩으로만 보여 준다. */
   function minYhIv(miv){ return miv === 10 ? "5m" : (miv + "m"); }
+  function minDropStub(b){
+    if(!b || !b.c || b.c.length < 4) return b;
+    var i = b.c.length - 1;
+    if(!(b.o[i] === b.c[i] && b.h[i] === b.c[i] && b.l[i] === b.c[i])) return b;
+    var v = b.v ? b.v[i] : null;
+    if(v != null && v > 0) return b;
+    return {t:b.t.slice(0, i), o:b.o.slice(0, i), h:b.h.slice(0, i), l:b.l.slice(0, i), c:b.c.slice(0, i), v:b.v.slice(0, i)};
+  }
   function minYhBars(sym, miv){
     if(!sym) return Promise.reject(new Error("no symbol"));
     return histText("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) +
@@ -5990,6 +6000,7 @@
       if(!r || !q || !q.close || q.close.length < 2) throw new Error("no bars");
       var b = minClean({t:(r.timestamp || []).map(Number), o:q.open || [], h:q.high || [], l:q.low || [], c:q.close || [], v:q.volume || []});
       if(!b) throw new Error("no bars");
+      b = minDropStub(b);
       return miv === 10 ? minResample(b, 10) : b;
     });
   }
