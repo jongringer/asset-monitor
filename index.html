@@ -215,16 +215,18 @@
      · 숫자 위에 얹지만 최대 불투명도를 낮게 잡아 낮/밤 모두 숫자 가독성은 그대로 둔다.
      · 대각선으로 흐르는 흰 광택(pxSilk)이 실크가 스치는 느낌을 만든다. */
   .dc,.cvchg2{position:relative;isolation:isolate}
-  .dc::after,.cvchg2::after{content:"";position:absolute;inset:-.2em -.42em;border-radius:.46em;
+  .dc::after,.cvchg2::after{content:"";position:absolute;inset:-.2em -.42em;border-radius:.46em;z-index:-1;
     pointer-events:none;opacity:0;background-size:230% 100%;background-position:0% 50%;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 10px rgba(0,0,0,.18)}
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 0 12px rgba(0,0,0,.2)}
   .dc.fu::after,.cvchg2.fu::after{
-    background-image:linear-gradient(112deg,rgba(239,68,68,.05) 0%,rgba(239,68,68,.44) 18%,
-      rgba(255,240,240,.54) 31%,rgba(239,68,68,.28) 44%,rgba(239,68,68,.08) 62%,rgba(239,68,68,.36) 100%);
+    background-image:linear-gradient(112deg,rgba(239,68,68,.08) 0%,rgba(239,68,68,.60) 18%,
+      rgba(255,236,236,.72) 31%,rgba(239,68,68,.38) 44%,rgba(239,68,68,.12) 62%,rgba(239,68,68,.50) 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,170,170,.42),0 0 14px rgba(239,68,68,.34);
     animation:pxFlashUp .95s cubic-bezier(.33,0,.2,1) both,pxSilk .95s linear both}
   .dc.fd::after,.cvchg2.fd::after{
-    background-image:linear-gradient(112deg,rgba(59,130,246,.05) 0%,rgba(59,130,246,.44) 18%,
-      rgba(236,246,255,.54) 31%,rgba(59,130,246,.28) 44%,rgba(59,130,246,.08) 62%,rgba(59,130,246,.36) 100%);
+    background-image:linear-gradient(112deg,rgba(59,130,246,.08) 0%,rgba(59,130,246,.60) 18%,
+      rgba(232,244,255,.72) 31%,rgba(59,130,246,.38) 44%,rgba(59,130,246,.12) 62%,rgba(59,130,246,.50) 100%);
+    box-shadow:inset 0 0 0 1px rgba(150,200,255,.42),0 0 14px rgba(59,130,246,.34);
     animation:pxFlashDown .95s cubic-bezier(.33,0,.2,1) both,pxSilk .95s linear both}
   /* 낮 모드: 바탕이 밝아 같은 불투명도면 탁해 보인다 — 색은 조금 옅게, 광택은 더 밝게 */
   html[data-theme="day"] .dc.fu::after,html[data-theme="day"] .cvchg2.fu::after{
