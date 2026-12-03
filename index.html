@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="자산 변동률">
 <meta name="format-detection" content="telephone=no">
-<meta name="build" content="2026-11-30-glint-silk7">
+<meta name="build" content="2026-12-03-investing-top20">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
-<meta name="description" content="S&amp;P500·US500 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·WTI·브렌트유·미국채 10년물·사우디 타다울(TASI)·비트코인·이더리움·원달러 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)까지 48개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 10초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
+<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)까지 56개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 10초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
-<meta property="og:description" content="48개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종 + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종)의 3년내 최고점 대비 변동률 실시간 모니터">
+<meta property="og:description" content="56개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종·마이크론·SOXL + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종)의 3년내 최고점 대비 변동률 실시간 모니터">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -119,7 +119,7 @@
     font-size:.6em;color:var(--dim2);font-weight:700;letter-spacing:.03em}
   .barmeta .src{font-variant-numeric:tabular-nums;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}
 
-  /* ── 자산 리스트 (48개 · 스크롤) ── */
+  /* ── 자산 리스트 (56개 · 스크롤) ── */
   main{flex:1 1 auto;display:block;min-height:0;margin-top:.5em;padding-bottom:.85em;
     background:var(--panel);border:1px solid var(--edge);border-radius:.68em;
     overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
@@ -1156,6 +1156,10 @@
   var DEFAULTS = [
     {id:"sp500", name:"S&P 500",         yahoo:"^GSPC", mkt:"us",   ath:7844.52,  athDate:"26.10 장중",    dec:2, cur:"$", chgLabel:"전일"},
     {id:"es",    name:"US500 선물",      yahoo:"ES=F",  mkt:"cme",  ath:7897.50,  athDate:"26.10.05 장중", dec:2, cur:"$", chgLabel:"전일"},
+    /* 나스닥100 선물(NQ=F): 인베스팅 US Tech 100에 해당하는 E-mini Nasdaq-100 선물.
+       현물 지수(나스닥 100, ^NDX)와 달리 24시간(일~금) 거래라 밤사이 흐름을 먼저 보여 준다.
+       3년내 Yahoo 일별 고가 최대 31,616.50 (2026-10-06 장중) */
+    {id:"nq",    name:"나스닥100 선물",  yahoo:"NQ=F",  mkt:"cme",  ath:31616.50, athDate:"26.10.06 장중", dec:2, cur:"$", chgLabel:"전일"},
     {id:"ndx",   name:"나스닥 100",       yahoo:"^NDX",  mkt:"us",   ath:31361.37, athDate:"26.10.06 장중", dec:2, cur:"$", chgLabel:"전일"},
     /* 나스닥 종합(^IXIC): 3년내(2023-11-28~2026-11-27) Yahoo 일별 고가 최대 27,722.75 (2026-10-06 장중) */
     {id:"ixic",  name:"나스닥 종합",       yahoo:"^IXIC", mkt:"us",   ath:27722.75, athDate:"26.10.06 장중", dec:2, cur:"$", chgLabel:"전일"},
@@ -1172,6 +1176,11 @@
     {id:"nvda",  name:"엔비디아",         yahoo:"NVDA",  mkt:"us", ext:1, ath:243.37,   athDate:"26.10.06 장중", dec:2, cur:"$", chgLabel:"전일"},
     {id:"googl", name:"알파벳",           yahoo:"GOOGL", mkt:"us", ext:1, ath:408.61,   athDate:"26.05.18 장중", dec:2, cur:"$", chgLabel:"전일"},
     {id:"msft",  name:"마이크로소프트",   yahoo:"MSFT",  mkt:"us", ext:1, ath:559.15,   athDate:"26.11.04 장중", dec:2, cur:"$", chgLabel:"전일"},
+    /* ── 미국 개별주 추가 (2026-12-03 · 인베스팅 '인기 종목' 사진 대조) ──
+       같은 기간(3년) Yahoo 일별 High 최대값을 쓴다. */
+    {id:"mu",    name:"마이크론",         yahoo:"MU",    mkt:"us", ext:1, ath:1255.00,  athDate:"26.06.25 장중", dec:2, cur:"$", chgLabel:"전일"},
+    /* SOXL = Direxion Daily Semiconductor Bull 3X (필라델피아 반도체 3배 레버리지 ETF) */
+    {id:"soxl",  name:"SOXL",            yahoo:"SOXL",  mkt:"us", ext:1, ath:302.00,   athDate:"26.06.22 장중", dec:2, cur:"$", chgLabel:"전일"},
     {id:"n225",  name:"닛케이 225",       yahoo:"^N225", mkt:"jp", src:"nvw", nvw:".N225",   ath:72831.73, athDate:"26.06.22 장중", dec:2, cur:"", chgLabel:"전일"},
     {id:"csi300",name:"CSI 300",          yahoo:"000300.SS", mkt:"cn", src:"nvw", nvw:".CSI300", ath:5064.27, athDate:"26.06.23 장중", dec:2, cur:"", chgLabel:"전일"},
     {id:"kospi", name:"코스피",           yahoo:"^KS11", mkt:"kr",   src:"naver", nv:"KOSPI",  ath:9385.59,  athDate:"26.06.19 장중", dec:2, cur:"", chgLabel:"전일"},
@@ -1185,18 +1194,26 @@
     {id:"naver", name:"NAVER예상가",    liveName:"NAVER",      preName:"NAVER 프리",    aftName:"NAVER 애프터",    dual:true, yahoo:"035420.KS", mkt:"kr", src:"kp", kp:"035420", ath:304000,   athDate:"26.06.01 장중", dec:0, cur:"", chgLabel:"전일"},
     {id:"skhy",  name:"SK하이닉스 ADR",   yahoo:"SKHY",  mkt:"us", ext:1, ath:199.87,   athDate:"26.09.09 장중", dec:2, cur:"$", chgLabel:"전일"},
     {id:"gold",  name:"금 (COMEX)",       yahoo:"GC=F",  mkt:"cme",  ath:5626.80,  athDate:"26.01.29 장중",    dec:2, cur:"$", chgLabel:"전일"},
+    /* 은(SI=F) · 천연가스(NG=F): Yahoo 일별 고가 기준 3년내 최고 은 121.30 (26.01.29)·천연가스 7.827 (26.01.28) */
+    {id:"silver",name:"은 (COMEX)",      yahoo:"SI=F",  mkt:"cme",  ath:121.30,   athDate:"26.01.29 장중",    dec:3, cur:"$", chgLabel:"전일"},
     {id:"wti",   name:"WTI 유",           yahoo:"CL=F",  mkt:"cme",  ath:113.41,   athDate:"26.03.09 장중", dec:2, cur:"$", chgLabel:"전일"},
     /* 브렌트유(BZ=F): 3년내 Yahoo 일별 High 최대 126.10 (2026-04-29 장중) */
     {id:"brent", name:"브렌트유",         yahoo:"BZ=F",  mkt:"cme",  ath:126.10,   athDate:"26.04.29 장중", dec:2, cur:"$", chgLabel:"전일"},
+    {id:"ng",    name:"천연가스",         yahoo:"NG=F",  mkt:"cme",  ath:7.827,    athDate:"26.01.28 장중", dec:3, cur:"$", chgLabel:"전일"},
     /* 미국채 10년물 금리(^TNX): Yahoo가 금리를 % 숫자 그대로 준다(4.936 = 4.936%). 접미사 %는 suf로 붙인다.
        3년내 최고 5.364 (2026-10-07 장중, 표시 5.36%) */
     {id:"tnx",   name:"미국채 10년물",     yahoo:"^TNX",  mkt:"us",   ath:5.364,    athDate:"26.10.07 장중", dec:2, cur:"", suf:"%", chgLabel:"전일"},
+    /* 미국 달러 지수(DX-Y.NYB · ICE): 유로·엔 등 6개 통화 대비 달러 가치. 3년내 최고 110.180 (2025-01-13) */
+    {id:"dxy",   name:"미국 달러 지수",   yahoo:"DX-Y.NYB", mkt:"us", ath:110.180, athDate:"25.01.13 장중", dec:3, cur:"", chgLabel:"전일"},
     /* 사우디 타다울(TASI): 일~목 개장이라 주말 시장 변동을 미리 보는 창구. 3년내 최고점은 2024-03-24 장중 12,883.29
        (사우디거래소 통계·아르감과 일치, 종가 기준 최고는 2024-03-21 12,835.65) */
     {id:"tasi",  name:"사우디 TASI",     yahoo:"^TASI.SR", mkt:"sa", ath:12883.29, athDate:"24.03.24 장중", dec:2, cur:"", chgLabel:"전일"},
     {id:"btc",   name:"비트코인",         yahoo:null,    mkt:"coin", histSym:"BTC-USD", ath:126198, athDate:"25.10.06 장중", dec:0, cur:"$", chgLabel:"24h"},
     {id:"eth",   name:"이더리움",         yahoo:null,    mkt:"coin", histSym:"ETH-USD", ath:4953.73, athDate:"25.08.24 장중", dec:2, cur:"$", chgLabel:"24h"},
     {id:"krw",   name:"원/달러 환율",     yahoo:"KRW=X", mkt:"fx",   ath:1587.70,  athDate:"26.07.09 장중", dec:2, cur:"",  chgLabel:"전일"},
+    /* 달러/엔(JPY=X) · 엔/원(JPYKRW=X): 인베스팅 '달러/엔'·'엔/원' 행. 3년내 최고 달러/엔 163.979 (26.07.23)·엔/원 10.2554 (25.04.09) */
+    {id:"jpy",   name:"달러/엔",          yahoo:"JPY=X", mkt:"fx",   ath:163.979,  athDate:"26.07.23 장중", dec:2, cur:"",  chgLabel:"전일"},
+    {id:"jpykrw",name:"엔/원",            yahoo:"JPYKRW=X", mkt:"fx", ath:10.2554, athDate:"25.04.09 장중", dec:4, cur:"",  chgLabel:"전일"},
 
     /* ── 하이퍼리퀴드 Hyperliquid Trade[XYZ] (`xyz` dex · HIP-3) 8종 ──
        가격은 Hyperliquid `metaAndAssetCtxs`(dex:"xyz")의 markPx, 등락은 prevDayPx 대비 24시간,
@@ -1234,7 +1251,7 @@
                     /* 2026-11-28 OKX 기본 8종: xyz 8종 바로 밑에 붙인다 */
                     "okxsp500","okxnvda","okxsoxl","okxskhx","okxwti","okxmu","okxbrn","okxewy"];
 
-  /* 화면에 실제로 올라가는 목록: 기본 48종 − 삭제한 종목 + 사용자가 추가한 종목 */
+  /* 화면에 실제로 올라가는 목록: 기본 56종 − 삭제한 종목 + 사용자가 추가한 종목 */
   var ASSETS = [], BY = {}, ORDER = [], BASE_ORDER = [], YSYMS = [];
   var DEL_KEY = "assetMonitor.deleted.v1", CUS_KEY = "assetMonitor.custom.v1";
   var deleted = {}, custom = [];
@@ -1322,11 +1339,12 @@
   var CATS = {idx:"지수", crypto:"가상화폐", cmdty:"원자재", stock:"개별종목", etc:"기타"};
   var CAT_BY_ID = {
     sp500:"idx", es:"idx", ndx:"idx", ixic:"idx", dji:"idx", rut:"idx", sox:"idx",
-    n225:"idx", csi300:"idx", kospi:"idx", kosdaq:"idx", k200:"idx", tasi:"idx",
+    n225:"idx", csi300:"idx", kospi:"idx", kosdaq:"idx", k200:"idx", tasi:"idx", nq:"idx",
     tsla:"stock", amzn:"stock", avgo:"stock", meta:"stock", aapl:"stock", nvda:"stock",
     googl:"stock", msft:"stock", sec:"stock", hynix:"stock", naver:"stock", skhy:"stock",
-    gold:"cmdty", wti:"cmdty", brent:"cmdty",
-    tnx:"etc", krw:"etc",
+    mu:"stock", soxl:"stock",
+    gold:"cmdty", wti:"cmdty", brent:"cmdty", silver:"cmdty", ng:"cmdty",
+    tnx:"etc", krw:"etc", dxy:"etc", jpy:"etc", jpykrw:"etc",
     btc:"crypto", eth:"crypto",
     xsp500:"crypto", xnvda:"crypto", xsoxl:"crypto", xskhx:"crypto", xwti:"crypto",
     xmu:"crypto", xbrn:"crypto", xewy:"crypto",
