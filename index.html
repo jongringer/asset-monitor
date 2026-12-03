@@ -209,52 +209,24 @@
   .dc.down{color:#7DBEFF}
   .row.newhigh .ath b{color:#FFC663}
 
-  /* ── 가격 변동 점멸 (당일/24h 등락 %) ──
-     직전 가격과 새 가격이 실제로 다를 때만, 그 행의 등락 %(‘전일 +0.20%’ · ‘24h -1.53%’)를
-     반투명 ‘실크’ 네모가 감싸며 0.95초에 걸쳐 두 번 은은하게 점멸한다. 오르면 빨강, 내리면 파랑.
-     · 숫자 위에 얹지만 최대 불투명도를 낮게 잡아 낮/밤 모두 숫자 가독성은 그대로 둔다.
-     · 대각선으로 흐르는 흰 광택(pxSilk)이 실크가 스치는 느낌을 만든다. */
+  /* ── 가격 변동 점등 (당일/24h 등락 %) ──
+     직전 가격과 새 가격이 실제로 다를 때만, 그 행의 등락 %(‘전일 +0.20%’ · ‘24h -1.53%’) 뒤에
+     그라데이션 없는 단색 반투명 직사각형이 2초 동안 켜졌다가 꺼진다. 오르면 빨강, 내리면 파랑.
+     · 광택·그라데이션·테두리·번짐 없이 평평한 사각형만 — 숫자 위에 얹되 불투명도를 낮게 잡아
+       낮/밤 모두 숫자 가독성은 그대로 둔다.
+     · 변동이 이어지면 클래스를 다시 붙여 2초를 새로 세고(켜진 채 유지), 변동이 없으면 2초 뒤 꺼진다. */
   .dc,.cvchg2{position:relative;isolation:isolate}
-  .dc::after,.cvchg2::after{content:"";position:absolute;inset:-.2em -.42em;border-radius:.46em;z-index:-1;
-    pointer-events:none;opacity:0;background-size:230% 100%;background-position:0% 50%;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 0 12px rgba(0,0,0,.2)}
-  .dc.fu::after,.cvchg2.fu::after{
-    background-image:linear-gradient(112deg,rgba(239,68,68,.08) 0%,rgba(239,68,68,.60) 18%,
-      rgba(255,236,236,.72) 31%,rgba(239,68,68,.38) 44%,rgba(239,68,68,.12) 62%,rgba(239,68,68,.50) 100%);
-    box-shadow:inset 0 0 0 1px rgba(255,170,170,.42),0 0 14px rgba(239,68,68,.34);
-    animation:pxFlashUp .95s cubic-bezier(.33,0,.2,1) both,pxSilk .95s linear both}
-  .dc.fd::after,.cvchg2.fd::after{
-    background-image:linear-gradient(112deg,rgba(59,130,246,.08) 0%,rgba(59,130,246,.60) 18%,
-      rgba(232,244,255,.72) 31%,rgba(59,130,246,.38) 44%,rgba(59,130,246,.12) 62%,rgba(59,130,246,.50) 100%);
-    box-shadow:inset 0 0 0 1px rgba(150,200,255,.42),0 0 14px rgba(59,130,246,.34);
-    animation:pxFlashDown .95s cubic-bezier(.33,0,.2,1) both,pxSilk .95s linear both}
-  /* 낮 모드: 바탕이 밝아 같은 불투명도면 탁해 보인다 — 색은 조금 옅게, 광택은 더 밝게 */
-  html[data-theme="day"] .dc.fu::after,html[data-theme="day"] .cvchg2.fu::after{
-    background-image:linear-gradient(112deg,rgba(214,38,38,.04) 0%,rgba(214,38,38,.30) 18%,
-      rgba(255,255,255,.74) 31%,rgba(214,38,38,.20) 44%,rgba(214,38,38,.05) 62%,rgba(214,38,38,.24) 100%);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 0 8px rgba(150,60,60,.12)}
-  html[data-theme="day"] .dc.fd::after,html[data-theme="day"] .cvchg2.fd::after{
-    background-image:linear-gradient(112deg,rgba(37,99,235,.04) 0%,rgba(37,99,235,.28) 18%,
-      rgba(255,255,255,.74) 31%,rgba(37,99,235,.19) 44%,rgba(37,99,235,.05) 62%,rgba(37,99,235,.22) 100%);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 0 8px rgba(60,90,150,.12)}
-  /* 0%에서 살짝 작게 시작해 부풀며 나타나고, 두 번 점멸한 뒤 사라진다 */
-  @keyframes pxFlashUp{
-    0%{opacity:0;transform:scale(.9)}
-    16%{opacity:.92;transform:scale(1.04)}
-    34%{opacity:.24;transform:scale(1)}
-    56%{opacity:.72;transform:scale(1.02)}
-    100%{opacity:0;transform:scale(1)}
-  }
-  @keyframes pxFlashDown{
-    0%{opacity:0;transform:scale(.9)}
-    16%{opacity:.92;transform:scale(1.04)}
-    34%{opacity:.24;transform:scale(1)}
-    56%{opacity:.72;transform:scale(1.02)}
-    100%{opacity:0;transform:scale(1)}
-  }
-  @keyframes pxSilk{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+  .dc::after,.cvchg2::after{content:"";position:absolute;inset:-.2em -.42em;border-radius:2px;z-index:-1;
+    pointer-events:none;opacity:0;background-image:none;background-color:transparent;box-shadow:none}
+  .dc.fu::after,.cvchg2.fu::after{background-color:rgba(239,68,68,.28);animation:pxOn 2s linear both}
+  .dc.fd::after,.cvchg2.fd::after{background-color:rgba(59,130,246,.28);animation:pxOn 2s linear both}
+  /* 낮 모드: 크림 아이보리 바탕에서도 또렷하게 보이도록 조금 진한 단색 */
+  html[data-theme="day"] .dc.fu::after,html[data-theme="day"] .cvchg2.fu::after{background-color:rgba(214,38,38,.26)}
+  html[data-theme="day"] .dc.fd::after,html[data-theme="day"] .cvchg2.fd::after{background-color:rgba(37,99,235,.24)}
+  /* 켜진 채 2초를 채우고 마지막 0.2초에만 스르륵 꺼진다 */
+  @keyframes pxOn{0%{opacity:1}90%{opacity:1}100%{opacity:0}}
   @media (prefers-reduced-motion: reduce){
-    .dc.fu::after,.dc.fd::after,.cvchg2.fu::after,.cvchg2.fd::after{animation:none;opacity:0}
+    .dc.fu::after,.dc.fd::after,.cvchg2.fu::after,.cvchg2.fd::after{animation:none;opacity:1}
   }
 
   /* ── 3년 월별 추이 미니 그래프 (월별 상승=빨강 · 하락=파랑) ──
@@ -2942,8 +2914,8 @@
   }
 
   /* ── 가격 변동 점멸 ──
-     직전에 그린 가격과 새 가격이 다를 때만, 그 행의 당일/24h 등락 %(.dc)를 반투명 네모 실크로
-     점멸한다(오르면 빨강, 내리면 파랑). 값이 같으면 아무 일도 없고, 처음 그리는 값은 기준만 잡는다.
+     직전에 그린 가격과 새 가격이 다를 때만, 그 행의 당일/24h 등락 %(.dc) 뒤에 단색 반투명
+     직사각형을 2초간 점등한다(오르면 빨강, 내리면 파랑). 값이 같으면 아무 일도 없고, 처음 그리는 값은 기준만 잡는다.
      목록은 매 갱신마다 renderRow가 같은 요소의 글자만 바꾸므로(목록 재생성은 순서 변경 때뿐)
      점멸 애니메이션이 끊기지 않는다. */
   var LAST_PX = {}, LAST_CVPX = {};
@@ -2953,7 +2925,7 @@
     void el.offsetWidth;                         // 같은 클래스를 다시 붙일 때 애니메이션 재시작
     el.classList.add(dir > 0 ? "fu" : "fd");
     if(el._ft) clearTimeout(el._ft);
-    el._ft = setTimeout(function(){ el.classList.remove("fu", "fd"); el._ft = 0; }, 1050);
+    el._ft = setTimeout(function(){ el.classList.remove("fu", "fd"); el._ft = 0; }, 2000);   // 2초 점등 후 소등
   }
 
   function renderRow(a){
@@ -3020,7 +2992,7 @@
       dcEl.className = "dc " + (ch>0.001 ? "up" : (ch<-0.001 ? "down" : ""));
     }
 
-    if(flashDir) flashDc(dcEl, flashDir);        // 등락 % 비어 있는 네모 실크 점멸
+    if(flashDir) flashDc(dcEl, flashDir);        // 등락 % 단색 직사각형 2초 점등
 
     try{ drawSpark(a, sparkLive(a, px)); }catch(e){}
   }
