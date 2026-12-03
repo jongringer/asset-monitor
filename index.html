@@ -252,7 +252,8 @@
   body.zoomed #list,body.zoomed .row{touch-action:pan-x pan-y pinch-zoom}
   body.zoomed #list{overscroll-behavior:auto}     /* 목록 끝에서도 확대 화면 패닝이 이어지게 */
   .row{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-  @media (hover:hover){ .row{cursor:grab} }
+  /* 순서를 바꿀 수 있는 곳은 왼쪽 이름 영역뿐 — 데스크톱은 그 위에서만 손 모양 커서 */
+  @media (hover:hover){ .row .nm{cursor:grab} .row.dragging .nm{cursor:grabbing} }
   .row.ghost{transition:transform .17s cubic-bezier(.2,.7,.25,1),opacity .45s ease;will-change:transform}
   .row.dragging{
     z-index:6;cursor:grabbing;transition:none;will-change:transform;
@@ -3031,12 +3032,16 @@
   }
 
   /* ───────── 행 순서 변경: 모바일 롱프레스 · PC 마우스 드래그 + 저장 ─────────
-     - 터치: 450ms 길게 누르면 드래그가 붙고(15ms 진동 + 들뜬 그림자/테두리), 그 뒤 위아래로 끌면 실시간으로 자리를 바꾼다.
+     - **왼쪽 종목 이름 영역(.nm)에서 시작한 제스처만** 순서 변경이 된다(2026-12-03 사용자 요청:
+       "이름 누르면 순서 바꿀수 있고, 그래프나 등락 가격 % 누를 땐 순서 바뀌지않게").
+       미니 그래프(.spk)·현재가(.px)·고점 대비 %(.pct)·최고가/전일 등락(.bot)에서 누르거나 끌면
+       롱프레스 예약 자체를 걸지 않아 순서 변경 모드로는 절대 들어가지 않는다(탭·스크롤·스와이프는 그대로).
+     - 터치: 이름을 450ms 길게 누르면 드래그가 붙고(15ms 진동 + 들뜬 그림자/테두리), 그 뒤 위아래로 끌면 실시간으로 자리를 바꾼다.
        450ms 안에 4px 넘게 움직이면 '종목을 찾아 훑어보는 손짓'으로 보고 즉시 드래그를 포기한다.
-     - 마우스: 누른 뒤 8px 이상 움직이면 드래그 시작(user-select:none으로 텍스트 선택 방지).
+     - 마우스: 이름을 누른 뒤 8px 이상 움직이면 드래그 시작(user-select:none으로 텍스트 선택 방지).
      - 확대(핀치 줌인) 중이거나 핀치 직후에는 순서 변경·스와이프 삭제를 시작조차 하지 않고,
        이미 시작된 제스처도 절대 커밋하지 않는다(placeAt·flushSettle·delAsset에서도 다시 막는다).
-     - 핸들 열을 두지 않고 행 자체를 잡으므로 기존 4열 구조(이름·미니그래프·가격·변동률)는 그대로다.
+     - 핸들 열을 두지 않고 이름 영역을 잡으므로 기존 4열 구조(이름·미니그래프·가격·변동률)는 그대로다.
      - 순서는 localStorage(assetMonitor.order.v1)에 저장해 새로고침·재방문·2초 자동 갱신에도 유지한다. */
   var ORD_KEY = "assetMonitor.order.v1";    // BASE_ORDER는 applyAssets()가 채운다
   var closeSwipeOpen = function(){};       // wireDrag가 실제 구현을 넣는다
@@ -4605,6 +4610,19 @@
     if(!el || !el.parentNode || el.parentNode.id !== "list") return null;
     return el;
   }
+  /* 순서 변경은 **왼쪽 종목 이름 영역(.nm)에서 시작한 제스처만** —
+     "이름 누르면 순서 바꿀 수 있고, 그래프나 등락 가격 % 누를 땐 순서 바뀌지 않게"(2026-12-03).
+     .nm 밖(미니 그래프 .spk · 현재가 .px · 고점 대비 % .pct · 최고가/전일 등락 .bot · 상태 막대 .ind)에서
+     시작한 누르기·드래그는 순서 변경 후보가 아예 되지 않는다. 탭(확대 차트 열기)·스크롤·스와이프는 그대로. */
+  function ordPick(e){
+    var t = e.target;
+    if(!t || !t.closest) return null;
+    var nm = t.closest(".nm");
+    if(!nm) return null;
+    var el = dragPick(e);                           // 확대 중 판정도 여기서 함께 본다
+    if(!el || !el.contains(nm)) return null;
+    return el;
+  }
   function dragStart(kind, el, x, y){
     flushSettle();                                   // 직전 드롭 정산이 남아 있으면 먼저 마무리
     var rows = listRows(), idx = rows.indexOf(el);
@@ -4791,7 +4809,11 @@
       var sp = e.target && e.target.closest ? e.target.closest(".spk") : null;
       if(sp){ spkTap = {id: el.getAttribute("data-id"), x: t0.clientX, y: t0.clientY, t: Date.now()}; spkMark(true); }
       swBegin(el, t0.clientX, t0.clientY);
-      lp.el = el; lp.y0 = t0.clientY; lp.x0 = t0.clientX;
+      /* 롱프레스 순서 변경은 **이름 영역(.nm)에서 시작했을 때만** 예약한다.
+         그래프·가격·등락률 쪽을 꾹 누르면 예약 자체를 걸지 않으므로 순서 변경 모드로 들어갈 길이 없다. */
+      var elN = ordPick(e);
+      if(!elN){ cancelLp(); return; }
+      lp.el = elN; lp.y0 = t0.clientY; lp.x0 = t0.clientX;
       if(lp.t) clearTimeout(lp.t);
       lp.t = setTimeout(function(){
         lp.t = 0;
@@ -4876,7 +4898,9 @@
       var el = dragPick(e);
       if(!el) return;
       swBegin(el, e.clientX, e.clientY);
-      var d = dragStart("mouse", el, e.clientX, e.clientY);
+      var elN = ordPick(e);                         // 이름 영역(.nm)에서 시작했을 때만 드래그 후보
+      if(!elN) return;
+      var d = dragStart("mouse", elN, e.clientX, e.clientY);
       if(!d) return;
       drag = d;
       if(e.cancelable) e.preventDefault();          // 텍스트 선택 방지
