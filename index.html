@@ -1721,8 +1721,9 @@
   }
 
   /* r.jina.ai 무료 경로는 분당 호출 한도가 있어(20회/분) 2초 주기에서 몰리면 429가 줄줄이 난다.
-     분당 40회를 넘기면 jina 호출은 곧바로 실패시키고, 각 소스는 다음 경로로 넘어간다. */
-  var JINA_T = [], JINA_MAX = 40;
+     분당 60회(관측된 정상 사용량 40회/분의 1.5배)를 넘기면 jina 호출은 곧바로 실패시키고,
+     각 소스는 다음 경로로 넘어간다 — 여러 탭·연속 새로고침 같은 몰림만 막는 안전판. */
+  var JINA_T = [], JINA_MAX = 60;
   function jinaBudget(){
     var now = Date.now();
     while(JINA_T.length && now - JINA_T[0] > 60000) JINA_T.shift();
@@ -1797,20 +1798,19 @@
     var r = ROUTES[ri];
     return getText(r.f(target), r.ms).then(jsonLoose).then(function(d){ return {d:d, gi:ri, name:r.n}; });
   }
-  /* 한 그룹의 경로를 순서대로 하나씩 시도한다(예전엔 둘을 동시에 보내 먼저 오는 쪽을 썼다).
-     2초 주기에서는 같은 데이터를 두 경로로 두 번 받는 것이 프록시 한도(r.jina.ai 분당 20회)를
-     갉아먹어, 성공한 경로를 우선해 한 번에 하나만 보낸다. */
+  /* 한 그룹의 두 경로를 동시에 보내 먼저 오는 쪽을 쓴다(실패하면 다음 그룹으로).
+     2초 주기에서도 한 경로가 느린 날 다른 경로가 먼저 답해 화면이 비지 않는다. */
   function firstOf(list, target){
-    var i = 0;
-    function next(){
-      if(i >= list.length) return Promise.reject(new Error("group failed"));
-      var ri = list[i++];
-      return oneRoute(ri, target).catch(function(e){
-        if(DBG) dg("x" + ROUTES[ri].n + ":" + ((e && e.message) || e));
-        return next();
+    return new Promise(function(resolve, reject){
+      var left = list.length, dead = 0;
+      if(!left) return reject(new Error("empty group"));
+      list.forEach(function(ri){
+        oneRoute(ri, target).then(resolve, function(e){
+          if(DBG) dg("x"+ROUTES[ri].n+":"+((e&&e.message)||e));
+          if(++dead === left) reject(e || new Error("group failed"));
+        });
       });
-    }
-    return next();
+    });
   }
   function getIndices(){
     // Yahoo spark는 심볼 20개까지만 받는다(사용자 추가 종목이 늘면 나눠 부른다)
@@ -1899,19 +1899,20 @@
     var v = parseFloat(String(s==null ? "" : s).replace(/,/g,""));
     return isFinite(v) ? v : null;
   }
-  /* 네이버도 경로를 하나씩 순서대로 시도한다(프록시 이중 호출 방지 — firstOf와 같은 이유) */
+  /* 네이버도 같은 그룹의 경로를 동시에 보내 먼저 오는 쪽을 쓴다 */
   function nvFirst(list, target, pri){
     return netRun(pri, function(){
-      var i = 0;
-      function next(){
-        if(i >= list.length) return Promise.reject(new Error("nv group failed"));
-        var r = NV_ROUTES[list[i++]];
-        return getText(r.f(target), r.ms).then(jsonLoose).catch(function(e){
-          if(DBG) dg("nv" + r.n + ":" + ((e && e.message) || e));
-          return next();
+      return new Promise(function(resolve, reject){
+        var left = list.length, dead = 0;
+        if(!left) return reject(new Error("empty group"));
+        list.forEach(function(ri){
+          var r = NV_ROUTES[ri];
+          getText(r.f(target), r.ms).then(jsonLoose).then(resolve, function(e){
+            if(DBG) dg("nv" + r.n + ":" + ((e&&e.message)||e));
+            if(++dead === left) reject(e || new Error("nv group failed"));
+          });
         });
-      }
-      return next();
+      });
     });
   }
   function getKorea(){
@@ -5051,7 +5052,7 @@
      · 같은 소스가 아직 응답을 기다리는 중이면(SRC_IN) 다음 사이클에서 다시 부르지 않는다
        → 2초 타이머가 겹쳐도 요청이 쌓이지 않는다. */
   var EVERY = {
-    idx: 5000,     // Yahoo 지수·금·원유·환율·개별주 (프록시 체인)
+    idx: 4000,     // Yahoo 지수·금·원유·환율·개별주 (프록시 체인)
     asia: 4000,    // 닛케이·CSI300 (동방재부 → 네이버)
     kr: 7000,      // 네이버 코스피·코스닥 — 소스 자체가 7초마다 갱신된다
     stk: 7000,     // 네이버 국내주식 현재가
