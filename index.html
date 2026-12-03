@@ -2919,6 +2919,12 @@
      목록은 매 갱신마다 renderRow가 같은 요소의 글자만 바꾸므로(목록 재생성은 순서 변경 때뿐)
      점멸 애니메이션이 끊기지 않는다. */
   var LAST_PX = {}, LAST_CVPX = {};
+  /* 다시 그릴 때 className을 통째로 새로 쓰면 켜져 있던 점등(fu/fd)이 지워져 2초를 못 채운다.
+     다른 출처가 값을 갱신해 목록을 다시 그려도 점등은 자기 2초를 마저 세도록 클래스를 살려 둔다. */
+  function keepFlash(el, base){
+    var f = el && el.classList.contains("fu") ? " fu" : (el && el.classList.contains("fd") ? " fd" : "");
+    return base + f;
+  }
   function flashDc(el, dir){
     if(!el) return;
     el.classList.remove("fu", "fd");
@@ -2985,11 +2991,11 @@
     }
 
     if(s.chg==null || !isFinite(s.chg)){
-      dcEl.textContent = a.chgLabel; dcEl.className = "dc";
+      dcEl.textContent = a.chgLabel; dcEl.className = keepFlash(dcEl, "dc");
     }else{
       var ch = Number(s.chg);
       dcEl.innerHTML = '<small>' + a.chgLabel + '</small>' + (ch>0?"+":"") + ch.toFixed(2) + "%";
-      dcEl.className = "dc " + (ch>0.001 ? "up" : (ch<-0.001 ? "down" : ""));
+      dcEl.className = keepFlash(dcEl, "dc " + (ch>0.001 ? "up" : (ch<-0.001 ? "down" : "")));
     }
 
     if(flashDir) flashDc(dcEl, flashDir);        // 등락 % 단색 직사각형 2초 점등
@@ -5578,10 +5584,10 @@
       if(s && s.chg != null && isFinite(s.chg)){
         var v = Number(s.chg);
         ce.textContent = a.chgLabel + " " + (v > 0 ? "+" : "") + v.toFixed(2) + "%";
-        ce.className = "cvchg2 " + (v > 0.001 ? "up" : (v < -0.001 ? "down" : ""));
+        ce.className = keepFlash(ce, "cvchg2 " + (v > 0.001 ? "up" : (v < -0.001 ? "down" : "")));
       }else{
         ce.textContent = a.chgLabel + " —";
-        ce.className = "cvchg2";
+        ce.className = keepFlash(ce, "cvchg2");
       }
       if(cvFlash) flashDc(ce, cvFlash);
     }
