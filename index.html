@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="build" content="2026-12-03-investing-top20">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
-<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)까지 56개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 10초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
+<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)까지 56개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
 <meta property="og:description" content="56개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종·마이크론·SOXL + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종)의 3년내 최고점 대비 변동률 실시간 모니터">
 <meta property="og:type" content="website">
@@ -208,6 +208,52 @@
   .dc small{font-size:.76em;font-weight:800;color:inherit;opacity:.9;margin-right:.3em;letter-spacing:0}
   .dc.down{color:#7DBEFF}
   .row.newhigh .ath b{color:#FFC663}
+
+  /* ── 가격 변동 점멸 (당일/24h 등락 %) ──
+     직전 가격과 새 가격이 실제로 다를 때만, 그 행의 등락 %(‘전일 +0.20%’ · ‘24h -1.53%’)를
+     반투명 ‘실크’ 네모가 감싸며 0.95초에 걸쳐 두 번 은은하게 점멸한다. 오르면 빨강, 내리면 파랑.
+     · 숫자 위에 얹지만 최대 불투명도를 낮게 잡아 낮/밤 모두 숫자 가독성은 그대로 둔다.
+     · 대각선으로 흐르는 흰 광택(pxSilk)이 실크가 스치는 느낌을 만든다. */
+  .dc,.cvchg2{position:relative;isolation:isolate}
+  .dc::after,.cvchg2::after{content:"";position:absolute;inset:-.2em -.42em;border-radius:.46em;
+    pointer-events:none;opacity:0;background-size:230% 100%;background-position:0% 50%;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 10px rgba(0,0,0,.18)}
+  .dc.fu::after,.cvchg2.fu::after{
+    background-image:linear-gradient(112deg,rgba(239,68,68,.05) 0%,rgba(239,68,68,.44) 18%,
+      rgba(255,240,240,.54) 31%,rgba(239,68,68,.28) 44%,rgba(239,68,68,.08) 62%,rgba(239,68,68,.36) 100%);
+    animation:pxFlashUp .95s cubic-bezier(.33,0,.2,1) both,pxSilk .95s linear both}
+  .dc.fd::after,.cvchg2.fd::after{
+    background-image:linear-gradient(112deg,rgba(59,130,246,.05) 0%,rgba(59,130,246,.44) 18%,
+      rgba(236,246,255,.54) 31%,rgba(59,130,246,.28) 44%,rgba(59,130,246,.08) 62%,rgba(59,130,246,.36) 100%);
+    animation:pxFlashDown .95s cubic-bezier(.33,0,.2,1) both,pxSilk .95s linear both}
+  /* 낮 모드: 바탕이 밝아 같은 불투명도면 탁해 보인다 — 색은 조금 옅게, 광택은 더 밝게 */
+  html[data-theme="day"] .dc.fu::after,html[data-theme="day"] .cvchg2.fu::after{
+    background-image:linear-gradient(112deg,rgba(214,38,38,.04) 0%,rgba(214,38,38,.30) 18%,
+      rgba(255,255,255,.74) 31%,rgba(214,38,38,.20) 44%,rgba(214,38,38,.05) 62%,rgba(214,38,38,.24) 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 0 8px rgba(150,60,60,.12)}
+  html[data-theme="day"] .dc.fd::after,html[data-theme="day"] .cvchg2.fd::after{
+    background-image:linear-gradient(112deg,rgba(37,99,235,.04) 0%,rgba(37,99,235,.28) 18%,
+      rgba(255,255,255,.74) 31%,rgba(37,99,235,.19) 44%,rgba(37,99,235,.05) 62%,rgba(37,99,235,.22) 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 0 8px rgba(60,90,150,.12)}
+  /* 0%에서 살짝 작게 시작해 부풀며 나타나고, 두 번 점멸한 뒤 사라진다 */
+  @keyframes pxFlashUp{
+    0%{opacity:0;transform:scale(.9)}
+    16%{opacity:.92;transform:scale(1.04)}
+    34%{opacity:.24;transform:scale(1)}
+    56%{opacity:.72;transform:scale(1.02)}
+    100%{opacity:0;transform:scale(1)}
+  }
+  @keyframes pxFlashDown{
+    0%{opacity:0;transform:scale(.9)}
+    16%{opacity:.92;transform:scale(1.04)}
+    34%{opacity:.24;transform:scale(1)}
+    56%{opacity:.72;transform:scale(1.02)}
+    100%{opacity:0;transform:scale(1)}
+  }
+  @keyframes pxSilk{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+  @media (prefers-reduced-motion: reduce){
+    .dc.fu::after,.dc.fd::after,.cvchg2.fu::after,.cvchg2.fd::after{animation:none;opacity:0}
+  }
 
   /* ── 3년 월별 추이 미니 그래프 (월별 상승=빨강 · 하락=파랑) ──
      톡 누르면 확대 차트가 열리는 자리 — 은은한 바탕으로 '누를 수 있는 그래프'임을 알리고,
@@ -777,7 +823,7 @@
     </div>
     <div class="bar"><i id="prog"></i></div>
     <div class="barmeta">
-      <span id="cd">10초마다 자동 갱신</span>
+      <span id="cd">2초마다 자동 갱신</span>
       <span class="src" id="src">—</span>
     </div>
   </header>
@@ -1231,7 +1277,7 @@
 
     /* ── OKX 무기한 선물(SWAP) TradFi 8종 (2026-11-28 사용자 요청) ──
        바로 위 하이퍼리퀴드 xyz 8종과 "같은 기초자산"을 OKX의 24시간 무기한 선물로 한 번 더 본다.
-       시세는 OKX `market/tickers?instType=SWAP`(last·open24h)에서 10초마다, 봉·스파크라인·캔들은
+       시세는 OKX `market/tickers?instType=SWAP`(last·open24h)에서 2초마다, 봉·스파크라인·캔들은
        기초자산의 Yahoo 심볼(histSym)로 그린다. 최고점도 xyz 행과 같은 값(기초자산의 3년내 장중 고가).
        실심볼은 `public/instruments?instType=SWAP` 실제 목록에서 확인했다:
          S&P500 → `US500-USDT-SWAP` (`SPX-USDT-SWAP`는 밈코인 SPX6900이라 S&P500이 아니다),
@@ -1389,7 +1435,7 @@
 
   /* Yahoo는 지수·선물·환율용이지만 한국 지수는 장중 당일 봉을 주지 않아(직전 거래일 종가에 멈춤)
      코스피·코스닥은 네이버 증권 실시간(polling) 시세를 따로 받는다. YSYMS는 applyAssets()에서 채운다. */
-  var CYCLE = 10000;       // 10초마다 자동 갱신
+  var CYCLE = 2000;        // 2초마다 자동 갱신(직결 실시간 소스는 매 사이클, 프록시 소스는 아래 EVERY 간격)
   var STALE_MS = 120000;   // 2분 넘게 갱신 안 된 값은 흐리게
 
   var state = {}, busy = false;
@@ -2105,7 +2151,7 @@
         srcTag.coin = "CoinGecko"; return 2;
       });
   }
-  function okx(){
+  function okxCoin(){
     return Promise.all([["btc","BTC-USDT"],["eth","ETH-USDT"]].map(function(p){
       return getText("https://www.okx.com/api/v5/market/ticker?instId="+p[1]+"&_="+Date.now(), 5000)
         .then(function(t){
@@ -2128,9 +2174,11 @@
         srcTag.coin = "Upbit"; return 2;
       });
   }
+  /* 2초 주기에서는 CoinGecko 공개 API(분당 호출 제한)보다 OKX 직결을 먼저 쓴다.
+     OKX가 막히면 CoinGecko → Upbit 순으로 넘어간다. */
   function getCrypto(){
     var t0 = Date.now();
-    return coinGecko().catch(okx).catch(upbit)
+    return okxCoin().catch(coinGecko).catch(upbit)
       .then(function(n){ if(DBG) dg("coin:"+(Date.now()-t0)+"ms "+(srcTag.coin||"?")); return n; },
             function(e){ if(DBG) dg("coin:"+(Date.now()-t0)+"ms fail"); throw e; });
   }
@@ -2350,7 +2398,7 @@
   }
 
   // 봉 종가 → ((종가 - 3년내 최고점) / 최고점) * 100  (그래프의 0% 기준선과 같은 좌표)
-  // 마지막 봉은 진행 중인 이번 달/주/일이라 현재가(10초 갱신)로 이어 그리므로 뺀다.
+  // 마지막 봉은 진행 중인 이번 달/주/일이라 현재가(2초 갱신)로 이어 그리므로 뺀다.
   function histSeries(a, closes){
     if(!(a.ath > 0)) return null;
     var v = [];
@@ -2668,7 +2716,7 @@
   }
 
   /* 지금 보지 않는 봉 단위도 미리 받아 둔다 — 화면에 보이는 봉·시세가 먼저다.
-     한 번에 한 봉 단위만, 그것도 지금 화면 로딩(10초 갱신·현재 봉)이 바쁘지 않을 때만
+     한 번에 한 봉 단위만, 그것도 지금 화면 로딩(2초 갱신·현재 봉)이 바쁘지 않을 때만
      낮은 우선순위(2)로 보낸다. 예전엔 15초·45초에 두 봉 단위를 동시에 보내
      프록시가 429로 막히며 정작 보고 있는 목록까지 느려졌다. */
   var PF_AT = 0, PF_BUSY = {};
@@ -2834,7 +2882,7 @@
         lv:box.querySelector(".lv")
       };
     }
-    // 10초마다 갱신되는 현재가로 마지막 구간만 다시 긋는다
+    // 2초마다 갱신되는 현재가로 마지막 구간만 다시 긋는다
     var lv = (live==null || !isFinite(live)) ? v[v.length-1] : live;
     var lastV = v[v.length-1];
     var lx = c.xf(c.n).toFixed(2), ly = c.yf(lv).toFixed(2);
@@ -2851,6 +2899,7 @@
   /* ───────── 렌더 ───────── */
   function buildList(){
     SPKC = {};                       // 목록 DOM을 새로 만들면 스파크 캐시가 가리키던 옛 SVG도 버린다
+    LAST_PX = {};                    // 목록을 새로 만들 때는 첫 값으로 점멸하지 않는다(기준점만 새로 집는다)
     $("#list").innerHTML = ORDER.map(function(id){
       var a = BY[id];
       return '<div class="row cat-'+catOf(a)+' stale'+(a.mkt==="xyz"?' xyz':(a.mkt==="okx"?' okx':''))+'" id="row-'+a.id+'" data-id="'+a.id+'">'+
@@ -2875,6 +2924,21 @@
     }).join("");
   }
 
+  /* ── 가격 변동 점멸 ──
+     직전에 그린 가격과 새 가격이 다를 때만, 그 행의 당일/24h 등락 %(.dc)를 반투명 네모 실크로
+     점멸한다(오르면 빨강, 내리면 파랑). 값이 같으면 아무 일도 없고, 처음 그리는 값은 기준만 잡는다.
+     목록은 매 갱신마다 renderRow가 같은 요소의 글자만 바꾸므로(목록 재생성은 순서 변경 때뿐)
+     점멸 애니메이션이 끊기지 않는다. */
+  var LAST_PX = {}, LAST_CVPX = {};
+  function flashDc(el, dir){
+    if(!el) return;
+    el.classList.remove("fu", "fd");
+    void el.offsetWidth;                         // 같은 클래스를 다시 붙일 때 애니메이션 재시작
+    el.classList.add(dir > 0 ? "fu" : "fd");
+    if(el._ft) clearTimeout(el._ft);
+    el._ft = setTimeout(function(){ el.classList.remove("fu", "fd"); el._ft = 0; }, 1050);
+  }
+
   function renderRow(a){
     var el = document.getElementById("row-"+a.id);
     if(!el) return;
@@ -2894,6 +2958,7 @@
 
     if(!s || s.px==null){
       el.classList.add("stale");
+      LAST_PX[a.id] = null;                       // 값이 사라졌다 돌아올 때 점멸하지 않도록
       pxEl.textContent = "—"; pEl.textContent = "—"; pEl.className = "pct flat";
       dcEl.textContent = "대기";
       try{ drawSpark(a, null); }catch(e){}
@@ -2910,7 +2975,14 @@
     el.classList.toggle("stale", (Date.now() - (s.t||0)) > STALE_MS);
     el.classList.toggle("newhigh", isNew);
 
-    pxEl.textContent = pxs(a, px);
+    /* 가격 글자가 실제로 바뀌었을 때만 점멸 방향을 잡아 둔다(아래에서 .dc 클래스를 새로 쓰므로 맨 끝에 터뜨린다) */
+    var flashDir = 0, pxTxt = pxs(a, px);
+    if(pxEl.textContent !== pxTxt){
+      var prevPx = LAST_PX[a.id];
+      if(prevPx != null && isFinite(prevPx) && px !== prevPx) flashDir = px > prevPx ? 1 : -1;
+      pxEl.textContent = pxTxt;
+      LAST_PX[a.id] = px;
+    }
 
     if(pct == null){
       pEl.textContent = "—"; pEl.className = "pct flat";
@@ -2930,6 +3002,8 @@
       dcEl.innerHTML = '<small>' + a.chgLabel + '</small>' + (ch>0?"+":"") + ch.toFixed(2) + "%";
       dcEl.className = "dc " + (ch>0.001 ? "up" : (ch<-0.001 ? "down" : ""));
     }
+
+    if(flashDir) flashDc(dcEl, flashDir);        // 등락 % 비어 있는 네모 실크 점멸
 
     try{ drawSpark(a, sparkLive(a, px)); }catch(e){}
   }
@@ -2968,7 +3042,7 @@
      - 확대(핀치 줌인) 중이거나 핀치 직후에는 순서 변경·스와이프 삭제를 시작조차 하지 않고,
        이미 시작된 제스처도 절대 커밋하지 않는다(placeAt·flushSettle·delAsset에서도 다시 막는다).
      - 핸들 열을 두지 않고 행 자체를 잡으므로 기존 4열 구조(이름·미니그래프·가격·변동률)는 그대로다.
-     - 순서는 localStorage(assetMonitor.order.v1)에 저장해 새로고침·재방문·10초 자동 갱신에도 유지한다. */
+     - 순서는 localStorage(assetMonitor.order.v1)에 저장해 새로고침·재방문·2초 자동 갱신에도 유지한다. */
   var ORD_KEY = "assetMonitor.order.v1";    // BASE_ORDER는 applyAssets()가 채운다
   var closeSwipeOpen = function(){};       // wireDrag가 실제 구현을 넣는다
   var HOLD_MS = 450, TOUCH_SLOP = 4, MOUSE_SLOP = 8;   // 롱프레스 대기(ms) / 터치·마우스 허용 오차(px)
@@ -3267,7 +3341,7 @@
     }).catch(function(e){ if(DBG) dg("hlhist:"+((e&&e.message)||e)); });
   }
 
-  /* ───────── OKX 무기한 선물(SWAP) — '+ 추가' OKX 탭 · 10초 시세 · 봉/최고점 ─────────
+  /* ───────── OKX 무기한 선물(SWAP) — '+ 추가' OKX 탭 · 2초 시세 · 봉/최고점 ─────────
      OKX 공개 API는 요청 Origin을 그대로 되돌려 주는 CORS(access-control-allow-origin)를 내려 주므로
      하이퍼리퀴드처럼 프록시 없이 브라우저에서 직접 부른다.
        · 목록  GET /api/v5/public/instruments?instType=SWAP  (554종 · instCategory 3=주식 4=원자재 1=코인·지수)
@@ -4952,12 +5026,59 @@
     }catch(e){}
   }
 
-  var busyAt = 0;
+  /* ───────── 갱신 스케줄 (2초)
+     2초마다 화면을 새로 그리되, 요청은 소스가 감당하는 간격으로 나눠 보낸다.
+     · 직결 실시간 소스(하이퍼리퀴드·OKX)는 매 2초 사이클마다 부르고, 이 사이클은 그 응답만 기다린다.
+     · 공용 프록시를 거치는 소스(Yahoo·네이버·KOSPILAB·PreKOSPI·investing)는 프록시의 분당 제한
+       (r.jina.ai 20회/분)에 걸리지 않도록 EVERY 간격을 지키고, 응답이 오면 그때 바로 그린다
+       → 느린 한 소스가 2초 사이클을 붙잡지 않는다.
+     · 같은 소스가 아직 응답을 기다리는 중이면(SRC_IN) 다음 사이클에서 다시 부르지 않는다
+       → 2초 타이머가 겹쳐도 요청이 쌓이지 않는다. */
+  var EVERY = {
+    idx: 4000,     // Yahoo 지수·금·원유·환율·개별주 (프록시 체인)
+    asia: 4000,    // 닛케이·CSI300 (동방재부 → 네이버)
+    kr: 7000,      // 네이버 코스피·코스닥 — 소스 자체가 7초마다 갱신된다
+    stk: 7000,     // 네이버 국내주식 현재가
+    coin: 2000,    // OKX 직결(실패 시 CoinGecko → Upbit)
+    xyz: 2000,     // Hyperliquid 직결
+    okx: 2000,     // OKX 선물 직결
+    inv: 30000,    // investing.com (자체 TTL 30초와 같게)
+    te: 60000,     // TradingEconomics (자체 TTL 60초와 같게)
+    kp: 20000,     // KOSPILAB 해외 추정가(프록시)
+    k200: 25000,   // 코스피200 야간선물(프록시 — jina 부담)
+    sa: 90000      // 사우디 TASI (investing.com 종가 폴백)
+  };
+  var SRC_AT = {}, SRC_IN = {}, SRC_OK = {}, SRC_OK_AT = {};
+  /* 소스별 ‘마지막 성공’ 판정: 3회분 간격(최소 30초) 안에 성공한 기록이 있으면 정상으로 본다 */
+  function srcOk(k){
+    if(!SRC_OK[k]) return 0;
+    var lim = Math.max(30000, (EVERY[k] || CYCLE) * 3);
+    return (Date.now() - (SRC_OK_AT[k] || 0) <= lim) ? SRC_OK[k] : 0;
+  }
+  /* 소스 하나 실행 — 간격이 안 됐거나 이미 응답을 기다리는 중이면 아무것도 하지 않는다 */
+  function runSrc(k, fn, ms, keep){
+    if(SRC_IN[k]) return null;
+    if(Date.now() - (SRC_AT[k] || 0) < (EVERY[k] || CYCLE)) return null;
+    SRC_IN[k] = 1; SRC_AT[k] = Date.now();
+    var p = race(fn(), ms).then(function(n){
+      SRC_IN[k] = 0;
+      if(n > 0){ SRC_OK[k] = n; SRC_OK_AT[k] = Date.now(); }
+      renderSoon();                        // 값이 오는 대로 바로 그린다
+      return n;
+    }, function(){
+      SRC_IN[k] = 0;
+      return 0;
+    });
+    if(keep) return p;
+    p.catch(function(){});                 // 기다리지 않는 소스의 거부는 조용히 넘긴다
+    return null;
+  }
+
+  var busyAt = 0, firstCycle = true;
   function refresh(){
     if(busy && Date.now() - busyAt < 45000) return;   // 45초 넘게 멈춘 갱신은 버리고 새로 시작
     busy = true; busyAt = Date.now();
     var krNow = krLiveNow();        // 장중이면 삼성전자·SK하이닉스는 네이버 현재가, 마감이면 KOSPILAB 예상가
-    var res = {idx:0, coin:0, kp:0, kr:0, stk:0, stkc:0, asia:0, sa:0, k200:0, xyz:0, okx:0, inv:0, te:0};
     var hasInv = false, hasTe = false, hasOkx = false, hasNvCustom = false;
     for(var q=0;q<ASSETS.length;q++){
       if(ASSETS[q].inv) hasInv = true;
@@ -4966,60 +5087,49 @@
       if(ASSETS[q].nvCode && !ASSETS[q].nvIdx) hasNvCustom = true;
     }
 
-    var tasks = [
-      race(getIndices(), 14000).then(function(n){ res.idx = n; renderSoon(); }).catch(function(){ res.idx = 0; }),
-      race(getKorea(), 13000).then(function(n){ res.kr = n; renderSoon(); }).catch(function(){ res.kr = 0; }),
-      race(getAsia(), 13000).then(function(n){ res.asia = n; renderSoon(); }).catch(function(){ res.asia = 0; }),
-      race(getCrypto(), 14000).then(function(n){ res.coin = n; renderSoon(); }).catch(function(){ res.coin = 0; }),
-      race(getXyz(), 9000).then(function(n){ res.xyz = n; renderSoon(); }).catch(function(){ res.xyz = 0; })
-    ];
-    if(hasOkx){
-      tasks.push(race(getOkx(), 12000).then(function(n){ res.okx = n; renderSoon(); }).catch(function(){ res.okx = 0; }));
-    }
-    if(hasInv){
-      tasks.push(race(getInvQuotes(), 20000).then(function(n){ res.inv = n; renderSoon(); }).catch(function(){ res.inv = 0; }));
-    }
-    if(hasTe){
-      tasks.push(race(getTeQuotes(), 16000).then(function(n){ res.te = n; renderSoon(); }).catch(function(){ res.te = 0; }));
-    }
-    if(krNow){
-      tasks.push(race(getStocks(), 13000).then(function(n){ res.stk = n; renderSoon(); }).catch(function(){ res.stk = 0; }));
-    }else{
-      tasks.push(race(kospilab(), 20000).then(function(n){ res.kp = n; renderSoon(); }).catch(function(){ res.kp = 0; }));
-      /* 마감 후·주말에도 사용자 추가 국내주식은 네이버 종가로 채운다
-         (예전엔 장중에만 받아서 저녁·주말엔 맨 아래 종목이 늘 — · 회색이었다) */
-      if(hasNvCustom){
-        tasks.push(race(getStocks(), 12000).then(function(n){ res.stkc = n; renderSoon(); }).catch(function(){ res.stkc = 0; }));
-      }
-    }
-    // 코스피200 야간선물: 프록시(jina) 부담을 줄이려 25초 간격으로만 받는다(가격은 화면에서 계속 재렌더)
-    if(!state.k200 || (Date.now() - (state.k200.t||0)) > 25000){
-      tasks.push(race(getK200(), 11000).then(function(n){ res.k200 = n; renderSoon(); }).catch(function(){ res.k200 = 0; }));
-    }
-    // 사우디 TASI: Yahoo(YSYMS에 포함)가 90초 넘게 값을 못 주면 investing.com 종가로 대신 채운다
-    if(!state.tasi || (Date.now() - (state.tasi.t||0)) > 90000){
-      tasks.push(race(tasiInvesting(), 9000).then(function(n){ res.sa = n; renderSoon(); }).catch(function(){ res.sa = 0; }));
-    }
+    /* 첫 화면만 모든 출처를 한 번 기다려 LIVE 상태를 제대로 보여 준다(그 뒤로는 직결 소스만 기다린다) */
+    var waiting = [];
+    function push(k, fn, ms){ var p = runSrc(k, fn, ms, firstCycle); if(p) waiting.push(p); }
 
-    Promise.all(tasks).then(function(){
+    push("xyz", getXyz, 8000);
+    push("coin", getCrypto, 8000);
+    if(hasOkx) push("okx", getOkx, 9000);
+
+    push("idx", getIndices, 12000);
+    push("asia", getAsia, 9000);
+    push("kr", getKorea, 12000);
+    if(krNow){
+      push("stk", getStocks, 12000);
+    }else{
+      push("kp", kospilab, 18000);
+      /* 마감 후·주말에도 사용자 추가 국내주식은 네이버 종가로 채운다 */
+      if(hasNvCustom) push("stk", getStocks, 12000);
+    }
+    if(hasInv) push("inv", getInvQuotes, 18000);
+    if(hasTe) push("te", getTeQuotes, 16000);
+    push("k200", getK200, 11000);
+    push("sa", tasiInvesting, 9000);
+
+    Promise.all(waiting).then(function(){
       renderAll();
-      var okI = res.idx > 0, okC = res.coin > 0, okR = res.kr > 0, okA = res.asia > 0, okX = res.xyz > 0;
-      var okO = !hasOkx || res.okx > 0;
-      var okStock = (krNow ? res.stk : res.kp) > 0;
+      var okI = srcOk("idx") > 0, okC = srcOk("coin") > 0, okR = srcOk("kr") > 0,
+          okA = srcOk("asia") > 0, okX = srcOk("xyz") > 0, okS = srcOk("stk") > 0;
+      var okO = !hasOkx || srcOk("okx") > 0;
+      var okStock = (krNow ? srcOk("stk") : srcOk("kp")) > 0;
       var bits = [];
       if(okI) bits.push("Yahoo Finance");
       if(okA) bits.push(srcTag.asia || "해외지수");
       if(okR) bits.push(srcTag.kr || "네이버 증권");
-      if(!krNow && res.kp > 0) bits.push("KOSPILAB");
-      if(res.stk > 0 && krPhaseNow() === "pre") bits.push("NXT 프리");
-      if(res.stk > 0 && krPhaseNow() === "after") bits.push("NXT 애프터");
-      if(res.sa > 0) bits.push(srcTag.sa || "investing.com");
-      if(res.k200 > 0) bits.push(srcTag.k200 || "PreKOSPI");
-      if(res.inv > 0) bits.push("investing.com");
-      if(res.te > 0) bits.push("TradingEconomics");
+      if(!krNow && srcOk("kp") > 0) bits.push("KOSPILAB");
+      if(okS && krPhaseNow() === "pre") bits.push("NXT 프리");
+      if(okS && krPhaseNow() === "after") bits.push("NXT 애프터");
+      if(srcOk("sa") > 0) bits.push(srcTag.sa || "investing.com");
+      if(srcOk("k200") > 0) bits.push(srcTag.k200 || "PreKOSPI");
+      if(srcOk("inv") > 0) bits.push("investing.com");
+      if(srcOk("te") > 0) bits.push("TradingEconomics");
       if(okX) bits.push(srcTag.xyz || "Hyperliquid");
-      if(res.okx > 0) bits.push(srcTag.okx || "OKX 선물");
-      if(okC) bits.push(srcTag.coin || "CoinGecko");
+      if(srcOk("okx") > 0) bits.push(srcTag.okx || "OKX 선물");
+      if(okC) bits.push(srcTag.coin || "OKX");
       $("#src").textContent = bits.length ? bits.join(" · ") : "—";
       $("#src2").textContent = bits.length ? bits.join(" · ") : "—";
 
@@ -5027,7 +5137,7 @@
       if(okI && okC && okR && okA && okStock && okX && okO){
         live.className = "live"; live.textContent = "LIVE";
         setStatus("ok", "마지막 업데이트 " + kstTime());
-      }else if(okI || okC || okR || okA || okStock || okX || res.okx > 0){
+      }else if(okI || okC || okR || okA || okStock || okX || srcOk("okx") > 0){
         live.className = "live"; live.textContent = "LIVE";
         var miss = [];
         if(!okI) miss.push("지수");
@@ -5040,16 +5150,18 @@
         setStatus("warn", kstTime() + " 일부 지연 · " + miss.join("·"));
       }else{
         live.className = "live off"; live.textContent = "OFF";
-        setStatus("", "연결 실패 · 10초 후 재시도");
+        setStatus("", "연결 실패 · 2초 후 재시도");
       }
       if(DBG) $("#stxt").textContent += "  " + diag.join("  ");
     }).catch(function(){
-      setStatus("", "표시 오류 · 10초 후 재시도");
+      setStatus("", "표시 오류 · 2초 후 재시도");
     }).then(function(){
-      busy = false;
-      nextAt = Date.now() + CYCLE;
+      var t0 = busyAt;
+      busy = false; firstCycle = false;
+      /* 다음 사이클은 ‘시작 + 2초’ — 응답이 빨랐다면 정확히 2초 간격, 느렸다면 최소 120ms 뒤 */
+      nextAt = Math.max(t0 + CYCLE, Date.now() + 120);
       cache();
-      // 분봉일 때: 60초마다 분봉을 다시 받고(마지막 봉은 10초마다 현재가로 이어진다), 열린 확대 차트도 같이 맞춘다
+      // 분봉일 때: 60초마다 분봉을 다시 받고(마지막 봉은 현재가로 이어진다), 열린 확대 차트도 같이 맞춘다
       if(isMin(TF)){ try{ loadMin(false); }catch(e){} }
       if(CV_OPEN && isMin(CV.tf)){ try{ minModalRefresh(); }catch(e){} }
     });
@@ -5075,7 +5187,7 @@
     if(sec !== lastSec){
       lastSec = sec;
       $("#clock").textContent = kstTime();
-      $("#cd").textContent = "10초마다 자동 갱신 · " + sec + "s";
+      $("#cd").textContent = "2초마다 자동 갱신 · " + sec + "s";
       computeMarkets();
       renderMarket();
       ORDER.forEach(function(id){ renderRow(BY[id]); });   // 장중/마감 색 자동 전환
@@ -5087,7 +5199,9 @@
 
   $("#refresh").addEventListener("click", function(){
     nextAt = Date.now() + CYCLE;
-    if(!busy) refresh();
+    if(busy) return;
+    SRC_AT = {};                    // 손으로 누르면 소스별 간격을 무시하고 한 번에 새로 받는다
+    refresh();
   });
   /* 봉 단위 버튼: 일봉 · 주봉 · 월봉 */
   (function wireTF(){
@@ -5446,11 +5560,21 @@
     if(dot) dot.style.background = cvColor(a);
     var s = priceOf(a);
     var px = (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null;
+    var cvFlash = 0;
     if(px == null){
+      LAST_CVPX[CV.id] = null;
       cvSet("cvPx", "—");
       cvSet("cvPct", "—", "cvchg flat");
     }else{
-      cvSet("cvPx", pxs(a, px));
+      /* 현재가 글자가 바뀌었을 때만 상단 등락 %(#cvChg)를 점멸 — 클래스는 아래에서 새로 쓰므로 맨 끝에 터뜨린다 */
+      var cvTxt = pxs(a, px);
+      var cvPxEl = document.getElementById("cvPx");
+      if(cvPxEl && cvPxEl.textContent !== cvTxt){
+        var p0 = LAST_CVPX[CV.id];
+        if(p0 != null && isFinite(p0) && px !== p0) cvFlash = px > p0 ? 1 : -1;
+        LAST_CVPX[CV.id] = px;
+      }
+      cvSet("cvPx", cvTxt);
       var pct = a.ath > 0 ? (px - a.ath) / a.ath * 100 : null;
       if(pct == null) cvSet("cvPct", "—", "cvchg flat");
       else cvSet("cvPct", (pct > 0 ? "+" : "") + pct.toFixed(2) + "%",
@@ -5470,6 +5594,7 @@
         ce.textContent = a.chgLabel + " —";
         ce.className = "cvchg2";
       }
+      if(cvFlash) flashDc(ce, cvFlash);
     }
   }
   function cvSegUI(){
@@ -5979,7 +6104,7 @@
   var MIVS = [1, 5, 10, 30];
   var MIV_KEY = "apm.min.v1";
   var MIV = (function(){ try{ var v = parseInt(localStorage.getItem(MIV_KEY) || "", 10); return MIVS.indexOf(v) >= 0 ? v : 5; }catch(e){ return 5; } })();
-  var MIN_TTL = 60 * 1000;        // 분봉을 다시 받는 간격(마지막 봉은 10초마다 현재가로 이어진다)
+  var MIN_TTL = 60 * 1000;        // 분봉을 다시 받는 간격(마지막 봉은 2초마다 현재가로 이어진다)
   var MINF = {};                  // tf → {id: {t,o,h,l,c,v}}  최근 세션 봉
   var MINB = {};                  // tf → {id: 그 세션 첫 봉 종가}
   var MINA = {};                  // tf → 마지막 수집 시각
@@ -6409,7 +6534,7 @@
   }
   /* Yahoo는 spark로 20개씩 — 24종이면 두 묶음(동시에).
      처음 받을 때는 range=5d(며칠치)로 '마지막 거래일'까지 확실히 채우고,
-     10초·60초 갱신에는 range=1d(오늘)만 받아 통신량을 1/5로 줄인다(오늘 봉이 비면 5d로 다시). */
+     2초·60초 갱신에는 range=1d(오늘)만 받아 통신량을 1/5로 줄인다(오늘 봉이 비면 5d로 다시). */
   function minLoadYh(base, full){
     var miv = minMiv(base), iv = minYhIv(miv), list = [];
     ASSETS.forEach(function(a){ if(minSrcOf(a) === "yh") list.push(a); });
