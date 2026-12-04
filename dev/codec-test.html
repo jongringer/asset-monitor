@@ -80,9 +80,10 @@
       var st = AMCodec.unpack(v.json, v.defs);
       var bad = [];
       (st.custom || []).forEach(function(c, i){
-        ["id", "name", "mkt", "chgLabel", "dec", "cur", "cat", "ath"].forEach(function(k){
+        ["id", "name", "mkt", "chgLabel", "dec", "cat", "ath"].forEach(function(k){
           if(c[k] === undefined || c[k] === null || c[k] === "") bad.push((c.name || i) + "." + k);
         });
+        if(c.cur === undefined || c.cur === null) bad.push((c.name || i) + ".cur");   // '' 는 정상(원화 표시 없음)
       });
       ok("받는 화면 필수 값 · " + v.name, !bad.length, bad.length ? "비어 있음: " + bad.join(", ") : "커스텀 " + (st.custom || []).length + "종 모두 정상");
     });
