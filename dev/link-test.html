@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>짧은 주소 서비스 검사 (asset-monitor)</title>
+<style>
+  body{background:#0B0D11;color:#E7EEF7;font:15px/1.5 -apple-system,"Malgun Gothic",sans-serif;padding:16px}
+  h1{font-size:18px;margin:0 0 10px}
+  .t{padding:9px 12px;border-radius:8px;margin:6px 0;background:#14171F;border-left:4px solid #2FBF71;word-break:break-all}
+  .t.bad{border-left-color:#E5484D;background:#2A1417}
+  .t b{font-weight:700}
+  .t a{color:#7FD1FF}
+  .s{font-size:13px;color:#9AA4B2}
+  #sum{font-size:16px;font-weight:700;margin:12px 0;padding:10px;border-radius:8px;background:#171E31}
+  code{color:#9AE6B4}
+</style>
+</head>
+<body>
+<h1>짧은 주소 서비스 검사 · CORS · ?z= 보존</h1>
+<div id="sum">검사 중…</div>
+<div id="out"></div>
+<script>
+(function(){
+  var out = document.getElementById("out"), sum = document.getElementById("sum");
+  function line(name, txt, bad, extra){
+    var d = document.createElement("div");
+    d.className = "t" + (bad ? " bad" : "");
+    d.innerHTML = "<b>" + name + "</b> " + txt + (extra ? '<div class="s">' + extra + "</div>" : "");
+    out.appendChild(d);
+  }
+  var q = new URLSearchParams(location.search);
+  var z = q.get("z") || "3dl0z1t1t";
+  var target = "https://jongringer.github.io/asset-monitor/?z=" + z;
+  var enc = encodeURIComponent(target);
+  line("대상 URL", "<code>" + target + "</code> (" + target.length + "자)");
+
+  function probe(name, fn){
+    var t0 = Date.now();
+    return fn().then(function(res){
+      line(name, "OK · <a href=\"" + res.url + "\" target=\"_blank\">" + res.url + "</a>", false,
+           (res.url.length + "자 · " + (Date.now() - t0) + "ms" + (res.note ? " · " + res.note : "")));
+      return res.url;
+    }, function(e){
+      line(name, "실패 — " + String(e && e.message || e), true);
+      return null;
+    });
+  }
+
+  Promise.all([
+    probe("is.gd", function(){
+      return fetch("https://is.gd/create.php?format=json&url=" + enc, {cache:"no-store"}).then(function(r){
+        return r.json().then(function(j){
+          if(j && j.shorturl) return {url:j.shorturl, note:(j.errormessage || "")};
+          throw new Error(JSON.stringify(j).slice(0,80));
+        });
+      });
+    }),
+    probe("TinyURL", function(){
+      return fetch("https://tinyurl.com/api-create.php?url=" + enc, {cache:"no-store"}).then(function(r){
+        if(!r.ok) throw new Error("HTTP " + r.status);
+        return r.text().then(function(t){
+          t = t.trim();
+          if(!/^https?:\/\//.test(t)) throw new Error(t.slice(0,80));
+          return {url:t};
+        });
+      });
+    }),
+    probe("v.gd", function(){
+      return fetch("https://v.gd/create.php?format=json&url=" + enc, {cache:"no-store"}).then(function(r){
+        return r.json().then(function(j){
+          if(j && j.shorturl) return {url:j.shorturl};
+          throw new Error(JSON.stringify(j).slice(0,80));
+        });
+      });
+    }),
+    probe("spoo.me", function(){
+      return fetch("https://spoo.me/", {method:"POST", cache:"no-store",
+        headers:{"Content-Type":"application/x-www-form-urlencoded", "Accept":"application/json"},
+        body:"url=" + enc}).then(function(r){
+        return r.text().then(function(t){
+          var j = null; try{ j = JSON.parse(t); }catch(e){}
+          if(j && j.short_url) return {url:j.short_url};
+          throw new Error(t.slice(0,80));
+        });
+      });
+    }),
+    probe("cleanuri.com", function(){
+      return fetch("https://cleanuri.com/api/v1/shorten", {method:"POST", cache:"no-store",
+        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:"url=" + enc}).then(function(r){
+        return r.text().then(function(t){
+          var j = null; try{ j = JSON.parse(t); }catch(e){}
+          if(j && j.result_url) return {url:j.result_url};
+          throw new Error(t.slice(0,80));
+        });
+      });
+    })
+  ]).then(function(rs){
+    var okN = rs.filter(Boolean).length;
+    sum.textContent = okN ? ("성공 " + okN + "곳 — 위 링크를 눌러 목적지가 그대로인지 확인") : "모두 실패(브라우저에서 바로 부를 수 없음)";
+    document.title = "short " + okN + "/5";
+  });
+})();
+</script>
+</body>
+</html>

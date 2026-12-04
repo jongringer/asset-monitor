@@ -814,10 +814,13 @@
   html[data-theme="day"] .ibp .ibt{color:#1F7A4D}
   html[data-theme="day"] .ibp .ibx{color:#8A8175}
 </style>
+<script src="./share-codec.js"></script>
 <script>
 /* 낮/밤 테마를 첫 화면이 그려지기 전에 정한다(깜빡임 방지). 저장값이 없으면 밤.
-   · 공유 링크(#s=…)로 열면 그 안에 담긴 설정(테마·봉 단위·종목 순서·추가/삭제 종목·점멸·갱신)을
-     화면을 그리기 전에 저장소에 넣는다. 저장소에 넣어 두므로 새로고침해도 그 설정이 유지된다. */
+   공유 링크로 열렸으면 그 설정도 화면을 그리기 전에 저장소에 넣는다.
+     · ?z= (압축) · ?j= (압축 없이) — 지금 쓰는 방식. 여기서는 테마만 먼저 정하고,
+       기본 종목 id 표가 필요한 순서·종목 교체는 본문 스크립트의 applyPendingShare 가 처리한다.
+     · #s= (예전 v1·v2) — 바로 저장소에 넣는다. */
 (function(){
   var t = null;
   try{ t = localStorage.getItem("apm.theme.v1"); }catch(e){}
@@ -829,6 +832,17 @@
     return new TextDecoder().decode(b);
   }
   try{
+    var m3 = /[?&]z=([A-Za-z0-9\-_]+)/.exec(location.search || "") || /[#&]z=([A-Za-z0-9\-_]+)/.exec(location.hash || "");
+    var m4 = /[?&]j=([A-Za-z0-9\-_]+)/.exec(location.search || "") || /[#&]j=([A-Za-z0-9\-_]+)/.exec(location.hash || "");
+    if((m3 || m4) && window.AMCodec){
+      var d3 = null;
+      try{ d3 = m3 ? AMCodec.decodeZ(m3[1]) : AMCodec.decodeJ(m4[1]); }catch(e){ d3 = null; }
+      if(d3 && d3.v === 3){
+        t = (d3.th === "day") ? "day" : "night";    // 공유된 테마로 바로 그린다
+        window.__AM_PENDING = d3;            // 순서·종목은 본문 스크립트가 처리한다
+        window.__AM_SHARE = 1;
+      }
+    }
     var m = /[#?&]s=([A-Za-z0-9\-_]+)/.exec(location.hash || "") || /[?&]s=([A-Za-z0-9\-_]+)/.exec(location.search || "");
     if(m){
       var d = JSON.parse(dec(m[1]));
@@ -6920,7 +6934,13 @@
       try{ window.__ERRS.push("rej: " + String((e.reason && e.reason.message) || e.reason)); }catch(x){}
     });
   }
-  if(DBG) window.__amShare = function(){ return shareURL(); };   // ?debug — 공유 링크를 그대로 꺼내 검증한다
+  if(DBG) window.__amShare = function(){ return SHARE.url || (APP_URL + "?j=" + AMCodec.encodeJ(sharePacked())); };
+  if(DBG) window.__amShareInfo = function(){
+    var p = sharePacked();
+    return {key:JSON.stringify(p), payload:p, url:SHARE.url, short:SHARE.short,
+            len:(SHARE.url || "").length, shortLen:(SHARE.short || "").length,
+            orderN:ORDER.length, customN:custom.length, deletedN:Object.keys(deleted).length};
+  };
   if(DBG) window.__am = function(){
     return {TF:TF, MIV:MIV, HISTS:HISTS, MINB:MINB, MINF:MINF, MINFAIL:MINFAIL, BARS:BARS, CV:CV,
             PERF:PF, HISTS_T:HISTS_T, NET:{on:NET.on, wait:NET.wait.length}, ERRS:window.__ERRS || [],
@@ -6929,6 +6949,7 @@
   };
 
   /* ───────── 시작 ───────── */
+  applyPendingShare();             // 공유 링크(?z=·?j=)로 열었으면 그 설정을 먼저 저장소에 넣는다
   loadPrefs();                     // 삭제한 종목 · 사용자가 추가한 종목
   applyAssets();
   ORDER = ASSETS.map(function(a){ return a.id; });
@@ -7034,7 +7055,7 @@
      · 화면 테마·기본 봉 단위는 헤더 버튼과 같은 상태를 양방향으로 맞춘다(applyTheme · setTF 와 동기).
      · 점멸·자동 갱신(주기)은 localStorage 에 저장해 다음에 열어도 그대로다.
      · 맨 아래 '앱 링크 복사'는 지금 화면 그대로(순서·추가/삭제 종목·테마·봉·점멸·갱신)를
-       base64url 로 접은 #s=… 에 담아 복사한다. 받은 사람의 화면은 그 설정으로 시작한다. */
+       짧은 주소(?z= 압축 링크 · 가능하면 단축 주소)로 담아 복사한다. 받는 사람의 화면은 그 설정으로 시작한다. */
   var APP_URL = "https://jongringer.github.io/asset-monitor/";
   var TOAST_T = 0, COPY_T = 0, MR_T = 0;
   function toast(txt){
@@ -7049,36 +7070,128 @@
   function tfName(tf){
     return isMin(tf) ? ("분봉 " + minMiv(tf) + "분") : (TF_META[tf] ? TF_META[tf].label : "월봉");
   }
-  /* btoa/atob 는 라틴1만 다루므로 UTF-8 바이트로 바꿔 넣고, URL 에 안전한 base64url 로 만든다 */
-  function b64uEnc(str){
-    var b = new TextEncoder().encode(str), s = "";
-    for(var i=0;i<b.length;i++) s += String.fromCharCode(b[i]);
-    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  /* ───────── 공유 링크 ─────────
+     지금 화면 그대로(순서·추가/삭제 종목·테마·봉 단위·점멸·자동 갱신·주기)를 v3 로 접어 짧게 옮긴다.
+     · 기본값과 같은 것은 싣지 않고(diff-only), 직접 추가 종목은 규칙적인 값을 빼고,
+       그 JSON 을 deflate-raw 로 압축해 base64url 로 적는다(?z=). 압축을 못 쓰는 브라우저는 ?j=.
+     · 해시(#)가 아니라 쿼리(?z=)에 싣는다 — 짧은 주소 서비스가 # 뒤를 잘라도 그대로 전달된다.
+     · 설정 시트를 열면 링크를 미리 만들고, 카톡·문자용 단축 주소도 미리 받아 둔다(누를 때 바로 복사).
+     · 단축 주소를 못 받으면 압축 링크를 그대로 복사한다(그래도 v2 2,926자보다 훨씬 짧다). */
+  var SHARE = { key:null, url:null, short:null, busy:0, busyKey:null, shortSeq:0 };
+  var SHORT_CACHE = {};
+  function shareDefs(){
+    var a = [], i;
+    for(i=0;i<DEFAULTS.length;i++) a.push(DEFAULTS[i].id);
+    return a;
   }
-  /* + 추가 종목 정의는 키 이름을 짧게 접어 링크를 짧게 만든다(모르는 키는 그대로 보낸다).
-     받는 쪽(head 스크립트)이 같은 표의 역방향으로 되살린다. */
-  var CKEY = {custom:"C", name:"N", tag:"G", mkt:"M", cat:"K", dec:"D", cur:"U", chgLabel:"L",
-              hl:"H", okx:"O", inv:"I", nvCode:"V", nvIdx:"X", te:"E", yahoo:"Y", histSym:"S",
-              ath:"A", athDate:"AD", src:"R", sym:"SY", nxt:"NX", yhV:"YV"};
-  function packCustom(c){
-    var o = {}, k;
-    for(k in c){ if(Object.prototype.hasOwnProperty.call(c, k)) o[CKEY[k] || k] = c[k]; }
-    return o;
-  }
-  function shareURL(){
-    var d = {
-      v:2,
-      o:ORDER.slice(),                       // 화면 순서(종목 id)
-      c:custom.map(packCustom),              // + 추가로 넣은 종목 정의
-      d:Object.keys(deleted),                // 숨긴(삭제한) 종목
-      t:TF, m:MIV,                           // 봉 단위·분봉 간격
-      th:themeName(),                        // night · day
-      fl:FLASH_ON ? 1 : 0,
-      au:AUTO_ON ? 1 : 0,
-      cy:CYCLE
+  function shareState(){
+    return {
+      defs: shareDefs(),
+      order: ORDER.slice(),                   // 화면 순서(종목 id)
+      custom: custom,                         // + 추가로 넣은 종목 정의
+      deleted: Object.keys(deleted),          // 숨긴(삭제한) 종목
+      tf: TF, miv: MIV,                       // 봉 단위·분봉 간격
+      theme: themeName(),                     // night · day
+      flash: FLASH_ON ? 1 : 0, auto: AUTO_ON ? 1 : 0, cycle: CYCLE
     };
-    return APP_URL + "#s=" + b64uEnc(JSON.stringify(d));
   }
+  function sharePacked(){
+    try{ return AMCodec.pack(shareState()); }catch(e){ return { v:3 }; }
+  }
+  function shareURLOf(code, kind){ return APP_URL + (kind === "j" ? "?j=" : "?z=") + code; }
+  function shareURLSync(){                      // 압축 없이(디버그·폴백용)
+    return shareURLOf(AMCodec.encodeJ(sharePacked()), "j");
+  }
+
+  /* 무료 단축 주소 — 브라우저에서 바로 부를 수 있는 곳을 차례로 시도한다(is.gd → TinyURL). */
+  function shorten(url){
+    var enc = encodeURIComponent(url);
+    function viaIsgd(){
+      return fetch("https://is.gd/create.php?format=json&url=" + enc, { cache:"no-store" })
+        .then(function(r){ return r.json(); })
+        .then(function(j){ if(j && j.shorturl) return String(j.shorturl); throw new Error("is.gd"); });
+    }
+    function viaTiny(){
+      return fetch("https://tinyurl.com/api-create.php?url=" + enc, { cache:"no-store" })
+        .then(function(r){ return r.ok ? r.text() : Promise.reject(new Error("tinyurl")); })
+        .then(function(t){
+          t = String(t).trim();
+          if(/^https?:\/\/[^\s]+$/.test(t) && t.length <= 48) return t;
+          throw new Error("tinyurl");
+        });
+    }
+    return viaIsgd().catch(viaTiny);
+  }
+
+  /* 지금 설정의 링크를 만들어 둔다(설정 시트를 열 때·설정을 바꿀 때) */
+  function shareBuild(){
+    var obj = sharePacked(), key = JSON.stringify(obj);
+    if(SHARE.key === key && SHARE.url) return Promise.resolve(SHARE.url);
+    if(SHARE.busy && SHARE.busyKey === key) return SHARE.busy;
+    var job;
+    if(window.AMCodec && AMCodec.hasCompression){
+      job = AMCodec.encodeZ(obj).then(function(code){ return shareURLOf(code, "z"); },
+                                     function(){ return shareURLOf(AMCodec.encodeJ(obj), "j"); });
+    }else{
+      job = Promise.resolve(shareURLOf(AMCodec.encodeJ(obj), "j"));
+    }
+    SHARE.busyKey = key;
+    SHARE.busy = job.then(function(url){
+      SHARE.key = key; SHARE.url = url;
+      SHARE.busy = 0; SHARE.busyKey = null;
+      sharePreferShort(key, url);
+      syncShareUI();
+      return url;
+    }, function(e){
+      SHARE.busy = 0; SHARE.busyKey = null;
+      throw e;
+    });
+    return SHARE.busy;
+  }
+  /* 단축 주소를 미리 받아 둔다 — 늦게 와도 그때 화면·복사 내용만 바꾼다 */
+  function sharePreferShort(key, url){
+    if(SHORT_CACHE[key]){ SHARE.short = SHORT_CACHE[key]; return; }
+    var seq = ++SHARE.shortSeq;
+    shorten(url).then(function(s){
+      if(!s || s.length >= url.length) return;
+      SHORT_CACHE[key] = s;
+      if(seq !== SHARE.shortSeq || (SHARE.key && SHARE.key !== key)) return;
+      SHARE.short = s;
+      syncShareUI();
+    }, function(){});
+  }
+  function shareFinal(){ return SHARE.short || SHARE.url || APP_URL; }
+  function syncShareUI(){
+    var ln = document.getElementById("vLen"), u = document.getElementById("vUrl");
+    if(ln){
+      ln.textContent = !SHARE.url ? "" :
+        (SHARE.short ? "단축 링크 · " + SHARE.short.length + "자" : "현재 설정 포함 · " + SHARE.url.length + "자");
+    }
+    if(u) u.textContent = SHARE.short || APP_URL;
+  }
+
+  /* 공유 링크로 열었을 때(?z=·?j=) — 화면을 그리기 전에 저장소에 넣는다.
+     head 스크립트는 테마만 먼저 정하고(v3), 기본 종목 id 표가 필요한 나머지는 여기서 처리한다. */
+  function applyPendingShare(){
+    var d = window.__AM_PENDING;
+    if(!d || !window.AMCodec) return false;
+    window.__AM_PENDING = null;
+    var st = null;
+    try{ st = AMCodec.unpack(d, shareDefs()); }catch(e){ st = null; }
+    if(!st) return false;
+    function put(k, v){ try{ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
+    put("assetMonitor.order.v1", st.order ? JSON.stringify(st.order) : null);
+    put("assetMonitor.custom.v1", (st.custom && st.custom.length) ? JSON.stringify(st.custom) : null);
+    put("assetMonitor.deleted.v1", (st.deleted && st.deleted.length) ? JSON.stringify(st.deleted) : null);
+    put("apm.tf.v1", st.tf);
+    put("apm.min.v1", String(st.miv));
+    put("apm.flash.v1", String(st.flash));
+    put("apm.auto.v1", String(st.auto));
+    put("apm.cycle.v1", String(st.cycle));
+    put("apm.theme.v1", st.theme);
+    return true;
+  }
+
   function storeInfo(){
     var n = 0, bytes = 0;
     try{
@@ -7130,9 +7243,9 @@
     var st = storeInfo();
     var vS = document.getElementById("vStore");
     if(vS) vS.textContent = "이 기기에 저장된 앱 데이터 " + st.n + "개 · 약 " + (st.kb < 1024 ? Math.round(st.kb) + "KB" : (st.kb/1024).toFixed(1) + "MB");
-    var u = document.getElementById("vUrl"); if(u) u.textContent = APP_URL;
-    var ln = document.getElementById("vLen");
-    if(ln){ try{ ln.textContent = "현재 설정 포함 · " + shareURL().length + "자"; }catch(e){ ln.textContent = "현재 설정 포함"; } }
+    var u = document.getElementById("vUrl"); if(u) u.textContent = SHARE.short || APP_URL;
+    try{ syncShareUI(); }catch(e){}
+    if(document.getElementById("setov") && document.getElementById("setov").classList.contains("on")) shareBuild();
   }
   function openSettings(){
     var ov = document.getElementById("setov");
@@ -7143,6 +7256,7 @@
     ov.classList.add("on");
     var body = document.getElementById("setbody");
     if(body) body.scrollTop = 0;
+    shareBuild();                      // 링크·단축 주소를 미리 만들어 둔다(누를 때 바로 복사)
   }
   function closeSettings(){
     var ov = document.getElementById("setov");
@@ -7185,7 +7299,7 @@
     var b = document.getElementById("setCopy");
     if(b){
       b.classList.add("done");
-      b.textContent = "✓ 현재 설정으로 링크를 복사했어요";
+      b.textContent = SHARE.short ? "✓ 짧은 링크를 복사했어요" : "✓ 현재 설정으로 링크를 복사했어요";
       if(COPY_T) clearTimeout(COPY_T);
       COPY_T = setTimeout(function(){
         b.classList.remove("done");
@@ -7193,7 +7307,8 @@
         COPY_T = 0;
       }, 2800);
     }
-    toast("현재 설정이 담긴 링크를 복사했어요 · 카톡에 붙여 넣으세요");
+    toast(SHARE.short ? ("짧은 링크 " + SHARE.short.length + "자를 복사했어요 · 카톡에 붙여 넣으세요")
+                      : "현재 설정이 담긴 링크를 복사했어요 · 카톡에 붙여 넣으세요");
   }
   function copyFallback(url){
     var ta = document.createElement("textarea");
@@ -7208,11 +7323,31 @@
     else toast("복사가 막혔어요 · 주소를 길게 눌러 복사해 주세요");
     return ok;
   }
-  function copyAppLink(){
-    var url = shareURL();
+  function writeClip(url){
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(url).then(copyDone, function(){ copyFallback(url); });
     }else copyFallback(url);
+  }
+  /* 복사 — 단축 주소가 준비돼 있으면 그대로(클릭 제스처 안에서) 바로 복사한다.
+     아직 준비 중이면 ClipboardItem 의 Promise 로 넘겨 클릭 제스처를 살린다(크롬·사파리). */
+  function copyAppLink(){
+    var key;
+    try{ key = JSON.stringify(sharePacked()); }catch(e){ key = null; }
+    if(key && SHARE.key === key && SHARE.url){
+      writeClip(shareFinal());
+      return;
+    }
+    var p = shareBuild().then(function(){ return shareFinal(); }, function(){ return shareURLSync(); });
+    if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+      try{
+        var item = new ClipboardItem({"text/plain": p.then(function(u){ return new Blob([u], {type:"text/plain"}); })});
+        navigator.clipboard.write([item]).then(copyDone, function(){
+          p.then(writeClip, function(){ copyFallback(SHARE.url || APP_URL); });
+        });
+        return;
+      }catch(e){}
+    }
+    p.then(writeClip, function(){ copyFallback(SHARE.url || APP_URL); });
   }
   function manualRefresh(){
     var msg = document.getElementById("setMsg");
@@ -7272,11 +7407,11 @@
     });
   })();
 
-  /* 공유 링크로 열었으면 — head 스크립트가 이미 설정을 저장소에 넣었다.
-     주소창의 #s=…(또는 ?s=…)를 지워 새로고침·재방문에도 깔끔하게 두고, 무엇을 불러왔는지 알린다. */
+  /* 공유 링크로 열었으면 — 설정은 이미 저장소에 들어갔다(head 는 테마, 아래 시작부는 나머지).
+     주소창의 ?z=·?j=·#s=… 를 지워 새로고침·재방문에도 깔끔하게 두고, 무엇을 불러왔는지 알린다. */
   if(window.__AM_SHARE){
     try{
-      var qs = location.search.replace(/([?&])s=[^&]*/g, "$1").replace(/\?&/, "?").replace(/[?&]$/, "").replace(/^&/, "?");
+      var qs = location.search.replace(/([?&])(s|z|j)=[^&]*/g, "$1").replace(/\?&/, "?").replace(/[?&]$/, "").replace(/^&/, "?");
       history.replaceState(null, "", location.pathname + (qs === "?" ? "" : qs));
     }catch(e){}
     setTimeout(function(){ toast("공유된 설정을 그대로 불러왔어요 · 순서·종목·테마·봉 단위"); }, 900);
