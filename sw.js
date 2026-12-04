@@ -5,7 +5,7 @@
      cache: 'no-store' 로 브라우저 HTTP 캐시를 우회한다.
    - CACHE 이름을 올리면 activate 단계에서 이전 캐시를 즉시 삭제한다(v1 → v22). */
 const CACHE = 'asset-monitor-v22';
-const PRECACHE = ['./', './index.html', './share-codec.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg'];
+const PRECACHE = ['./', './index.html', './share-codec.js?v=22', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg'];
 
 const INDEX_URL = new URL('./index.html', self.location.href).href;
 const ROOT_URL = new URL('./', self.location.href).href;
