@@ -69,7 +69,20 @@
          "결과 " + JSON.stringify(again).slice(0, 90));
     });
 
-    /* 4) CompressionStream → 우리 inflate (브라우저가 압축한 것을 우리가 푼다) */
+    /* 4) 받은 화면이 앱에 바로 쓸 수 있는 모양인가 — id·이름·시장·등락 기준·자릿수·통화·분류가 다 있나
+       (2026-12-04: mkt 를 빠뜨려 국내 종목의 등락 기준이 'undefined'로 뜨던 문제를 막는 검사) */
+    V.vectors.forEach(function(v){
+      var st = AMCodec.unpack(v.json, v.defs);
+      var bad = [];
+      (st.custom || []).forEach(function(c, i){
+        ["id", "name", "mkt", "chgLabel", "dec", "cur", "cat", "ath"].forEach(function(k){
+          if(c[k] === undefined || c[k] === null || c[k] === "") bad.push((c.name || i) + "." + k);
+        });
+      });
+      ok("받는 화면 필수 값 · " + v.name, !bad.length, bad.length ? "비어 있음: " + bad.join(", ") : "커스텀 " + (st.custom || []).length + "종 모두 정상");
+    });
+
+    /* 5) CompressionStream → 우리 inflate (브라우저가 압축한 것을 우리가 푼다) */
     var jobs = V.vectors.map(function(v){
       var obj = v.json;
       return AMCodec.deflateRaw(AMCodec.utf8(JSON.stringify(obj))).then(function(bytes){
@@ -79,7 +92,7 @@
       }, function(e){ ok("CompressionStream → inflate · " + v.name, false, String(e && e.message || e)); });
     });
 
-    /* 5) 긴 원문 압축 해제(해시 비교) */
+    /* 6) 긴 원문 압축 해제(해시 비교) */
     function sha256(s){
       /* 검사용 — crypto.subtle 은 비동기라 아래에서 Promise 로 다룬다 */
       return crypto.subtle.digest("SHA-256", AMCodec.utf8(s)).then(function(b){
