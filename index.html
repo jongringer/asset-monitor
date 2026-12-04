@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="자산 변동률">
 <meta name="format-detection" content="telephone=no">
-<meta name="build" content="2026-12-04-okx-quantum3">
+<meta name="build" content="2026-12-04-eurkrw">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
-<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 59개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
+<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 60개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
-<meta property="og:description" content="59개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종·마이크론·SOXL + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종 + 양자컴퓨팅 3종)의 3년내 최고점 대비 변동률 실시간 모니터">
+<meta property="og:description" content="60개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종·마이크론·SOXL + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종 + 양자컴퓨팅 3종)의 3년내 최고점 대비 변동률 실시간 모니터">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -815,7 +815,7 @@
   html[data-theme="day"] .ibp .ibx{color:#8A8175}
 </style>
 <script src="./share-codec.js?v=22"></script>
-<!-- share-codec.js 를 고치면 위 ?v= 값과 sw.js 의 CACHE(asset-monitor-v22)·PRECACHE 주소를 같이 올린다.
+<!-- share-codec.js 를 고치면 위 ?v= 값과 sw.js 의 CACHE(asset-monitor-v23)·PRECACHE 주소를 같이 올린다.
      GitHub Pages 가 이 파일을 10분 캐시해 두기 때문에 주소가 같으면 옛 코덱이 계속 쓰인다. -->
 <script>
 /* 낮/밤 테마를 첫 화면이 그려지기 전에 정한다(깜빡임 방지). 저장값이 없으면 밤.
@@ -1452,6 +1452,10 @@
     /* 달러/엔(JPY=X) · 엔/원(JPYKRW=X): 인베스팅 '달러/엔'·'엔/원' 행. 3년내 최고 달러/엔 163.979 (26.07.23)·엔/원 10.2554 (25.04.09) */
     {id:"jpy",   name:"달러/엔",          yahoo:"JPY=X", mkt:"fx",   ath:163.979,  athDate:"26.07.23 장중", dec:2, cur:"",  chgLabel:"전일"},
     {id:"jpykrw",name:"엔/원",            yahoo:"JPYKRW=X", mkt:"fx", ath:10.2554, athDate:"25.04.09 장중", dec:4, cur:"",  chgLabel:"전일"},
+    /* 유로/원(EURKRW=X) — 2026-12-04 사용자 요청("어셋 모니터에 https://m.stock.naver.com/marketindex/exchange/FX_EURKRW 이거 넣어줘").
+       네이버가 보여 주는 유로/원(하나은행 고시)과 같은 통화쌍이고, 시세·봉·최고점은 원/달러 환율(KRW=X)과 같은 Yahoo 경로로 받는다.
+       3년내 Yahoo 일별 고가 최대 1,807.42 (2026-06-08 장중, 월봉 2026-06 고가 1807.42와 일치) */
+    {id:"eurkrw",name:"유로/원",          yahoo:"EURKRW=X", mkt:"fx", ath:1807.42, athDate:"26.06.08 장중", dec:2, cur:"",  chgLabel:"전일"},
 
     /* ── 하이퍼리퀴드 Hyperliquid Trade[XYZ] (`xyz` dex · HIP-3) 8종 ──
        가격은 Hyperliquid `metaAndAssetCtxs`(dex:"xyz")의 markPx, 등락은 prevDayPx 대비 24시간,
@@ -1501,9 +1505,11 @@
                     /* 2026-11-28 OKX 기본 8종: xyz 8종 바로 밑에 붙인다 */
                     "okxsp500","okxnvda","okxsoxl","okxskhx","okxwti","okxmu","okxbrn","okxewy",
                     /* 2026-12-04 OKX 양자컴퓨팅 3종: OKX 8종 바로 밑에 붙인다 */
-                    "okxqnt","okxionq","okxinfq"];
+                    "okxqnt","okxionq","okxinfq",
+                    /* 2026-12-04 유로/원 환율: 저장된 순서가 있는 폰에서는 맨 아래에 붙는다 */
+                    "eurkrw"];
 
-  /* 화면에 실제로 올라가는 목록: 기본 59종 − 삭제한 종목 + 사용자가 추가한 종목 */
+  /* 화면에 실제로 올라가는 목록: 기본 60종 − 삭제한 종목 + 사용자가 추가한 종목 */
   var ASSETS = [], BY = {}, ORDER = [], BASE_ORDER = [], YSYMS = [];
   var DEL_KEY = "assetMonitor.deleted.v1", CUS_KEY = "assetMonitor.custom.v1";
   var deleted = {}, custom = [];
@@ -1587,7 +1593,7 @@
   }
 
   /* ───────── 종목 카테고리 — 낮 모드 행 바탕색(지수·가상화폐·원자재·개별종목·기타) ─────────
-     기본 59종은 아래 표로, + 추가로 넣은 종목은 custom 객체의 cat(사용자가 모달에서 고른 값)을 먼저 보고
+     기본 60종은 아래 표로, + 추가로 넣은 종목은 custom 객체의 cat(사용자가 모달에서 고른 값)을 먼저 보고
      없으면 티커·새로 추가한 탭으로 자동 분류한다. 밤 모드 색에는 쓰지 않는다. */
   var CATS = {idx:"지수", crypto:"가상화폐", cmdty:"원자재", stock:"개별종목", etc:"기타"};
   var CAT_BY_ID = {
@@ -1597,7 +1603,7 @@
     googl:"stock", msft:"stock", sec:"stock", hynix:"stock", naver:"stock", skhy:"stock",
     mu:"stock", soxl:"stock",
     gold:"cmdty", wti:"cmdty", brent:"cmdty", silver:"cmdty", ng:"cmdty",
-    tnx:"etc", krw:"etc", dxy:"etc", jpy:"etc", jpykrw:"etc",
+    tnx:"etc", krw:"etc", dxy:"etc", jpy:"etc", jpykrw:"etc", eurkrw:"etc",
     btc:"crypto", eth:"crypto",
     xsp500:"crypto", xnvda:"crypto", xsoxl:"crypto", xskhx:"crypto", xwti:"crypto",
     xmu:"crypto", xbrn:"crypto", xewy:"crypto",
@@ -1628,7 +1634,7 @@
   function catOf(a){
     if(!a) return "etc";
     if(a.cat && CATS[a.cat]) return a.cat;          // 사용자가 고른 분류 우선
-    if(CAT_BY_ID[a.id]) return CAT_BY_ID[a.id];     // 기본 59종
+    if(CAT_BY_ID[a.id]) return CAT_BY_ID[a.id];     // 기본 60종
     if(a.mkt === "coin" || a.mkt === "xyz" || a.mkt === "okx") return "crypto";
     if(a.mkt === "te") return "cmdty";
     if(a.mkt === "fx") return "etc";
