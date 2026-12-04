@@ -448,7 +448,7 @@
       res.order = order;
       /* 순서에 없는 기본 종목 = 삭제한 종목 */
       deleted = [];
-      for (i = 0; i < defs.length; i++) if (!used[i]) { deleted.push(defs[i]); del[defs[i]] = 1; }
+      for (i = 0; i < defs.length; i++) if (!used[i]) deleted.push(defs[i]);
       res.deleted = deleted.length ? deleted : [];
     } else if (typeof d.d === "string" && d.d.length) {
       deleted = [];
