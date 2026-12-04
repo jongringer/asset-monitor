@@ -6909,6 +6909,7 @@
       try{ window.__ERRS.push("rej: " + String((e.reason && e.reason.message) || e.reason)); }catch(x){}
     });
   }
+  if(DBG) window.__amShare = function(){ return shareURL(); };   // ?debug — 공유 링크를 그대로 꺼내 검증한다
   if(DBG) window.__am = function(){
     return {TF:TF, MIV:MIV, HISTS:HISTS, MINB:MINB, MINF:MINF, MINFAIL:MINFAIL, BARS:BARS, CV:CV,
             PERF:PF, HISTS_T:HISTS_T, NET:{on:NET.on, wait:NET.wait.length}, ERRS:window.__ERRS || [],
