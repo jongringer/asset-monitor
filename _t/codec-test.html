@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공유 링크 코덱 검사 (asset-monitor)</title>
+<style>
+  body{background:#0B0D11;color:#E7EEF7;font:15px/1.55 -apple-system,"Malgun Gothic",sans-serif;padding:18px}
+  h1{font-size:19px;margin:0 0 12px}
+  .t{padding:9px 12px;border-radius:8px;margin:6px 0;background:#14171F;border-left:4px solid #2FBF71}
+  .t.bad{border-left-color:#E5484D;background:#2A1417}
+  .t b{font-weight:700}
+  .s{font-size:14px;color:#9AA4B2;margin-left:8px}
+  #sum{font-size:17px;font-weight:700;margin:14px 0;padding:12px;border-radius:10px;background:#171E31}
+  table{border-collapse:collapse;margin-top:10px;font-size:14px}
+  td,th{border-bottom:1px solid #232836;padding:5px 10px;text-align:left}
+</style>
+</head>
+<body>
+<h1>공유 링크 코덱 검사 · share-codec.js</h1>
+<div id="sum">검사 중…</div>
+<div id="out"></div>
+<table id="sz"></table>
+<script src="../share-codec.js"></script>
+<script>
+(function(){
+  var out = document.getElementById("out"), sum = document.getElementById("sum");
+  var pass = 0, fail = 0, lines = [];
+
+  function ok(name, cond, note){
+    var d = document.createElement("div");
+    d.className = "t" + (cond ? "" : " bad");
+    d.innerHTML = "<b>" + (cond ? "PASS" : "FAIL") + "</b> " + name + (note ? '<span class="s">' + note + "</span>" : "");
+    out.appendChild(d);
+    cond ? pass++ : fail++;
+  }
+  function eq(a, b){ return JSON.stringify(a) === JSON.stringify(b); }
+
+  fetch("./vectors.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(V){
+    var defs = V.defs;
+
+    /* 1) 압축 해제 — 파이썬(zlib)으로 만든 deflate-raw 를 우리 inflate 로 푼다 */
+    V.vectors.forEach(function(v){
+      var got = null, err = "";
+      try{ got = AMCodec.decodeZ(v.z); }catch(e){ err = String(e && e.message || e); }
+      ok("inflate + JSON · " + v.name, got && eq(got, v.json), err || (v.z.length + "자 → " + Object.keys(got || {}).length + "개 키"));
+    });
+
+    /* 2) base64url (비압축 경로) */
+    V.vectors.forEach(function(v){
+      var got = null, err = "";
+      try{ got = AMCodec.decodeJ(v.j); }catch(e){ err = String(e && e.message || e); }
+      ok("base64url + JSON · " + v.name, got && eq(got, v.json), err);
+    });
+
+    /* 3) 다시 싣기 — 풀어서 저장한 설정을 그대로 다시 실으면 같은 v3 가 나온다 */
+    V.vectors.forEach(function(v){
+      var st = AMCodec.unpack(v.json, v.defs);
+      var again = AMCodec.pack({
+        defs: v.defs,
+        order: st.order ? st.order.slice() : null,
+        custom: st.custom ? st.custom.map(function(c){ return Object.assign({}, c); }) : [],
+        deleted: st.deleted || [],
+        tf: st.tf, miv: st.miv, theme: st.theme, flash: st.flash, auto: st.auto, cycle: st.cycle
+      });
+      /* 순서를 안 실은 경우(unpack 이 null)에는 다시 실 때도 기준 순서와 같아야 한다 */
+      var want = JSON.parse(JSON.stringify(v.json));
+      ok("되싣기 왕복 · " + v.name, eq(again, want),
+         "결과 " + JSON.stringify(again).slice(0, 90));
+    });
+
+    /* 4) CompressionStream → 우리 inflate (브라우저가 압축한 것을 우리가 푼다) */
+    var jobs = V.vectors.map(function(v){
+      var obj = v.json;
+      return AMCodec.deflateRaw(AMCodec.utf8(JSON.stringify(obj))).then(function(bytes){
+        var z = AMCodec.b64u(bytes);
+        var got = AMCodec.decodeZ(z);
+        ok("CompressionStream → inflate · " + v.name, eq(got, obj), z.length + "자");
+      }, function(e){ ok("CompressionStream → inflate · " + v.name, false, String(e && e.message || e)); });
+    });
+
+    /* 5) 긴 원문 압축 해제(해시 비교) */
+    function sha256(s){
+      /* 검사용 — crypto.subtle 은 비동기라 아래에서 Promise 로 다룬다 */
+      return crypto.subtle.digest("SHA-256", AMCodec.utf8(s)).then(function(b){
+        return Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+      });
+    }
+    V.raws.forEach(function(r){
+      jobs.push(new Promise(function(res){
+        var got = "";
+        try{ got = AMCodec.unutf8(AMCodec.inflateRaw(AMCodec.unb64u(r.z))); }
+        catch(e){ ok("긴 원문 · " + r.name, false, String(e && e.message || e)); res(); return; }
+        sha256(got).then(function(h){
+          ok("긴 원문 · " + r.name, h === r.sha, r.z.length + "자 · 앞부분 " + JSON.stringify(got.slice(0, 24)));
+          res();
+        });
+      }));
+    });
+
+    return Promise.all(jobs);
+  }).then(function(){
+    sum.textContent = "총 " + (pass + fail) + "건 · 통과 " + pass + " · 실패 " + fail + (fail ? "  ← 실패 항목 확인" : "  ✓ 전부 통과");
+    sum.style.background = fail ? "#2A1417" : "#12301F";
+    document.title = (fail ? "FAIL " + fail : "PASS " + pass) + " · 공유 링크 코덱 검사";
+  }).catch(function(e){
+    sum.textContent = "검사 자체가 실패: " + e;
+  });
+})();
+</script>
+</body>
+</html>
