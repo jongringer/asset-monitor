@@ -832,7 +832,7 @@
     var m = /[#?&]s=([A-Za-z0-9\-_]+)/.exec(location.hash || "") || /[?&]s=([A-Za-z0-9\-_]+)/.exec(location.search || "");
     if(m){
       var d = JSON.parse(dec(m[1]));
-      if(d && d.v === 1){
+      if(d && (d.v === 1 || d.v === 2)){
         if(d.th === "day" || d.th === "night"){
           t = d.th;
           try{ localStorage.setItem("apm.theme.v1", d.th); }catch(e){}
@@ -840,7 +840,18 @@
         try{
           if(Array.isArray(d.o)) localStorage.setItem("assetMonitor.order.v1", JSON.stringify(d.o));
           if(Array.isArray(d.c)){
-            if(d.c.length) localStorage.setItem("assetMonitor.custom.v1", JSON.stringify(d.c));
+            /* v2 는 + 추가 종목의 키를 짧게 접어 보낸다 — 아래 역방향 표로 되살린다 */
+            var RV = {C:"custom", N:"name", G:"tag", M:"mkt", K:"cat", D:"dec", U:"cur", L:"chgLabel",
+                      H:"hl", O:"okx", I:"inv", V:"nvCode", X:"nvIdx", E:"te", Y:"yahoo", S:"histSym",
+                      A:"ath", AD:"athDate", R:"src", SY:"sym", NX:"nxt", YV:"yhV"};
+            var cc = d.c.map(function(c){
+              if(!c || typeof c !== "object") return null;
+              if(d.v === 1) return c;
+              var o = {}, k;
+              for(k in c){ if(Object.prototype.hasOwnProperty.call(c, k)) o[RV[k] || k] = c[k]; }
+              return o;
+            }).filter(function(c){ return c && c.id && c.name; });
+            if(cc.length) localStorage.setItem("assetMonitor.custom.v1", JSON.stringify(cc));
             else localStorage.removeItem("assetMonitor.custom.v1");
           }
           if(Array.isArray(d.d)){
@@ -7044,11 +7055,21 @@
     for(var i=0;i<b.length;i++) s += String.fromCharCode(b[i]);
     return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
+  /* + 추가 종목 정의는 키 이름을 짧게 접어 링크를 짧게 만든다(모르는 키는 그대로 보낸다).
+     받는 쪽(head 스크립트)이 같은 표의 역방향으로 되살린다. */
+  var CKEY = {custom:"C", name:"N", tag:"G", mkt:"M", cat:"K", dec:"D", cur:"U", chgLabel:"L",
+              hl:"H", okx:"O", inv:"I", nvCode:"V", nvIdx:"X", te:"E", yahoo:"Y", histSym:"S",
+              ath:"A", athDate:"AD", src:"R", sym:"SY", nxt:"NX", yhV:"YV"};
+  function packCustom(c){
+    var o = {}, k;
+    for(k in c){ if(Object.prototype.hasOwnProperty.call(c, k)) o[CKEY[k] || k] = c[k]; }
+    return o;
+  }
   function shareURL(){
     var d = {
-      v:1,
+      v:2,
       o:ORDER.slice(),                       // 화면 순서(종목 id)
-      c:custom,                              // + 추가로 넣은 종목 정의
+      c:custom.map(packCustom),              // + 추가로 넣은 종목 정의
       d:Object.keys(deleted),                // 숨긴(삭제한) 종목
       t:TF, m:MIV,                           // 봉 단위·분봉 간격
       th:themeName(),                        // night · day
