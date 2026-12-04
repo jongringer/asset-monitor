@@ -226,10 +226,11 @@
     var m = p.M;
     if (m === "xyz") return { G: "xyz", L: "24h", D: 2, U: "$" };
     if (m === "okx") return { G: "OKX", L: "24h", D: 2, U: "$" };
-    /* 네이버 증권으로 넣은 국내 종목·지수(코드 V 가 있음): 분류·자릿수·통화·등락 기준이 규칙대로다 */
+    /* 네이버 증권으로 넣은 국내 종목·지수(코드 V 가 있음): 분류·자릿수·통화·등락 기준이 규칙대로다.
+       mkt(M)는 어느 쪽인지 가리는 열쇠라 절대 빼지 않는다. */
     if (m === "kr" && p.V) {
       var isIdx = !!p.X;
-      return { K: isIdx ? "idx" : "stock", D: isIdx ? 2 : 0, U: "", L: "전일", M: "kr", R: "nst" };
+      return { K: isIdx ? "idx" : "stock", D: isIdx ? 2 : 0, U: "", L: "전일", R: "nst", NX: !isIdx };
     }
     return null;
   }
