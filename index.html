@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="자산 변동률">
 <meta name="format-detection" content="telephone=no">
-<meta name="build" content="2026-12-03-investing-top20">
+<meta name="build" content="2026-12-04-okx-quantum3">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
-<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)까지 56개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
+<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 59개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
-<meta property="og:description" content="56개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종·마이크론·SOXL + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종)의 3년내 최고점 대비 변동률 실시간 모니터">
+<meta property="og:description" content="59개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종·마이크론·SOXL + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종 + 양자컴퓨팅 3종)의 3년내 최고점 대비 변동률 실시간 모니터">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -1265,14 +1265,28 @@
     {id:"okxwti",   name:"WTI유",       tag:"OKX", mkt:"okx", okx:"CL-USDT-SWAP",      histSym:"CL=F",   ath:113.41,   athDate:"26.03.09 장중", dec:2, cur:"$", chgLabel:"24h"},
     {id:"okxmu",    name:"마이크론",     tag:"OKX", mkt:"okx", okx:"MU-USDT-SWAP",      histSym:"MU",     ath:1255.00,  athDate:"26.06.25 장중", dec:2, cur:"$", chgLabel:"24h"},
     {id:"okxbrn",   name:"브렌트유",     tag:"OKX", mkt:"okx", okx:"BZ-USDT-SWAP",      histSym:"BZ=F",   ath:126.10,   athDate:"26.04.30 장중", dec:2, cur:"$", chgLabel:"24h"},
-    {id:"okxewy",   name:"EWY 한국ETF", tag:"OKX", mkt:"okx", okx:"EWY-USDT-SWAP",     histSym:"EWY",    ath:220.89,   athDate:"26.06.18 장중", dec:2, cur:"$", chgLabel:"24h"}
+    {id:"okxewy",   name:"EWY 한국ETF", tag:"OKX", mkt:"okx", okx:"EWY-USDT-SWAP",     histSym:"EWY",    ath:220.89,   athDate:"26.06.18 장중", dec:2, cur:"$", chgLabel:"24h"},
+
+    /* ── 양자컴퓨팅 미국 주식 3종 (2026-12-04 사용자 사진 8종 대조 · OKX에서 거래되는 종목만) ──
+       사진의 8종(QNT·IONQ·RGTI·QBTS·QUBT·HQ·INFQ·XNDU)을 OKX `public/instruments?instType=SWAP`로
+       확인해 instCategory 3(주식)으로 상장된 3종만 넣었다. RGTI·QBTS·QUBT·HQ·XNDU 5종은 OKX에 없다.
+       시세는 다른 OKX 행과 같이 OKX 무기한 선물(`market/ticker`) 24시간, 봉·스파크라인·캔들은
+       기초자산의 Yahoo 심볼로 그린다. 최고점은 기초자산의 3년내 Yahoo 일별 고가(장중)다.
+         QNT  = Quantinuum Inc.(나스닥, 2026-06-04 상장) — 3년내 최고 86.79 (26.07.06 장중, 상장 이후 최고)
+         IONQ = IonQ, Inc.(뉴욕증권거래소) — 3년내 최고 84.64 (25.10.13 장중)
+         INFQ = Infleqtion, Inc.(뉴욕증권거래소, 2026-02-17 상장) — 3년내 최고 21.28 (26.04.17 장중) */
+    {id:"okxqnt",   name:"퀀티넘",       tag:"OKX", mkt:"okx", okx:"QNT-USDT-SWAP",     histSym:"QNT",    ath:86.79,    athDate:"26.07.06 장중", dec:2, cur:"$", chgLabel:"24h"},
+    {id:"okxionq",  name:"아이온큐",     tag:"OKX", mkt:"okx", okx:"IONQ-USDT-SWAP",    histSym:"IONQ",   ath:84.64,    athDate:"25.10.13 장중", dec:2, cur:"$", chgLabel:"24h"},
+    {id:"okxinfq",  name:"인플렉션",     tag:"OKX", mkt:"okx", okx:"INFQ-USDT-SWAP",    histSym:"INFQ",   ath:21.28,    athDate:"26.04.17 장중", dec:2, cur:"$", chgLabel:"24h"}
   ];
   /* 2026-11-23 추가분 — 저장된 사용자 순서가 있어도 항상 맨 아래에 붙는다 */
   var APPEND_IDS = ["xsp500","xnvda","xsoxl","xskhx","xwti","xmu","xbrn","xewy",
                     /* 2026-11-28 OKX 기본 8종: xyz 8종 바로 밑에 붙인다 */
-                    "okxsp500","okxnvda","okxsoxl","okxskhx","okxwti","okxmu","okxbrn","okxewy"];
+                    "okxsp500","okxnvda","okxsoxl","okxskhx","okxwti","okxmu","okxbrn","okxewy",
+                    /* 2026-12-04 OKX 양자컴퓨팅 3종: OKX 8종 바로 밑에 붙인다 */
+                    "okxqnt","okxionq","okxinfq"];
 
-  /* 화면에 실제로 올라가는 목록: 기본 56종 − 삭제한 종목 + 사용자가 추가한 종목 */
+  /* 화면에 실제로 올라가는 목록: 기본 59종 − 삭제한 종목 + 사용자가 추가한 종목 */
   var ASSETS = [], BY = {}, ORDER = [], BASE_ORDER = [], YSYMS = [];
   var DEL_KEY = "assetMonitor.deleted.v1", CUS_KEY = "assetMonitor.custom.v1";
   var deleted = {}, custom = [];
@@ -1355,7 +1369,7 @@
   }
 
   /* ───────── 종목 카테고리 — 낮 모드 행 바탕색(지수·가상화폐·원자재·개별종목·기타) ─────────
-     기본 48종은 아래 표로, + 추가로 넣은 종목은 custom 객체의 cat(사용자가 모달에서 고른 값)을 먼저 보고
+     기본 59종은 아래 표로, + 추가로 넣은 종목은 custom 객체의 cat(사용자가 모달에서 고른 값)을 먼저 보고
      없으면 티커·새로 추가한 탭으로 자동 분류한다. 밤 모드 색에는 쓰지 않는다. */
   var CATS = {idx:"지수", crypto:"가상화폐", cmdty:"원자재", stock:"개별종목", etc:"기타"};
   var CAT_BY_ID = {
@@ -1370,7 +1384,8 @@
     xsp500:"crypto", xnvda:"crypto", xsoxl:"crypto", xskhx:"crypto", xwti:"crypto",
     xmu:"crypto", xbrn:"crypto", xewy:"crypto",
     okxsp500:"crypto", okxnvda:"crypto", okxsoxl:"crypto", okxskhx:"crypto", okxwti:"crypto",
-    okxmu:"crypto", okxbrn:"crypto", okxewy:"crypto"
+    okxmu:"crypto", okxbrn:"crypto", okxewy:"crypto",
+    okxqnt:"crypto", okxionq:"crypto", okxinfq:"crypto"
   };
   var PICK_CAT = "auto";        // + 추가 모달에서 고른 분류(자동 = 티커·탭으로 판단)
   function guessCatBySym(sym){
@@ -1395,7 +1410,7 @@
   function catOf(a){
     if(!a) return "etc";
     if(a.cat && CATS[a.cat]) return a.cat;          // 사용자가 고른 분류 우선
-    if(CAT_BY_ID[a.id]) return CAT_BY_ID[a.id];     // 기본 48종
+    if(CAT_BY_ID[a.id]) return CAT_BY_ID[a.id];     // 기본 59종
     if(a.mkt === "coin" || a.mkt === "xyz" || a.mkt === "okx") return "crypto";
     if(a.mkt === "te") return "cmdty";
     if(a.mkt === "fx") return "etc";
@@ -3379,7 +3394,11 @@
     "XAU-USDT-SWAP":     {name:"금",          histSym:"GC=F",  ath:5626.80,  athDate:"26.01.29 장중"},
     "CL-USDT-SWAP":      {name:"WTI유",       histSym:"CL=F",  ath:113.41,   athDate:"26.03.09 장중"},
     "BZ-USDT-SWAP":      {name:"브렌트유",    histSym:"BZ=F",  ath:126.10,   athDate:"26.04.30 장중"},
-    "SKHYNIX-USDT-SWAP": {name:"SK하이닉스",  histSym:"000660.KS", fxSym:"KRW=X", ath:1931.48, athDate:"26.06.25 장중"}
+    "SKHYNIX-USDT-SWAP": {name:"SK하이닉스",  histSym:"000660.KS", fxSym:"KRW=X", ath:1931.48, athDate:"26.06.25 장중"},
+    /* 양자컴퓨팅 3종 — + 추가 > OKX 선물 탭에서 다시 넣어도 같은 이름·고점으로 붙는다 */
+    "QNT-USDT-SWAP":     {name:"퀀티넘",      histSym:"QNT",   ath:86.79,    athDate:"26.07.06 장중"},
+    "IONQ-USDT-SWAP":    {name:"아이온큐",    histSym:"IONQ",  ath:84.64,    athDate:"25.10.13 장중"},
+    "INFQ-USDT-SWAP":    {name:"인플렉션",    histSym:"INFQ",  ath:21.28,    athDate:"26.04.17 장중"}
   };
   function okxNum(s){ var v = Number(s); return (s !== "" && s != null && isFinite(v)) ? v : null; }
   function okxBase(instId){ return String(instId || "").split("-")[0]; }
