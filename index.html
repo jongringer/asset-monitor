@@ -295,8 +295,8 @@
   .hrow{display:flex;align-items:center;justify-content:space-between;gap:.4em}
   .hright{display:flex;align-items:center;gap:.34em;flex:0 0 auto}
   .addbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:.2em;
-    font-size:.94em;font-weight:900;letter-spacing:-.01em;color:#FFFFFF;white-space:nowrap;
-    min-height:2.9em;padding:.5em 1.05em;border-radius:99px;
+    font-size:.88em;font-weight:900;letter-spacing:-.01em;color:#FFFFFF;white-space:nowrap;
+    min-height:2.62em;padding:.46em .8em;border-radius:99px;
     border:1px solid rgba(160,196,246,.62);
     background:linear-gradient(180deg,#4C86DA 0%,#2C5FAE 100%);
     box-shadow:0 2px 10px rgba(38,88,170,.45),inset 0 1px 0 rgba(255,255,255,.3);line-height:1.2}
@@ -517,6 +517,69 @@
   .thm i{font-style:normal;font-size:1.32em;line-height:1;filter:saturate(1.06) drop-shadow(0 1px 2px rgba(0,0,0,.45))}
   .thm:active{background:#1B232C;transform:scale(.94)}
 
+  /* ───────── ⚙️ 설정 버튼 (헤더 맨 오른쪽 · + 추가와 같은 높이의 원형) ───────── */
+  .setbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;font-size:.88em;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:2.62em;min-width:2.62em;height:2.62em;min-height:2.62em;border-radius:50%;
+    background:#12181E;border:1px solid var(--edge);
+    box-shadow:0 1px 3px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.045);
+    -webkit-tap-highlight-color:transparent;
+    transition:background .16s ease,border-color .16s ease,transform .1s ease}
+  .setbtn i{font-style:normal;font-size:1.22em;line-height:1;filter:saturate(1.05) drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+  .setbtn:active{background:#1B232C;transform:scale(.94)}
+  .setbtn[aria-expanded="true"]{background:#22303E;border-color:rgba(124,160,220,.55)}
+
+  /* ───────── ⚙️ 설정 시트 ───────── */
+  .setsh{max-height:94%}
+  .setbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    display:flex;flex-direction:column;gap:.58em;padding:.06em .04em .2em}
+  .scard{flex:0 0 auto;background:#171D24;border:1px solid var(--edge);border-radius:.82em;padding:.74em .8em .82em}
+  .sh{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;margin-bottom:.5em}
+  .shl{font-size:.95em;font-weight:800;letter-spacing:-.01em;color:#C6D0DC}
+  .shv{font-size:.86em;font-weight:900;color:#8FB7EE;white-space:nowrap}
+  .snote{font-size:.82em;font-weight:700;color:#7E8895;line-height:1.4;margin-top:.44em;letter-spacing:-.01em}
+  .sseg{display:grid;grid-template-columns:repeat(2,1fr);gap:.36em}
+  .sseg.sg4{grid-template-columns:repeat(4,1fr)}
+  .sseg button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+    min-height:3em;font-size:.98em;font-weight:800;letter-spacing:-.01em;color:#9BA4AE;text-align:center;
+    padding:.5em .2em;border-radius:.6em;border:1px solid var(--edge);background:#12181E;line-height:1.2;
+    transition:background .14s ease,color .14s ease,border-color .14s ease}
+  .sseg button.on{color:#0B0F14;background:linear-gradient(180deg,#E7EEF7 0%,#BCCCDF 100%);border-color:#CBD8E7;
+    box-shadow:0 1px 2px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+  .sseg button:active{background:#1E262F}
+  .sseg button.on:active{background:linear-gradient(180deg,#D8E2EE 0%,#AEBECF 100%)}
+  .sseg button[disabled]{opacity:.42;cursor:default}
+  .srow{display:flex;align-items:center;justify-content:space-between;gap:.7em}
+  .srl{min-width:0;display:flex;flex-direction:column;gap:.2em}
+  .srl b{font-size:.98em;font-weight:800;color:#DCE5EF;letter-spacing:-.01em}
+  .srl span{font-size:.8em;font-weight:700;color:#7E8895;line-height:1.35}
+  .sw{all:unset;cursor:pointer;flex:0 0 auto;position:relative;width:3.3em;height:1.94em;border-radius:99px;
+    background:#2A323C;border:1px solid rgba(255,255,255,.12);transition:background .16s ease}
+  .sw i{position:absolute;top:.2em;left:.2em;width:1.44em;height:1.44em;border-radius:50%;background:#E7EEF7;
+    box-shadow:0 1px 2px rgba(0,0,0,.4);transition:transform .16s cubic-bezier(.2,.7,.25,1)}
+  .sw.on{background:#2FBF71;border-color:rgba(47,191,113,.7)}
+  .sw.on i{transform:translateX(1.34em);background:#FFFFFF}
+  .sbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4em;
+    width:100%;min-height:3em;margin-top:.6em;font-size:.95em;font-weight:900;color:#D7E3F2;letter-spacing:-.01em;
+    border-radius:.62em;border:1px solid rgba(124,160,220,.42);background:rgba(124,160,220,.14)}
+  .sbtn:active{background:rgba(124,160,220,.26)}
+  .surl{font-size:.86em;font-weight:700;color:#9FB6D2;word-break:break-all;line-height:1.4;
+    background:#0F141A;border:1px solid var(--edge);border-radius:.55em;padding:.6em .7em}
+  .scopy{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.42em;
+    width:100%;min-height:3.2em;margin-top:.56em;font-size:1.02em;font-weight:900;color:#08131F;letter-spacing:-.01em;
+    border-radius:.62em;border:1px solid rgba(160,196,246,.62);
+    background:linear-gradient(180deg,#BBD6FA 0%,#8FB7EA 100%);
+    box-shadow:0 2px 10px rgba(38,88,170,.32),inset 0 1px 0 rgba(255,255,255,.6)}
+  .scopy:active{background:linear-gradient(180deg,#A9C8F2 0%,#7EA9E0 100%)}
+  .scopy.done{color:#04160C;background:linear-gradient(180deg,#8FE3B4 0%,#4FCE8B 100%);border-color:rgba(94,240,168,.8)}
+  .toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4em);z-index:70;
+    max-width:86%;padding:.72em 1.05em;border-radius:99px;background:rgba(20,26,34,.96);color:#EAF1F8;
+    font-size:.9em;font-weight:800;letter-spacing:-.01em;text-align:center;line-height:1.35;
+    border:1px solid rgba(124,160,220,.4);box-shadow:0 10px 28px rgba(0,0,0,.6);
+    opacity:0;transform:translate(-50%,.7em);pointer-events:none;
+    transition:opacity .18s ease,transform .18s ease}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
   /* ═════════ ☀️ 낮 모드 (Day) — 크림 아이보리 바탕 · 화이트 카드 · 딥 브라운 글씨 ═════════ */
   html[data-theme="day"]{color-scheme:light;--ext:#1565C0}
   html[data-theme="day"],html[data-theme="day"] body{background:#EDE6D8;color:#24201A}
@@ -576,6 +639,27 @@
     box-shadow:0 2px 10px rgba(37,88,168,.30),inset 0 1px 0 rgba(255,255,255,.28)}
   html[data-theme="day"] .addbtn:active{background:linear-gradient(180deg,#3469BF 0%,#1E4A90 100%);
     box-shadow:0 1px 4px rgba(37,88,168,.34),inset 0 1px 0 rgba(255,255,255,.18)}
+  html[data-theme="day"] .setbtn{background:#FFFFFF;border-color:rgba(120,100,70,.20);
+    box-shadow:0 1px 3px rgba(120,100,70,.16),inset 0 1px 0 #FFF}
+  html[data-theme="day"] .setbtn:active{background:#F2EBDD}
+  html[data-theme="day"] .setbtn[aria-expanded="true"]{background:#F2EBDD;border-color:rgba(37,99,235,.4)}
+  html[data-theme="day"] .scard{background:#FDFBF7;border-color:rgba(120,100,70,.16)}
+  html[data-theme="day"] .shl{color:#3A332B}
+  html[data-theme="day"] .shv{color:#1E58AE}
+  html[data-theme="day"] .snote{color:#8A7F70}
+  html[data-theme="day"] .sseg button{color:#6E655A;background:#FFFFFF;border-color:rgba(120,100,70,.18)}
+  html[data-theme="day"] .sseg button.on{color:#FFFFFF;border-color:#241F19;
+    background:linear-gradient(180deg,#3E362C 0%,#241F19 100%);box-shadow:0 1px 2px rgba(120,100,70,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+  html[data-theme="day"] .sseg button:active{background:#F2EBDD}
+  html[data-theme="day"] .srl b{color:#24201A}
+  html[data-theme="day"] .srl span{color:#8A7F70}
+  html[data-theme="day"] .sw{background:#DCD1BE;border-color:rgba(120,100,70,.22)}
+  html[data-theme="day"] .sw i{background:#FFFFFF}
+  html[data-theme="day"] .sw.on{background:#1FA463;border-color:#1B8B55}
+  html[data-theme="day"] .sbtn{color:#1E58AE;border-color:rgba(37,99,235,.32);background:rgba(37,99,235,.08)}
+  html[data-theme="day"] .sbtn:active{background:rgba(37,99,235,.16)}
+  html[data-theme="day"] .surl{color:#5B5348;background:#F5EFE4;border-color:rgba(120,100,70,.16)}
+  html[data-theme="day"] .toast{background:rgba(36,32,26,.96);color:#FCF9F3;border-color:rgba(120,100,70,.42)}
 
   /* 자산 목록 — 화이트 카드 + 은은한 베이지 테두리 */
   html[data-theme="day"] main{background:#FFFFFF;border-color:rgba(120,100,70,.14);
@@ -731,10 +815,48 @@
   html[data-theme="day"] .ibp .ibx{color:#8A8175}
 </style>
 <script>
-/* 낮/밤 테마를 첫 화면이 그려지기 전에 정한다(깜빡임 방지). 저장값이 없으면 밤. */
+/* 낮/밤 테마를 첫 화면이 그려지기 전에 정한다(깜빡임 방지). 저장값이 없으면 밤.
+   · 공유 링크(#s=…)로 열면 그 안에 담긴 설정(테마·봉 단위·종목 순서·추가/삭제 종목·점멸·갱신)을
+     화면을 그리기 전에 저장소에 넣는다. 저장소에 넣어 두므로 새로고침해도 그 설정이 유지된다. */
 (function(){
   var t = null;
   try{ t = localStorage.getItem("apm.theme.v1"); }catch(e){}
+  function dec(s){
+    s = String(s).replace(/-/g, "+").replace(/_/g, "/");
+    while(s.length % 4) s += "=";
+    var bin = atob(s), b = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) b[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(b);
+  }
+  try{
+    var m = /[#?&]s=([A-Za-z0-9\-_]+)/.exec(location.hash || "") || /[?&]s=([A-Za-z0-9\-_]+)/.exec(location.search || "");
+    if(m){
+      var d = JSON.parse(dec(m[1]));
+      if(d && d.v === 1){
+        if(d.th === "day" || d.th === "night"){
+          t = d.th;
+          try{ localStorage.setItem("apm.theme.v1", d.th); }catch(e){}
+        }
+        try{
+          if(Array.isArray(d.o)) localStorage.setItem("assetMonitor.order.v1", JSON.stringify(d.o));
+          if(Array.isArray(d.c)){
+            if(d.c.length) localStorage.setItem("assetMonitor.custom.v1", JSON.stringify(d.c));
+            else localStorage.removeItem("assetMonitor.custom.v1");
+          }
+          if(Array.isArray(d.d)){
+            if(d.d.length) localStorage.setItem("assetMonitor.deleted.v1", JSON.stringify(d.d));
+            else localStorage.removeItem("assetMonitor.deleted.v1");
+          }
+          if(typeof d.t === "string" && /^(1mo|1wk|1d|m1|m5|m10|m30)$/.test(d.t)) localStorage.setItem("apm.tf.v1", d.t);
+          if(d.m) localStorage.setItem("apm.min.v1", String(d.m));
+          if(d.fl === 0 || d.fl === 1) localStorage.setItem("apm.flash.v1", String(d.fl));
+          if(d.au === 0 || d.au === 1) localStorage.setItem("apm.auto.v1", String(d.au));
+          if(d.cy) localStorage.setItem("apm.cycle.v1", String(d.cy));
+        }catch(e){}
+        window.__AM_SHARE = 1;
+      }
+    }
+  }catch(e){}
   document.documentElement.setAttribute("data-theme", t === "day" ? "day" : "night");
 })();
 </script>
@@ -787,6 +909,7 @@
       <div class="hright">
         <button class="thm" id="thm" type="button" aria-label="밤 모드 — 누르면 낮 모드로 전환" aria-pressed="false" title="밤 모드 · 누르면 낮으로"><i aria-hidden="true">🌙</i></button>
         <button class="addbtn" id="addbtn" type="button" aria-label="종목 추가">+ 추가</button>
+        <button class="setbtn" id="setbtn" type="button" aria-label="설정" aria-haspopup="dialog" aria-expanded="false" title="설정"><i aria-hidden="true">⚙️</i></button>
       </div>
     </div>
     <div class="sub">
@@ -995,6 +1118,73 @@
       </div>
     </div>
   </div>
+
+  <!-- ⚙️ 설정 (헤더 맨 오른쪽) -->
+  <div class="ov" id="setov" role="dialog" aria-modal="true" aria-label="설정">
+    <div class="sheet setsh">
+      <div class="shh"><b>설정</b><button class="x" id="setx" type="button">닫기</button></div>
+      <div class="setbody" id="setbody">
+
+        <div class="scard">
+          <div class="sh"><span class="shl">화면 테마</span><span class="shv" id="vTheme">밤 모드</span></div>
+          <div class="sseg" id="sgTheme" role="group" aria-label="화면 테마">
+            <button type="button" data-theme="night">🌙 밤</button>
+            <button type="button" data-theme="day">☀️ 낮</button>
+          </div>
+        </div>
+
+        <div class="scard">
+          <div class="sh"><span class="shl">기본 봉 단위</span><span class="shv" id="vTF">월봉</span></div>
+          <div class="sseg sg4" id="sgTF" role="group" aria-label="기본 봉 단위">
+            <button type="button" data-tf="min">분봉</button>
+            <button type="button" data-tf="1d">일봉</button>
+            <button type="button" data-tf="1wk">주봉</button>
+            <button type="button" data-tf="1mo">월봉</button>
+          </div>
+          <div class="snote" id="tfNote">앱을 열 때 이 봉으로 그래프를 그립니다 · 위 전환 버튼과 같은 설정</div>
+        </div>
+
+        <div class="scard">
+          <div class="srow">
+            <div class="srl"><b>가격 변동 시 점멸</b><span>값이 바뀌면 등락 %가 2초 점멸합니다</span></div>
+            <button class="sw" id="swFlash" type="button" role="switch" aria-checked="true" aria-label="가격 변동 시 점멸"><i aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <div class="scard">
+          <div class="srow">
+            <div class="srl"><b>실시간 자동 갱신</b><span id="vAutoNote">2초마다 시세를 새로 받습니다</span></div>
+            <button class="sw" id="swAuto" type="button" role="switch" aria-checked="true" aria-label="실시간 자동 갱신"><i aria-hidden="true"></i></button>
+          </div>
+          <div class="sseg sg4" id="sgCycle" role="group" aria-label="자동 갱신 주기" style="margin-top:.6em">
+            <button type="button" data-cyc="2000">2초</button>
+            <button type="button" data-cyc="5000">5초</button>
+            <button type="button" data-cyc="10000">10초</button>
+            <button type="button" data-cyc="30000">30초</button>
+          </div>
+        </div>
+
+        <div class="scard">
+          <div class="sh"><span class="shl">등록 종목</span><span class="shv" id="vCnt">—</span></div>
+          <div class="snote" id="cntNote">—</div>
+          <div class="srow" style="margin-top:.62em">
+            <div class="srl"><b>저장 공간</b><span id="vStore">—</span></div>
+          </div>
+          <button class="sbtn" id="setRefresh" type="button">↺ 데이터 새로고침</button>
+          <div class="snote" id="setMsg">저장된 순서·종목·설정은 이 기기에 남습니다</div>
+        </div>
+
+        <div class="scard">
+          <div class="sh"><span class="shl">앱 링크</span><span class="shv" id="vLen"></span></div>
+          <div class="surl" id="vUrl">https://jongringer.github.io/asset-monitor/</div>
+          <button class="scopy" id="setCopy" type="button">🔗 앱 링크 복사</button>
+          <div class="snote" id="copyNote">지금 화면 그대로 — 종목 순서·추가/삭제 종목·테마·봉 단위·점멸·갱신 설정이 링크에 담겨 복사됩니다. 받은 사람이 열면 같은 화면으로 시작해요. 카톡·문자에 붙여 넣으세요.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </div>
 
@@ -1366,6 +1556,7 @@
     // SVG는 색이 글자에 박혀 있어서 다시 그린다
     try{ SPKC = {}; redrawSparks(); }catch(e){}
     try{ if(CV_OPEN) cvDraw(); }catch(e){}
+    try{ syncSettingsUI(); }catch(e){}     // 설정 시트의 테마 칸도 같이 맞춘다
   }
 
   /* ───────── 종목 카테고리 — 낮 모드 행 바탕색(지수·가상화폐·원자재·개별종목·기타) ─────────
@@ -1425,7 +1616,13 @@
 
   /* Yahoo는 지수·선물·환율용이지만 한국 지수는 장중 당일 봉을 주지 않아(직전 거래일 종가에 멈춤)
      코스피·코스닥은 네이버 증권 실시간(polling) 시세를 따로 받는다. YSYMS는 applyAssets()에서 채운다. */
-  var CYCLE = 2000;        // 2초마다 자동 갱신(직결 실시간 소스는 매 사이클, 프록시 소스는 아래 EVERY 간격)
+  /* 설정(⚙️)에서 고른 값 — localStorage 에 남겨 다음에 열어도 그대로 쓴다.
+     · CYCLE : 실시간 자동 갱신 주기(기본 2초) · AUTO_ON : 자동 갱신 켜짐 · FLASH_ON : 가격 변동 점멸 */
+  var CYCLE_KEY = "apm.cycle.v1", AUTO_KEY = "apm.auto.v1", FLASH_KEY = "apm.flash.v1";
+  var CYCLES = [2000, 5000, 10000, 30000];
+  var CYCLE = (function(){ try{ var v = parseInt(localStorage.getItem(CYCLE_KEY) || "", 10); return CYCLES.indexOf(v) >= 0 ? v : 2000; }catch(e){ return 2000; } })();
+  var AUTO_ON = (function(){ try{ return localStorage.getItem(AUTO_KEY) !== "0"; }catch(e){ return true; } })();
+  var FLASH_ON = (function(){ try{ return localStorage.getItem(FLASH_KEY) !== "0"; }catch(e){ return true; } })();
   var STALE_MS = 120000;   // 2분 넘게 갱신 안 된 값은 흐리게
 
   var state = {}, busy = false;
@@ -2782,6 +2979,7 @@
         h.textContent = tfMeta(TF).hint + (n ? " · " + n + "봉" : " · " + tfMeta(TF).label);
       }
     }
+    try{ syncSettingsUI(); }catch(e){}      // 설정 시트의 봉 단위 칸도 같이 맞춘다
   }
   function setTF(tf){
     if(!TF_META[tf] || tf === TF) return;
@@ -2942,7 +3140,7 @@
     return base + f;
   }
   function flashDc(el, dir){
-    if(!el) return;
+    if(!el || !FLASH_ON) return;                // 설정에서 점멸을 끄면 아무 일도 없다
     el.classList.remove("fu", "fd");
     void el.offsetWidth;                         // 같은 클래스를 다시 붙일 때 애니메이션 재시작
     el.classList.add(dir > 0 ? "fu" : "fd");
@@ -5220,18 +5418,19 @@
   var lastSec = -1;
   function tick(){
     var left = Math.max(0, nextAt - Date.now());
-    $("#prog").style.transform = "scaleX(" + (left/CYCLE).toFixed(3) + ")";
+    $("#prog").style.transform = "scaleX(" + (AUTO_ON ? (left/CYCLE).toFixed(3) : "0") + ")";
     var sec = Math.ceil(left/1000);
     if(sec !== lastSec){
       lastSec = sec;
       $("#clock").textContent = kstTime();
-      $("#cd").textContent = "2초마다 자동 갱신 · " + sec + "s";
+      $("#cd").textContent = AUTO_ON ? (cycLabel(CYCLE) + "마다 자동 갱신 · " + sec + "s")
+                                     : "자동 갱신 꺼짐 · 새로고침으로만 갱신";
       computeMarkets();
       renderMarket();
       ORDER.forEach(function(id){ renderRow(BY[id]); });   // 장중/마감 색 자동 전환
       if(CV_OPEN){ try{ cvHead(); cvDraw(); }catch(e){} }   // 열린 확대 차트도 같은 초에 갱신
     }
-    if(left <= 0 && !busy) refresh();
+    if(AUTO_ON && left <= 0 && !busy) refresh();
   }
   setInterval(tick, 100);
 
@@ -6818,6 +7017,248 @@
     }
   })();
   setInterval(function(){ if(!busy) renderAll(); }, 30000);
+
+  /* ───────── ⚙️ 설정 시트 ─────────
+     · 화면 테마·기본 봉 단위는 헤더 버튼과 같은 상태를 양방향으로 맞춘다(applyTheme · setTF 와 동기).
+     · 점멸·자동 갱신(주기)은 localStorage 에 저장해 다음에 열어도 그대로다.
+     · 맨 아래 '앱 링크 복사'는 지금 화면 그대로(순서·추가/삭제 종목·테마·봉·점멸·갱신)를
+       base64url 로 접은 #s=… 에 담아 복사한다. 받은 사람의 화면은 그 설정으로 시작한다. */
+  var APP_URL = "https://jongringer.github.io/asset-monitor/";
+  var TOAST_T = 0, COPY_T = 0, MR_T = 0;
+  function toast(txt){
+    var t = document.getElementById("toast");
+    if(!t) return;
+    t.textContent = txt;
+    t.classList.add("on");
+    if(TOAST_T) clearTimeout(TOAST_T);
+    TOAST_T = setTimeout(function(){ t.classList.remove("on"); TOAST_T = 0; }, 2400);
+  }
+  function cycLabel(ms){ return (Math.round(Number(ms)/100) / 10) + "초"; }
+  function tfName(tf){
+    return isMin(tf) ? ("분봉 " + minMiv(tf) + "분") : (TF_META[tf] ? TF_META[tf].label : "월봉");
+  }
+  /* btoa/atob 는 라틴1만 다루므로 UTF-8 바이트로 바꿔 넣고, URL 에 안전한 base64url 로 만든다 */
+  function b64uEnc(str){
+    var b = new TextEncoder().encode(str), s = "";
+    for(var i=0;i<b.length;i++) s += String.fromCharCode(b[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function shareURL(){
+    var d = {
+      v:1,
+      o:ORDER.slice(),                       // 화면 순서(종목 id)
+      c:custom,                              // + 추가로 넣은 종목 정의
+      d:Object.keys(deleted),                // 숨긴(삭제한) 종목
+      t:TF, m:MIV,                           // 봉 단위·분봉 간격
+      th:themeName(),                        // night · day
+      fl:FLASH_ON ? 1 : 0,
+      au:AUTO_ON ? 1 : 0,
+      cy:CYCLE
+    };
+    return APP_URL + "#s=" + b64uEnc(JSON.stringify(d));
+  }
+  function storeInfo(){
+    var n = 0, bytes = 0;
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i) || "";
+        if(!/^(apm\.|assetMonitor\.)/.test(k)) continue;
+        n++; bytes += (k.length + (localStorage.getItem(k) || "").length) * 2;   // UTF-16 기준 대략치
+      }
+    }catch(e){}
+    return { n:n, kb: bytes/1024 };
+  }
+  function setSegOn(box, test){
+    if(!box) return;
+    var bs = box.querySelectorAll("button");
+    for(var i=0;i<bs.length;i++) bs[i].classList.toggle("on", !!test(bs[i]));
+  }
+  function syncSettingsUI(){
+    var ov = document.getElementById("setov");
+    if(!ov) return;
+    var day = themeName() === "day";
+    setSegOn(document.getElementById("sgTheme"), function(b){ return (b.getAttribute("data-theme") === "day") === day; });
+    var vT = document.getElementById("vTheme"); if(vT) vT.textContent = day ? "낮 모드" : "밤 모드";
+    setSegOn(document.getElementById("sgTF"), function(b){
+      var v = b.getAttribute("data-tf");
+      return (v === "min") ? isMin(TF) : (v === TF);
+    });
+    var vF = document.getElementById("vTF"); if(vF) vF.textContent = tfName(TF);
+    var swF = document.getElementById("swFlash");
+    if(swF){ swF.classList.toggle("on", FLASH_ON); swF.setAttribute("aria-checked", FLASH_ON ? "true" : "false"); }
+    var swA = document.getElementById("swAuto");
+    if(swA){ swA.classList.toggle("on", AUTO_ON); swA.setAttribute("aria-checked", AUTO_ON ? "true" : "false"); }
+    var cyBox = document.getElementById("sgCycle");
+    if(cyBox){
+      setSegOn(cyBox, function(b){ return Number(b.getAttribute("data-cyc")) === CYCLE; });
+      var cbs = cyBox.querySelectorAll("button");
+      for(var j=0;j<cbs.length;j++) cbs[j].disabled = !AUTO_ON;
+    }
+    var vA = document.getElementById("vAutoNote");
+    if(vA) vA.textContent = AUTO_ON ? (cycLabel(CYCLE) + "마다 시세를 새로 받습니다") : "자동 갱신을 꺼 두었습니다 · 새로고침으로만 받습니다";
+    /* 등록 종목·저장 공간 */
+    var baseN = 0, cusN = 0, k;
+    for(k=0;k<DEFAULTS.length;k++) if(!deleted[DEFAULTS[k].id]) baseN++;
+    for(k=0;k<custom.length;k++){ if(custom[k] && custom[k].id && !deleted[custom[k].id]) cusN++; }
+    var delN = Object.keys(deleted).length;
+    var total = ORDER.length || (baseN + cusN);
+    var vC = document.getElementById("vCnt"); if(vC) vC.textContent = total + "종";
+    var cN = document.getElementById("cntNote");
+    if(cN) cN.textContent = "기본 " + baseN + "종 · 직접 추가 " + cusN + "종" + (delN ? " · 숨긴 종목 " + delN + "종" : "");
+    var st = storeInfo();
+    var vS = document.getElementById("vStore");
+    if(vS) vS.textContent = "이 기기에 저장된 앱 데이터 " + st.n + "개 · 약 " + (st.kb < 1024 ? Math.round(st.kb) + "KB" : (st.kb/1024).toFixed(1) + "MB");
+    var u = document.getElementById("vUrl"); if(u) u.textContent = APP_URL;
+    var ln = document.getElementById("vLen");
+    if(ln){ try{ ln.textContent = "현재 설정 포함 · " + shareURL().length + "자"; }catch(e){ ln.textContent = "현재 설정 포함"; } }
+  }
+  function openSettings(){
+    var ov = document.getElementById("setov");
+    if(!ov) return;
+    syncSettingsUI();
+    var b = document.getElementById("setbtn");
+    if(b) b.setAttribute("aria-expanded", "true");
+    ov.classList.add("on");
+    var body = document.getElementById("setbody");
+    if(body) body.scrollTop = 0;
+  }
+  function closeSettings(){
+    var ov = document.getElementById("setov");
+    if(ov) ov.classList.remove("on");
+    var b = document.getElementById("setbtn");
+    if(b) b.setAttribute("aria-expanded", "false");
+    var cp = document.getElementById("setCopy");
+    if(cp){ cp.classList.remove("done"); cp.textContent = "🔗 앱 링크 복사"; }
+  }
+  function setFlash(on){
+    FLASH_ON = !!on;
+    try{ localStorage.setItem(FLASH_KEY, FLASH_ON ? "1" : "0"); }catch(e){}
+    if(!FLASH_ON){
+      var el = document.querySelectorAll(".dc.fu,.dc.fd,.cvchg2.fu,.cvchg2.fd");
+      for(var i=0;i<el.length;i++) el[i].classList.remove("fu", "fd");
+    }
+    syncSettingsUI();
+    toast(FLASH_ON ? "가격 변동 점멸 켜짐" : "가격 변동 점멸 꺼짐");
+  }
+  function setAuto(on){
+    AUTO_ON = !!on;
+    try{ localStorage.setItem(AUTO_KEY, AUTO_ON ? "1" : "0"); }catch(e){}
+    nextAt = Date.now() + CYCLE;
+    lastSec = -1;                    // 다음 tick 에서 문구를 다시 쓴다
+    tick();
+    syncSettingsUI();
+    toast(AUTO_ON ? ("자동 갱신 켜짐 · " + cycLabel(CYCLE) + "마다") : "자동 갱신 꺼짐 · 새로고침으로만 갱신");
+  }
+  function setCycle(ms){
+    if(CYCLES.indexOf(ms) < 0) return;
+    CYCLE = ms;
+    try{ localStorage.setItem(CYCLE_KEY, String(ms)); }catch(e){}
+    nextAt = Date.now() + CYCLE;
+    lastSec = -1;
+    tick();
+    syncSettingsUI();
+    toast("자동 갱신 주기 " + cycLabel(ms));
+  }
+  function copyDone(){
+    var b = document.getElementById("setCopy");
+    if(b){
+      b.classList.add("done");
+      b.textContent = "✓ 현재 설정으로 링크를 복사했어요";
+      if(COPY_T) clearTimeout(COPY_T);
+      COPY_T = setTimeout(function(){
+        b.classList.remove("done");
+        b.textContent = "🔗 앱 링크 복사";
+        COPY_T = 0;
+      }, 2800);
+    }
+    toast("현재 설정이 담긴 링크를 복사했어요 · 카톡에 붙여 넣으세요");
+  }
+  function copyFallback(url){
+    var ta = document.createElement("textarea");
+    ta.value = url;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-200px;left:0;opacity:0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try{ ta.focus(); ta.select(); ta.setSelectionRange(0, url.length); ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if(ok) copyDone();
+    else toast("복사가 막혔어요 · 주소를 길게 눌러 복사해 주세요");
+    return ok;
+  }
+  function copyAppLink(){
+    var url = shareURL();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(copyDone, function(){ copyFallback(url); });
+    }else copyFallback(url);
+  }
+  function manualRefresh(){
+    var msg = document.getElementById("setMsg");
+    if(busy){ toast("이미 새로 받는 중이에요"); return; }
+    SRC_AT = {};                                   // 소스별 간격을 무시하고 한 번에 새로 받는다
+    nextAt = Date.now() + (AUTO_ON ? CYCLE : 60000);
+    refresh();
+    if(msg) msg.textContent = "시세를 새로 받는 중…";
+    toast("시세를 새로 받는 중…");
+    if(MR_T) clearInterval(MR_T);
+    var t0 = Date.now();
+    MR_T = setInterval(function(){
+      if(!busy || Date.now() - t0 > 25000){
+        clearInterval(MR_T); MR_T = 0;
+        if(msg) msg.textContent = "마지막 새로고침 " + kstTime() + " · 종목 " + (ORDER.length || ASSETS.length) + "종";
+        syncSettingsUI();
+        toast("새로 고침 완료 · " + kstTime());
+      }
+    }, 400);
+  }
+  (function wireSettings(){
+    var ov = document.getElementById("setov");
+    var open = document.getElementById("setbtn");
+    if(open) open.addEventListener("click", openSettings);
+    if(ov){
+      ov.addEventListener("click", function(e){
+        var t = e.target;
+        if(t === ov){ closeSettings(); return; }
+        var b = t && t.closest ? t.closest("button") : null;
+        if(!b || b.disabled) return;
+        if(b.id === "setx"){ closeSettings(); return; }
+        if(b.id === "swFlash"){ setFlash(!FLASH_ON); return; }
+        if(b.id === "swAuto"){ setAuto(!AUTO_ON); return; }
+        if(b.id === "setCopy"){ copyAppLink(); return; }
+        if(b.id === "setRefresh"){ manualRefresh(); return; }
+        var th = b.getAttribute("data-theme");
+        if(th){
+          if(themeName() !== th) applyTheme(th, true);
+          syncSettingsUI();
+          toast(th === "day" ? "낮 모드로 바꿨어요" : "밤 모드로 바꿨어요");
+          return;
+        }
+        var tf = b.getAttribute("data-tf");
+        if(tf){
+          var target = (tf === "min") ? ("m" + MIV) : tf;
+          if(target !== TF) setTF(target);
+          syncSettingsUI();
+          toast("기본 " + tfName(TF) + "으로 바꿨어요");
+          return;
+        }
+        var cy = b.getAttribute("data-cyc");
+        if(cy){ setCycle(Number(cy)); return; }
+      });
+    }
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && ov && ov.classList.contains("on")){ e.preventDefault(); closeSettings(); }
+    });
+  })();
+
+  /* 공유 링크로 열었으면 — head 스크립트가 이미 설정을 저장소에 넣었다.
+     주소창의 #s=…(또는 ?s=…)를 지워 새로고침·재방문에도 깔끔하게 두고, 무엇을 불러왔는지 알린다. */
+  if(window.__AM_SHARE){
+    try{
+      var qs = location.search.replace(/([?&])s=[^&]*/g, "$1").replace(/\?&/, "?").replace(/[?&]$/, "").replace(/^&/, "?");
+      history.replaceState(null, "", location.pathname + (qs === "?" ? "" : qs));
+    }catch(e){}
+    setTimeout(function(){ toast("공유된 설정을 그대로 불러왔어요 · 순서·종목·테마·봉 단위"); }, 900);
+  }
 
   /* ───────── 화면 꽉 채우기 (9:16 비율 유지) ───────── */
   function fit(){

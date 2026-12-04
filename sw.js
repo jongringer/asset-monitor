@@ -3,8 +3,8 @@
    - network-first: 항상 최신 HTML/아이콘을 먼저 받고, 실패했을 때만 캐시로 연다.
    - GitHub Pages 는 Cache-Control: max-age=600 을 주므로, 페이지(HTML)·precache 요청은
      cache: 'no-store' 로 브라우저 HTTP 캐시를 우회한다.
-   - CACHE 이름을 올리면 activate 단계에서 이전 캐시를 즉시 삭제한다(v1 → v20). */
-const CACHE = 'asset-monitor-v20';
+   - CACHE 이름을 올리면 activate 단계에서 이전 캐시를 즉시 삭제한다(v1 → v21). */
+const CACHE = 'asset-monitor-v21';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg'];
 
 const INDEX_URL = new URL('./index.html', self.location.href).href;
