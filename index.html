@@ -930,7 +930,9 @@
   .lqst .lqgb i.s{background:linear-gradient(90deg,#0E8E9E,#35D3CC)}
 
   .lqmaph{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:.4em;
-    padding:.56em .72em .22em;font-size:.55em;font-weight:900;letter-spacing:.03em}
+    padding:.5em .72em .18em;font-size:.55em;font-weight:900;letter-spacing:.03em}
+  .lqsums{flex:0 0 auto;padding:.34em .72em 0;font-size:.55em;font-weight:800;color:#7E8895;
+    letter-spacing:.01em;font-variant-numeric:tabular-nums}
   .lqmaph .shr{color:#3FD8D2}
   .lqmaph .lng{color:#FF9A63}
   .lqmaph .mid{color:#7E8895;font-weight:800}
@@ -961,7 +963,7 @@
 
   .lqfoot{flex:0 0 auto;padding:.42em .72em calc(.5em + env(safe-area-inset-bottom,0px));
     font-size:.53em;font-weight:700;color:#6E7883;line-height:1.45;letter-spacing:.005em;
-    border-top:1px solid rgba(255,255,255,.06)}
+    border-top:1px solid rgba(255,255,255,.06);background:#0A0D12}
 
   /* 낮 모드 — 크림 바탕 + 진한 잉크 */
   html[data-theme="day"] .liqbar{background:#FBF6EC;border-color:rgba(120,100,70,.20);color:#3A332B}
@@ -1001,7 +1003,8 @@
   html[data-theme="day"] .lqnow{background:#F2EADA;border-top-color:rgba(120,100,70,.2);border-bottom-color:rgba(120,100,70,.2)}
   html[data-theme="day"] .lqnow span{color:#8A7F70}
   html[data-theme="day"] .lqnow b{color:#241F18}
-  html[data-theme="day"] .lqfoot{color:#8A8175;border-top-color:rgba(120,100,70,.12)}
+  html[data-theme="day"] .lqsums{color:#8A8175}
+  html[data-theme="day"] .lqfoot{color:#8A8175;border-top-color:rgba(120,100,70,.12);background:#FFFDF9}
 </style>
 <script src="./share-codec.js?v=22"></script>
 <!-- share-codec.js 를 고치면 위 ?v= 값과 sw.js 의 CACHE(asset-monitor-v23)·PRECACHE 주소를 같이 올린다.
@@ -1297,9 +1300,9 @@
           <div class="lqgb"><i class="l" id="lqGbL" style="width:50%"></i><i class="s" id="lqGbS" style="width:50%"></i></div>
         </div>
       </div>
+      <div class="lqsums" id="lqMid">추정 청산 명목 —</div>
       <div class="lqmaph">
         <span class="shr">▲ 숏 추정 청산</span>
-        <span class="mid" id="lqMid">—</span>
         <span class="lng">롱 추정 청산 ▼</span>
       </div>
       <div class="lqrows" id="lqRows" role="list" aria-label="가격대별 추정 청산 강도">
@@ -8165,7 +8168,8 @@
       el("lqLs").textContent = (m.ratio > 0) ? (lp.toFixed(1) + " : " + sp.toFixed(1)) : "—";
       el("lqGbL").style.width = lp.toFixed(1) + "%";
       el("lqGbS").style.width = sp.toFixed(1) + "%";
-      el("lqMid").textContent = "추정 롱 " + usdS(m.sumL) + " · 숏 " + usdS(m.sumS);
+      el("lqMid").textContent = "추정 청산 명목 · 롱 " + usdS(m.sumL) + " · 숏 " + usdS(m.sumS) + (m.oi > 0 ?
+        " (OI의 약 " + Math.round((m.sumL + m.sumS) / m.oi * 100) + "%)" : "");
 
       /* 가격대 막대 (스크롤 위치는 유지) */
       var box = el("lqRows");
