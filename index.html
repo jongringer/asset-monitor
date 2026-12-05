@@ -861,6 +861,147 @@
   html[data-theme="day"] .ibp{background:#F2FAF4;border-color:rgba(34,163,94,.32)}
   html[data-theme="day"] .ibp .ibt{color:#1F7A4D}
   html[data-theme="day"] .ibp .ibx{color:#8A8175}
+
+  /* ── 🔥 BTC 추정 청산맵 (OKX OI·거래량 기반) ─────────────────────────
+     헤더의 한 줄 칩은 늘 보이고, 누르면 그 아래로 시트가 펼쳐진다.
+     · 위 = 숏 추정 청산(청록) · 아래 = 롱 추정 청산(주황·빨강) · 가운데 현재가 기준선
+     · 실제 거래소 내부 포지션 데이터가 아니라 OKX 공개 데이터로 계산한 추정치다(화면에도 명시). */
+  .liqbar{
+    all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:.44em;
+    width:100%;margin:.4em 0 .02em;padding:.5em .62em;border-radius:.62em;overflow:hidden;
+    border:1px solid rgba(255,255,255,.11);background:#11171D;cursor:pointer;
+    font-size:.74em;font-weight:800;color:#DEE6EF;letter-spacing:-.005em;line-height:1.2;
+    -webkit-tap-highlight-color:transparent;transition:background .15s ease,border-color .15s ease}
+  .liqbar:active{background:#1A222B}
+  .liqbar:focus-visible{outline:2px solid #6FB6FF;outline-offset:1px}
+  .liqbar .lqfill{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,
+      rgba(232,86,52,.34) 0%,rgba(232,86,52,.30) calc(var(--lq,50%) - .5px),
+      rgba(22,186,190,.30) calc(var(--lq,50%) + .5px),rgba(22,186,190,.34) 100%)}
+  .liqbar > span{position:relative;z-index:1;flex:0 0 auto}
+  .liqbar .lqfw{display:flex;align-items:center;gap:.3em;color:#FFFFFF}
+  .liqbar .lqfw i{font-style:normal;font-size:1.05em;line-height:1}
+  .liqbar .lqrp{font-variant-numeric:tabular-nums;color:#EAF0F6}
+  .liqbar .lqpk{flex:1 1 auto;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;color:#BCC7D3;font-variant-numeric:tabular-nums;font-weight:800}
+
+  .liqp{position:absolute;left:.5em;right:.5em;top:var(--lqt,9em);
+    bottom:calc(.4em + env(safe-area-inset-bottom,0px));z-index:56;display:none;min-height:0}
+  .liqp.on{display:block;animation:lqIn .18s ease}
+  @keyframes lqIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .liqp.on{animation:none} }
+  .liqcard{height:100%;display:flex;flex-direction:column;min-height:0;overflow:hidden;
+    background:#0A0D12;border:1px solid rgba(255,255,255,.12);border-radius:.92em;
+    box-shadow:0 22px 60px rgba(0,0,0,.74),inset 0 1px 0 rgba(255,255,255,.045)}
+  .liqhead{flex:0 0 auto;display:flex;align-items:center;gap:.4em;padding:.62em .66em .18em}
+  .liqtl{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:.34em}
+  .liqtl .lqfire{flex:0 0 auto;font-size:.92em;line-height:1}
+  .liqtl b{font-size:.92em;font-weight:800;color:#fff;letter-spacing:-.022em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lqtag{flex:0 0 auto;font-size:.52em;font-weight:900;letter-spacing:.09em;color:#04241A;
+    background:#19D08A;border-radius:99px;padding:.3em .5em;line-height:1.3}
+  .lqlink{all:unset;flex:0 0 auto;cursor:pointer;display:inline-flex;align-items:center;
+    font-size:.58em;font-weight:800;color:#9BD4FF;letter-spacing:-.005em;white-space:nowrap;
+    padding:.42em .58em;border-radius:99px;border:1px solid rgba(110,180,255,.34);
+    background:rgba(48,130,220,.14);-webkit-tap-highlight-color:transparent}
+  .lqlink:active{background:rgba(48,130,220,.26)}
+  .lqx{all:unset;flex:0 0 auto;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+    width:2em;height:2em;border-radius:99px;border:1px solid rgba(255,255,255,.16);
+    background:#171D24;color:#D7DEE7;font-size:.8em;font-weight:800;line-height:1}
+  .lqx:active{background:#252E38}
+  .lqnote{flex:0 0 auto;padding:0 .72em .34em;font-size:.56em;font-weight:800;letter-spacing:.005em;
+    color:#F2B23A;line-height:1.35}
+
+  .lqstats{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:.3em;padding:0 .58em .1em}
+  .lqst{min-width:0;background:#12171D;border:1px solid rgba(255,255,255,.07);border-radius:.5em;
+    padding:.4em .48em .44em}
+  .lqst > span{display:block;font-size:.55em;font-weight:900;letter-spacing:.05em;color:#87919D;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lqst > b{display:block;margin-top:.14em;font-size:.86em;font-weight:800;color:#EAF0F6;
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lqst > b em{font-style:normal;font-size:.72em;font-weight:800;margin-left:.24em}
+  .lqst > b em:only-child{margin-left:0}
+  .lqst > b em.up{color:var(--up)}
+  .lqst > b em.down{color:var(--down)}
+  .lqst > b em.flat{color:#9AA4B0}
+  .lqst .lqgb{display:flex;height:.4em;border-radius:99px;overflow:hidden;margin-top:.34em;background:#1B222A}
+  .lqst .lqgb i{display:block;height:100%}
+  .lqst .lqgb i.l{background:linear-gradient(90deg,#C8452A,#EF7A4E)}
+  .lqst .lqgb i.s{background:linear-gradient(90deg,#0E8E9E,#35D3CC)}
+
+  .lqmaph{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:.4em;
+    padding:.56em .72em .22em;font-size:.55em;font-weight:900;letter-spacing:.03em}
+  .lqmaph .shr{color:#3FD8D2}
+  .lqmaph .lng{color:#FF9A63}
+  .lqmaph .mid{color:#7E8895;font-weight:800}
+
+  .lqrows{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+    padding:0 .55em .35em;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+  .lqrows::-webkit-scrollbar{width:3px}
+  .lqrows::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
+  .lqrow{display:flex;align-items:center;gap:.4em;height:1.46em;font-variant-numeric:tabular-nums}
+  .lqrow .px{flex:0 0 4.55em;text-align:right;font-size:.74em;font-weight:800;color:#A9B3BF;letter-spacing:-.02em}
+  .lqrow .trk{flex:1 1 auto;height:.6em;border-radius:99px;background:rgba(255,255,255,.055);overflow:hidden}
+  .lqrow .trk i{display:block;height:100%;border-radius:99px;min-width:2px}
+  .lqrow.short .trk i{background:linear-gradient(90deg,#0B7C8B,#3FE0D8)}
+  .lqrow.long .trk i{background:linear-gradient(90deg,#D9482A,#FF9B62)}
+  .lqrow .usd{flex:0 0 3em;text-align:right;font-size:.66em;font-weight:800;color:#7C8591;letter-spacing:-.02em}
+  .lqrow.peak .px{color:#FFFFFF}
+  .lqrow.short.peak .usd{color:#5FE6E0}
+  .lqrow.long.peak .usd{color:#FFA873}
+  .lqrow.peak .trk{box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+  .lqnow{display:flex;align-items:center;gap:.4em;height:1.9em;margin:.1em 0;
+    padding:0 .2em;border-radius:.4em;background:rgba(255,255,255,.05);
+    border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+  .lqnow span{flex:0 0 auto;font-size:.56em;font-weight:900;letter-spacing:.08em;color:#8B949F}
+  .lqnow b{flex:1 1 auto;text-align:right;font-size:.84em;font-weight:800;color:#FFFFFF;
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .lqstale{opacity:.45}
+
+  .lqfoot{flex:0 0 auto;padding:.42em .72em calc(.5em + env(safe-area-inset-bottom,0px));
+    font-size:.53em;font-weight:700;color:#6E7883;line-height:1.45;letter-spacing:.005em;
+    border-top:1px solid rgba(255,255,255,.06)}
+
+  /* 낮 모드 — 크림 바탕 + 진한 잉크 */
+  html[data-theme="day"] .liqbar{background:#FBF6EC;border-color:rgba(120,100,70,.20);color:#3A332B}
+  html[data-theme="day"] .liqbar:active{background:#F2EADA}
+  html[data-theme="day"] .liqbar .lqfill{
+    background:linear-gradient(90deg,
+      rgba(214,72,52,.20) 0%,rgba(214,72,52,.16) calc(var(--lq,50%) - .5px),
+      rgba(14,150,156,.16) calc(var(--lq,50%) + .5px),rgba(14,150,156,.20) 100%)}
+  html[data-theme="day"] .liqbar .lqfw{color:#241F18}
+  html[data-theme="day"] .liqbar .lqrp{color:#2E2820}
+  html[data-theme="day"] .liqbar .lqpk{color:#5B5348}
+  html[data-theme="day"] .liqcard{background:#FFFDF9;border-color:rgba(120,100,70,.18);
+    box-shadow:0 22px 60px rgba(90,72,48,.28),inset 0 1px 0 rgba(255,255,255,.7)}
+  html[data-theme="day"] .liqtl b{color:#241F18}
+  html[data-theme="day"] .lqtag{color:#FFFFFF;background:#16A46E}
+  html[data-theme="day"] .lqlink{color:#1E58AE;border-color:rgba(37,99,235,.32);background:rgba(37,99,235,.09)}
+  html[data-theme="day"] .lqlink:active{background:rgba(37,99,235,.18)}
+  html[data-theme="day"] .lqx{color:#5B5348;border-color:rgba(120,100,70,.22);background:#F5EFE4}
+  html[data-theme="day"] .lqx:active{background:#EBE2D1}
+  html[data-theme="day"] .lqnote{color:#9A6A05}
+  html[data-theme="day"] .lqst{background:#F8F3E9;border-color:rgba(120,100,70,.14)}
+  html[data-theme="day"] .lqst > span{color:#8A7F70}
+  html[data-theme="day"] .lqst > b{color:#24201A}
+  html[data-theme="day"] .lqst > b em.up{color:#C62828}
+  html[data-theme="day"] .lqst > b em.down{color:#1565C0}
+  html[data-theme="day"] .lqst > b em.flat{color:#8A8175}
+  html[data-theme="day"] .lqst .lqgb{background:#E9E0D0}
+  html[data-theme="day"] .lqmaph .shr{color:#0B8E93}
+  html[data-theme="day"] .lqmaph .lng{color:#C2451F}
+  html[data-theme="day"] .lqmaph .mid{color:#8A8175}
+  html[data-theme="day"] .lqrow .px{color:#5B5348}
+  html[data-theme="day"] .lqrow .trk{background:rgba(120,100,70,.12)}
+  html[data-theme="day"] .lqrow .usd{color:#8A8175}
+  html[data-theme="day"] .lqrow.peak .px{color:#241F18}
+  html[data-theme="day"] .lqrow.short.peak .usd{color:#0B7C81}
+  html[data-theme="day"] .lqrow.long.peak .usd{color:#B8410D}
+  html[data-theme="day"] .lqnow{background:#F2EADA;border-top-color:rgba(120,100,70,.2);border-bottom-color:rgba(120,100,70,.2)}
+  html[data-theme="day"] .lqnow span{color:#8A7F70}
+  html[data-theme="day"] .lqnow b{color:#241F18}
+  html[data-theme="day"] .lqfoot{color:#8A8175;border-top-color:rgba(120,100,70,.12)}
 </style>
 <script src="./share-codec.js?v=22"></script>
 <!-- share-codec.js 를 고치면 위 ?v= 값과 sw.js 의 CACHE(asset-monitor-v23)·PRECACHE 주소를 같이 올린다.
@@ -994,6 +1135,13 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>새로고침
       </button>
     </div>
+    <button class="liqbar" id="liqbar" type="button" aria-expanded="false" aria-controls="liqp"
+            aria-label="BTC 추정 청산맵 펼치기">
+      <i class="lqfill" id="lqfill" aria-hidden="true"></i>
+      <span class="lqfw"><i aria-hidden="true">🔥</i><b>BTC 청산</b></span>
+      <span class="lqrp" id="lqrp">롱 — · 숏 —</span>
+      <span class="lqpk" id="lqpk">▲ — ▼ —</span>
+    </button>
     <div class="bar"><i id="prog"></i></div>
     <div class="barmeta">
       <span id="cd">2초마다 자동 갱신</span>
@@ -1131,6 +1279,35 @@
       </div>
     </div>
   </div>
+
+  <!-- 🔥 BTC 추정 청산맵: 헤더의 `🔥 BTC 청산` 칩을 누르면 그 아래로 펼쳐진다(OKX 공개 데이터 기반 추정) -->
+  <section class="liqp" id="liqp" role="dialog" aria-modal="false" aria-labelledby="liqTitle" hidden>
+    <div class="liqcard">
+      <div class="liqhead">
+        <div class="liqtl"><span class="lqfire" aria-hidden="true">🔥</span><b id="liqTitle">BTC 추정 청산맵</b><span class="lqtag">OKX</span></div>
+        <a class="lqlink" id="lqlink" href="https://www.coinglass.com/pro/futures/LiquidationMap" target="_blank" rel="noopener noreferrer">코인글래스 실제 맵 ↗</a>
+        <button class="lqx" id="lqx" type="button" aria-label="청산맵 닫기">✕</button>
+      </div>
+      <div class="lqnote" id="lqnote">OKX OI·거래량 기반 추정치 · 실제 거래소 청산 데이터 아님</div>
+      <div class="lqstats" id="lqstats">
+        <div class="lqst"><span>BTC 현재가</span><b id="lqPx">—</b></div>
+        <div class="lqst"><span>미결제약정 (OI)</span><b id="lqOi">—</b></div>
+        <div class="lqst"><span>펀딩비 (8시간)</span><b id="lqFr">—</b></div>
+        <div class="lqst"><span>롱·숏 계정 비율</span><b id="lqLs">—</b>
+          <div class="lqgb"><i class="l" id="lqGbL" style="width:50%"></i><i class="s" id="lqGbS" style="width:50%"></i></div>
+        </div>
+      </div>
+      <div class="lqmaph">
+        <span class="shr">▲ 숏 추정 청산</span>
+        <span class="mid" id="lqMid">—</span>
+        <span class="lng">롱 추정 청산 ▼</span>
+      </div>
+      <div class="lqrows" id="lqRows" role="list" aria-label="가격대별 추정 청산 강도">
+        <div class="lqrow"><span class="px">불러오는 중…</span></div>
+      </div>
+      <div class="lqfoot" id="lqfoot">레버리지 10·20·25·50·100배 가정 · 최근 100봉(1H) 거래대금 가중 · 유지증거금 0.4% · OKX BTC-USDT 무기한</div>
+    </div>
+  </section>
 
   <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="종목 추가">
     <div class="sheet">
@@ -7756,6 +7933,293 @@
   if(window.visualViewport) window.visualViewport.addEventListener("resize", fit);
   fit();
   setTimeout(fit, 300);
+
+  /* ───────── 🔥 BTC 추정 청산맵 — OKX 공개 데이터 기반 추정 (2026-12-05) ─────────
+     실제 거래소 내부 청산(포지션) 데이터가 아니라 OKX 공개 데이터로 계산한 **추정치**다.
+     화면(칩·시트)에도 "OKX OI·거래량 기반 추정치 · 실제 거래소 청산 데이터 아님"을 늘 표시한다.
+       · 롱/숏 계정 비율  GET rubik/stat/contracts/long-short-account-ratio?ccy=BTC&period=5m
+         → 이 경로만 ACAO(Access-Control-Allow-Origin) 헤더를 주지 않아(2026-12-05 실측, 나머지 경로는 준다)
+           기존 어셋 모니터의 프록시 체인 방식으로 받는다(cors.lol → allorigins → jina → codetabs).
+       · 미결제약정(OI)    GET public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP  (직결 · oiUsd)
+       · 펀딩비            GET public/funding-rate?instId=BTC-USDT-SWAP                 (직결)
+       · 봉(1H × 100개)    GET market/candles?instId=BTC-USDT-SWAP&bar=1H&limit=100      (직결)
+       · 현재가            GET market/ticker?instId=BTC-USDT-SWAP                       (직결)
+     계산: 봉마다 (고+저+종)/3을 평균 진입가로 보고, 봉 거래대금 × 최근일수록 큰 가중(반감기 36시간)
+           × 롱/숏 비중(계정 비율 + 봉 방향 보정)을 레버리지 10·20·25·50·100배에 나눠
+           레버리지별 청산가(롱: 진입가×(1−1/L+0.004), 숏: 진입가×(1+1/L−0.004))에 쌓고,
+           합계를 OKX OI(USD)에 맞춘 뒤 ±10%를 1% 버킷으로 가우시안(σ=가격의 0.6%) 평활해 그린다. */
+  (function(){
+    var LQ_API = "https://www.okx.com/api/v5";
+    var LQ_INST = "BTC-USDT-SWAP";
+    var LQ_LEV = [[10,.26],[20,.22],[25,.14],[50,.24],[100,.14]];   // 레버리지 · 분포 가정
+    var LQ_MMR = .004;      // 유지증거금률 가정
+    var LQ_HALF = 36;       // 봉 나이 반감기(시간) — 오래된 진입은 청산됐다고 보고 빠르게 줄인다
+    var LQ_N = 10;          // ±10% (1% 버킷 20개 + 현재가 기준선)
+    var LQ_SIG = .006;      // 평활 커널 폭(가격 대비)
+    var LQ_EVERY = {px:12000, oi:45000, fr:120000, cd:150000, ls:150000};  // 시트가 열려 있을 때 간격
+    var LQ_QUIET = 3;       // 시트가 닫혀 있으면 이 배수만큼 느리게(칩만 갱신)
+    var LQ_ROUTES = [
+      function(u){ return "https://api.cors.lol/?url=" + encodeURIComponent(u); },
+      function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
+      function(u){ return "https://r.jina.ai/" + u; },
+      function(u){ return "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(u); }
+    ];
+    var S = {px:null, chg:null, oi:null, fr:null, ls:null, cd:null};
+    var AT = {}, IN = {}, FAIL = {}, OPEN = false, CENTERED = false, LAST = 0;
+
+    function el(id){ return document.getElementById(id); }
+    function n(v){ var x = Number(v); return isFinite(x) ? x : null; }
+    function usdS(v){
+      if(!(v > 0)) return "—";
+      if(v >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
+      if(v >= 1e6) return "$" + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + "M";
+      if(v >= 1e3) return "$" + Math.round(v / 1e3) + "K";
+      return "$" + Math.round(v);
+    }
+    function pxS(v){ return "$" + Math.round(v).toLocaleString("en-US"); }
+    function pctS(v, d){ return (v > 0 ? "+" : (v < 0 ? "-" : "")) + Math.abs(v).toFixed(d == null ? 2 : d) + "%"; }
+
+    /* ── 데이터 ── */
+    function chain(url){                       // 프록시 체인(JSON만 뽑아 쓴다)
+      var i = 0;
+      function step(){
+        if(i >= LQ_ROUTES.length) return Promise.reject(new Error("proxy"));
+        var target = LQ_ROUTES[i++](url);
+        return getText(target, 11000).then(jsonLoose).then(function(d){
+          if(!d || d.code !== "0" || !d.data) throw new Error("bad");
+          return d.data;
+        }).catch(step);
+      }
+      return step();
+    }
+    function direct(path, ms){
+      return getText(LQ_API + path + (path.indexOf("?") < 0 ? "?" : "&") + "_=" + Date.now(), ms || 9000)
+        .then(jsonLoose).then(function(d){
+          if(!d || d.code !== "0" || !d.data) throw new Error("okx " + ((d && d.code) || "?"));
+          return d.data;
+        });
+    }
+    function fPx(){
+      return direct("/market/ticker?instId=" + LQ_INST).then(function(d){
+        var r = d && d[0], px = r ? n(r.last) : null;
+        if(!(px > 0)) throw new Error("px");
+        S.px = px;
+        var op = n(r.open24h);
+        S.chg = (op > 0) ? (px - op) / op * 100 : null;
+        return 1;
+      });
+    }
+    function fOi(){
+      return direct("/public/open-interest?instType=SWAP&instId=" + LQ_INST).then(function(d){
+        var r = d && d[0], v = r ? n(r.oiUsd) : null;
+        if(!(v > 0)) throw new Error("oi");
+        S.oi = v; return 1;
+      });
+    }
+    function fFr(){
+      return direct("/public/funding-rate?instId=" + LQ_INST).then(function(d){
+        var r = d && d[0], v = r ? n(r.fundingRate) : null;
+        if(v == null) throw new Error("fr");
+        S.fr = v * 100;                        // % 단위로 보관
+        return 1;
+      });
+    }
+    function fCd(){
+      return direct("/market/candles?instId=" + LQ_INST + "&bar=1H&limit=100", 12000).then(function(d){
+        if(!d || !d.length) throw new Error("candles");
+        S.cd = d; return 1;
+      });
+    }
+    function fLs(){
+      return chain(LQ_API + "/rubik/stat/contracts/long-short-account-ratio?ccy=BTC&period=5m")
+        .then(function(d){
+          var r = d && d[0], v = r ? n(r[1]) : null;
+          if(!(v > 0)) throw new Error("ls");
+          S.ls = v; return 1;
+        });
+    }
+
+    function due(k, now){
+      if(IN[k]) return false;
+      return (now - (AT[k] || 0)) >= LQ_EVERY[k] * (OPEN ? 1 : LQ_QUIET);
+    }
+    function pump(){
+      if(document.hidden || !el("liqbar")) return;
+      var now = Date.now();
+      var jobs = [["px", fPx], ["ls", fLs], ["oi", fOi], ["fr", fFr], ["cd", fCd]];
+      for(var i = 0; i < jobs.length; i++){
+        (function(k, fn){
+          if(!due(k, now)) return;
+          IN[k] = 1; AT[k] = now;
+          var p = netRun(OPEN ? 1 : 2, fn);
+          p.then(function(){
+            IN[k] = 0; FAIL[k] = 0; draw();
+          }, function(){
+            IN[k] = 0; FAIL[k] = (FAIL[k] || 0) + 1; draw();
+          });
+        })(jobs[i][0], jobs[i][1]);
+      }
+    }
+
+    /* ── 추정 모델 ── */
+    function model(){
+      if(!(S.px > 0) || !S.cd || !S.cd.length) return null;
+      var cur = S.px, rows = S.cd, ratio = (S.ls > 0) ? S.ls : 1;
+      var ls0 = ratio / (1 + ratio);
+      var now = Date.now(), pts = [], tot = 0, i, j;
+      for(i = 0; i < rows.length; i++){
+        var r = rows[i];
+        var o = +r[1], h = +r[2], l = +r[3], c = +r[4];
+        var vq = +r[7] || (+r[6] * c);
+        if(!(vq > 0) || !(c > 0) || !(o > 0)) continue;
+        var ageH = Math.max(0, (now - (+r[0])) / 3600000);
+        var w = Math.pow(.5, ageH / LQ_HALF);
+        var entry = (h + l + c) / 3;
+        var d = (c - o) / o;
+        var sh = Math.min(.92, Math.max(.08, ls0 + 2.2 * d));   // 봉 방향 보정(상승봉 = 롱 쪽)
+        var lu = vq * w * sh, su = vq * w * (1 - sh);
+        tot += lu + su;
+        for(j = 0; j < LQ_LEV.length; j++){
+          var L = LQ_LEV[j][0], lw = LQ_LEV[j][1];
+          pts.push([entry * (1 - 1 / L + LQ_MMR), lu * lw, 1]);    // 롱 청산가
+          pts.push([entry * (1 + 1 / L - LQ_MMR), su * lw, -1]);   // 숏 청산가
+        }
+      }
+      if(!pts.length || !(tot > 0)) return null;
+      var scale = (S.oi > 0) ? S.oi / tot : 1;   // 전체 추정 강도의 합을 OI(USD)에 맞춘다
+      var sig = LQ_SIG * cur, out = [], mx = 0;
+      for(i = LQ_N; i >= -LQ_N; i--){
+        if(i === 0){ out.push({i:0, px:cur, now:true, usd:0}); continue; }
+        var bc = cur * (1 + i / 100), s = 0, g = 0;
+        for(j = 0; j < pts.length; j++){
+          var dd = (bc - pts[j][0]) / sig;
+          if(dd > 3 || dd < -3) continue;
+          var v = pts[j][1] * Math.exp(-.5 * dd * dd) * scale;
+          if(pts[j][2] > 0) g += v; else s += v;
+        }
+        var u = (i > 0) ? s : g;
+        var row = {i:i, px:bc, side:(i > 0 ? "S" : "L"), usd:u};
+        if(u > mx) mx = u;
+        out.push(row);
+      }
+      var peakS = null, peakL = null, sumS = 0, sumL = 0;
+      for(i = 0; i < out.length; i++){
+        var q = out[i];
+        if(q.now) continue;
+        if(q.side === "S"){ sumS += q.usd; if(!peakS || q.usd > peakS.usd) peakS = q; }
+        else { sumL += q.usd; if(!peakL || q.usd > peakL.usd) peakL = q; }
+      }
+      return {cur:cur, rows:out, mx:mx, peakS:peakS, peakL:peakL, sumS:sumS, sumL:sumL,
+              ls:ls0, ratio:S.ls, oi:S.oi, fr:S.fr, chg:S.chg, n:rows.length};
+    }
+
+    /* ── 그리기 ── */
+    function rowsHTML(m){
+      var h = [];
+      for(var i = 0; i < m.rows.length; i++){
+        var r = m.rows[i];
+        if(r.now){
+          h.push('<div class="lqnow" id="lqNow"><span>현재가</span><b>' + pxS(r.px) + '</b></div>');
+          continue;
+        }
+        var w = (m.mx > 0) ? Math.max(2, Math.round(r.usd / m.mx * 100)) : 2;
+        var pk = (r === m.peakS || r === m.peakL) ? " peak" : "";
+        h.push('<div class="lqrow ' + (r.side === "S" ? "short" : "long") + pk + '" role="listitem">' +
+          '<span class="px">' + pxS(r.px) + '</span>' +
+          '<span class="trk"><i style="width:' + w + '%"></i></span>' +
+          '<span class="usd">' + usdS(r.usd) + '</span></div>');
+      }
+      return h.join("");
+    }
+    function draw(){
+      var bar = el("liqbar");
+      if(!bar) return;
+      var m = model();
+      if(!m){
+        el("lqrp").textContent = "롱 — · 숏 —";
+        el("lqpk").textContent = S.cd ? "계산 중…" : "불러오는 중…";
+        return;
+      }
+      LAST = Date.now();
+      var lp = Math.round(m.ls * 1000) / 10, sp = Math.round((1 - m.ls) * 1000) / 10;
+      el("lqrp").textContent = "롱 " + lp.toFixed(0) + "% · 숏 " + sp.toFixed(0) + "%";
+      el("lqpk").textContent = "▲" + pxS(m.peakS.px) + " ▼" + pxS(m.peakL.px);
+      bar.style.setProperty("--lq", lp.toFixed(1) + "%");
+      bar.setAttribute("aria-label", "BTC 추정 청산맵 " + (OPEN ? "접기" : "펼치기") +
+        " — 롱 " + lp.toFixed(0) + "% 숏 " + sp.toFixed(0) + "%, 숏 추정 청산 최대 " + pxS(m.peakS.px) +
+        ", 롱 추정 청산 최대 " + pxS(m.peakL.px));
+
+      /* 시트 통계 */
+      var chg = (m.chg == null) ? "" :
+        ' <em class="' + (m.chg > 0 ? "up" : (m.chg < 0 ? "down" : "flat")) + '">' + pctS(m.chg) + " 24h</em>";
+      el("lqPx").innerHTML = pxS(m.cur) + chg;
+      el("lqOi").textContent = (m.oi > 0) ? usdS(m.oi) : "—";
+      el("lqFr").innerHTML = (m.fr == null) ? "—" :
+        '<em class="' + (m.fr > 0 ? "up" : (m.fr < 0 ? "down" : "flat")) + '">' +
+        (m.fr > 0 ? "+" : "") + m.fr.toFixed(4) + "%</em>";
+      el("lqLs").textContent = (m.ratio > 0) ? (lp.toFixed(1) + " : " + sp.toFixed(1)) : "—";
+      el("lqGbL").style.width = lp.toFixed(1) + "%";
+      el("lqGbS").style.width = sp.toFixed(1) + "%";
+      el("lqMid").textContent = "추정 롱 " + usdS(m.sumL) + " · 숏 " + usdS(m.sumS);
+
+      /* 가격대 막대 (스크롤 위치는 유지) */
+      var box = el("lqRows");
+      if(box){
+        var sc = box.scrollTop;
+        box.innerHTML = rowsHTML(m);
+        box.scrollTop = sc;
+        box.classList.toggle("lqstale", FAIL.px >= 3);
+      }
+    }
+
+    /* ── 열기·닫기 ── */
+    function place(){
+      var p = el("liqp"), h = document.querySelector("header"), app = el("app");
+      if(!p || !h || !app) return;
+      var top = h.getBoundingClientRect().bottom - app.getBoundingClientRect().top;
+      p.style.top = Math.max(0, Math.round(top + 2)) + "px";
+    }
+    function centerMap(){
+      var box = el("lqRows"), now = el("lqNow");
+      if(!box || !now) return;
+      box.scrollTop = Math.max(0, now.offsetTop - (box.clientHeight - now.offsetHeight) / 2);
+    }
+    function toggle(on){
+      OPEN = (on == null) ? !OPEN : !!on;
+      var p = el("liqp"), b = el("liqbar");
+      if(!p) return;
+      p.hidden = !OPEN;
+      if(OPEN) p.classList.add("on"); else p.classList.remove("on");
+      if(b) b.setAttribute("aria-expanded", OPEN ? "true" : "false");
+      if(!OPEN) return;
+      place();
+      draw();
+      if(!CENTERED){ CENTERED = true; setTimeout(centerMap, 60); }
+      else setTimeout(centerMap, 60);
+      var now = Date.now();                 // 열 때는 최신으로 한 번 당긴다
+      if(now - (AT.cd || 0) > 60000) AT.cd = 0;
+      if(now - (AT.ls || 0) > 60000) AT.ls = 0;
+      if(now - (AT.oi || 0) > 60000) AT.oi = 0;
+      pump();
+    }
+
+    (function wire(){
+      var b = el("liqbar");
+      if(!b) return;
+      b.addEventListener("click", function(e){ e.preventDefault(); toggle(); });
+      var x = el("lqx");
+      if(x) x.addEventListener("click", function(){ toggle(false); });
+      document.addEventListener("keydown", function(e){
+        if(e.key === "Escape" && OPEN){ e.preventDefault(); toggle(false); }
+      });
+      window.addEventListener("resize", function(){ if(OPEN) place(); });
+      if(window.visualViewport) window.visualViewport.addEventListener("resize", function(){ if(OPEN) place(); });
+      document.addEventListener("visibilitychange", function(){ if(!document.hidden) pump(); });
+      setTimeout(pump, 1600);
+      setInterval(pump, 2000);
+      draw();
+    })();
+  })();
 
   /* ───────── 🌗 낮·밤 단일 아이콘 버튼 ───────── */
   (function(){
