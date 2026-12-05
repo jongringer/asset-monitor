@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="자산 변동률">
 <meta name="format-detection" content="telephone=no">
-<meta name="build" content="2026-12-04-eurkrw">
+<meta name="build" content="2026-12-05-bigspark">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
 <meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 60개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
@@ -130,7 +130,7 @@
   .row{
     position:relative;
     display:flex;flex-direction:column;justify-content:center;
-    padding:.54em .44em .52em .9em;overflow:hidden;transition:opacity .45s ease;
+    padding:.5em .44em .5em .9em;overflow:hidden;transition:opacity .45s ease;
   }
   .row + .row{border-top:1px solid var(--line)}
   /* 하이퍼리퀴드 xyz 8종: 딥 슬레이트 네이비 바탕으로 기존 행과 은은하게 구분 */
@@ -179,9 +179,20 @@
     .row.open .ind > .gl,.row.ext .ind > .gl{animation:none;transform:translateY(18%);opacity:.75}
   }
 
-  .top{display:flex;align-items:center;gap:.08em;min-width:0}
-  .nm{flex:1 1 auto;min-width:0;font-size:1.06em;font-weight:700;color:#FFFFFF;letter-spacing:-.025em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* ── 행 안 배치(2026-12-05 개편) ──
+     미니 그래프를 '최대한 크게' 그리기 위해 행을 격자로 바꿨다. 읽는 순서(이름 → 그래프 → 현재가 →
+     변동률)는 그대로 두고, 그래프만 두 줄 높이를 차지한다(가로 106px · 세로 44px).
+       줄1 : 이름 ............ [ 그래프 ] 현재가
+       줄2 : ................. [ 그래프 ] 3년내 최고 대비 %
+       줄3 : 최고 … · 날짜 .......... 전일 등락 %
+     이름 칸이 좁아 두 줄로 접히는 종목은 격자 두 줄 높이 안에서 온전히 보인다(…로 잘리지 않게). */
+  .row .rc{display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-rows:auto auto auto;column-gap:.3em;row-gap:0;align-items:center}
+  .top{display:contents}
+  .bot{grid-column:1/-1;grid-row:3}
+  .nm{grid-column:1;grid-row:1;min-width:0;font-size:1.06em;font-weight:700;color:#FFFFFF;letter-spacing:-.025em;
+    line-height:1.14;white-space:normal;overflow:hidden;max-height:2.28em;
+    word-break:keep-all;overflow-wrap:anywhere}
   /* 출처 배지(xyz·OKX): 노안에서도 읽히게 글씨·패딩을 키우고 색으로 출처를 구분한다.
      xyz = 보라 계열(어두운 바탕 + 보라 테두리), OKX = 채운 에메랄드 + 짙은 글씨(가장 또렷) */
   .nm .tag{display:inline-block;margin-left:.4em;padding:.16em .46em .2em;border-radius:.34em;
@@ -190,15 +201,15 @@
   .row.xyz .nm .tag{color:#D8CBFF;background:rgba(139,110,255,.24);border-color:rgba(167,139,250,.62)}
   .row.okx .nm .tag{color:#04241A;background:#19D08A;border-color:#5BE7B4;
     box-shadow:0 0 9px rgba(25,208,138,.38)}
-  .px{flex:0 0 auto;min-width:4.35em;text-align:right;font-size:1.16em;font-weight:800;color:#fff;
-    font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.08}
-  /* 3년내 최고점 대비 %: 보조 지표라 작고 어두운 남색 계열로 */
-  .pct{flex:0 0 auto;min-width:3.6em;margin-left:.2em;text-align:right;font-size:1em;font-weight:800;
-    font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.05;color:#3F5F9E}
+  .px{grid-column:3;grid-row:1;min-width:4.35em;text-align:right;font-size:1.16em;font-weight:800;color:#fff;
+    font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.1}
+  /* 3년내 최고점 대비 %: 보조 지표라 작고 어두운 남색 계열로 — 현재가 아래 줄에 둔다 */
+  .pct{grid-column:3;grid-row:2;min-width:3.6em;text-align:right;font-size:1em;font-weight:800;
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1;color:#3F5F9E}
   .pct.up{color:var(--up)}
   .pct.flat{color:#A7AFB9}
 
-  .bot{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;min-width:0;margin-top:.16em}
+  .bot{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;min-width:0;margin-top:.2em}
   .ath{font-size:.8em;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.002em}
   .ath b{color:#B6BFC8;font-weight:700}
@@ -232,19 +243,45 @@
   /* ── 3년 월별 추이 미니 그래프 (월별 상승=빨강 · 하락=파랑) ──
      톡 누르면 확대 차트가 열리는 자리 — 은은한 바탕으로 '누를 수 있는 그래프'임을 알리고,
      ::after 로 위아래 히트박스를 넓혀 손가락으로도 정확히 잡히게 한다. */
-  .spk{flex:0 0 auto;position:relative;width:38px;height:18px;display:block;align-self:center;
-    margin:0 .16em 0 .1em;overflow:visible;pointer-events:auto;cursor:zoom-in;border-radius:4px;
-    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+  .spk{grid-column:2;grid-row:1/span 2;position:relative;width:106px;height:44px;display:block;
+    align-self:center;justify-self:end;margin:0 .12em 0 .04em;overflow:visible;pointer-events:auto;
+    cursor:zoom-in;border-radius:6px;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
     transition:background .15s ease,box-shadow .15s ease}
-  .spk::after{content:"";position:absolute;inset:-9px -7px;border-radius:8px}   /* 손가락 히트박스 */
-  .spk svg{position:relative;display:block;width:38px;height:18px;pointer-events:none}
+  .spk::after{content:"";position:absolute;inset:-7px -6px;border-radius:10px}   /* 손가락 히트박스 */
+  .spk svg{position:relative;display:block;width:106px;height:44px;pointer-events:none}
   @media (hover:hover){
     .spk:hover{background:linear-gradient(180deg,rgba(160,190,225,.28),rgba(120,160,210,.12));
       box-shadow:inset 0 0 0 1px rgba(150,185,225,.5)}
   }
   .spk.tap{background:linear-gradient(180deg,rgba(170,200,235,.38),rgba(120,160,210,.18));
     box-shadow:inset 0 0 0 1px rgba(175,205,240,.66)}
+
+  /* ── 꾹 누르면 크게 보는 그래프 카드(2026-12-05) ──
+     미니 그래프를 260ms 동안 꾹 누르면 그 행의 왼쪽(이름 쪽)에 약 5배 크기(252×130 안팎)로
+     같은 스파크라인을 띄운다. 손을 떼면 즉시 사라지고, 그 누름은 탭이 아니므로 확대 캔들 모달을 열지 않는다.
+     카드는 손가락 입력을 가로막지 않도록 pointer-events:none 으로 떠 있는다. */
+  .spkbig{position:absolute;left:0;top:0;z-index:40;box-sizing:border-box;width:252px;
+    padding:8px 9px 9px;border-radius:13px;pointer-events:none;opacity:0;
+    transform:scale(.94) translateY(0);transform-origin:left center;
+    background:linear-gradient(180deg,#232B34 0%,#161C23 100%);
+    border:1px solid rgba(150,185,225,.5);
+    box-shadow:0 18px 40px rgba(0,0,0,.66),0 0 0 1px rgba(0,0,0,.45),0 0 26px rgba(120,170,230,.16);
+    transition:opacity .09s ease,transform .1s cubic-bezier(.2,.7,.25,1)}
+  .spkbig.on{opacity:1;transform:scale(1)}
+  .spkbig .hd{display:flex;align-items:baseline;justify-content:space-between;gap:.4em;margin:0 0 4px;min-width:0}
+  .spkbig .bn{font-size:.88em;font-weight:800;color:#EDF0F5;letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spkbig .bv{font-size:.88em;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;color:#A7AFB9}
+  .spkbig .gb{width:100%;height:94px}
+  .spkbig svg{display:block;width:100%;height:100%}
+  html[data-theme="day"] .spkbig{background:linear-gradient(180deg,#FFFDF8 0%,#F6EFE1 100%);
+    border-color:rgba(120,100,70,.45);
+    box-shadow:0 18px 36px rgba(90,70,40,.3),0 0 0 1px rgba(120,100,70,.16)}
+  html[data-theme="day"] .spkbig .bn{color:#24201A}
+  html[data-theme="day"] .spkbig .bv{color:#8A7F70}
 
   /* ── 행 드래그 순서 변경 (모바일 롱프레스 · PC 마우스) ── */
   #list{touch-action:pan-y pinch-zoom}            /* 평소엔 세로 스크롤·핀치 확대 허용, 드래그가 붙은 뒤에만 preventDefault */
@@ -2499,7 +2536,9 @@
   /* ───────── 봉 단위별 히스토리 → 자산명 옆 미니 스파크라인 ─────────
      월봉 = 최근 3년(약 36개월) · 주봉 = 최근 1년(약 52주) · 일봉 = 최근 3개월(약 63거래일).
      왼쪽이 과거, 오른쪽 끝이 가장 최근 봉. 마지막 봉은 아직 진행 중이라 현재가로 이어 그린다. */
-  var SPK_W = 38, SPK_H = 18, SPK_PAD = 2.2;
+  /* 미니 그래프 그리기 좌표계 = 화면 픽셀 그대로(106×44). viewBox 안쪽 여백은 위아래 2px만 두어
+     그래프가 칸을 꽉 채운다(예전 38×18에서 가로 2.8배 · 세로 2.4배). */
+  var SPK_W = 106, SPK_H = 44, SPK_PAD = 2;
   var HIST_KEY = "apm.hist.v4.";        // 뒤에 봉 단위를 붙여 캐시를 분리한다(apm.hist.v4.1mo · .1wk · .1d)
   var HIST_TTL = 6*3600*1000;
   var TF_KEY = "apm.tf.v1";
@@ -2732,7 +2771,9 @@
     function step(){
       if(ended) return;
       if(bi >= batches.length && running === 0) return done();
-      while(running < 3 && bi < batches.length){
+      /* 묶음은 한꺼번에(68종이면 4묶음) — proxy 동시 연결 수는 netRun이 정한다(NET.max) */
+      var MAXB = batches.length;
+      while(running < MAXB && bi < batches.length){
         var u = histURL(batches[bi++], tf);
         running++;
         histGet(u, pri).then(function(d){ n += histApply(d, tf); }, function(){
@@ -2940,13 +2981,14 @@
     loadHistK200(tf, pri);
     custom.forEach(function(c, k){
       /* 야후 심볼이 붙은 종목(기본·국내주식 모두)은 위 묶음 요청에 이미 함께 실렸다.
-          심볼이 없는 네이버 종목만 개별 수집(종목마다 한 번) — 그마저도 뒤로 미루지 않고
-          바로 시작해 목록 맨 아래에서 오래 기다리지 않게 한다. */
-      if(c.nvCode && !c.yahoo && !HISTS[tf][c.id]) setTimeout(function(){ loadNvHist(c, tf, pri); }, 200 + k*120);
-      if(c.hl && !HISTS[tf][c.id]) setTimeout(function(){ loadHLHist(c, tf); }, k*120);
-      if(c.okx && !c.histSym && c.ath > 0 && !HISTS[tf][c.id]) setTimeout(function(){ loadOkxHist(c, tf); }, 120 + k*120);
-      if(c.inv && !HISTS[tf][c.id]) setTimeout(function(){ loadInvHist(c, tf); }, 180 + k*120);
-      if(c.te && !HISTS[tf][c.id]) setTimeout(function(){ teHist(c, tf); }, 180 + k*120);
+          심볼이 없는 네이버 종목만 개별 수집(종목마다 한 번) — 지금 보고 있는 봉이면 기다리지 않고
+          거의 동시에 출발시키고(예전엔 k*120ms씩 늘어서 맨 아래 종목이 몇 초 늦었다), 미리 받기만 조금씩 건다. */
+      var gap = (pri === 2) ? 120 : 40, lead = (pri === 2) ? 160 : 20;
+      if(c.nvCode && !c.yahoo && !HISTS[tf][c.id]) setTimeout(function(){ loadNvHist(c, tf, pri); }, lead + k*gap);
+      if(c.hl && !HISTS[tf][c.id]) setTimeout(function(){ loadHLHist(c, tf); }, k*gap);
+      if(c.okx && !c.histSym && c.ath > 0 && !HISTS[tf][c.id]) setTimeout(function(){ loadOkxHist(c, tf); }, lead + k*gap);
+      if(c.inv && !HISTS[tf][c.id]) setTimeout(function(){ loadInvHist(c, tf); }, lead + k*gap);
+      if(c.te && !HISTS[tf][c.id]) setTimeout(function(){ teHist(c, tf); }, lead + k*gap);
     });
   }
 
@@ -2954,28 +2996,32 @@
      한 번에 한 봉 단위만, 그것도 지금 화면 로딩(2초 갱신·현재 봉)이 바쁘지 않을 때만
      낮은 우선순위(2)로 보낸다. 예전엔 15초·45초에 두 봉 단위를 동시에 보내
      프록시가 429로 막히며 정작 보고 있는 목록까지 느려졌다. */
-  var PF_AT = 0, PF_BUSY = {};
+  var PF_AT = 0, PF_BUSY = {}, PF_MAX = 2;          // 한 번에 다른 봉 두 개까지 미리 받는다
+  function pfInFlight(){ var n = 0, k; for(k in PF_BUSY) if(PF_BUSY[k]) n++; return n; }
   function tfNeed(tf){
     var map = HISTS[tf] || {};
     if(!HISTS_T[tf] || (Date.now() - HISTS_T[tf]) > HIST_TTL) return true;
     return ASSETS.some(function(a){ return (histSym(a) || a.hl || a.inv || (a.nvCode && !a.yahoo) || a.te) && !map[a.id]; });
   }
   function prefetchHist(){
-    if(document.visibilityState !== "visible" || busy || histBusy[TF]) return;
-    var tf = null, i, list = ["1mo","1wk","1d"];
+    if(document.visibilityState !== "visible" || histBusy[TF]) return;
+    var i, list = ["1mo","1wk","1d"], tf;
     for(i=0;i<list.length;i++){
-      if(list[i] !== TF && !PF_BUSY[list[i]] && tfNeed(list[i])){ tf = list[i]; break; }
+      tf = list[i];
+      if(tf === TF || PF_BUSY[tf] || !tfNeed(tf)) continue;
+      if(pfInFlight() >= PF_MAX) break;
+      PF_AT = Date.now(); PF_BUSY[tf] = 1;
+      (function(t){
+        loadHistFor(t, 2);
+        (function wait(n){                    // 그 봉 수집이 끝나면 다음 봉으로
+          setTimeout(function(){
+            if((histBusy[t] || histBusy[t + "tasi"] || histBusy[t + "k200"]) && n < 30) return wait(n + 1);
+            PF_BUSY[t] = 0;
+            prefetchHist();
+          }, 1500);
+        })(0);
+      })(tf);
     }
-    if(!tf) return;
-    PF_AT = Date.now(); PF_BUSY[tf] = 1;
-    loadHistFor(tf, 2);
-    (function wait(n){                        // 그 봉 수집이 끝나면 다음 봉으로
-      setTimeout(function(){
-        if((histBusy[tf] || histBusy[tf + "tasi"] || histBusy[tf + "k200"]) && n < 20) return wait(n + 1);
-        PF_BUSY[tf] = 0;
-        prefetchHist();
-      }, 2000);
-    })(0);
   }
 
   /* ── 봉 단위 버튼(분봉 · 일봉 · 주봉 · 월봉) ── */
@@ -3097,7 +3143,7 @@
         return Math.max(1, Math.min(SPK_H-1, yy));
       };
       var n = v.length, step = (SPK_W - 3.4)/n, i;
-      var lw = n > 44 ? 0.95 : 1.25;        // 일봉·주봉처럼 봉이 많으면 선을 가늘게(몽개짐 방지)
+      var lw = n > 44 ? 1.15 : 1.5;         // 일봉·주봉처럼 봉이 많으면 선을 가늘게(몽개짐 방지)
       var xf = function(k){ return (1.2 + k*step); };
       var segs = "";
       for(i=1;i<n;i++){
@@ -3109,9 +3155,9 @@
       box.innerHTML =
         '<svg viewBox="0 0 ' + SPK_W + ' ' + SPK_H + '" aria-hidden="true">' +
           '<line x1="1.2" y1="'+y0.toFixed(2)+'" x2="'+(SPK_W-1.4)+'" y2="'+y0.toFixed(2)+
-            '" stroke="'+P.sparkBase+'" stroke-width=".8" stroke-dasharray="2 2.4"/>' +
+            '" stroke="'+P.sparkBase+'" stroke-width="1" stroke-dasharray="3 3.4"/>' +
           segs +
-          '<line class="lv" x1="0" y1="0" x2="0" y2="0" stroke="'+P.down+'" stroke-width="1.35" stroke-linecap="round"/>' +
+          '<line class="lv" x1="0" y1="0" x2="0" y2="0" stroke="'+P.down+'" stroke-width="1.7" stroke-linecap="round"/>' +
         '</svg>';
       c = SPKC[a.id] = {
         arr:v, n:n, step:step, xf:xf, yf:yf,
@@ -3342,6 +3388,126 @@
     }
   }
   function spkClear(){ spkTap = null; spkMark(false); }
+
+  /* ─────── 미니 그래프 꾹 누르기 = 5배 확대 그래프 카드(2026-12-05) ───────
+     · 미니 그래프(.spk)를 260ms 이상 꾹 누르고 있으면 그 행의 왼쪽(이름 쪽)에 같은 스파크라인을
+       약 5배 크기(#spkbig · 가로 252px · 그래프 94px 높이)로 띄운다.
+     · 손을 떼면(touchend · mouseup · pointercancel) 즉시 사라진다.
+     · 카드가 떴던 누름은 '탭'이 아니므로 확대 캔들 모달을 열지 않는다(놓을 때 spkGuard 를 찍어 클릭도 막는다).
+     · 8px 넘게 움직이면(세로 스크롤·가로 스와이프) 타이머를 버리고 카드도 접는다.
+     · 이름 영역(.nm)의 롱프레스 순서 변경(450ms)과는 대상이 달라 서로 건드리지 않는다. */
+  var BIG_HOLD_MS = 260, BIG_SLOP = 8;
+  var bigHold = {t:0, id:null, x:0, y:0, shown:false}, bigEl = null, bigGuard = 0;
+  function bigCard(){
+    if(bigEl && bigEl.parentNode) return bigEl;
+    var e = document.createElement("div");
+    e.className = "spkbig"; e.id = "spkbig"; e.setAttribute("aria-hidden", "true");
+    e.innerHTML = '<div class="hd"><span class="bn"></span><span class="bv"></span></div><div class="gb"></div>';
+    var app = document.getElementById("app") || document.body;
+    app.appendChild(e);
+    bigEl = e;
+    return e;
+  }
+  /* 카드용 스파크라인 마크업 — 행 안 그리기(sparkDomain·histGhost·sparkLive)와 같은 좌표 규칙,
+     다만 지금 크기(W×H)에 맞춰 한 번에 그리고 선만 조금 두껍게 그린다. */
+  function bigSparkHTML(a, W, H, pad){
+    var v = HIST[a.id], ghost = false;
+    if(!v || v.length < 2){ v = histGhost(a.id); ghost = !!(v && v.length > 1); }
+    var live = sparkLive(a, state[a.id] && state[a.id].px);
+    if(!v || v.length < 2) return {html:"", live:live, ghost:false};
+    var P = pal();
+    var dm = sparkDomain(v, isMin(TF) ? 0.3 : 10), inner = H - 2*pad;
+    var yf = function(val){
+      var yy = pad + (dm.top - val)/dm.total*inner;
+      return Math.max(pad*0.5, Math.min(H - pad*0.5, yy));
+    };
+    var n = v.length, step = (W - 4)/n, i, segs = "";
+    var xf = function(k){ return (1.6 + k*step); };
+    for(i=1;i<n;i++){
+      segs += '<line x1="'+xf(i-1).toFixed(2)+'" y1="'+yf(v[i-1]).toFixed(2)+'" x2="'+xf(i).toFixed(2)+'" y2="'+yf(v[i]).toFixed(2)+
+              '" stroke="'+(v[i] >= v[i-1] ? P.up : P.down)+'" stroke-width="2" stroke-linecap="round"/>';
+    }
+    var y0 = yf(0), lv = (live==null || !isFinite(live)) ? v[n-1] : live;
+    var col = (lv >= v[n-1]) ? P.up : P.down;
+    var html = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+
+        '<line x1="1.6" y1="'+y0.toFixed(2)+'" x2="'+(W-2)+'" y2="'+y0.toFixed(2)+'" stroke="'+P.sparkBase+'" stroke-width="1.2" stroke-dasharray="4 4"/>'+
+        segs +
+        '<line x1="'+xf(n-1).toFixed(2)+'" y1="'+yf(v[n-1]).toFixed(2)+'" x2="'+xf(n).toFixed(2)+'" y2="'+yf(lv).toFixed(2)+'" stroke="'+col+'" stroke-width="2.4" stroke-linecap="round"/>'+
+        '<circle cx="'+xf(n).toFixed(2)+'" cy="'+yf(lv).toFixed(2)+'" r="2.6" fill="'+col+'"/>'+
+      '</svg>';
+    return {html:html, live:live, ghost:ghost};
+  }
+  function bigShow(id){
+    var a = BY[id]; if(!a) return false;
+    var row = document.getElementById("row-" + id); if(!row) return false;
+    var app = document.getElementById("app") || document.body;
+    var ar = app.getBoundingClientRect();
+    var card = bigCard();
+    var cw = Math.round(Math.max(200, Math.min(252, ar.width - 16)));
+    card.style.width = cw + "px";
+    var padL = 9, padR = 9, gb = card.querySelector(".gb");
+    var W = cw - padL - padR, H = 94;
+    var r = bigSparkHTML(a, W, H, 3);
+    gb.innerHTML = r.html || '<div style="padding:28px 0;text-align:center;font-size:13px;color:#8B939D">그래프 준비 중</div>';
+    card.querySelector(".bn").textContent = rowName(a);
+    var bv = card.querySelector(".bv"), live = r.live;
+    if(live == null || !isFinite(live)){
+      bv.textContent = "";
+    }else{
+      bv.textContent = (live > 0 ? "+" : "") + live.toFixed(2) + "%";
+      bv.style.color = live > 0.0001 ? pal().up : (live < -0.0001 ? pal().down : pal().flat);
+    }
+    /* 위치: 그 행의 왼쪽(이름 쪽)에, 행 세로 중앙에 맞춰 띄우되 #app 밖으로 나가지 않게 가둔다 */
+    card.style.visibility = "hidden";
+    card.classList.add("on");
+    var ch = card.offsetHeight || 130;
+    var rr = row.getBoundingClientRect();
+    var top = rr.top - ar.top + rr.height/2 - ch/2;
+    var maxTop = ar.height - ch - 8;
+    if(top < 8) top = 8;
+    if(top > maxTop) top = Math.max(8, maxTop);
+    card.style.left = "8px";
+    card.style.top = Math.round(top) + "px";
+    card.style.visibility = "";
+    return true;
+  }
+  function bigHide(){
+    if(bigEl) bigEl.classList.remove("on");
+  }
+  function bigDisarm(){ if(bigHold.t){ clearTimeout(bigHold.t); bigHold.t = 0; } }
+  function bigArm(id, x, y){
+    bigDisarm(); bigHide();
+    bigHold.id = id; bigHold.x = x; bigHold.y = y; bigHold.shown = false;
+    bigHold.t = setTimeout(function(){
+      bigHold.t = 0;
+      if(!bigHold.id) return;
+      if(gestureBlocked()) return;                 // 확대·핀치 중이면 띄우지 않는다
+      if(bigShow(bigHold.id)){
+        bigHold.shown = true;
+        try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+      }
+    }, BIG_HOLD_MS);
+  }
+  /* 손을 떼거나 다른 제스처로 넘어갈 때 — 카드가 떴던 누름이었으면 true(탭으로 치지 않는다) */
+  function bigRelease(){
+    bigDisarm();
+    var shown = !!bigHold.shown;
+    if(shown) bigGuard = Date.now();
+    bigHide();
+    bigHold.id = null; bigHold.shown = false;
+    return shown;
+  }
+  function bigMoved(x, y){
+    if(bigHold.t && (Math.abs(x - bigHold.x) > BIG_SLOP || Math.abs(y - bigHold.y) > BIG_SLOP)){
+      bigDisarm(); bigHold.id = null; bigHold.shown = false;  // 스크롤·스와이프: 꾹 누르기 취소
+      return true;
+    }
+    if(bigHold.shown && (Math.abs(x - bigHold.x) > BIG_SLOP || Math.abs(y - bigHold.y) > BIG_SLOP)){
+      bigRelease();                                          // 떠 있는 채로 움직이면 접는다
+      return true;
+    }
+    return false;
+  }
   function cancelLp(){ if(lp.t){ clearTimeout(lp.t); lp.t = 0; } lp.el = null; }
   function beginPinch(){ pinchSeen = true; gestureLockUntil = Date.now() + PINCH_LOCK_MS; }
 
@@ -5057,7 +5223,11 @@
          조금이라도 움직이면(스크롤·스와이프·드래그) 후보를 버린다. */
       spkClear();
       var sp = e.target && e.target.closest ? e.target.closest(".spk") : null;
-      if(sp){ spkTap = {id: el.getAttribute("data-id"), x: t0.clientX, y: t0.clientY, t: Date.now()}; spkMark(true); }
+      if(sp){
+        spkTap = {id: el.getAttribute("data-id"), x: t0.clientX, y: t0.clientY, t: Date.now()};
+        spkMark(true);
+        bigArm(spkTap.id, t0.clientX, t0.clientY);   // 꾹 누르면 260ms 뒤 5배 카드
+      }else bigRelease();                           // 그래프 밖을 누르면 떠 있던 카드는 접는다
       swBegin(el, t0.clientX, t0.clientY);
       /* 롱프레스 순서 변경은 **이름 영역(.nm)에서 시작했을 때만** 예약한다.
          그래프·가격·등락률 쪽을 꾹 누르면 예약 자체를 걸지 않으므로 순서 변경 모드로 들어갈 길이 없다. */
@@ -5095,6 +5265,7 @@
       }
       if(!e.touches[0]) return;
       var t1 = e.touches[0];
+      bigMoved(t1.clientX, t1.clientY);
       if(swMove(t1.clientX, t1.clientY)){ e.preventDefault(); return; }
       if(lp.el){
         if(Math.abs(t1.clientY - lp.y0) > TOUCH_SLOP || Math.abs(t1.clientX - lp.x0) > TOUCH_SLOP){
@@ -5109,6 +5280,13 @@
       if(left > 0) return;                        // 아직 손가락이 남아 있으면 아무것도 확정하지 않는다
       cancelLp();
       syncZoom();
+      /* 꾹 눌러 5배 카드가 떴던 누름: 떼는 순간 카드를 접고, 탭(확대 차트)으로는 치지 않는다 */
+      var wasBig = bigRelease();
+      if(wasBig){
+        spkClear();
+        if(e.cancelable) e.preventDefault();
+        return;
+      }
       if(pinchSeen){                              // 핀치였던 제스처는 순서·삭제로 절대 커밋하지 않는다
         zoomAbort();
         pinchSeen = false;
@@ -5137,7 +5315,7 @@
     }
     L.addEventListener("touchend", touchDone, {passive:false});
     L.addEventListener("touchcancel", function(e){
-      zoomAbort(); cancelLp();
+      zoomAbort(); cancelLp(); bigRelease();
       if(!e.touches || !e.touches.length){ pinchSeen = false; gestureLockUntil = Date.now() + PINCH_LOCK_MS; }
     }, {passive:true});
 
@@ -5148,6 +5326,7 @@
       var el = dragPick(e);
       if(!el) return;
       swBegin(el, e.clientX, e.clientY);
+      if(e.target && e.target.closest && e.target.closest(".spk")) bigArm(el.getAttribute("data-id"), e.clientX, e.clientY);
       var elN = ordPick(e);                         // 이름 영역(.nm)에서 시작했을 때만 드래그 후보
       if(!elN) return;
       var d = dragStart("mouse", elN, e.clientX, e.clientY);
@@ -5157,6 +5336,7 @@
     });
     document.addEventListener("mousemove", function(e){
       if(gestureBlocked()){ zoomAbort(); return; }
+      bigMoved(e.clientX, e.clientY);
       if(swNow && swNow.active){
         e.preventDefault();
         swMove(e.clientX, e.clientY);
@@ -5178,6 +5358,7 @@
       dragMove(drag, e.clientY);
     });
     document.addEventListener("mouseup", function(e){
+      bigRelease();                                  // 꾹 눌러 뜬 카드는 손을 떼면 바로 사라진다
       if(swNow && swNow.active){ swEnd(); drag = null; return; }
       swNow = null;
       if(!drag || drag.kind !== "mouse") return;
@@ -5207,7 +5388,7 @@
       var t = e.target;
       /* 미니 그래프 클릭(데스크톱·키보드) = 확대 차트. 터치로 열린 직후의 합성 클릭은 건너뛴다. */
       var sp = t && t.closest ? t.closest(".spk") : null;
-      if(sp && !zoomWriteBlocked() && Date.now() - swGuard > 350){
+      if(sp && !zoomWriteBlocked() && Date.now() - swGuard > 350 && Date.now() - bigGuard > 700){
         var srow = sp.closest(".row");
         if(swOpen) swClose();
         if(srow && Date.now() - spkGuard > 700) cvOpenById(srow.getAttribute("data-id"));
@@ -5239,6 +5420,7 @@
     function zoomAbort(){
       cancelLp();
       spkClear();
+      bigRelease();                                  // 5배 그래프 카드도 같이 접는다
       if(swNow){
         if(swNow.active && swNow.el){ swNow.el.classList.remove("swiping"); swSet(swNow.el, 0); }
         swNow = null;
@@ -6973,6 +7155,9 @@
   tfUI();
   ordRestore();                    // 저장된 사용자 순서가 있으면 먼저 되살리고 그 순서로 그린다
   buildList();
+  /* 꺼 둔 캐시로 **네트워크를 기다리지 않고 0ms에 가깝게** 모든 행의 그래프를 먼저 그린다.
+     (예전엔 첫 시세가 도착해야 renderRow가 스파크를 그려, 프록시가 느린 날 그래프가 1~2초 비어 있었다) */
+  try{ redrawSparks(); }catch(e){}
   if(isMin(TF)) minPaint(TF);      // 저장된 분봉을 즉시 (네트워크는 바로 뒤에 병렬로)
   $("#cnt").textContent = ASSETS.length;
   restore();
@@ -6982,9 +7167,11 @@
   /* 사용자 추가 국내주식에 야후 심볼이 없으면(예전에 추가한 종목) 지금 한 번의 요청으로 붙인다.
      붙는 즉시 시세·봉이 기본 종목과 같은 묶음에 실려 맨 아래에서도 늦지 않는다. */
   setTimeout(function(){ krYhResolve(); }, 150);
-  setTimeout(function(){ loadHistFor(TF); }, 600);   // 봉 단위 히스토리는 첫 실시간 조회 뒤 백그라운드로 1회
-  setTimeout(function(){ prefetchHist(); }, 20000);  // 다른 봉 단위는 화면이 안정된 뒤 한 봉씩만
-  setInterval(function(){ if(!PF_AT || Date.now() - PF_AT > 120000) prefetchHist(); }, 60000);
+  /* 봉 단위 히스토리: 첫 화면과 **동시에** 출발한다(예전엔 600ms 뒤였다).
+     저장 캐시가 6시간 안에 받은 것이면 loadHist가 스스로 건너뛰므로 따뜻한 시작에서는 그대로다. */
+  setTimeout(function(){ loadHistFor(TF, 1); }, 30);
+  setTimeout(function(){ prefetchHist(); }, 2600);   // 다른 봉 단위는 첫 화면이 뜨자마자 미리 받아 둔다
+  setInterval(function(){ if(!PF_AT || Date.now() - PF_AT > 120000) prefetchHist(); }, 30000);
   // 사용자가 추가한 하이퍼리퀴드 xyz 종목: 히스토리·최고점을 다시 채운다(캐시가 없거나 상장후 고점이 비었을 때)
   custom.forEach(function(c, k){
     if(c.hl && (!(c.ath > 0) || !HISTS[TF][c.id])) setTimeout(function(){ loadHLMeta(c); }, 2200 + k*300);
