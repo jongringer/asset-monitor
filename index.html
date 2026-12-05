@@ -8051,7 +8051,10 @@
 
     function due(k, now){
       if(IN[k]) return false;
-      return (now - (AT[k] || 0)) >= LQ_EVERY[k] * (OPEN ? 1 : LQ_QUIET);
+      var iv = LQ_EVERY[k] * (OPEN ? 1 : LQ_QUIET);
+      /* 실패한 뒤에는 짧게 다시 시도한다(프록시·일시 장애에서 7분씩 기다리지 않게) */
+      if(FAIL[k] > 0) iv = Math.min(iv, Math.max(15000, LQ_EVERY[k] * .2));
+      return (now - (AT[k] || 0)) >= iv;
     }
     function pump(){
       if(document.hidden || !el("liqbar")) return;
@@ -8157,12 +8160,16 @@
         return;
       }
       LAST = Date.now();
-      var lp = Math.round(m.ls * 1000) / 10, sp = Math.round((1 - m.ls) * 1000) / 10;
-      el("lqrp").textContent = "롱 " + lp.toFixed(0) + "% · 숏 " + sp.toFixed(0) + "%";
+      var okLs = (m.ls != null), base = okLs ? m.ls : .5;
+      var lp = Math.round(base * 1000) / 10, sp = Math.round((1 - base) * 1000) / 10;
+      el("lqrp").textContent = okLs ? ("롱 " + lp.toFixed(0) + "% · 숏 " + sp.toFixed(0) + "%")
+                                    : ("롱·숏 비율 " + (FAIL.ls >= 2 ? "지연" : "대기"));
       el("lqpk").textContent = "▲" + pxS(m.peakS.px) + " ▼" + pxS(m.peakL.px);
       bar.style.setProperty("--lq", lp.toFixed(1) + "%");
       bar.setAttribute("aria-label", "BTC 추정 청산맵 " + (OPEN ? "접기" : "펼치기") +
-        " — 롱 " + lp.toFixed(0) + "% 숏 " + sp.toFixed(0) + "%, 숏 추정 청산 최대 " + pxS(m.peakS.px) +
+        (okLs ? (" — 롱 " + lp.toFixed(0) + "% 숏 " + sp.toFixed(0) + "%")
+              : " — 롱·숏 계정 비율 미수신") +
+        ", 숏 추정 청산 최대 " + pxS(m.peakS.px) +
         ", 롱 추정 청산 최대 " + pxS(m.peakL.px));
 
       /* 시트 통계 */
@@ -8173,7 +8180,7 @@
       el("lqFr").innerHTML = (m.fr == null) ? "—" :
         '<em class="' + (m.fr > 0 ? "up" : (m.fr < 0 ? "down" : "flat")) + '">' +
         (m.fr > 0 ? "+" : "") + m.fr.toFixed(4) + "%</em>";
-      el("lqLs").textContent = (m.ratio > 0) ? (lp.toFixed(1) + " : " + sp.toFixed(1)) : "—";
+      el("lqLs").textContent = okLs ? (lp.toFixed(1) + " : " + sp.toFixed(1)) : "—";
       el("lqGbL").style.width = lp.toFixed(1) + "%";
       el("lqGbS").style.width = sp.toFixed(1) + "%";
       el("lqMid").textContent = "추정 청산 명목 · 롱 " + usdS(m.sumL) + " · 숏 " + usdS(m.sumS) + (m.oi > 0 ?
