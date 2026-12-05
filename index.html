@@ -8051,7 +8051,11 @@
         (function(k, fn){
           if(!due(k, now)) return;
           IN[k] = 1; AT[k] = now;
-          var p = netRun(OPEN ? 1 : 2, fn);
+          /* OKX 직결 경로(ticker·OI·펀딩비·봉)는 공용 프록시를 쓰지 않으므로 스케줄러를 거치지 않는다
+             (기존 OKX 시세와 같은 방식). ACAO가 없는 계정비율만 공용 프록시라 netRun으로 순서를 지킨다. */
+          var p;
+          try { p = (k === "ls") ? netRun(1, fn) : fn(); }
+          catch(e){ p = Promise.reject(e); }
           p.then(function(){
             IN[k] = 0; FAIL[k] = 0; draw();
           }, function(){
@@ -8137,7 +8141,8 @@
       var m = model();
       if(!m){
         el("lqrp").textContent = "롱 — · 숏 —";
-        el("lqpk").textContent = S.cd ? "계산 중…" : "불러오는 중…";
+        el("lqpk").textContent = (FAIL.px >= 2 || FAIL.cd >= 2) ? "연결 지연 · 재시도"
+          : (S.cd ? "계산 중…" : "불러오는 중…");
         return;
       }
       LAST = Date.now();
