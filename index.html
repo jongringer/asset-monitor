@@ -245,7 +245,7 @@
      ::after 로 위아래 히트박스를 넓혀 손가락으로도 정확히 잡히게 한다. */
   .spk{grid-column:2;grid-row:1/span 2;position:relative;width:106px;height:44px;display:block;
     align-self:center;justify-self:end;margin:0 .12em 0 .04em;overflow:visible;pointer-events:auto;
-    cursor:zoom-in;border-radius:6px;
+    cursor:zoom-in;border-radius:6px;touch-action:pan-y;
     background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
     -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
@@ -3396,15 +3396,15 @@
   }
   function spkClear(){ spkTap = null; spkMark(false); }
 
-  /* ─────── 미니 그래프 꾹 누르기 = 5배 확대 그래프 카드(2026-12-05) ───────
-     · 미니 그래프(.spk)를 260ms 이상 꾹 누르고 있으면 그 행의 왼쪽(이름 쪽)에 같은 스파크라인을
-       약 5배 크기(#spkbig · 가로 252px · 그래프 94px 높이)로 띄운다.
-     · 손을 떼면(touchend · mouseup · pointercancel) 즉시 사라진다.
-     · 카드가 떴던 누름은 '탭'이 아니므로 확대 캔들 모달을 열지 않는다(놓을 때 spkGuard 를 찍어 클릭도 막는다).
-     · 8px 넘게 움직이면(세로 스크롤·가로 스와이프) 타이머를 버리고 카드도 접는다.
+  /* ─────── 미니 그래프 제스처(2026-12-05 개정) ───────
+     · 한 번 톡 침(탭) : **아무것도 열지 않는다.** 스크롤하며 그래프를 스치는 터치에 팝업이 뜨면 안 된다.
+     · 두 번 침(더블탭 / PC 더블클릭) : 그 행의 큰 캔들 차트 모달.
+     · 450ms 이상 4px도 안 음짓이고 고 누르면 : 그 행 **위쪽**에 큰 캔들 프리뷰(#spkbig) — 위 공간이 없으면 아래로.
+       4px이라도 음직이면(스크롤·스와이프) 즉시 취소되므로 스크롤 중에는 절대 뜨지 않는다.
      · 이름 영역(.nm)의 롱프레스 순서 변경(450ms)과는 대상이 달라 서로 건드리지 않는다. */
-  var BIG_HOLD_MS = 260, BIG_SLOP = 8;
-  var bigHold = {t:0, id:null, x:0, y:0, shown:false}, bigEl = null, bigGuard = 0;
+  var BIG_HOLD_MS = 450, BIG_SLOP = 4, BIG_TAP_MS = 320, BIG_TAP_SLOP = 26;
+  var bigHold = {t:0, id:null, x:0, y:0, shown:false}, bigEl = null, bigGuard = 0, bigCur = null;
+  var lastTap = null;                          // 더블탭 판정용 직전 짧은 탭
   function bigCard(){
     if(bigEl && bigEl.parentNode) return bigEl;
     var e = document.createElement("div");
@@ -3525,6 +3525,7 @@
     card.style.left = Math.max(EDGE, Math.round((ar.width - cw)/2)) + "px";
     card.style.top = Math.round(top) + "px";
     card.style.visibility = "";
+    bigCur = id;
     if(!candles) bigFill(id);                        // OHLC가 오면 캔들로 다시 그린다
     return true;
   }
@@ -3534,7 +3535,7 @@
     var tf = TF;
     try{
       cvFetch(a, tf).then(function(){
-        if(!bigHold.shown || bigHold.id !== id || TF !== tf || !bigEl) return;
+        if(bigCur !== id || TF !== tf || !bigEl) return;
         var svg2 = bigCandles(a, bigEl.clientWidth - 20, 150);
         if(svg2) bigEl.querySelector(".gb").innerHTML = svg2;
       }, function(){});
@@ -3542,6 +3543,7 @@
   }
   function bigHide(){
     if(bigEl) bigEl.classList.remove("on");
+    bigCur = null;
   }
   function bigDisarm(){ if(bigHold.t){ clearTimeout(bigHold.t); bigHold.t = 0; } }
   function bigArm(id, x, y){
@@ -5452,20 +5454,27 @@
       if(t2 && t2.closest && t2.closest("#list")) e.preventDefault();   // 브라우저 기본 끌기 방지
     });
 
-    /* ── 탭: 드러난 휴지통을 누르면 삭제, 다른 곳을 누르면 닫기 ── */
+    /* ── 탭: 드러난 휴지통을 누르면 삭제, 다른 곳을 누르면 닫기 ──
+       큰 캔들 차트는 그래프를 **두 번 침(더블클릭/더블탭)**으로만 연다 — 한 번 클릭으로는 아무것도 열지 않는다. */
+    L.addEventListener("dblclick", function(e){
+      var t = e.target;
+      var sp = t && t.closest ? t.closest(".spk") : null;
+      if(!sp) return;
+      var srow = sp.closest(".row");
+      if(!srow || zoomWriteBlocked() || Date.now() - swGuard < 350) return;
+      if(swOpen) swClose();
+      e.preventDefault();
+      cvOpenById(srow.getAttribute("data-id"));
+    });
     L.addEventListener("click", function(e){
       var t = e.target;
-      /* 미니 그래프 클릭(데스크톱·키보드) = 확대 차트. 터치로 열린 직후의 합성 클릭은 건너뛴다. */
       var sp = t && t.closest ? t.closest(".spk") : null;
-      if(sp && !zoomWriteBlocked() && Date.now() - swGuard > 350 && Date.now() - bigGuard > 700){
-        var srow = sp.closest(".row");
-        if(swOpen) swClose();
-        if(srow && Date.now() - spkGuard > 700) cvOpenById(srow.getAttribute("data-id"));
+      if(sp){
+        if(swOpen) swClose();                        // 그래프 한 번 클릭: 아무것도 열지 않는다
         return;
       }
       if(zoomWriteBlocked()) return;                 // 확대 중에는 휴지통 클릭으로도 삭제되지 않는다
       if(Date.now() - swGuard < 350) return;         // 스와이프 직후의 합성 클릭은 무시
-      var t = e.target;
       var del = t && t.closest ? t.closest(".del") : null;
       if(del){
         var row = del.closest(".row");
@@ -6174,9 +6183,10 @@
     var n = b.c.length;
     var minS = Math.min(n, CV_MINSPAN);
     nv = Math.max(minS, Math.min(n, Math.round(nv)));
-    if(nv === CV.vs) return;
     var i0 = Math.round(anchor - frac * (nv - 1));
     i0 = Math.max(0, Math.min(n - nv, i0));
+    /* 확대 배율이 그대로라도 중심이 음직였으면(두 손가락 pan) 같이 이동한다 */
+    if(nv === CV.vs && i0 === (CV.ve - CV.vs + 1)) return;
     CV.vs = nv; CV.ve = i0 + nv - 1; CV.sel = -1;
     cvDraw();
   }
@@ -6515,12 +6525,19 @@
     card.addEventListener("pointermove", function(e){
       if(down[e.pointerId]){ down[e.pointerId].x = e.clientX; down[e.pointerId].y = e.clientY; }
       var n2 = Object.keys(down).length;
-      if(P && n2 >= 2){                           // 핀치
+      if(P && n2 >= 2){                           // 핀치 (+ 두 손가락 중심 이동 = 그 자리에서 pan)
         var ids2 = Object.keys(down);
         var a2 = down[ids2[0]], b2 = down[ids2[1]];
         var d = Math.max(24, Math.sqrt(Math.pow(a2.x - b2.x, 2) + Math.pow(a2.y - b2.y, 2)));
         var nv = P.vs0 * (P.d0 / d);
-        if(Math.abs(nv - CV.vs) >= 1) cvZoomSet(nv, P.frac, P.anchor);
+        /* 중심이 음직이면 그 자리의 봉을 중심으로 잡아 자연스럽게 따라오게 한다 */
+        var g3 = CV.g;
+        if(g3){
+          var rb = box.getBoundingClientRect();
+          var cx2 = (a2.x + b2.x) / 2 - rb.left;
+          P.frac = Math.max(0, Math.min(1, (cx2 - g3.padL) / g3.pw));
+        }
+        cvZoomSet(nv, P.frac, P.anchor);
         if(e.cancelable) e.preventDefault();
         return;
       }
@@ -6528,7 +6545,9 @@
       g.x = e.clientX; g.y = e.clientY;
       var dx = e.clientX - g.x0, dy = e.clientY - g.y0;
       if(!g.axis){
-        if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        /* 차트 안에서는 3px만 음직여도 바로 pan이 따라오게(손가락에 1:1로 붙는 감각) */
+        var lim = (g.mode === "chart") ? 3 : 8;
+        if(Math.abs(dx) < lim && Math.abs(dy) < lim) return;
         g.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? "x" : "y";
         if(g.mode === "close" && g.axis === "x"){ g.swiping = true; card.classList.add("swiping"); }
       }
@@ -6585,7 +6604,16 @@
     box.addEventListener("wheel", function(e){
       if(!CV_OPEN) return;
       e.preventDefault();
-      cvZoom(e.deltaY <= 0 ? 1 : -1);
+      var dir = e.deltaY <= 0 ? 1 : -1;
+      var g4 = CV.g;
+      if(!g4){ cvZoom(dir); return; }
+      /* 마우스 커서 밑의 봉이 제자리에 남도록 그 자리를 중심으로 확대·축소 */
+      var rw = box.getBoundingClientRect();
+      var fx = Math.max(0, Math.min(1, (e.clientX - rw.left - g4.padL) / g4.pw));
+      var anchor = g4.i0 + fx * (g4.vs - 1);
+      var k = Math.min(1.6, 0.55 + Math.abs(e.deltaY) / 220);   // 휠을 세게 굴리면 더 크게
+      var f = dir > 0 ? Math.max(0.45, 1 - 0.32 * k) : (1 + 0.45 * k);
+      cvZoomSet(CV.vs * f, fx, anchor);
     }, {passive:false});
 
     /* 키보드: ESC 닫기 · ←/→ 과거·최근 이동 · +/- 확대·축소 */
