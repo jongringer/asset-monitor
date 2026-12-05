@@ -7983,17 +7983,21 @@
     function pctS(v, d){ return (v > 0 ? "+" : (v < 0 ? "-" : "")) + Math.abs(v).toFixed(d == null ? 2 : d) + "%"; }
 
     /* ── 데이터 ── */
-    function chain(url){                       // 프록시 체인(JSON만 뽑아 쓴다)
-      var i = 0;
-      function step(){
-        if(i >= LQ_ROUTES.length) return Promise.reject(new Error("proxy"));
-        var target = LQ_ROUTES[i++](url);
-        return getText(target, 11000).then(jsonLoose).then(function(d){
-          if(!d || d.code !== "0" || !d.data) throw new Error("bad");
-          return d.data;
-        }).catch(step);
-      }
-      return step();
+    /* 두 경로를 동시에 보내 먼저 오는 쪽을 쓴다 — 프록시 하나가 느려도 기다리지 않는다 */
+    function race2(fs, url){
+      return new Promise(function(res, rej){
+        var left = fs.length, done = false;
+        fs.forEach(function(f){
+          getText(f(url), 9000).then(jsonLoose).then(function(d){
+            if(done) return;
+            if(!d || d.code !== "0" || !d.data) throw new Error("bad");
+            done = true; res(d.data);
+          }).catch(function(){
+            left--;
+            if(!left && !done){ done = true; rej(new Error("proxy")); }
+          });
+        });
+      });
     }
     function direct(path, ms){
       return getText(LQ_API + path + (path.indexOf("?") < 0 ? "?" : "&") + "_=" + Date.now(), ms || 9000)
@@ -8034,7 +8038,10 @@
       });
     }
     function fLs(){
-      return chain(LQ_API + "/rubik/stat/contracts/long-short-account-ratio?ccy=BTC&period=5m")
+      var u = LQ_API + "/rubik/stat/contracts/long-short-account-ratio?ccy=BTC&period=5m";
+      /* ACAO가 없어 프록시로만 받는다: 두 곳을 동시에 시도하고, 둘 다 놓치면 다음 두 곳 */
+      return race2([LQ_ROUTES[0], LQ_ROUTES[1]], u)
+        .catch(function(){ return race2([LQ_ROUTES[2], LQ_ROUTES[3]], u); })
         .then(function(d){
           var r = d && d[0], v = r ? n(r[1]) : null;
           if(!(v > 0)) throw new Error("ls");
@@ -8071,7 +8078,8 @@
     /* ── 추정 모델 ── */
     function model(){
       if(!(S.px > 0) || !S.cd || !S.cd.length) return null;
-      var cur = S.px, rows = S.cd, ratio = (S.ls > 0) ? S.ls : 1;
+      var hasLs = S.ls > 0;
+      var cur = S.px, rows = S.cd, ratio = hasLs ? S.ls : 1;
       var ls0 = ratio / (1 + ratio);
       var now = Date.now(), pts = [], tot = 0, i, j;
       for(i = 0; i < rows.length; i++){
@@ -8117,7 +8125,7 @@
         else { sumL += q.usd; if(!peakL || q.usd > peakL.usd) peakL = q; }
       }
       return {cur:cur, rows:out, mx:mx, peakS:peakS, peakL:peakL, sumS:sumS, sumL:sumL,
-              ls:ls0, ratio:S.ls, oi:S.oi, fr:S.fr, chg:S.chg, n:rows.length};
+              ls:(hasLs ? ls0 : null), ratio:(hasLs ? S.ls : null), oi:S.oi, fr:S.fr, chg:S.chg, n:rows.length};
     }
 
     /* ── 그리기 ── */
