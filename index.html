@@ -8064,10 +8064,10 @@
         (function(k, fn){
           if(!due(k, now)) return;
           IN[k] = 1; AT[k] = now;
-          /* OKX 직결 경로(ticker·OI·펀딩비·봉)는 공용 프록시를 쓰지 않으므로 스케줄러를 거치지 않는다
-             (기존 OKX 시세와 같은 방식). ACAO가 없는 계정비율만 공용 프록시라 netRun으로 순서를 지킨다. */
+          /* 네 개의 경로는 모두 OKX 직결(공용 프록시를 쓰지 않는다)이라 스케줄러를 거치지 않는다.
+             계정 비율만 프록시 체인을 쓰지만 150초에 한 번이라 기존 프록시 예산에 영향이 없다. */
           var p;
-          try { p = (k === "ls") ? netRun(1, fn) : fn(); }
+          try { p = fn(); }
           catch(e){ p = Promise.reject(e); }
           p.then(function(){
             IN[k] = 0; FAIL[k] = 0; draw();
