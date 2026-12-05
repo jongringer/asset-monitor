@@ -11,9 +11,9 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="build" content="2026-12-05-bigspark">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
-<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 60개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
+<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·S&P 500 VIX·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 61개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
-<meta property="og:description" content="60개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종·마이크론·SOXL + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종 + 양자컴퓨팅 3종)의 3년내 최고점 대비 변동률 실시간 모니터">
+<meta property="og:description" content="61개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종·마이크론·SOXL + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종 + 양자컴퓨팅 3종)의 3년내 최고점 대비 변동률 실시간 모니터">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -1448,6 +1448,9 @@
     {id:"dji",   name:"다우존스",         yahoo:"^DJI",  mkt:"us",   ath:54744.33, athDate:"26.08.05 장중", dec:2, cur:"$", chgLabel:"전일"},
     {id:"rut",   name:"러셀 2000",        yahoo:"^RUT",  mkt:"us",   ath:3069.71,  athDate:"26.08.14 장중", dec:2, cur:"$", chgLabel:"전일"},
     {id:"sox",   name:"필라델피아 반도체", yahoo:"^SOX",  mkt:"us",   ath:14655.29, athDate:"26.06.22 장중", dec:2, cur:"",  chgLabel:"전일"},
+    /* S&P 500 VIX(^VIX, Cboe 변동성지수) — 3년내(2023-12-04~2026-12-04) Yahoo 일별 고가 최대
+       65.73 (2024-08-05 장중, 엔 캐리 청산 충격으로 급등한 날) */
+    {id:"vix",   name:"S&P 500 VIX",     yahoo:"^VIX",  mkt:"us",   ath:65.73,    athDate:"24.08.05 장중", dec:2, cur:"",  chgLabel:"전일"},
     /* ── 미국 빅테크 8종 (정규장 본주 · Yahoo 일별 종가/전일 대비) ──
        3년내 최고점은 모두 같은 기간(2023-11-28~2026-11-27) Yahoo 일별 High 최대값으로 산출했다. */
     {id:"tsla",  name:"테슬라",           yahoo:"TSLA",  mkt:"us", ext:1, ath:498.83,   athDate:"25.12.22 장중", dec:2, cur:"$", chgLabel:"전일"},
@@ -1551,7 +1554,10 @@
                     /* 2026-12-04 OKX 양자컴퓨팅 3종: OKX 8종 바로 밑에 붙인다 */
                     "okxqnt","okxionq","okxinfq",
                     /* 2026-12-04 유로/원 환율: 저장된 순서가 있는 폰에서는 맨 아래에 붙는다 */
-                    "eurkrw"];
+                    "eurkrw",
+                    /* 2026-12-05 S&P 500 VIX: 기본 목록에는 미국 지수 옆에 들어가고,
+                       저장된 순서가 있는 폰에서는 빠지지 않게 맨 아래에 붙인다 */
+                    "vix"];
 
   /* 화면에 실제로 올라가는 목록: 기본 60종 − 삭제한 종목 + 사용자가 추가한 종목 */
   var ASSETS = [], BY = {}, ORDER = [], BASE_ORDER = [], YSYMS = [];
