@@ -259,29 +259,36 @@
   .spk.tap{background:linear-gradient(180deg,rgba(170,200,235,.38),rgba(120,160,210,.18));
     box-shadow:inset 0 0 0 1px rgba(175,205,240,.66)}
 
-  /* ── 꾹 누르면 크게 보는 그래프 카드(2026-12-05) ──
-     미니 그래프를 260ms 동안 꾹 누르면 그 행의 왼쪽(이름 쪽)에 약 5배 크기(252×130 안팎)로
-     같은 스파크라인을 띄운다. 손을 떼면 즉시 사라지고, 그 누름은 탭이 아니므로 확대 캔들 모달을 열지 않는다.
-     카드는 손가락 입력을 가로막지 않도록 pointer-events:none 으로 떠 있는다. */
-  .spkbig{position:absolute;left:0;top:0;z-index:40;box-sizing:border-box;width:252px;
-    padding:8px 9px 9px;border-radius:13px;pointer-events:none;opacity:0;
-    transform:scale(.94) translateY(0);transform-origin:left center;
+  /* ── 꾹 누르면 크게 보는 캔들 카드(2026-12-05) ──
+     미니 그래프를 260ms 동안 꾹 누르면 **그 행의 바로 위쪽**에 화면 폭을 거의 다 쓰는 카드(폭 360 안팎 · 높이 ~190)를
+     띄운다. 위 공간이 모자라는 맨 위 행만 아래로 뒤집어 띄운다. 내용은 지금 고른 봉의
+     음봉·양봉(심지 달린) 캔들 차트 — 누른 행의 미니 그래프를 가리지 않는다.
+     손을 떼면 즉시 사라지고, 그 누름은 탭이 아니므로 확대 캔들 모달을 열지 않는다. */
+  .spkbig{position:absolute;left:0;top:0;z-index:40;box-sizing:border-box;width:360px;
+    padding:8px 10px 10px;border-radius:14px;pointer-events:none;opacity:0;
+    transform:scale(.97);transform-origin:center bottom;
     background:linear-gradient(180deg,#232B34 0%,#161C23 100%);
     border:1px solid rgba(150,185,225,.5);
     box-shadow:0 18px 40px rgba(0,0,0,.66),0 0 0 1px rgba(0,0,0,.45),0 0 26px rgba(120,170,230,.16);
     transition:opacity .09s ease,transform .1s cubic-bezier(.2,.7,.25,1)}
   .spkbig.on{opacity:1;transform:scale(1)}
-  .spkbig .hd{display:flex;align-items:baseline;justify-content:space-between;gap:.4em;margin:0 0 4px;min-width:0}
-  .spkbig .bn{font-size:.88em;font-weight:800;color:#EDF0F5;letter-spacing:-.02em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .spkbig .bv{font-size:.88em;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;color:#A7AFB9}
-  .spkbig .gb{width:100%;height:94px}
+  .spkbig .hd{display:flex;align-items:baseline;gap:.42em;margin:0 0 5px;min-width:0}
+  .spkbig .bn{font-size:.86em;font-weight:800;color:#EDF0F5;letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+  .spkbig .bv{font-size:.86em;font-weight:900;margin-left:auto;color:#EDF0F5;letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .spkbig .bc{font-size:.86em;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em;color:#A7AFB9}
+  .spkbig .bt{flex:0 0 auto;font-size:.66em;font-weight:800;letter-spacing:.04em;color:#9AA4B0;
+    border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:.18em .5em .22em}
+  .spkbig .gb{width:100%;height:150px}
   .spkbig svg{display:block;width:100%;height:100%}
   html[data-theme="day"] .spkbig{background:linear-gradient(180deg,#FFFDF8 0%,#F6EFE1 100%);
     border-color:rgba(120,100,70,.45);
     box-shadow:0 18px 36px rgba(90,70,40,.3),0 0 0 1px rgba(120,100,70,.16)}
   html[data-theme="day"] .spkbig .bn{color:#24201A}
-  html[data-theme="day"] .spkbig .bv{color:#8A7F70}
+  html[data-theme="day"] .spkbig .bv{color:#24201A}
+  html[data-theme="day"] .spkbig .bc{color:#8A7F70}
+  html[data-theme="day"] .spkbig .bt{color:#7A6F60;border-color:rgba(120,100,70,.32)}
 
   /* ── 행 드래그 순서 변경 (모바일 롱프레스 · PC 마우스) ── */
   #list{touch-action:pan-y pinch-zoom}            /* 평소엔 세로 스크롤·핀치 확대 허용, 드래그가 붙은 뒤에만 preventDefault */
@@ -3402,7 +3409,7 @@
     if(bigEl && bigEl.parentNode) return bigEl;
     var e = document.createElement("div");
     e.className = "spkbig"; e.id = "spkbig"; e.setAttribute("aria-hidden", "true");
-    e.innerHTML = '<div class="hd"><span class="bn"></span><span class="bv"></span></div><div class="gb"></div>';
+    e.innerHTML = '<div class="hd"><span class="bn"></span><span class="bv"></span><span class="bc"></span><span class="bt"></span></div><div class="gb"></div>';
     var app = document.getElementById("app") || document.body;
     app.appendChild(e);
     bigEl = e;
@@ -3437,39 +3444,101 @@
       '</svg>';
     return {html:html, live:live, ghost:ghost};
   }
+  /* 카드용 캔들 차트 — 지금 고른 봉의 진짜 OHLC(심지 달린 양봉·음봉).
+     봉은 최대 40개 안팎으로 골라 한 봉이 6~10px 폭을 갖게 그리고, 고·저가 범위에 꼭 맞춰 세로를 꽉 채운다.
+     OHLC가 아직 없으면 null(호출한 곳에서 스파크라인을 먼저 보여 주고 바로 받아 온다). */
+  function bigCandles(a, W, H){
+    var b = null;
+    try{ b = cvView(a, TF); }catch(e){ b = (BARS[TF] || {})[a.id]; }
+    if(!b || !b.c || b.c.length < 2) return null;
+    for(var q=0;q<b.c.length;q++){ if(b.h && isFinite(Number(b.h[q])) && isFinite(Number(b.l[q]))) break; }
+    var P = pal(), n = b.c.length;
+    var slot = Math.max(6, Math.min(12, W / Math.min(n, 44)));
+    var N = Math.min(n, Math.max(6, Math.floor(W / slot)));
+    var i0 = n - N, i, mx = -Infinity, mn = Infinity;
+    for(i=i0;i<n;i++){
+      var hi = Number(b.h[i]), lo = Number(b.l[i]);
+      if(!isFinite(hi) || !isFinite(lo)) continue;
+      if(hi > mx) mx = hi;
+      if(lo > 0 && lo < mn) mn = lo;
+    }
+    if(!isFinite(mx) || !isFinite(mn) || mx <= mn) return null;
+    var padY = (mx - mn) * 0.07, top = mx + padY, span = (mx + padY) - (mn - padY);
+    var Y = function(v){ return 2 + (top - v)/span*(H - 4); };
+    var x0 = (W - N*slot)/2, body = Math.max(2.4, slot*0.6), out = "", last = null;
+    for(var k=0;k<N;k++){
+      var j = i0 + k;
+      var o = Number(b.o[j]), c = Number(b.c[j]), h2 = Number(b.h[j]), l2 = Number(b.l[j]);
+      if(!isFinite(o) || !isFinite(c)) continue;
+      if(!isFinite(h2)) h2 = Math.max(o, c);
+      if(!isFinite(l2)) l2 = Math.min(o, c);
+      var up = c >= o, col = up ? P.cup : P.cdn;
+      var xc = x0 + k*slot + slot/2;
+      out += '<line x1="'+xc.toFixed(1)+'" y1="'+Y(h2).toFixed(1)+'" x2="'+xc.toFixed(1)+'" y2="'+Y(l2).toFixed(1)+
+             '" stroke="'+col+'" stroke-width="1.3"/>';
+      var ya = Y(Math.max(o, c)), yb = Y(Math.min(o, c));
+      out += '<rect x="'+(xc - body/2).toFixed(1)+'" y="'+ya.toFixed(1)+'" width="'+body.toFixed(1)+
+             '" height="'+Math.max(1.7, yb - ya).toFixed(1)+'" rx="1" fill="'+col+'"/>';
+      last = c;
+    }
+    if(!out || last == null) return null;
+    /* 마지막 종가 점선 — 지금 값이 어느 높이인지 바로 읽힌다 */
+    out += '<line x1="0" y1="'+Y(last).toFixed(1)+'" x2="'+W+'" y2="'+Y(last).toFixed(1)+
+           '" stroke="'+P.sparkBase+'" stroke-width="1" stroke-dasharray="3 4"/>';
+    return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+out+'</svg>';
+  }
   function bigShow(id){
     var a = BY[id]; if(!a) return false;
     var row = document.getElementById("row-" + id); if(!row) return false;
     var app = document.getElementById("app") || document.body;
     var ar = app.getBoundingClientRect();
     var card = bigCard();
-    var cw = Math.round(Math.max(200, Math.min(252, ar.width - 16)));
+    var cw = Math.round(Math.min(ar.width - 26, 404));
     card.style.width = cw + "px";
-    var padL = 9, padR = 9, gb = card.querySelector(".gb");
-    var W = cw - padL - padR, H = 94;
-    var r = bigSparkHTML(a, W, H, 3);
-    gb.innerHTML = r.html || '<div style="padding:28px 0;text-align:center;font-size:13px;color:#8B939D">그래프 준비 중</div>';
+    var W = cw - 20, H = 150, gb = card.querySelector(".gb");
+    /* 상단 한 줄: 종목명 · 현재가 · 고점 대비 % · 봉 단위 */
     card.querySelector(".bn").textContent = rowName(a);
-    var bv = card.querySelector(".bv"), live = r.live;
-    if(live == null || !isFinite(live)){
-      bv.textContent = "";
-    }else{
-      bv.textContent = (live > 0 ? "+" : "") + live.toFixed(2) + "%";
-      bv.style.color = live > 0.0001 ? pal().up : (live < -0.0001 ? pal().down : pal().flat);
-    }
-    /* 위치: 그 행의 왼쪽(이름 쪽)에, 행 세로 중앙에 맞춰 띄우되 #app 밖으로 나가지 않게 가둔다 */
+    var s = priceOf(a), px = (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null;
+    card.querySelector(".bv").textContent = px == null ? "—" : pxs(a, px);
+    var pct = (a.ath > 0 && px != null) ? (px - a.ath)/a.ath*100 : null;
+    var bc = card.querySelector(".bc");
+    bc.textContent = pct == null ? "—" : (pct > 0 ? "+" : "") + pct.toFixed(2) + "%";
+    bc.style.color = pct == null ? pal().flat : (pct > 0.0001 ? pal().up : (pct < -0.0001 ? pal().down : pal().flat));
+    card.querySelector(".bt").textContent = isMin(TF) ? ("분봉 " + minMiv(TF) + "분") : tfMeta(TF).label;
+    /* 차트: 캔들이 있으면 바로, 없으면 스파크라인을 먼저 보여 주고 그 행의 봉을 바로 받아 온다 */
+    var svg = bigCandles(a, W, H), candles = !!svg;
+    if(!svg){ var sp = bigSparkHTML(a, W, H, 4); svg = sp.html; }
+    gb.innerHTML = svg || '<div style="padding:52px 0;text-align:center;font-size:13px;color:#8B939D">차트 준비 중</div>';
+    /* 위치: 누른 행의 **바로 위**. 맨 위 행처럼 위가 모자라면 그 행 아래로 뒤집는다. */
     card.style.visibility = "hidden";
+    card.style.transformOrigin = "center bottom";
     card.classList.add("on");
-    var ch = card.offsetHeight || 130;
+    var ch = card.offsetHeight || 190;
     var rr = row.getBoundingClientRect();
-    var top = rr.top - ar.top + rr.height/2 - ch/2;
-    var maxTop = ar.height - ch - 8;
-    if(top < 8) top = 8;
-    if(top > maxTop) top = Math.max(8, maxTop);
-    card.style.left = "8px";
+    var rowTop = rr.top - ar.top, rowBot = rr.bottom - ar.top, GAP = 8, EDGE = 6;
+    var top = rowTop - GAP - ch;
+    if(top < EDGE){                                  // 위가 모자라면 → 바로 아래로
+      top = rowBot + GAP;
+      card.style.transformOrigin = "center top";
+      if(top + ch > ar.height - EDGE) top = Math.max(EDGE, ar.height - EDGE - ch);
+    }
+    card.style.left = Math.max(EDGE, Math.round((ar.width - cw)/2)) + "px";
     card.style.top = Math.round(top) + "px";
     card.style.visibility = "";
+    if(!candles) bigFill(id);                        // OHLC가 오면 캔들로 다시 그린다
     return true;
+  }
+  /* 캔들 데이터가 늦게 온 경우: 같은 누름이 아직 살아 있을 때만, 그 종목의 봉을 받아 캔들로 갈아 끼운다 */
+  function bigFill(id){
+    var a = BY[id]; if(!a) return;
+    var tf = TF;
+    try{
+      cvFetch(a, tf).then(function(){
+        if(!bigHold.shown || bigHold.id !== id || TF !== tf || !bigEl) return;
+        var svg2 = bigCandles(a, bigEl.clientWidth - 20, 150);
+        if(svg2) bigEl.querySelector(".gb").innerHTML = svg2;
+      }, function(){});
+    }catch(e){}
   }
   function bigHide(){
     if(bigEl) bigEl.classList.remove("on");
