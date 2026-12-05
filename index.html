@@ -180,14 +180,14 @@
   }
 
   /* ── 행 안 배치(2026-12-05 개편) ──
-     미니 그래프를 '최대한 크게' 그리기 위해 행을 격자로 바꿨다. 읽는 순서(이름 → 그래프 → 현재가 →
-     변동률)는 그대로 두고, 그래프만 두 줄 높이를 차지한다(가로 106px · 세로 44px).
+     미니 그래프를 '최대한 크게' 그리면서, 2026-12-05 피드백대로 **그래프를 이름 쪽으로 당기고 오른쪽 현재가·변동률에
+     여유를 주는** 3본 기둥(이름 · 그래프 · 숫자) 격자다. 읽는 순서(이름 → 그래프 → 현재가 → 변동률)는 그대로.
        줄1 : 이름 ............ [ 그래프 ] 현재가
        줄2 : ................. [ 그래프 ] 3년내 최고 대비 %
        줄3 : 최고 … · 날짜 .......... 전일 등락 %
-     이름 칸이 좁아 두 줄로 접히는 종목은 격자 두 줄 높이 안에서 온전히 보인다(…로 잘리지 않게). */
-  .row .rc{display:grid;grid-template-columns:minmax(0,1fr) auto auto;
-    grid-template-rows:auto auto auto;column-gap:.3em;row-gap:0;align-items:center}
+     오른쪽 숫자 기둥은 남는 폭을 다 받고(1fr), 그래프는 이름 바로 앞(이름 기둥 끝)에 붙어 있다. */
+  .row .rc{display:grid;grid-template-columns:minmax(88px,33%) 106px minmax(0,1fr);
+    grid-template-rows:auto auto auto;column-gap:.34em;row-gap:0;align-items:center}
   .top{display:contents}
   .bot{grid-column:1/-1;grid-row:3}
   .nm{grid-column:1;grid-row:1;min-width:0;font-size:1.06em;font-weight:700;color:#FFFFFF;letter-spacing:-.025em;
@@ -195,16 +195,16 @@
     word-break:keep-all;overflow-wrap:anywhere}
   /* 출처 배지(xyz·OKX): 노안에서도 읽히게 글씨·패딩을 키우고 색으로 출처를 구분한다.
      xyz = 보라 계열(어두운 바탕 + 보라 테두리), OKX = 채운 에메랄드 + 짙은 글씨(가장 또렷) */
-  .nm .tag{display:inline-block;margin-left:.4em;padding:.16em .46em .2em;border-radius:.34em;
-    font-size:.8em;font-weight:900;letter-spacing:.02em;vertical-align:.1em;line-height:1.15;
+  .nm .tag{display:inline-block;margin-left:.3em;padding:.14em .38em .18em;border-radius:.32em;
+    font-size:.74em;font-weight:900;letter-spacing:.02em;vertical-align:.1em;line-height:1.15;
     color:#D8CBFF;background:rgba(139,110,255,.24);border:1px solid rgba(167,139,250,.62)}
   .row.xyz .nm .tag{color:#D8CBFF;background:rgba(139,110,255,.24);border-color:rgba(167,139,250,.62)}
   .row.okx .nm .tag{color:#04241A;background:#19D08A;border-color:#5BE7B4;
     box-shadow:0 0 9px rgba(25,208,138,.38)}
-  .px{grid-column:3;grid-row:1;min-width:4.35em;text-align:right;font-size:1.16em;font-weight:800;color:#fff;
+  .px{grid-column:3;grid-row:1;text-align:right;font-size:1.16em;font-weight:800;color:#fff;
     font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.1}
-  /* 3년내 최고점 대비 %: 보조 지표라 작고 어두운 남색 계열로 — 현재가 아래 줄에 둔다 */
-  .pct{grid-column:3;grid-row:2;min-width:3.6em;text-align:right;font-size:1em;font-weight:800;
+  /* 3년내 최고점 대비 %: 보조 지표라 작고 어두운 남색 계열로 — 현재가 아래 줄에 두고 오른쪽 끝에 맞춘다 */
+  .pct{grid-column:3;grid-row:2;text-align:right;font-size:1em;font-weight:800;
     font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1;color:#3F5F9E}
   .pct.up{color:var(--up)}
   .pct.flat{color:#A7AFB9}
@@ -243,15 +243,15 @@
   /* ── 3년 월별 추이 미니 그래프 (월별 상승=빨강 · 하락=파랑) ──
      톡 누르면 확대 차트가 열리는 자리 — 은은한 바탕으로 '누를 수 있는 그래프'임을 알리고,
      ::after 로 위아래 히트박스를 넓혀 손가락으로도 정확히 잡히게 한다. */
-  .spk{grid-column:2;grid-row:1/span 2;position:relative;width:106px;height:44px;display:block;
-    align-self:center;justify-self:end;margin:0 .12em 0 .04em;overflow:visible;pointer-events:auto;
+  .spk{grid-column:2;grid-row:1/span 2;position:relative;width:106px;height:46px;display:block;
+    align-self:center;justify-self:start;margin:0;overflow:visible;pointer-events:auto;
     cursor:zoom-in;border-radius:6px;touch-action:pan-y;
     background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
     -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
     transition:background .15s ease,box-shadow .15s ease}
-  .spk::after{content:"";position:absolute;inset:-7px -6px;border-radius:10px}   /* 손가락 히트박스 */
-  .spk svg{position:relative;display:block;width:106px;height:44px;pointer-events:none}
+  .spk::after{content:"";position:absolute;inset:-6px -5px;border-radius:10px}   /* 손가락 히트박스 */
+  .spk svg{position:relative;display:block;width:106px;height:46px;pointer-events:none}
   @media (hover:hover){
     .spk:hover{background:linear-gradient(180deg,rgba(160,190,225,.28),rgba(120,160,210,.12));
       box-shadow:inset 0 0 0 1px rgba(150,185,225,.5)}
@@ -2545,7 +2545,7 @@
      왼쪽이 과거, 오른쪽 끝이 가장 최근 봉. 마지막 봉은 아직 진행 중이라 현재가로 이어 그린다. */
   /* 미니 그래프 그리기 좌표계 = 화면 픽셀 그대로(106×44). viewBox 안쪽 여백은 위아래 2px만 두어
      그래프가 칸을 꽉 채운다(예전 38×18에서 가로 2.8배 · 세로 2.4배). */
-  var SPK_W = 106, SPK_H = 44, SPK_PAD = 2;
+  var SPK_W = 106, SPK_H = 46, SPK_PAD = 2;
   var HIST_KEY = "apm.hist.v4.";        // 뒤에 봉 단위를 붙여 캐시를 분리한다(apm.hist.v4.1mo · .1wk · .1d)
   var HIST_TTL = 6*3600*1000;
   var TF_KEY = "apm.tf.v1";
