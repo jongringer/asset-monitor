@@ -8053,7 +8053,7 @@
       if(IN[k]) return false;
       var iv = LQ_EVERY[k] * (OPEN ? 1 : LQ_QUIET);
       /* 실패한 뒤에는 짧게 다시 시도한다(프록시·일시 장애에서 7분씩 기다리지 않게) */
-      if(FAIL[k] > 0) iv = Math.min(iv, Math.max(15000, LQ_EVERY[k] * .2));
+      if(FAIL[k] > 0) iv = (k === "ls") ? 12000 : Math.min(iv, Math.max(15000, LQ_EVERY[k] * .2));
       return (now - (AT[k] || 0)) >= iv;
     }
     function pump(){
