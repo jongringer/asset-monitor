@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>OKX 엔드포인트 CORS 실측 (배포 페이지 오리진)</title>
+<style>
+  body{margin:0;padding:18px;background:#0C1014;color:#E8EDF3;
+    font:14px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  h1{font-size:16px;margin:0 0 4px}
+  p.sub{margin:0 0 16px;color:#8B939D;font-size:12px}
+  table{border-collapse:collapse;width:100%;max-width:900px}
+  td{border-top:1px solid rgba(255,255,255,.1);padding:9px 8px;vertical-align:top;font-size:13px}
+  td.k{width:160px;color:#9AA4B0;font-weight:800}
+  td.url{width:330px;color:#7C8591;font-size:11px;word-break:break-all}
+  .ok{color:#3FD8A0;font-weight:800}
+  .bad{color:#FF8A6B;font-weight:800}
+  .wait{color:#C8C093}
+  code{font-size:11px;color:#AEB8C4}
+</style>
+</head>
+<body>
+  <h1>OKX 공개 API CORS 실측 — https://jongringer.github.io (배포 오리진)</h1>
+  <p class="sub">브라우저에서 직접 fetch(mode:cors)했을 때 성공/차단을 그대로 기록한다. 실행 시각은 KST.</p>
+  <table id="tb">
+    <tr><td class="k">실행</td><td id="boot">—</td></tr>
+  </table>
+<script>
+(function(){
+  var A = "https://www.okx.com/api/v5";
+  var T = [
+    ["현재가 ticker", A + "/market/ticker?instId=BTC-USDT-SWAP"],
+    ["미결제약정 open-interest", A + "/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP"],
+    ["펀딩비 funding-rate", A + "/public/funding-rate?instId=BTC-USDT-SWAP"],
+    ["봉 candles 1H×100", A + "/market/candles?instId=BTC-USDT-SWAP&bar=1H&limit=100"],
+    ["롱/숏 계정 비율 (rubik)", A + "/rubik/stat/contracts/long-short-account-ratio?ccy=BTC&period=5m"],
+    ["롱/숏 계약 비율 (rubik)", A + "/rubik/stat/contracts/long-short-account-ratio-contract?instId=BTC-USDT-SWAP&period=5m"]
+  ];
+  var tb = document.getElementById("tb");
+  document.getElementById("boot").textContent =
+    new Date().toLocaleString("ko-KR", {timeZone:"Asia/Seoul"}) + " · " + location.origin;
+
+  function row(name, url){
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td class="k">' + name + '</td><td class="url">' + url +
+      '</td><td class="r wait">측정 중…</td>';
+    tb.appendChild(tr);
+    return tr;
+  }
+  T.forEach(function(t, i){
+    var tr = row(t[0], t[1]);
+    var cell = tr.querySelector(".r");
+    var url = t[1] + (t[1].indexOf("?") < 0 ? "?" : "&") + "_=" + Date.now();
+    var t0 = Date.now();
+    fetch(url, {cache:"no-store", mode:"cors", credentials:"omit"}).then(function(r){
+      return r.text().then(function(txt){
+        var ok = r.ok && txt.indexOf('"code":"0"') >= 0;
+        cell.className = "r " + (ok ? "ok" : "bad");
+        cell.innerHTML = (ok ? "직결 성공" : "HTTP " + r.status) +
+          ' <code>' + (Date.now() - t0) + "ms · " + txt.length + "B</code>";
+      });
+    }).catch(function(e){
+      cell.className = "r bad";
+      cell.innerHTML = "CORS/네트워크 차단 <code>" + String(e && e.message || e).slice(0, 60) + "</code>";
+    });
+  });
+})();
+</script>
+</body>
+</html>
