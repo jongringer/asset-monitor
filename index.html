@@ -942,7 +942,7 @@
     scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
   .lqrows::-webkit-scrollbar{width:3px}
   .lqrows::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
-  .lqrow{display:flex;align-items:center;gap:.4em;height:1.46em;font-variant-numeric:tabular-nums}
+  .lqrow{display:flex;align-items:center;gap:.4em;height:1.24em;font-variant-numeric:tabular-nums}
   .lqrow .px{flex:0 0 4.55em;text-align:right;font-size:.74em;font-weight:800;color:#A9B3BF;letter-spacing:-.02em}
   .lqrow .trk{flex:1 1 auto;height:.6em;border-radius:99px;background:rgba(255,255,255,.055);overflow:hidden}
   .lqrow .trk i{display:block;height:100%;border-radius:99px;min-width:2px}
@@ -953,7 +953,7 @@
   .lqrow.short.peak .usd{color:#5FE6E0}
   .lqrow.long.peak .usd{color:#FFA873}
   .lqrow.peak .trk{box-shadow:0 0 0 1px rgba(255,255,255,.18)}
-  .lqnow{display:flex;align-items:center;gap:.4em;height:1.9em;margin:.1em 0;
+  .lqnow{display:flex;align-items:center;gap:.4em;height:1.72em;margin:.06em 0;
     padding:0 .2em;border-radius:.4em;background:rgba(255,255,255,.05);
     border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
   .lqnow span{flex:0 0 auto;font-size:.56em;font-weight:900;letter-spacing:.08em;color:#8B949F}
@@ -8145,7 +8145,7 @@
         h.push('<div class="lqrow ' + (r.side === "S" ? "short" : "long") + pk + '" role="listitem">' +
           '<span class="px">' + pxS(r.px) + '</span>' +
           '<span class="trk"><i style="width:' + w + '%"></i></span>' +
-          '<span class="usd">' + usdS(r.usd) + '</span></div>');
+          '<span class="usd">' + (r.usd > 0 ? usdS(r.usd) : "$0") + '</span></div>');
       }
       return h.join("");
     }
