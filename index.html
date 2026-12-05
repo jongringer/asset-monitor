@@ -3391,7 +3391,7 @@
   }
   var drag = null, settleT = 0, settleEl = null, settleTo = 0;
   var lp = {el:null, t:0, y0:0, x0:0};     // 롱프레스 대기 상태
-  var spkTap = null, spkGuard = 0;         // 미니 그래프 탭(← 확대 차트 열기) 추적
+  var spkTap = null, spkGuard = 0, lastSpkTap = null;   // 미니 그래프 탭 추적 · 더블탭 판정용 직전 탭 · 오픈 가드
   function spkMark(on){
     var el = document.querySelector(".spk.tap");
     if(el) el.classList.remove("tap");
@@ -5344,10 +5344,12 @@
       var t1 = e.touches[0];
       bigMoved(t1.clientX, t1.clientY);
       if(swMove(t1.clientX, t1.clientY)){ e.preventDefault(); return; }
+      /* 미니 그래프 탭 후보는 8px만 움직여도 즉시 버린다(스크롤 중 팝업 방지) —
+         롱프레스 대기(lp.el) 여부와 무관하게 항상 검사한다. */
+      if(spkTap && (Math.abs(t1.clientY - spkTap.y) > 8 || Math.abs(t1.clientX - spkTap.x) > 8)){ spkClear(); lastSpkTap = null; }
       if(lp.el){
         if(Math.abs(t1.clientY - lp.y0) > TOUCH_SLOP || Math.abs(t1.clientX - lp.x0) > TOUCH_SLOP){
           cancelLp();                                // 4px 넘게 움직임 = 훑어보는 손짓 → 롱프레스 취소
-          if(spkTap && (Math.abs(t1.clientY - spkTap.y) > 9 || Math.abs(t1.clientX - spkTap.x) > 9)) spkClear();
         }
       }
     }, {passive:false});
@@ -5378,14 +5380,23 @@
         spkClear();
         return;
       }
-      /* 미니 그래프를 톡 누른 것 → 확대 차트(한 번이든 두 번이든 바로, 중복 열림만 막는다) */
+      /* 미니 그래프는 **두 번 침(더블탭)만** 확대 차트를 연다.
+         첫 탭은 아무것도 열지 않고 위치·시각만 기록하고, 같은 행을 320ms 안에 28px 이내로
+         한 번 더 치면 그때 연다. */
       if(spkTap){
         var st = spkTap; spkClear();
-        if(Date.now() - st.t < 700){
-          spkGuard = Date.now();
-          cvOpenById(st.id);
-          if(e.cancelable) e.preventDefault();
-          return;
+        if(Date.now() - st.t < 450){
+          if(lastSpkTap && lastSpkTap.id === st.id && (Date.now() - lastSpkTap.t) < 320
+             && Math.abs(st.x - lastSpkTap.x) < 28 && Math.abs(st.y - lastSpkTap.y) < 28){
+            lastSpkTap = null;
+            spkGuard = Date.now();
+            cvOpenById(st.id);
+            if(e.cancelable) e.preventDefault();
+            return;
+          }
+          lastSpkTap = {id: st.id, x: st.x, y: st.y, t: Date.now()};
+        }else{
+          lastSpkTap = null;                        // 길게 눌렀던 손짓은 더블탭 후보가 아니다
         }
       }
       if(swEnd() && e.cancelable) e.preventDefault();
@@ -5468,6 +5479,7 @@
       if(!sp) return;
       var srow = sp.closest(".row");
       if(!srow || zoomWriteBlocked() || Date.now() - swGuard < 350) return;
+      if(Date.now() - spkGuard < 500) return;        // 터치 더블탭으로 이미 열었다 → 중복 실행 방지
       if(swOpen) swClose();
       e.preventDefault();
       cvOpenById(srow.getAttribute("data-id"));
