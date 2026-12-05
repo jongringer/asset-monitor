@@ -209,12 +209,12 @@
   .pct.up{color:var(--up)}
   .pct.flat{color:#A7AFB9}
 
-  .bot{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;min-width:0;margin-top:.2em}
+  .bot{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;min-width:0;margin-top:.12em}
   .ath{font-size:.8em;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.002em}
   .ath b{color:#B6BFC8;font-weight:700}
   /* 전일/24h 등락: 가장 중요한 지표라 크게 */
-  .dc{flex:0 0 auto;font-size:1.12em;font-weight:800;letter-spacing:-.02em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dc{flex:0 0 auto;font-size:1.12em;font-weight:800;letter-spacing:-.02em;line-height:1.16;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
   .dc.up{color:#FF7476}
   .dc small{font-size:.76em;font-weight:800;color:inherit;opacity:.9;margin-right:.3em;letter-spacing:0}
   .dc.down{color:#7DBEFF}
@@ -7125,6 +7125,14 @@
     });
   }
   if(DBG) window.__amShare = function(){ return SHARE.url || (APP_URL + "?j=" + AMCodec.encodeJ(sharePacked())); };
+  /* 꾹 누르기 카드를 화면 확인용으로 직접 띄우거나 접는다(?debug 에서만).
+     ?debug&hold=<종목id> 로 열면 로드 1.2초 뒤 그 종목의 5배 카드를 띄운 채로 둔다. */
+  if(DBG) window.__amHold = function(id){ return bigShow(id || ORDER[0]); };
+  if(DBG) window.__amUnhold = function(){ return bigRelease(); };
+  if(DBG) setTimeout(function(){
+    var hm = /[?&]hold=([A-Za-z0-9_]+)/.exec(location.search);
+    if(hm && BY[hm[1]]) bigShow(hm[1]);
+  }, 1200);
   if(DBG) window.__amShareInfo = function(){
     var p = sharePacked();
     return {key:JSON.stringify(p), payload:p, url:SHARE.url, short:SHARE.short,
