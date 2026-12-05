@@ -8039,9 +8039,8 @@
     }
     function fLs(){
       var u = LQ_API + "/rubik/stat/contracts/long-short-account-ratio?ccy=BTC&period=5m";
-      /* ACAO가 없어 프록시로만 받는다: 두 곳을 동시에 시도하고, 둘 다 놓치면 다음 두 곳 */
-      return race2([LQ_ROUTES[0], LQ_ROUTES[1]], u)
-        .catch(function(){ return race2([LQ_ROUTES[2], LQ_ROUTES[3]], u); })
+      /* ACAO가 없어 프록시로만 받는다. 네 곳을 동시에 보내 가장 먼저 오는 쪽을 쓴다(150초에 한 번이라 부담 없음) */
+      return race2(LQ_ROUTES, u)
         .then(function(d){
           var r = d && d[0], v = r ? n(r[1]) : null;
           if(!(v > 0)) throw new Error("ls");
