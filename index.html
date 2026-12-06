@@ -9432,6 +9432,13 @@
             fxq:Object.keys(FXQ), fx:FXLK(FX_ROWS), cm:FXLK(CM_ROWS), cn:COIN_ROWS.slice(0,30)};
   };
   if(DBG) window.__amFxTest = function(syms){ return sparkQuotes(syms || ["EURUSD=X","TRY=X"]); };
+  if(DBG) window.__amAthTest = function(sym){
+    return chart3y(sym || "HG=F").then(function(d){
+      var r = d && d.chart && d.chart.result && d.chart.result[0];
+      return {ok:!!r, n:(r && (r.timestamp || []).length) || 0, top:d && Object.keys(d)};
+    }, function(e){ return {err:String((e && e.message) || e)}; });
+  };
+  if(DBG) window.__amAthInfo = function(){ return {cache:ATHC, temp:Object.keys(TEMP_BY)}; };
   function FXLK(rows){
     return rows.map(function(r){ return {nm:r.nm, code:r.code, q:fxlQuote(r), state:(r.id && state[r.id]) || null}; });
   }
