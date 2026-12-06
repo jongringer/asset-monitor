@@ -4,7 +4,8 @@
 <style>
   html,body{margin:0;height:100%;background:#15181c;overflow:hidden}
   body{display:flex;align-items:flex-start;justify-content:center}
-  #fit{width:calc(390px * var(--s,1));height:calc(844px * var(--s,1));position:relative}
+  #fit{width:calc(390px * var(--s,1));height:calc(844px * var(--s,1));position:relative;
+       transform:translateY(calc(-1px * var(--dy,0)))}
   #f{width:390px;height:844px;border:0;display:block;background:#000;
      transform:scale(var(--s,1));transform-origin:top left}
 </style></head>
@@ -15,6 +16,8 @@
   (function(){
     var m = /[?&]s=([0-9.]+)/.exec(location.search);
     if(m) document.documentElement.style.setProperty("--s", m[1]);
+    var d = /[?&]dy=([0-9.]+)/.exec(location.search);
+    if(d) document.documentElement.style.setProperty("--dy", d[1]);
   })();
 </script>
 </body></html>
