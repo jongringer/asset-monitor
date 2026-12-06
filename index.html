@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="자산 변동률">
 <meta name="format-detection" content="telephone=no">
-<meta name="build" content="2026-12-05-bigspark">
+<meta name="build" content="2026-12-06-cvfx">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
 <meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·S&P 500 VIX·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·FR vs DE 10Y 스프레드(프랑스 − 독일 10년물)·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 62개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
@@ -465,6 +465,50 @@
   .cvchg2{flex:0 0 auto;color:#98A2AD}
   .cvchg2.up{color:var(--up)}
   .cvchg2.down{color:var(--down)}
+  /* 확대 차트 우상단 유로/원 환율 배지 — FR vs DE 10Y 스프레드를 볼 때만 나온다.
+     누르면 유로/원 환율 큰 차트로 갈아 끼운다(2026-12-06 사용자 요청).
+     .cvprice 줄의 오른쪽 끝(× 닫기 아래 · 전일 줄 위)에 앉고, 좁은 화면에서 자리가 모자라면
+     줄바꿈되어 아래로 내려간다(겹치지 않게). */
+  .cvfx{all:unset;cursor:pointer;flex:0 0 auto;margin-left:auto;align-self:center;
+    display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:.1em;
+    padding:.4em .58em .38em .66em;border-radius:.62em;min-width:7.2em;max-width:52%;
+    border:1px solid rgba(255,255,255,.15);
+    background:linear-gradient(180deg,#1A2230 0%,#141A24 100%);
+    box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);
+    transition:background .12s ease,transform .08s ease}
+  .cvfx[hidden]{display:none}
+  .cvfx:active{background:#1F2937;transform:translateY(1px)}
+  .cvfx .fx1{display:flex;align-items:center;gap:.34em;font-size:.62em;font-weight:800;
+    letter-spacing:.055em;color:#9FB0C4;line-height:1}
+  .cvfx .fx1 .fxa{color:#7C8899;font-size:1.28em;font-weight:800;line-height:.9}
+  .cvfx .fx2{display:flex;align-items:baseline;gap:.32em;line-height:1.12;
+    font-variant-numeric:tabular-nums;letter-spacing:-.012em}
+  .cvfx .fx2 .fxp2{font-size:.92em;font-weight:800;color:#fff}
+  .cvfx .fx2 .fxp{font-size:.74em;font-weight:800;color:#A7AFB9}
+  .cvfx .fx2 .fxp.up{color:var(--up)}
+  .cvfx .fx2 .fxp.down{color:var(--down)}
+  /* 연관 지표 바 — 한국타이어테크놀로지 큰 차트에서만 나오는 두 칩(유로/원 · FR vs DE) */
+  .cvmb{display:flex;gap:.4em;margin-top:.52em}
+  .cvmb[hidden]{display:none}
+  .cvmb .mb[hidden]{display:none}
+  .cvmb .mbv .spbadge[hidden]{display:none}
+  .cvmb .mb{all:unset;cursor:pointer;flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.18em;
+    padding:.5em .58em .54em;border-radius:.66em;border:1px solid rgba(255,255,255,.13);
+    background:linear-gradient(180deg,#161D27 0%,#121820 100%);
+    box-shadow:0 1px 2px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);
+    transition:background .12s ease,transform .08s ease}
+  .cvmb .mb:active{background:#1D2632;transform:translateY(1px)}
+  .cvmb .mbl{display:flex;align-items:center;justify-content:space-between;gap:.3em;
+    font-size:.6em;font-weight:800;letter-spacing:.055em;color:#9FB0C4;line-height:1}
+  .cvmb .mba{color:#7C8899;font-size:1.35em;font-weight:800;line-height:.82}
+  .cvmb .mbv{display:flex;align-items:baseline;gap:.3em;min-width:0;
+    font-size:.96em;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;
+    letter-spacing:-.014em;line-height:1.16;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cvmb .mbd{font-size:.66em;font-weight:800;color:#98A2AD;font-variant-numeric:tabular-nums;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cvmb .mbd.up{color:var(--up)}
+  .cvmb .mbd.down{color:var(--down)}
+  .cvmb .mbv .spbadge{font-size:.8em;min-width:2.9em;padding:.1em .38em .14em}
   .cvseg{display:flex;gap:.3em;margin-top:.62em}
   .cvseg button{all:unset;cursor:pointer;flex:1 1 0;text-align:center;font-size:.84em;font-weight:800;
     color:#96A0AB;padding:.76em .2em;border-radius:.55em;letter-spacing:.02em;
@@ -830,6 +874,26 @@
   html[data-theme="day"] .cvchg2.down{color:#2563EB}
   html[data-theme="day"] .cvsub{color:#8A7F70}
   html[data-theme="day"] .cvsub b{color:#5B5348}
+  html[data-theme="day"] .cvfx{border-color:rgba(120,100,70,.24);
+    background:linear-gradient(180deg,#FFFDF8 0%,#F6EFE3 100%);
+    box-shadow:0 1px 2px rgba(120,100,70,.12),inset 0 1px 0 #fff}
+  html[data-theme="day"] .cvfx:active{background:#EFE6D6}
+  html[data-theme="day"] .cvfx .fx1{color:#8A7F70}
+  html[data-theme="day"] .cvfx .fx1 .fxa{color:#A2968A}
+  html[data-theme="day"] .cvfx .fx2 .fxp2{color:#24201A}
+  html[data-theme="day"] .cvfx .fx2 .fxp{color:#8A7F70}
+  html[data-theme="day"] .cvfx .fx2 .fxp.up{color:#D9383A}
+  html[data-theme="day"] .cvfx .fx2 .fxp.down{color:#2563EB}
+  html[data-theme="day"] .cvmb .mb{border-color:rgba(120,100,70,.22);
+    background:linear-gradient(180deg,#FFFDF8 0%,#F6EFE3 100%);
+    box-shadow:0 1px 2px rgba(120,100,70,.10),inset 0 1px 0 #fff}
+  html[data-theme="day"] .cvmb .mb:active{background:#EFE6D6}
+  html[data-theme="day"] .cvmb .mbl{color:#8A7F70}
+  html[data-theme="day"] .cvmb .mba{color:#A2968A}
+  html[data-theme="day"] .cvmb .mbv{color:#24201A}
+  html[data-theme="day"] .cvmb .mbd{color:#8A7F70}
+  html[data-theme="day"] .cvmb .mbd.up{color:#D9383A}
+  html[data-theme="day"] .cvmb .mbd.down{color:#2563EB}
   html[data-theme="day"] .cvseg button{color:#6E655A;border-color:rgba(120,100,70,.18);background:#FFFFFF}
   html[data-theme="day"] .cvseg button.on{color:#FFFFFF;background:linear-gradient(180deg,#3E362C 0%,#241F19 100%);
     border-color:#241F19;box-shadow:0 1px 3px rgba(70,55,35,.30),inset 0 1px 0 rgba(255,255,255,.14)}
@@ -1327,10 +1391,28 @@
       <div class="cvprice">
         <div class="cvpx2" id="cvPx">—</div>
         <div class="cvchg flat" id="cvPct">—</div>
+        <!-- FR vs DE 10Y 스프레드 차트의 우상단 유로/원 환율 배지 — 누르면 유로/원 큰 차트로 -->
+        <button class="cvfx" id="cvFx" type="button" aria-label="유로/원 환율 확대 차트 열기" hidden>
+          <span class="fx1"><span class="fxt">EUR/KRW</span><span class="fxa" aria-hidden="true">›</span></span>
+          <span class="fx2"><span class="fxp2" id="cvFxPx">—</span><span class="fxp" id="cvFxPct"></span></span>
+        </button>
       </div>
       <div class="cvsub">
         <span id="cvAth">—</span>
         <span class="cvchg2" id="cvChg">—</span>
+      </div>
+      <!-- 연관 지표 바: 한국타이어테크놀로지 차트에서만 — 누르면 그 지표의 큰 차트로 -->
+      <div class="cvmb" id="cvMacro" hidden>
+        <button class="mb" id="cvMbFx" type="button" aria-label="유로/원 환율 확대 차트 열기">
+          <span class="mbl"><span class="mbt">EUR/KRW</span><span class="mba" aria-hidden="true">›</span></span>
+          <span class="mbv" id="cvMbFxPx">—</span>
+          <span class="mbd" id="cvMbFxChg">불러오는 중…</span>
+        </button>
+        <button class="mb" id="cvMbSp" type="button" aria-label="FR vs DE 10Y 스프레드 확대 차트 열기">
+          <span class="mbl"><span class="mbt">FR vs DE 10Y</span><span class="mba" aria-hidden="true">›</span></span>
+          <span class="mbv"><span id="cvMbSpPx">—</span><span class="spbadge sp-calm" id="cvMbSpLv" hidden>—</span></span>
+          <span class="mbd" id="cvMbSpChg">불러오는 중…</span>
+        </button>
       </div>
       <div class="cvseg" id="cvSeg" role="group" aria-label="차트 봉 단위">
         <button type="button" data-tf="min">분봉</button>
@@ -7239,6 +7321,96 @@
       }
       if(cvFlash) flashDc(ce, cvFlash);
     }
+    try{ cvFxUI(a); cvMacroUI(a); }catch(e){}
+  }
+
+  /* ───────── 확대 차트 안 연관 지표 (유로/원 · FR vs DE 10Y) ─────────
+     · FR vs DE 10Y 스프레드를 볼 때: 가격 줄 오른쪽(× 닫기 아래 · 전일 줄 위)에 유로/원 배지
+     · 한국타이어테크놀로지(161390)를 볼 때: 가격 아래 한 줄 지표 바에 유로/원 + FR vs DE 두 칩
+     둘 다 누르면 그 지표의 큰 차트로 갈아 끼운다(cvSwitchTo). 2026-12-06 사용자 요청. */
+  var FX_ID = "eurkrw", FX_TRY_AT = 0;
+  function fxAsset(){
+    if(BY[FX_ID]) return BY[FX_ID];
+    for(var i = 0; i < DEFAULTS.length; i++) if(DEFAULTS[i] && DEFAULTS[i].id === FX_ID) return DEFAULTS[i];
+    return null;
+  }
+  /* 유로/원 시세가 아직 없으면 이 종목만 따로 한 번 받아 본다(6초 간격) */
+  function fxPrime(){
+    var a = fxAsset(); if(!a || !a.yahoo) return;
+    var st = state[a.id];
+    if(st && st.px != null && isFinite(st.px)) return;
+    var now = Date.now();
+    if(now - FX_TRY_AT < 6000) return;
+    FX_TRY_AT = now;
+    try{ getIndicesChunk([a.yahoo]).catch(function(){}); }catch(e){}
+  }
+  /* 한국타이어테크놀로지(한국타이어앤테크놀로지) — 기본 목록에 없어 사용자가 추가한 종목일 수 있으므로
+     id·Yahoo 티커·네이버 코드·이름 어느 것으로 저장됐어도 같은 종목으로 본다. */
+  function isHankook(a){
+    if(!a) return false;
+    var y = String(a.yahoo || "").toUpperCase(), nv = String(a.nvCode || ""), nm = String(a.name || "");
+    return y === "161390.KS" || nv === "161390" || String(a.id || "").indexOf("161390") >= 0 || nm.indexOf("한국타이어") >= 0;
+  }
+  function setChgCls(el, v){
+    if(!el) return;
+    el.className = el.className.replace(/\s*(up|down)\b/g, "") + (v > 0.0001 ? " up" : (v < -0.0001 ? " down" : ""));
+  }
+  /* FR vs DE 10Y 스프레드 차트 우상단 유로/원 환율 배지 */
+  function cvFxUI(a){
+    var el = document.getElementById("cvFx"); if(!el) return;
+    var show = !!(a && a.kind === "spread" && !deleted[FX_ID]);
+    el.hidden = !show;
+    if(!show) return;
+    var f = fxAsset(), s = f ? priceOf(f) : null;
+    var px = (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null;
+    var pxe = document.getElementById("cvFxPx");
+    if(pxe) pxe.textContent = px == null ? "로딩…" : pxs(f, px);
+    var ce = document.getElementById("cvFxPct"), ch = (s && s.chg != null && isFinite(s.chg)) ? Number(s.chg) : null;
+    if(ce){
+      ce.textContent = ch == null ? "" : (ch > 0 ? "+" : "") + ch.toFixed(2) + "%";
+      ce.className = "fxp" + (ch == null ? "" : (ch > 0.0001 ? " up" : (ch < -0.0001 ? " down" : "")));
+    }
+    if(px == null) fxPrime();
+  }
+  /* 한국타이어테크놀로지 차트의 연관 지표 바 — 유로/원 · FR vs DE 10Y */
+  function cvMacroUI(a){
+    var bar = document.getElementById("cvMacro"); if(!bar) return;
+    var on = isHankook(a);
+    bar.hidden = !on;
+    if(!on) return;
+    /* 1) 유로/원 */
+    var f = fxAsset(), fs = f ? priceOf(f) : null;
+    var fBtn = document.getElementById("cvMbFx");
+    if(fBtn) fBtn.hidden = !!deleted[FX_ID];        // 목록에서 지운 지표는 칩도 숨긴다
+    var fpx = (fs && fs.px != null && isFinite(fs.px)) ? Number(fs.px) : null;
+    var fch = (fs && fs.chg != null && isFinite(fs.chg)) ? Number(fs.chg) : null;
+    var fpe = document.getElementById("cvMbFxPx");
+    if(fpe) fpe.textContent = fpx == null ? "로딩…" : pxs(f, fpx);
+    var fce = document.getElementById("cvMbFxChg");
+    if(fce){
+      fce.textContent = fch == null ? "불러오는 중…" : "전일 " + (fch > 0 ? "+" : "") + fch.toFixed(2) + "%";
+      setChgCls(fce, fch == null ? 0 : fch);
+    }
+    if(fpx == null) fxPrime();
+    /* 2) FR vs DE 10Y 스프레드 — 현재 bp + 상태 배지(발작은 점등) + 전일 대비 */
+    var sp = spAsset();
+    var ss = sp ? (priceOf(sp) || state[sp.id]) : null;
+    var spx = (ss && ss.px != null && isFinite(ss.px)) ? Number(ss.px) : null;
+    var sch = (ss && ss.chgBp != null && isFinite(ss.chgBp)) ? Number(ss.chgBp) : null;
+    var spe = document.getElementById("cvMbSpPx");
+    if(spe) spe.textContent = spx == null ? "로딩…" : nf(spx, 1) + "bp";
+    var lve = document.getElementById("cvMbSpLv"), lv = spLevel(spx);
+    if(lve){
+      if(lv){ lve.hidden = false; lve.className = "spbadge sp-" + lv; lve.textContent = SP_TXT[lv]; }
+      else { lve.hidden = true; lve.textContent = ""; }
+    }
+    var sce = document.getElementById("cvMbSpChg");
+    if(sce){
+      sce.textContent = sch == null ? "불러오는 중…" : "전일 " + (sch > 0 ? "+" : "") + sch.toFixed(1) + "bp";
+      setChgCls(sce, sch == null ? 0 : sch);
+    }
+    var cSp = document.getElementById("cvMbSp");
+    if(cSp) cSp.hidden = !sp;                       // 목록에서 지운 지표는 칩도 숨긴다
   }
   function cvSegUI(){
     var box = document.getElementById("cvSeg");
@@ -7540,6 +7712,24 @@
       try{ history.pushState({amCv:1}, ""); }catch(e){ CV.pushed = false; }
     }
   }
+  /* 열려 있는 확대 차트를 닫지 않고 다른 종목으로 갈아 끼운다 —
+     FR vs DE 우상단 유로/원 배지, 한국타이어 차트의 연관 지표 칩이 쓴다(2026-12-06). */
+  function cvSwitchTo(id){
+    var a = BY[id];
+    if(!a) return;
+    if(!CV_OPEN){ cvOpenById(id); return; }
+    if(CV.id === id) return;
+    CV.id = id; CV.tf = TF; CV.sel = -1; CV.vs = 0; CV.ve = 0; CV.g = null;
+    CV.minAt = 0; CV_PEND = 0; CV.closing = 0; CV.at = Date.now();
+    var svg = document.getElementById("cvSvg"); if(svg) svg.innerHTML = "";
+    cvHead(); cvSegUI();
+    cvHint("핀치 확대 · 탭 시점 · 위쪽 밀면 닫기", false);
+    cvLoad(true);
+    cvStrip();
+    cvDraw();
+    cvEnsure();
+    try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
+  }
   function cvTeardown(){
     var el = document.getElementById("cv"), card = document.getElementById("cvCard");
     if(CV.closing){ clearTimeout(CV.closing); CV.closing = 0; }
@@ -7590,6 +7780,17 @@
     });
     var xb = document.getElementById("cvx");
     if(xb) xb.addEventListener("click", function(){ cvClose(null); });
+    /* 확대 차트 안 연관 지표 — 누르면 그 지표의 큰 차트로 갈아 끼운다 */
+    var fxb = document.getElementById("cvFx");
+    if(fxb) fxb.addEventListener("click", function(e){ e.stopPropagation(); cvSwitchTo(FX_ID); });
+    var mfx = document.getElementById("cvMbFx");
+    if(mfx) mfx.addEventListener("click", function(e){ e.stopPropagation(); cvSwitchTo(FX_ID); });
+    var msp = document.getElementById("cvMbSp");
+    if(msp) msp.addEventListener("click", function(e){
+      e.stopPropagation();
+      var s2 = spAsset();
+      if(s2) cvSwitchTo(s2.id);
+    });
     var sb = document.getElementById("cvSeg");
     if(sb) sb.addEventListener("click", function(e){
       var b = e.target && e.target.closest ? e.target.closest("button[data-tf]") : null;
