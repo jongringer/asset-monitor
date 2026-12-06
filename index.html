@@ -1041,13 +1041,13 @@
   .cvsp{display:none;margin:.1em 0 .5em;padding:.5em .55em;border-radius:.55em;gap:.34em;
     background:#161C23;border:1px solid rgba(150,185,225,.22);flex-wrap:wrap}
   .cvsp.on{display:flex}
-  .cvsp .c{flex:1 1 46%;min-width:0;padding:.26em .4em;border-radius:.4em;background:rgba(255,255,255,.045)}
-  .cvsp .c span{display:block;font-size:.68em;font-weight:700;color:#94A0AE;letter-spacing:.01em}
-  .cvsp .c b{display:block;font-size:1.02em;font-weight:900;color:#EDF0F5;letter-spacing:-.02em;
+  .cvsp .c{flex:1 1 46%;min-width:0;padding:.3em .42em;border-radius:.4em;background:rgba(255,255,255,.045)}
+  .cvsp .c span{display:block;font-size:.74em;font-weight:700;color:#94A0AE;letter-spacing:.01em}
+  .cvsp .c b{display:block;font-size:1.24em;font-weight:900;color:#EDF0F5;letter-spacing:-.02em;
     font-variant-numeric:tabular-nums;white-space:nowrap}
   .cvsp .c.hi b{color:#FF9FA1}
   .cvsp .c.lo b{color:#8FC3FF}
-  .cvsp .c .dt{font-size:.66em;font-weight:600;color:#7C8794}
+  .cvsp .c .dt{font-size:.72em;font-weight:700;color:#7C8794}
   html[data-theme="day"] .cvsp{background:#FBF6EC;border-color:rgba(120,100,70,.2)}
   html[data-theme="day"] .cvsp .c{background:rgba(120,100,70,.07)}
   html[data-theme="day"] .cvsp .c span{color:#7A6F60}
@@ -1887,6 +1887,7 @@
       closeBg:"#2A3441", closeStroke:"rgba(255,255,255,.3)", closeFg:"#EAF0F7",
       cross:"rgba(255,255,255,.42)", crossH:"rgba(255,255,255,.2)",
       dotFill:"#E7EEF7", dotStroke:"#0B0D11",
+      spGap:"rgba(226,232,240,.115)", spLabBg:"rgba(11,13,17,.86)",   // FR vs DE 갭 음영(옅은 중립 그레이) · 고·저 라벨 외곽선
       meta:"#0C1014"
     },
     day:{
@@ -1899,6 +1900,7 @@
       closeBg:"#F3ECDE", closeStroke:"rgba(120,100,70,.34)", closeFg:"#24201A",
       cross:"rgba(90,75,55,.45)", crossH:"rgba(90,75,55,.25)",
       dotFill:"#24201A", dotStroke:"#FFFFFF",
+      spGap:"rgba(100,116,139,.125)", spLabBg:"rgba(255,253,249,.9)",   // FR vs DE 갭 음영(옅은 중립 그레이) · 고·저 라벨 외곽선
       meta:"#FAF6EE"
     }
   };
@@ -2103,7 +2105,7 @@
          CORS가 막힌 네트워크에서는 앱의 프록시 체인(jina → codetabs → allorigins → cors.lol)으로 이어 받는다. */
   var SP_API = "https://endpoints.investing.com/pd-instruments/v1/instruments/";
   function spPlain(url, ms){
-    return netRun(0, function(){
+    return netRun(1, function(){                 // 보조 순위 — 지금 보는 차트·시세 요청에 자리를 비켜 준다(2026-12-06)
       var ctl = new AbortController();
       var timer = setTimeout(function(){ ctl.abort(); }, ms || 12000);
       return fetch(url, { signal: ctl.signal, cache: "no-store", mode: "cors", credentials: "omit" })
@@ -2365,7 +2367,7 @@
     poly += "Z";
     box.innerHTML =
       '<svg viewBox="0 0 ' + SPK_W + ' ' + SPK_H + '" aria-hidden="true">' +
-        '<path d="' + poly + '" fill="' + rgbaOf(spColor(lv), 0.30) + '"/>' +
+        '<path d="' + poly + '" fill="' + pal().spGap + '"/>' +
         '<path d="' + pF + '" fill="none" stroke="' + C.fr + '" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>' +
         '<path d="' + pD + '" fill="none" stroke="' + C.de + '" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>' +
       '</svg>';
@@ -2395,7 +2397,7 @@
     for(k=n-1;k>=0;k--) poly += "L" + xf(k).toFixed(2) + "," + yf(s.de[k]).toFixed(2);
     poly += "Z";
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-        '<path d="' + poly + '" fill="' + rgbaOf(spColor(lv), 0.28) + '"/>' +
+        '<path d="' + poly + '" fill="' + pal().spGap + '"/>' +
         '<path d="' + pF + '" fill="none" stroke="' + C.fr + '" stroke-width="2.2" stroke-linejoin="round"/>' +
         '<path d="' + pD + '" fill="none" stroke="' + C.de + '" stroke-width="2.2" stroke-linejoin="round"/>' +
         '<circle cx="' + xf(n - 1).toFixed(2) + '" cy="' + yf(s.fr[n - 1]).toFixed(2) + '" r="2.4" fill="' + C.fr + '"/>' +
@@ -2554,7 +2556,7 @@
     for(i = i0 + 1; i <= i1; i++) poly += "L" + xOf(i).toFixed(2) + "," + yOf(s.fr[i]).toFixed(2);
     for(i = i1; i >= i0; i--) poly += "L" + xOf(i).toFixed(2) + "," + yOf(s.de[i]).toFixed(2);
     poly += "Z";
-    out += '<path d="' + poly + '" fill="' + rgbaOf(fill, 0.30) + '"/>';
+    out += '<path d="' + poly + '" fill="' + pal().spGap + '"/>';
     var pF = "M" + xOf(i0).toFixed(2) + "," + yOf(s.fr[i0]).toFixed(2);
     var pD = "M" + xOf(i0).toFixed(2) + "," + yOf(s.de[i0]).toFixed(2);
     for(i = i0 + 1; i <= i1; i++){
@@ -2563,19 +2565,23 @@
     }
     out += '<path d="' + pF + '" fill="none" stroke="' + C.fr + '" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
     out += '<path d="' + pD + '" fill="none" stroke="' + C.de + '" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
-    /* 보이는 구간의 스프레드 고점·저점 — 두 선 사이 중앙에 표시 */
+    /* 보이는 구간의 스프레드 고점·저점 — 두 선 사이 중앙에 크게, 배경 외곽선으로 읽히게 표시 */
     function mark(idx, txt, col, dy){
       if(idx < i0 || idx > i1) return "";
       var xm = xOf(idx), ym = (yOf(s.fr[idx]) + yOf(s.de[idx])) / 2;
-      var tw = txt.length * 6.3 + 10;                                  // 라벨이 좌우 끝에서 잘리지 않게 안쪽으로 민다
+      var fs = 15;                                                     // 이전 10.5 → 확실히 키움
+      var tw = txt.length * 8.6 + 12;                                  // 라벨이 좌우 끝에서 잘리지 않게 안쪽으로 민다
       var tx = Math.max(padL + tw / 2, Math.min(padL + pw - tw / 2, xm));
-      return '<circle cx="' + xm.toFixed(1) + '" cy="' + ym.toFixed(1) + '" r="3" fill="' + col + '" stroke="' + P.dotStroke + '" stroke-width="1"/>' +
+      var ty = Math.max(padT + fs - 2, Math.min(padT + ph - 3, ym + dy));
+      return '<circle cx="' + xm.toFixed(1) + '" cy="' + ym.toFixed(1) + '" r="3.4" fill="' + col + '" stroke="' + P.dotStroke + '" stroke-width="1.3"/>' +
              '<line x1="' + xm.toFixed(1) + '" y1="' + yOf(s.fr[idx]).toFixed(1) + '" x2="' + xm.toFixed(1) + '" y2="' + yOf(s.de[idx]).toFixed(1) +
-               '" stroke="' + col + '" stroke-width="1" stroke-dasharray="2 2"/>' +
-             '<text x="' + tx.toFixed(1) + '" y="' + (ym + dy).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="' + col + '">' + txt + '</text>';
+               '" stroke="' + col + '" stroke-width="1.2" stroke-dasharray="2 2"/>' +
+             '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" font-size="' + fs +
+               '" font-weight="900" fill="' + col + '" stroke="' + pal().spLabBg + '" stroke-width="4.2"' +
+               ' paint-order="stroke" stroke-linejoin="round">' + txt + '</text>';
     }
-    out += mark(st0.hiI, nf(st0.hi, 1) + "bp", spColor(lv), -8);
-    out += mark(st0.loI, nf(st0.lo, 1) + "bp", spColor("calm"), 16);
+    out += mark(st0.hiI, nf(st0.hi, 1) + "bp", spColor(lv), -14);
+    out += mark(st0.loI, nf(st0.lo, 1) + "bp", spColor("calm"), 23);
     /* Y축 라벨(금리 %) — 최고·최저 */
     var labX = W - 4;
     out += '<text x="' + labX + '" y="' + (yOf(mx) + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="' + P.cvYLab + '">' + nf(mx, 3) + '</text>';
@@ -2615,11 +2621,13 @@
              '" text-anchor="middle" font-size="11" font-weight="800" fill="' + P.closeFg + '">' + cs + '</text>';
     }
     svg.innerHTML = out;
+    cvLoad(false);                              // 봉이 그려졌으면 '불러오는 중' 덮개는 반드시 내린다
     var per = document.getElementById("cvPer");
     if(per) per.textContent = tfMeta(CV.tf).hint + " · " + vs + "봉" + (vs < n ? " / " + n : "") +
       (st0.cur != null ? " · 고 " + nf(st0.hi, 1) + " · 저 " + nf(st0.lo, 1) + "bp" : "");
     try{ spFillCvCards(s, i0, i1); }catch(e){}
     try{ spStrip(); }catch(e){}
+    if(CV_PEND) cvApplyPendLater();   // 그리기 전에 누른 확대를 이어서 적용
   }
   /* 위쪽 봉 정보 줄 — 스프레드는 날짜·FR·DE·스프레드·상태·3년 고점으로 바꿔 쓴다 */
   function spStrip(){
@@ -2650,7 +2658,7 @@
     if(!a || a.kind !== "spread") return;
     var tf = CV.tf, s = SPHIST[tf];
     if(s && s.sp && s.sp.length > 1 && SP_AT[tf] && (Date.now() - SP_AT[tf]) < (isMin(tf) ? MIN_TTL : HIST_TTL)){
-      cvLoad(false); cvFit(); spStrip(); cvDraw(); return;
+      cvLoad(false); cvFit(); spStrip(); cvDraw(); cvApplyPendLater(); return;
     }
     cvLoad(true); spStrip(); spIdleCards();
     function onceRetry(tried){
@@ -2670,7 +2678,7 @@
           return;
         }
         cvLoad(false);
-        cvFit(); spStrip(); cvDraw();
+        cvFit(); spStrip(); cvDraw(); cvApplyPendLater();
       });
     }
     onceRetry(false);
@@ -6805,6 +6813,7 @@
 
   var BARS = {"1mo":{}, "1wk":{}, "1d":{}};    // tf → id → {t,o,h,l,c,v}  모달을 열 때 그 종목만 받아 캐싱
   var CV_MINSPAN = 6;                          // 최대 확대: 화면에 6봉
+  var CV_PEND = 0, CV_RETRY_AT = 0;            // 봉이 오기 전에 누른 확대(+)·축소(−)를 기억했다가 차트가 그려진 뒤 적용한다(2026-12-06)
   var CV_SWIPE_MIN = 64;                       // 스와이프 닫기 임계값(px)
   var CUP = "#E5484D", CDN = "#3B82F6";        // 양봉 빨강 / 음봉 파랑 (한국 증시식)
   var CV_OPEN = false;
@@ -7252,11 +7261,34 @@
     var a = BY[CV.id], n = cvBarsN(a);
     CV.vs = n; CV.ve = n - 1; CV.sel = -1;
   }
+  function cvNeedData(){
+    var now = Date.now();
+    if(now - CV_RETRY_AT > 4000){ CV_RETRY_AT = now; try{ cvEnsure(); }catch(e){} }   // 빈 차트에서 다시 받아 본다
+    cvHint("차트 데이터를 불러오는 중… 잠시 뒤 다시 시도해 주세요", false);
+  }
+  function cvApplyPend(){
+    var k = CV_PEND; if(!k) return;
+    if(!CV.g) return;                          // 아직 그릴 차트가 없다 — 다음 그리기에서 다시 맡는다
+    CV_PEND = 0;
+    var lim = Math.min(3, Math.abs(k)), i;
+    for(i = 0; i < lim; i++){ if(CV.g) cvZoom(k > 0 ? 1 : -1); }
+    if(CV.g){
+      cvHint("확대를 적용했어요 · 핀치 확대 · 탭 시점 · 위쪽 밀면 닫기", false);
+      setTimeout(function(){ if(CV_OPEN) cvHint("핀치 확대 · 탭 시점 · 위쪽 밀면 닫기", false); }, 2500);
+    }
+  }
+  var cvPendT = 0;
+  /* 봉이 늦게 와도 마지막으로 그려진 뒤에 적용한다 — 여러 경로에서 같은 봉이 들어와도 한 번만 */
+  function cvApplyPendLater(){
+    if(!CV_PEND) return;
+    if(cvPendT) clearTimeout(cvPendT);
+    cvPendT = setTimeout(function(){ cvPendT = 0; if(CV_OPEN) cvApplyPend(); }, 280);
+  }
   function cvZoomSet(nv, frac, anchor){
     var a = BY[CV.id];
     if(!a) return;
     var n = cvBarsN(a);
-    if(!(n > 0)) return;
+    if(!(n > 0)){ cvNeedData(); return; }        // 아직 봉이 없다 — 다시 받아 보고, 데이터가 오면 이어진다
     var minS = Math.min(n, CV_MINSPAN);
     nv = Math.max(minS, Math.min(n, Math.round(nv)));
     var i0 = Math.round(anchor - frac * (nv - 1));
@@ -7268,6 +7300,7 @@
   }
   function cvZoom(dir){
     var g = CV.g;
+    if(!g){ CV_PEND += (dir > 0 ? 1 : -1); cvNeedData(); return; }   // 빈 차트: 누른 만큼 기억했다가 그려진 뒤 적용
     var anchor = g ? (g.i0 + (g.vs - 1) * 0.5) : (CV.ve - (CV.vs - 1) * 0.5);
     cvZoomSet(CV.vs * (dir > 0 ? 0.68 : 1.45), 0.5, anchor);
   }
@@ -7417,9 +7450,11 @@
     }
 
     svg.innerHTML = out;
+    cvLoad(false);                              // 봉이 그려졌으면 '불러오는 중' 덮개는 반드시 내린다(2026-12-06)
     var per = document.getElementById("cvPer");
     if(per) per.textContent = tfMeta(CV.tf).hint + " · " + vs + "봉" + (vs < n ? " / " + n : "");
     try{ cvStrip(); }catch(e){}                 // 확대·이동해도 위쪽 봉 정보가 보이는 구간을 따라간다
+    if(CV_PEND) cvApplyPendLater();   // 그리기 전에 누른 확대를 이어서 적용
   }
 
   function cvEnsure(){
@@ -7433,13 +7468,13 @@
        한 번 더 받아 그린다(30초 안에 이미 받았으면 그대로, 네이버가 막히면 10분간 Yahoo 봉). */
     if(have && isMin(tf) && nvKlineSym(a) && !(NVCOOL[a.id] > Date.now()) &&
        !(NVMIN_AT[a.id] && (Date.now() - NVMIN_AT[a.id]) < 30000)) have = false;
-    if(have){ cvLoad(false); cvFit(); cvStrip(); cvDraw(); return; }
+    if(have){ cvLoad(false); cvFit(); cvStrip(); cvDraw(); cvApplyPendLater(); return; }
     cvLoad(true);
     cvStrip();
     cvFetch(a, tf).then(function(){
       if(!CV_OPEN || CV.tf !== tf) return;
       cvLoad(false);
-      cvFit(); cvStrip(); cvDraw();
+      cvFit(); cvStrip(); cvDraw(); cvApplyPendLater();
     }, function(){
       if(!CV_OPEN || CV.tf !== tf) return;
       cvLoad(false);
@@ -7455,7 +7490,7 @@
     if(!a || CV_OPEN) return;                    // 이미 열려 있으면 중복 열림만 막는다
     CV_OPEN = true;
     CV.id = id; CV.tf = TF; CV.sel = -1; CV.vs = 0; CV.ve = 0;
-    CV.at = Date.now(); CV.closing = 0; CV.minAt = 0;
+    CV.at = Date.now(); CV.closing = 0; CV.minAt = 0; CV_PEND = 0;
     var el = document.getElementById("cv");
     if(!el){ CV_OPEN = false; return; }
     el.classList.add("on");
@@ -7474,7 +7509,7 @@
   function cvTeardown(){
     var el = document.getElementById("cv"), card = document.getElementById("cvCard");
     if(CV.closing){ clearTimeout(CV.closing); CV.closing = 0; }
-    CV_OPEN = false; CV.id = null; CV.sel = -1; CV.g = null; CV.vs = 0; CV.ve = 0;
+    CV_OPEN = false; CV.id = null; CV.sel = -1; CV.g = null; CV.vs = 0; CV.ve = 0; CV_PEND = 0;
     if(el){ el.classList.remove("on"); el.style.background = ""; }
     if(card){
       card.classList.remove("swiping");
