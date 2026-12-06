@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="자산 변동률">
 <meta name="format-detection" content="telephone=no">
-<meta name="build" content="2026-12-06-cvfx">
+<meta name="build" content="2026-12-06-fxl">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
 <meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·S&P 500 VIX·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·FR vs DE 10Y 스프레드(프랑스 − 독일 10년물)·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 62개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
@@ -465,6 +465,56 @@
   .cvmz:active,.lqmz:active{background:#252E38}
   .cvmz[aria-pressed="true"],.lqmz[aria-pressed="true"]{color:#0B0F14;border-color:#CBD8E7;
     background:linear-gradient(180deg,#E9F0F8 0%,#BFCFE1 100%)}
+
+  /* ── 큰 차트 안 '계열 전체 보기' 버튼 — 환율·원자재·코인 큰 차트에서만 나온다(2026-12-06 사용자 요청)
+     제목·🔍·✕가 있는 머리와 겹치지 않게 가격 줄 바로 아래에 두 칸 칩으로 놓는다. */
+  .cvopen{display:flex;gap:.4em;margin-top:.5em}
+  .cvopen[hidden],.cob[hidden]{display:none}
+  .cob{all:unset;cursor:pointer;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:.34em;
+    font-size:.76em;font-weight:800;letter-spacing:-.012em;color:#DCE9F7;line-height:1.1;
+    padding:.64em .4em;border-radius:.62em;text-align:center;
+    border:1px solid rgba(124,160,220,.44);background:linear-gradient(180deg,#1B2635 0%,#141C27 100%);
+    box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
+    transition:background .12s ease,transform .08s ease}
+  .cob:active{background:#1F2C3D;transform:translateY(1px)}
+  .cob i{font-style:normal;font-size:1.1em;line-height:1}
+  .cob b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cob .ca{color:#8FA8C4;font-size:1.32em;font-weight:800;line-height:.8}
+
+  /* ── 🌐 주요국 환율 · 🛢️ 주요 원자재 · 🪙 주요 코인 전체 목록 창 (2026-12-06)
+     큰 차트와 같은 창 구조(.cv/.cvcard/.cvh/.cvw)를 그대로 써서 머리(제목·🔍·✕)는 고정,
+     아래 목록 전체만 🔍 1x/1.3x/1.6x(핀치 2.2x)·상하좌우 스크롤로 통째로 확대된다. */
+  .fxl{z-index:72}
+  .fxhead{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;margin:.1em 0 0;
+    font-size:.66em;font-weight:700;color:#8B939D;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .fxhead span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fxhead span:last-child{flex:0 0 auto;color:#7A838E}
+  .fxlist{display:flex;flex-direction:column;gap:.16em;margin-top:.5em}
+  .frg{display:flex;align-items:center;gap:.5em;margin:.7em 0 .06em;
+    font-size:.62em;font-weight:900;letter-spacing:.12em;color:#7D8794}
+  .frg::after{content:"";flex:1 1 auto;height:1px;background:rgba(255,255,255,.09)}
+  .frow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:.6em;
+    min-height:3.05em;padding:.5em .62em;border-radius:.6em;
+    border:1px solid rgba(255,255,255,.055);
+    background:linear-gradient(180deg,#151B23 0%,#111720 100%)}
+  .frow:active{background:#1D2632}
+  .frow.top{border-color:rgba(226,183,96,.4);background:linear-gradient(180deg,#241F14 0%,#181A1E 100%)}
+  .frow .rk{flex:0 0 auto;min-width:1.5em;font-size:.68em;font-weight:900;color:#6F7A87;
+    text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .frow.top .rk{color:#E2B760}
+  .frn{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:.1em}
+  .frn b{font-size:.98em;font-weight:800;color:#EDF0F5;letter-spacing:-.02em;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .frn i{font-style:normal;font-size:.72em;font-weight:800;color:#8A939E;letter-spacing:.045em;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .frv{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:.1em;text-align:right}
+  .frv b{font-size:1.02em;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;
+    letter-spacing:-.024em;line-height:1.2;white-space:nowrap}
+  .frv i{font-style:normal;font-size:.76em;font-weight:800;color:#98A2AD;font-variant-numeric:tabular-nums;
+    line-height:1.2;white-space:nowrap}
+  .frv i.up{color:var(--up)}
+  .frv i.down{color:var(--down)}
+  .fxnote{font-size:.64em;font-weight:700;color:#7A838E;line-height:1.55;margin:.9em .1em .3em}
   /* 확대 차트 — 머리(제목·확대·닫기)는 고정, 그 아래 데이터·차트 전체가 통째로 확대·스크롤되는 영역 */
   .cvw{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;overscroll-behavior:contain}
   .cvw.zoomon{overflow:auto;overflow-anchor:none;-webkit-overflow-scrolling:touch;
@@ -931,6 +981,27 @@
     border-color:rgba(120,100,70,.16)}
   html[data-theme="day"] .cvzoom button{border-color:rgba(120,100,70,.20);background:rgba(255,255,255,.94);color:#4A4338}
   html[data-theme="day"] .cvzoom button:active{background:#F1EAD9}
+  /* 계열 전체 보기 버튼·목록 창 — 낮 모드는 크림 아이보리 바탕에 맞춘다 */
+  html[data-theme="day"] .cob{color:#1D4ED8;border-color:rgba(37,99,235,.32);
+    background:rgba(37,99,235,.07);box-shadow:none}
+  html[data-theme="day"] .cob:active{background:rgba(37,99,235,.15)}
+  html[data-theme="day"] .cob .ca{color:#5B7DB5}
+  html[data-theme="day"] .fxhead{color:#8A7F70}
+  html[data-theme="day"] .fxhead span:last-child{color:#9A8F80}
+  html[data-theme="day"] .frow{background:#FFFFFF;border-color:rgba(120,100,70,.14)}
+  html[data-theme="day"] .frow.top{background:#FFFBF0;border-color:rgba(180,146,66,.42)}
+  html[data-theme="day"] .frow:active{background:#F3ECDE}
+  html[data-theme="day"] .frow .rk{color:#9A8F80}
+  html[data-theme="day"] .frow.top .rk{color:#A97C1E}
+  html[data-theme="day"] .frn b{color:#24201A}
+  html[data-theme="day"] .frn i{color:#8A7F70}
+  html[data-theme="day"] .frv b{color:#24201A}
+  html[data-theme="day"] .frv i{color:#8A8175}
+  html[data-theme="day"] .frv i.up{color:#D9383A}
+  html[data-theme="day"] .frv i.down{color:#2563EB}
+  html[data-theme="day"] .fxnote{color:#8A7F70}
+  html[data-theme="day"] .frg{color:#9A8F80}
+  html[data-theme="day"] .frg::after{background:rgba(120,100,70,.16)}
   html[data-theme="day"] .cvmz,html[data-theme="day"] .lqmz{color:#4A4338;
     border-color:rgba(120,100,70,.24);background:#F5EFE4}
   html[data-theme="day"] .cvmz:active,html[data-theme="day"] .lqmz:active{background:#EBE2D1}
@@ -1447,6 +1518,18 @@
         <span id="cvAth">—</span>
         <span class="cvchg2" id="cvChg">—</span>
       </div>
+      <!-- 계열 전체 보기: 환율 큰 차트 → 🌐 주요국 환율 · 원자재 → 🛢️ 주요 원자재 · 코인 → 🪙 주요 코인 -->
+      <div class="cvopen" id="cvOpen" hidden>
+        <button class="cob" id="cvOpenFx" type="button" aria-label="주요국 환율 전체 창 열기" hidden>
+          <i aria-hidden="true">🌐</i><b>주요국 환율</b><span class="ca" aria-hidden="true">›</span>
+        </button>
+        <button class="cob" id="cvOpenCm" type="button" aria-label="주요 원자재 전체 창 열기" hidden>
+          <i aria-hidden="true">🛢️</i><b>주요 원자재</b><span class="ca" aria-hidden="true">›</span>
+        </button>
+        <button class="cob" id="cvOpenCn" type="button" aria-label="주요 코인 전체 창 열기" hidden>
+          <i aria-hidden="true">🪙</i><b>주요 코인</b><span class="ca" aria-hidden="true">›</span>
+        </button>
+      </div>
       <!-- 연관 지표 바: 한국타이어테크놀로지 차트에서만 — 누르면 그 지표의 큰 차트로 -->
       <div class="cvmb" id="cvMacro" hidden>
         <button class="mb" id="cvMbFx" type="button" aria-label="유로/원 환율 확대 차트 열기">
@@ -1496,6 +1579,27 @@
       </div>
       </div><!-- /cvbody -->
       </div><!-- /cvw -->
+    </div>
+  </div>
+
+  <!-- 🌐 주요국 환율 · 🛢️ 주요 원자재 · 🪙 주요 코인 전체 목록 창 (2026-12-06 사용자 요청)
+       환율·원자재·코인 큰 차트의 계열 버튼으로 연다. 머리(제목·🔍·✕)는 고정,
+       아래 목록 전체가 🔍 1x/1.3x/1.6x · 핀치(2.2x) · 스크롤로 통째로 확대된다. -->
+  <div class="cv fxl" id="fxl" role="dialog" aria-modal="true" aria-labelledby="fxlTitle">
+    <div class="cvcard" id="fxlCard">
+      <div class="cvh">
+        <div class="cvtl"><i class="dotm" id="fxlDot" style="background:#6AA8FF"></i><b id="fxlTitle">주요국 환율</b></div>
+        <button class="cvmz" id="fxMz" type="button" aria-label="창 전체 확대" aria-pressed="false"
+                title="창 전체 확대 (1x → 1.3x → 1.6x)"><span aria-hidden="true">🔍</span><span id="fxMzL">1x</span></button>
+        <button class="cvx" id="fxlX" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="cvw" id="fxWrap">
+        <div class="cvbody" id="fxBody">
+          <div class="fxhead"><span id="fxlSub">—</span><span id="fxlAt">—</span></div>
+          <div class="fxlist" id="fxRows"></div>
+          <div class="fxnote" id="fxlNote"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2001,6 +2105,9 @@
     custom.forEach(function(c){ if(c && c.id && !deleted[c.id]) ASSETS.push(c); });
     BY = {};
     ASSETS.forEach(function(a){ BY[a.id] = a; });
+    /* 🌐 주요국 환율 · 🛢️ 주요 원자재 · 🪙 주요 코인 창에서 연 임시 종목 — 목록(ORDER)에는 넣지 않고
+       큰 차트를 열 수 있도록 BY 에만 둔다(2026-12-06). */
+    if(typeof TEMP_BY === "object" && TEMP_BY){ for(var tk in TEMP_BY){ if(TEMP_BY[tk]) BY[tk] = TEMP_BY[tk]; } }
     BASE_ORDER = ASSETS.map(function(a){ return a.id; });
     YSYMS = ASSETS.filter(function(a){ return a.yahoo && a.src!=="naver"; }).map(function(a){ return a.yahoo; });
   }
@@ -7377,7 +7484,7 @@
       }
       if(cvFlash) flashDc(ce, cvFlash);
     }
-    try{ cvFxUI(a); cvMacroUI(a); }catch(e){}
+    try{ cvFxUI(a); cvMacroUI(a); fxListUI(a); }catch(e){}
   }
 
   /* ───────── 확대 차트 안 연관 지표 (유로/원 · FR vs DE 10Y) ─────────
@@ -8171,7 +8278,7 @@
 
     /* 키보드: ESC 닫기 · ←/→ 과거·최근 이동 · +/- 확대·축소 */
     document.addEventListener("keydown", function(e){
-      if(!CV_OPEN) return;
+      if(!CV_OPEN || fxlIsOpen()) return;
       if(e.key === "Escape"){ e.preventDefault(); cvClose(null); return; }
       if(e.key === "ArrowLeft" || e.key === "ArrowRight"){
         if(!CV.g) return;
@@ -8186,6 +8293,7 @@
       if(e.key === "-" || e.key === "_"){ e.preventDefault(); cvZoom(-1); }
     });
     window.addEventListener("popstate", function(){
+      if(fxlFromBack()) return;                  // 🛢️/🌐/🪙 목록 창이 열려 있으면 그것만 닫는다
       if(!CV_OPEN) return;
       CV.pushed = false;                          // 이 뒤로가기가 우리가 건 상태를 되돌린 것
       cvTeardown();
@@ -8194,6 +8302,507 @@
     window.addEventListener("resize", redraw);
     if(window.visualViewport) window.visualViewport.addEventListener("resize", redraw);
   })();
+
+  /* ───────── 🌐 주요국 환율 · 🛢️ 주요 원자재 · 🪙 주요 코인 전체 창 ─────────
+     2026-12-06 사용자 요청: "환율·원자재·가상화폐 큰 차트에 계열 전체 보기 버튼을 달고,
+     누르면 그 계열 주요 종목 전부의 현재가·전일 대비 변화폭·등락률을 한눈에".
+       · 큰 차트와 같은 창 구조(.cv/.cvcard/.cvh/.cvw) — 머리(제목·🔍·✕) 고정, 목록만 통째로 확대
+       · 🔍 1x → 1.3x → 1.6x 순환 · 두 손가락 핀치(최대 2.2x) · 확대 중 상하좌우 스크롤
+       · 목록 순서는 사용자가 보낸 인베스팅닷컴 '환율'·'원자재' 화면을 기준으로 했다
+       · 목록에 없는 종목은 임시 자산(TEMP_BY)으로 BY 에 넣어 행을 누르면 그 종목 큰 차트까지 열린다
+       · 시세는 Yahoo spark(20개씩) 한 번 · 코인은 CoinGecko(시총순) 한 번으로 채운다 */
+
+  /* 환율 22종 — 미국 달러 지수가 언제나 맨 위 1번 */
+  var FX_ROWS = [
+    {id:"dxy",    nm:"미국 달러 지수",    code:"DXY",     dec:3, top:1},
+    {id:"krw",    nm:"달러/원",          code:"USD/KRW", dec:2},
+    {id:"jpy",    nm:"달러/엔",          code:"USD/JPY", dec:2},
+    {id:"jpykrw", nm:"엔/원",            code:"JPY/KRW", dec:4},
+    {id:"fx:eurusd", nm:"유로/달러",      code:"EUR/USD", dec:4, sym:"EURUSD=X"},
+    {id:"fx:audusd", nm:"호주 달러/달러",  code:"AUD/USD", dec:4, sym:"AUDUSD=X"},
+    {id:"fx:try",    nm:"달러/터키 리라",  code:"USD/TRY", dec:4, sym:"TRY=X"},
+    {id:"btc",    nm:"비트코인/달러",     code:"BTC/USD", dec:0},
+    {id:"eth",    nm:"이더리움/달러",     code:"ETH/USD", dec:2},
+    {id:"eurkrw", nm:"유로/원",          code:"EUR/KRW", dec:2},
+    {id:"fx:gbpusd", nm:"파운드/달러",    code:"GBP/USD", dec:4, sym:"GBPUSD=X"},
+    {id:"fx:eurjpy", nm:"유로/엔",        code:"EUR/JPY", dec:2, sym:"EURJPY=X"},
+    {id:"fx:chf",    nm:"달러/스위스 프랑", code:"USD/CHF", dec:4, sym:"CHF=X"},
+    {id:"fx:cad",    nm:"달러/캐나다 달러", code:"USD/CAD", dec:4, sym:"CAD=X"},
+    {id:"fx:gbpjpy", nm:"파운드/엔",      code:"GBP/JPY", dec:2, sym:"GBPJPY=X"},
+    {id:"fx:nzdusd", nm:"뉴질랜드 달러/달러", code:"NZD/USD", dec:4, sym:"NZDUSD=X"},
+    {id:"fx:audjpy", nm:"호주 달러/엔",   code:"AUD/JPY", dec:2, sym:"AUDJPY=X"},
+    {id:"fx:cny",    nm:"달러/중국 위안",  code:"USD/CNY", dec:4, sym:"CNY=X"},
+    {id:"fx:rub",    nm:"달러/러시아 루블", code:"USD/RUB", dec:4, sym:"RUB=X"},
+    {id:"fx:brl",    nm:"달러/브라질 헤알", code:"USD/BRL", dec:4, sym:"BRL=X"},
+    {id:"gold",   nm:"금/달러",          code:"XAU/USD", dec:2},
+    {id:"silver", nm:"은/달러",          code:"XAG/USD", dec:3}
+  ];
+
+  /* 원자재 — 인베스팅닷컴 '원자재' 화면 순서. Yahoo 에서 시세가 오는 것만 남겼다 */
+  var CM_ROWS = [
+    {id:"gold",   nm:"금",             code:"GC=F", dec:2},
+    {id:"silver", nm:"은",             code:"SI=F", dec:3},
+    {id:"cm:hg",  nm:"구리",           code:"HG=F", dec:4, sym:"HG=F"},
+    {id:"wti",    nm:"WTI유",          code:"CL=F", dec:2},
+    {id:"brent",  nm:"브렌트유",        code:"BZ=F", dec:2},
+    {id:"ng",     nm:"천연가스",        code:"NG=F", dec:3},
+    {id:"cm:rb",  nm:"가솔린 RBOB",     code:"RB=F", dec:4, sym:"RB=F"},
+    {id:"cm:ho",  nm:"난방유",          code:"HO=F", dec:4, sym:"HO=F"},
+    {id:"cm:ttf", nm:"Dutch TTF 천연가스", code:"TTF=F", dec:3, sym:"TTF=F"},
+    {id:"cm:zw",  nm:"미국 소맥",        code:"ZW=F", dec:2, sym:"ZW=F"},
+    {id:"cm:zc",  nm:"미국 옥수수",      code:"ZC=F", dec:2, sym:"ZC=F"},
+    {id:"cm:zs",  nm:"미국 대두",        code:"ZS=F", dec:2, sym:"ZS=F"},
+    {id:"cm:kc",  nm:"미국 커피 C",      code:"KC=F", dec:2, sym:"KC=F"},
+    {id:"cm:sb",  nm:"미국 설탕 No.11",  code:"SB=F", dec:2, sym:"SB=F"},
+    {id:"cm:ct",  nm:"미국 원면 No.2",   code:"CT=F", dec:2, sym:"CT=F"},
+    {id:"cm:cc",  nm:"미국 코코아",      code:"CC=F", dec:2, sym:"CC=F"},
+    {id:"cm:zr",  nm:"현미",            code:"ZR=F", dec:3, sym:"ZR=F"},
+    {id:"cm:pl",  nm:"백금",            code:"PL=F", dec:2, sym:"PL=F"},
+    {id:"cm:pa",  nm:"팔라듐",          code:"PA=F", dec:2, sym:"PA=F"},
+    {id:"cm:ali", nm:"알루미늄",        code:"ALI=F", dec:2, sym:"ALI=F"},
+    {id:"cm:le",  nm:"생우",            code:"LE=F", dec:3, sym:"LE=F"},
+    {id:"cm:he",  nm:"돈육",            code:"HE=F", dec:3, sym:"HE=F"}
+  ];
+
+  var FX_NOTE = "Yahoo Finance 전일 대비 시세 · 금·은은 COMEX 선물(GC=F · SI=F) 기준입니다(Yahoo에 현물 금 심볼이 없어 현물가와 조금 다를 수 있습니다).";
+  var CM_NOTE = "Yahoo Finance 전일 대비 시세 · 금·은은 COMEX 선물가입니다. LME 아연·니켈·납과 런던 코코아·런던 가스 오일은 Yahoo에 시세가 없어 목록에서 뺐습니다.";
+  var CN_NOTE = "CoinGecko 시총 상위 · 스테이블코인 제외 24시간 전일 대비 · 값은 USD입니다. 행을 누르면 그 코인의 큰 차트가 열립니다.";
+
+  /* 코인 — CoinGecko 응답으로 채운다(스테이블코인 제외, 시총 상위 25종) */
+  var COIN_ROWS = [];
+  var STABLE_SYM = {usdt:1, usdc:1, usds:1, usde:1, dai:1, fdusd:1, tusd:1, usdd:1, pyusd:1, busd:1,
+                    usd1:1, frax:1, lusd:1, gho:1, rlusd:1, usdx:1, xaut:1, paxg:1, usdf:1, susds:1,
+                    usd0:1, buidl:1, usdy:1, usyc:1, usdg:1, eurc:1, cusd:1, susd:1, usdr:1};
+  var COIN_KR = {BTC:"비트코인", ETH:"이더리움", XRP:"리플", SOL:"솔라나", BNB:"BNB", DOGE:"도지코인",
+    ADA:"에이다", TRX:"트론", LINK:"체인링크", ZEC:"지캐시", XMR:"모네로", XLM:"스텔라루멘",
+    NEAR:"니어", BCH:"비트코인캐시", LTC:"라이트코인", AVAX:"아발란체", DOT:"폴카닷", SUI:"수이",
+    TON:"톤코인", APT:"앱토스", UNI:"유니스왑", PEPE:"페페", SHIB:"시바이누", ATOM:"코스모스",
+    FIL:"파일코인", ARB:"아비트럼", OP:"옵티미즘", INJ:"인젝티브", HYPE:"하이퍼리퀴드", LEO:"레오",
+    WBT:"화이트비트", TAO:"비트텐서", ICP:"인터넷컴퓨터", ETC:"이더리움클래식", POL:"폴리곤",
+    ALGO:"알고랜드", VET:"비체인", RENDER:"렌더", KAS:"카스파", MNT:"맨틀", AAVE:"에이브",
+    WLD:"월드코인", ONDO:"온도", SEI:"세이", TIA:"셀레스티아", FET:"페치", BGB:"비트겟토큰",
+    OKB:"OKB", CRO:"크로노스", XTZ:"테조스", EOS:"이오스", FLOW:"플로우", MKR:"메이커",
+    THETA:"쎄타", AXS:"액시", GALA:"갈라", SAND:"샌드박스", MANA:"디센트럴랜드", CHZ:"칠리즈",
+    QNT:"퀀티넘", GRT:"더그래프", IMX:"이뮤터블", LDO:"리도", PYTH:"피스", JUP:"주피터",
+    BONK:"봉크", WIF:"도그위햇", FLOKI:"플로키", STX:"스택스", RUNE:"토르체인", HBAR:"헤데라",
+    IOTA:"아이오타", KAVA:"카바", ROSE:"오아시스", CRV:"커브", COMP:"컴파운드", SNX:"신세틱스"};
+  /* Yahoo 에 BTC-USD 형식 심볼이 있어 큰 차트를 그릴 수 있는 코인 (가격 비교로 확인) */
+  var COIN_YH_OK = {BTC:1, ETH:1, XRP:1, SOL:1, BNB:1, DOGE:1, ADA:1, TRX:1, LINK:1, ZEC:1, XMR:1,
+                    XLM:1, NEAR:1, BCH:1, LTC:1, AVAX:1, DOT:1};
+
+  var TEMP_BY = {}, FXQ = {};
+  var FXL = {kind:null, open:false, busy:0, cgBusy:0, at:0, pushed:false};
+  var FXLZ = null;
+
+  function coinDec(px){
+    var a = Math.abs(Number(px) || 0);
+    if(a >= 1000) return 2;
+    if(a >= 1) return 3;
+    if(a >= 0.01) return 5;
+    if(a >= 0.0001) return 6;
+    return 8;
+  }
+  function fxlRows(kind){
+    if(kind === "cm") return CM_ROWS;
+    if(kind === "cn") return COIN_ROWS;
+    return FX_ROWS;
+  }
+  /* 목록의 임시 자산을 BY 에 등록 — 행을 누르면 그 종목의 큰 차트가 그대로 열린다 */
+  function fxlEnsureTemp(kind){
+    fxlRows(kind).forEach(function(r){
+      if(!r || !r.id || !r.sym) return;
+      var a = TEMP_BY[r.id];
+      if(!a){
+        var g = guessDef(r.sym);
+        a = {id:r.id, name:r.nm, yahoo:r.sym, histSym:r.sym, mkt:g.mkt, cat:"etc",
+             ath:0, athDate:"", dec:(r.dec != null ? r.dec : g.dec), cur:"", chgLabel:"전일"};
+        TEMP_BY[r.id] = a;
+      }
+      a.temp = kind;
+      if(!BY[r.id]) BY[r.id] = a;
+    });
+  }
+  /* 코인 행의 임시 자산 — 비트코인·이더리움은 전광판의 원래 종목을 그대로 쓴다 */
+  function coinTemp(r){
+    var cur = BY[r.id];
+    if(cur && ASSETS.indexOf(cur) >= 0) return cur;
+    var t = TEMP_BY[r.id];
+    if(!t){
+      t = {id:r.id, name:r.nm, mkt:"coin", cat:"crypto", ath:0, athDate:"",
+           dec:r.dec, cur:"$", chgLabel:"24h", temp:"cn"};
+      TEMP_BY[r.id] = t;
+    }
+    t.name = r.nm; t.dec = r.dec;
+    if(r.yh){ t.yahoo = r.yh; t.histSym = r.yh; delete t.okx; }
+    else { delete t.yahoo; delete t.histSym; t.okx = r.okx; }
+    if(!BY[r.id]) BY[r.id] = t;
+    return t;
+  }
+  /* Yahoo spark 한 번(20개씩)으로 여러 심볼의 현재가·전일 대비 변화폭·등락률을 받는다 */
+  function sparkQuotes(syms){
+    var out = {}, chunks = [], i;
+    for(i = 0; i < syms.length; i += 20) chunks.push(syms.slice(i, i + 20));
+    function one(ch){
+      var target = "https://query1.finance.yahoo.com/v8/finance/spark?symbols=" +
+        encodeURIComponent(ch.join(",")) + "&range=1d&interval=1d&_=" + Date.now();
+      var gi = 0;
+      function attempt(){
+        if(gi >= GROUPS.length) return Promise.resolve(0);
+        var g = GROUPS[(prefGroup + gi) % GROUPS.length]; gi++;
+        return firstOf(g, target).then(function(hit){
+          var d = hit.d;
+          if(!d || typeof d !== "object" || d.spark) throw new Error("bad payload");
+          var n = 0;
+          ch.forEach(function(sym){
+            var node = d[sym]; if(!node) return;
+            var px = (node.close && node.close.length) ? node.close[node.close.length - 1] : null;
+            if((px == null || !isFinite(px)) && isFinite(node.fulldayPrice)) px = node.fulldayPrice;
+            if(px == null || !isFinite(px)) return;
+            var prev = (isFinite(node.chartPreviousClose) && node.chartPreviousClose) ? Number(node.chartPreviousClose) : null;
+            var pct = isFinite(node.fulldayChangePercent) ? Number(node.fulldayChangePercent)
+                    : (prev ? (px - prev) / prev * 100 : null);
+            var abs = isFinite(node.fulldayChange) ? Number(node.fulldayChange)
+                    : (prev ? px - prev : null);
+            out[sym] = {px:Number(px), abs:abs, pct:pct, t:Date.now()};
+            n++;
+          });
+          if(!n) throw new Error("no rows");
+          return n;
+        }, function(){ return attempt(); });
+      }
+      return attempt();
+    }
+    return chunks.reduce(function(p, ch){ return p.then(function(){ return one(ch); }); }, Promise.resolve())
+      .then(function(){ return out; });
+  }
+  function fxlChartKind(){
+    if(!CV_OPEN) return null;
+    var a = BY[CV.id];
+    return (a && a.temp) || null;
+  }
+  /* 환율·원자재: Yahoo 심볼 한 번. 코인: CoinGecko(시총순) 한 번 */
+  function fxlRefresh(){
+    var kind = FXL.open ? FXL.kind : fxlChartKind();
+    if(!kind) return Promise.resolve();
+    if(kind === "cn") return cgRefresh();
+    if(FXL.busy) return Promise.resolve();
+    var rows = fxlRows(kind), syms = [], seen = {};
+    rows.forEach(function(r){
+      if(!r || !r.sym || seen[r.sym]) return;
+      var a = BY[r.id];
+      var st = (r.id && state[r.id]) || null;
+      var fresh = !!(st && st.px != null && (Date.now() - (st.t || 0) < 60000));
+      if(a && ASSETS.indexOf(a) >= 0 && fresh) return;   // 전광판 시세가 방금 갱신됐으면 그대로 쓴다
+      seen[r.sym] = 1; syms.push(r.sym);
+    });
+    if(!syms.length) return Promise.resolve();
+    FXL.busy = 1;
+    return sparkQuotes(syms).then(function(map){
+      FXL.busy = 0;
+      for(var s in map) FXQ[s] = map[s];
+      /* 임시 자산은 state 에도 넣어 큰 차트 머리와 1초 갱신이 같이 움직이게 한다 */
+      rows.forEach(function(r){
+        if(!r || !r.sym || !FXQ[r.sym]) return;
+        var a = BY[r.id]; if(!a || ASSETS.indexOf(a) >= 0) return;
+        state[r.id] = {px:FXQ[r.sym].px, chg:FXQ[r.sym].pct, t:FXQ[r.sym].t};
+      });
+      FXL.at = Date.now();
+      if(FXL.open) fxlRender();
+      return 1;
+    }, function(){ FXL.busy = 0; return 0; });
+  }
+  function cgList(){
+    var u = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc" +
+            "&per_page=60&page=1&sparkline=false";
+    return fetch(u, {cache:"no-store"}).then(function(r){
+      if(!r || !r.ok) throw new Error("coingecko " + (r && r.status));
+      return r.json();
+    });
+  }
+  function buildCoinRows(arr){
+    var out = [], n = 0;
+    for(var i = 0; i < arr.length && n < 25; i++){
+      var c = arr[i] || {}, s = String(c.symbol || "").toUpperCase();
+      if(!s || STABLE_SYM[s.toLowerCase()]) continue;
+      if(/(USD|Dollar|Heloc|Tether Gold)/i.test(String(c.name || ""))) continue;
+      var px = Number(c.current_price);
+      if(!isFinite(px) || px <= 0) continue;
+      var pct = Number(c.price_change_percentage_24h), abs = Number(c.price_change_24h);
+      n++;
+      out.push({
+        id:(s === "BTC" ? "btc" : s === "ETH" ? "eth" : "cn:" + s),
+        nm:(COIN_KR[s] || String(c.name || s)), code:s, sym:s, rk:n,
+        yh:(COIN_YH_OK[s] ? s + "-USD" : null), okx:s + "-USDT", dec:coinDec(px),
+        q:{px:px, pct:(isFinite(pct) ? pct : null), abs:(isFinite(abs) ? abs : null), t:Date.now()}
+      });
+    }
+    COIN_ROWS = out;
+  }
+  function cgRefresh(){
+    if(FXL.cgBusy) return Promise.resolve();
+    FXL.cgBusy = 1;
+    return cgList().then(function(arr){
+      FXL.cgBusy = 0;
+      if(!Array.isArray(arr) || !arr.length) return 0;
+      buildCoinRows(arr);
+      FXL.at = Date.now();
+      if(FXL.open && FXL.kind === "cn") fxlRender();
+      return COIN_ROWS.length;
+    }, function(){ FXL.cgBusy = 0; return 0; });
+  }
+  function fxlQuote(r){
+    if(!r) return null;
+    var a = r.id ? BY[r.id] : null;
+    if(a && ASSETS.indexOf(a) >= 0 && state[r.id] && state[r.id].px != null && isFinite(state[r.id].px)){
+      var s = state[r.id], px = Number(s.px);
+      var pct = (s.chg != null && isFinite(s.chg)) ? Number(s.chg) : null;
+      return {px:px, pct:pct, abs:(pct != null ? px - px / (1 + pct / 100) : null), t:s.t || 0};
+    }
+    if(r.q) return r.q;
+    if(r.sym && FXQ[r.sym]) return FXQ[r.sym];          // 전광판 값이 아직 없으면 목록용 시세로 채운다
+    if(a && state[r.id] && state[r.id].px != null && isFinite(state[r.id].px)){
+      var s2 = state[r.id], px2 = Number(s2.px);
+      var pct2 = (s2.chg != null && isFinite(s2.chg)) ? Number(s2.chg) : null;
+      return {px:px2, pct:pct2, abs:(pct2 != null ? px2 - px2 / (1 + pct2 / 100) : null), t:s2.t || 0};
+    }
+    return null;
+  }
+  function fxlRender(){
+    var box = document.getElementById("fxRows"); if(!box) return;
+    var kind = FXL.kind, rows = fxlRows(kind), h = "", shown = 0;
+    rows.forEach(function(r){
+      if(!r) return;
+      if(r.grp){ h += '<div class="frg">' + escHtml(r.grp) + '</div>'; return; }
+      var q = fxlQuote(r), a = (r.id ? BY[r.id] : null);
+      var dec = (r.dec != null) ? r.dec : (a && a.dec != null ? a.dec : 2);
+      var pxTxt = (q && q.px != null && isFinite(q.px)) ? nf(q.px, dec) : "—";
+      var cls = "", chgTxt = "—";
+      if(q && q.pct != null && isFinite(q.pct)){
+        var v = Number(q.pct);
+        cls = v > 0.0001 ? "up" : (v < -0.0001 ? "down" : "");
+        var ab = (q.abs != null && isFinite(q.abs)) ? Number(q.abs) : null;
+        chgTxt = (ab != null ? ((ab > 0 ? "+" : (ab < 0 ? "-" : "")) + nf(Math.abs(ab), dec) + " ") : "") +
+                 "(" + (v > 0 ? "+" : "") + v.toFixed(2) + "%)";
+      }
+      h += '<button class="frow' + (r.top ? " top" : "") + '" type="button" data-id="' + escHtml(r.id || "") + '">' +
+             (r.rk ? '<span class="rk">' + r.rk + '</span>' : '') +
+             '<span class="frn"><b>' + escHtml(r.nm) + '</b><i>' + escHtml(r.code) + '</i></span>' +
+             '<span class="frv"><b>' + pxTxt + '</b><i class="' + cls + '">' + chgTxt + '</i></span>' +
+           '</button>';
+      shown++;
+    });
+    if(!shown && kind === "cn") h = '<div class="fxnote">주요 코인 시세를 불러오는 중…</div>';
+    box.innerHTML = h;
+    var at = document.getElementById("fxlAt");
+    if(at) at.textContent = FXL.at ? (kstTime(new Date(FXL.at)) + " 갱신") : "불러오는 중…";
+  }
+  function fxlTitleOf(kind){
+    return kind === "cm" ? "주요 원자재" : (kind === "cn" ? "주요 코인" : "주요국 환율");
+  }
+  function fxlOpen(kind){
+    var el = document.getElementById("fxl"); if(!el) return;
+    if(!FXL.open){
+      FXL.kind = kind; FXL.open = true; FXL.at = 0;
+      el.classList.add("on");
+      try{ history.pushState({amFxl:1}, ""); FXL.pushed = true; }catch(e){ FXL.pushed = false; }
+    }else if(FXL.kind !== kind){
+      FXL.kind = kind; FXL.at = 0;
+    }
+    if(FXLZ) FXLZ.reset();
+    document.getElementById("fxlTitle").textContent = fxlTitleOf(kind);
+    document.getElementById("fxlDot").style.background = kind === "cm" ? "#C99A4E" : (kind === "cn" ? "#F0B64A" : "#6AA8FF");
+    document.getElementById("fxlSub").textContent = kind === "cm" ? "주요 원자재 22종 · 전일 대비"
+      : (kind === "cn" ? "시총 상위 25종 · 24시간 등락" : "미국 달러 지수부터 22종 · 전일 대비");
+    document.getElementById("fxlNote").textContent = kind === "cm" ? CM_NOTE : (kind === "cn" ? CN_NOTE : FX_NOTE);
+    if(kind !== "cn") fxlEnsureTemp(kind);
+    fxlRender();
+    fxlRefresh();
+    try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
+  }
+  function fxlClose(back){
+    if(!FXL.open) return;
+    FXL.open = false;
+    if(FXLZ) FXLZ.reset();
+    var el = document.getElementById("fxl"); if(el) el.classList.remove("on");
+    if(back && FXL.pushed){ FXL.pushed = false; try{ history.back(); }catch(e){} }
+    else FXL.pushed = false;
+  }
+  function fxlIsOpen(){ return !!(FXL && FXL.open); }
+  function fxlFromBack(){ if(!FXL.open) return false; FXL.pushed = false; fxlClose(false); return true; }
+  /* 목록의 행을 누르면 그 종목 큰 차트로 갈아 끼운다(창은 닫고 아래 차트를 바꾼다) */
+  function fxlOpenRow(id){
+    var a = BY[id]; if(!a) return;
+    if(!CV_OPEN){ fxlClose(false); cvOpenById(id); }
+    else { fxlClose(false); cvSwitchTo(id); }
+    if(a.temp) ensureAth(a);          // 목록에서 연 종목은 3년 최고점을 그때 한 번 조회해 채운다
+  }
+
+  /* 임시 자산의 '3년내 최고점' — 처음 열 때 Yahoo 3년 일봉에서 한 번 구해 기기에 저장한다 */
+  var ATH_KEY = "apm.athcache.v1", ATHC = {};
+  try{ ATHC = JSON.parse(localStorage.getItem(ATH_KEY) || "{}") || {}; }catch(e){ ATHC = {}; }
+  function ensureAth(a){
+    if(!a || !a.yahoo || a.ath > 0) return;
+    var key = String(a.yahoo);
+    if(ATHC[key] && ATHC[key].v > 0){ a.ath = ATHC[key].v; a.athDate = ATHC[key].d; return; }
+    if(a._athq) return;
+    a._athq = 1;
+    var tries = a._athT || 0;
+    chart3y(a.yahoo).then(function(d){
+      var r = d && d.chart && d.chart.result && d.chart.result[0];
+      if(!r) throw new Error("no chart");
+      var q = r.indicators && r.indicators.quote && r.indicators.quote[0];
+      var hi = (q && (q.high || q.close)) || [], ts = r.timestamp || [];
+      var best = 0, bi = -1;
+      for(var k = 0; k < hi.length; k++){
+        var v = hi[k];
+        if(v != null && isFinite(v) && v > best){ best = v; bi = k; }
+      }
+      if(!(best > 0)) throw new Error("no high");
+      a.ath = best;
+      a.athDate = (bi >= 0 && ts[bi] ? ymd2(ts[bi]) : ymd2(Date.now() / 1000)) + " 장중";
+      ATHC[key] = {v:a.ath, d:a.athDate};
+      try{ localStorage.setItem(ATH_KEY || "apm.athcache.v1", JSON.stringify(ATHC)); }catch(e){}
+      if(CV_OPEN && CV.id === a.id){ try{ cvHead(); }catch(e){} }
+    }, function(){
+      a._athq = 0;
+      /* 프록시가 잠시 막혔을 수 있다 — 6초 간격으로 세 번까지만 다시 시도 */
+      if(tries < 2 && (CV_OPEN && CV.id === a.id || fxlIsOpen())){
+        a._athT = tries + 1;
+        setTimeout(function(){ if(CV_OPEN && CV.id === a.id){ ensureAth(a); } }, 6000);
+      }
+    });
+  }
+
+  /* 큰 차트에서 계열 버튼을 보일지 — 환율 · 원자재 · 코인 */
+  var FX_SYM_RE = /^(KRW|JPY|JPYKRW|EURKRW|EURUSD|AUDUSD|NZDUSD|GBPUSD|USDJPY|EURJPY|GBPJPY|AUDJPY|CADJPY|CHFJPY|CHF|CAD|CNY|TRY|RUB|BRL|INR|MXN|ZAR|DKK|NOK|SEK|PLN|HUF|THB|IDR|PHP|VND|SGD|HKD|TWD)=X$|^DX-Y\.NYB$|^DX=F$/i;
+  var CM_SYM_RE = /^(GC|SI|HG|CL|BZ|NG|RB|HO|TTF|ZW|ZC|ZS|ZR|KC|SB|CT|CC|PL|PA|ALI|LE|HE|GF|LBR|OJ)=F$/i;
+  var CN_SYM_RE = /-USD$/i;
+  function isFxChart(a){
+    if(!a) return false;
+    if(a.kind === "spread") return true;                       // FR vs DE 10Y 도 환율 계열
+    if(a.mkt === "fx") return true;
+    var y = String(a.yahoo || a.histSym || "");
+    if(FX_SYM_RE.test(y)) return true;
+    if(/^(KRW|JPY|EUR|DXY)/.test(String(a.id || "").toUpperCase()) && /환율|달러|엔|유로/.test(String(a.name || ""))) return true;
+    return false;
+  }
+  function isCmChart(a){
+    if(!a) return false;
+    if(a.te) return true;                                      // TradingEconomics·SunSirs 원자재(SBR 고무 등)
+    var y = String(a.yahoo || a.histSym || "");
+    if(CM_SYM_RE.test(y)) return true;                         // 금·은·WTI·브렌트·천연가스· 곡물·금속
+    return false;
+  }
+  function isCnChart(a){
+    if(!a) return false;
+    if(a.mkt === "coin") return true;
+    if(CN_SYM_RE.test(String(a.yahoo || a.histSym || ""))) return true;
+    if(a.okx && /USDT$/i.test(String(a.okx))) return true;     // OKX 현물로 추가한 코인(SWAP 선물은 제외)
+    return false;
+  }
+  function fxListUI(a){
+    var box = document.getElementById("cvOpen"); if(!box) return;
+    var fx = isFxChart(a), cm = isCmChart(a), cn = isCnChart(a);
+    var b1 = document.getElementById("cvOpenFx"), b2 = document.getElementById("cvOpenCm"), b3 = document.getElementById("cvOpenCn");
+    if(b1) b1.hidden = !fx;
+    if(b2) b2.hidden = !cm;
+    if(b3) b3.hidden = !cn;
+    box.hidden = !(fx || cm || cn);
+  }
+
+  /* ── 배선: 버튼 · 닫기(✕·바탕·ESC·뒤로가기) · 창 전체 확대(🔍·핀치·스크롤) ── */
+  (function wireFxl(){
+    var el = document.getElementById("fxl"), card = document.getElementById("fxlCard"),
+        wrap = document.getElementById("fxWrap"), body = document.getElementById("fxBody");
+    var ob1 = document.getElementById("cvOpenFx"), ob2 = document.getElementById("cvOpenCm"), ob3 = document.getElementById("cvOpenCn");
+    if(ob1) ob1.addEventListener("click", function(e){ e.stopPropagation(); fxlOpen("fx"); });
+    if(ob2) ob2.addEventListener("click", function(e){ e.stopPropagation(); fxlOpen("cm"); });
+    if(ob3) ob3.addEventListener("click", function(e){ e.stopPropagation(); fxlOpen("cn"); });
+    if(!el || !card || !wrap || !body) return;
+
+    if(document.getElementById("fxMz")) FXLZ = makeWinZoom({wrap:wrap, body:body, card:card, autoHeight:true,
+      btn:document.getElementById("fxMz"), lbl:document.getElementById("fxMzL")});
+
+    el.addEventListener("click", function(e){ if(e.target === el) fxlClose(true); });   // 딤 바탕
+    var xb = document.getElementById("fxlX");
+    if(xb) xb.addEventListener("click", function(){ fxlClose(true); });
+    var rows = document.getElementById("fxRows");
+    if(rows) rows.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest(".frow") : null;
+      if(!b) return;
+      var id = b.getAttribute("data-id");
+      if(!id || !BY[id]) return;
+      try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
+      fxlOpenRow(id);
+    });
+    document.addEventListener("keydown", function(e){
+      if(!FXL.open) return;
+      if(e.key === "Escape"){ e.preventDefault(); fxlClose(true); }
+    });
+
+    /* 핀치 = 창 전체 확대(2.2x까지) · 확대 중 한 손가락 = 상하좌우 스크롤 · 두 번 탭 = 1x ↔ 1.6x */
+    var pts = {}, P = null, G = null, tap = {t:0, x:0, y:0};
+    card.addEventListener("pointerdown", function(e){
+      if(e.button != null && e.button > 0) return;
+      pts[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var ids = Object.keys(pts);
+      if(ids.length === 2){
+        var a1 = pts[ids[0]], b1 = pts[ids[1]];
+        P = {d0:Math.max(24, Math.sqrt(Math.pow(a1.x - b1.x, 2) + Math.pow(a1.y - b1.y, 2))),
+             s0:(FXLZ ? FXLZ.s() : 1)};
+        G = null;
+        return;
+      }
+      if(ids.length > 1) return;
+      G = {id:e.pointerId, x0:e.clientX, y0:e.clientY, sl:wrap.scrollLeft, st:wrap.scrollTop, moved:0};
+    });
+    card.addEventListener("pointermove", function(e){
+      if(pts[e.pointerId]){ pts[e.pointerId].x = e.clientX; pts[e.pointerId].y = e.clientY; }
+      var ids = Object.keys(pts);
+      if(P && ids.length >= 2 && FXLZ){
+        var a2 = pts[ids[0]], b2 = pts[ids[1]];
+        var d = Math.max(24, Math.sqrt(Math.pow(a2.x - b2.x, 2) + Math.pow(a2.y - b2.y, 2)));
+        var r = wrap.getBoundingClientRect();
+        FXLZ.apply(P.s0 * d / P.d0, (a2.x + b2.x) / 2 - r.left, (a2.y + b2.y) / 2 - r.top);
+        if(e.cancelable) e.preventDefault();
+        return;
+      }
+      if(!G || e.pointerId !== G.id) return;
+      if(!FXLZ || !FXLZ.isZoom()) return;
+      var dx = e.clientX - G.x0, dy = e.clientY - G.y0;
+      if(Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+      G.moved = 1;
+      wrap.scrollLeft = G.sl - dx; wrap.scrollTop = G.st - dy;
+      if(e.cancelable) e.preventDefault();
+    });
+    function up(e){
+      var two = Object.keys(pts).length >= 2;
+      delete pts[e.pointerId];
+      if(!Object.keys(pts).length){
+        P = null;
+        if(G && !G.moved && !two && !(e.target && e.target.closest && e.target.closest(".frow"))){
+          var now = Date.now();
+          if(now - tap.t < 340 && Math.abs(e.clientX - tap.x) < 34 && Math.abs(e.clientY - tap.y) < 34){
+            tap.t = 0;
+            if(FXLZ){ var r = wrap.getBoundingClientRect(); FXLZ.toggleAt(e.clientX - r.left, e.clientY - r.top); }
+          }else{ tap = {t:now, x:e.clientX, y:e.clientY}; }
+        }
+        G = null;
+      }else if(Object.keys(pts).length < 2){ P = null; }
+    }
+    card.addEventListener("pointerup", up);
+    card.addEventListener("pointercancel", up);
+  })();
+
+  /* 환율·원자재·코인 창이 열려 있거나 그 계열 임시 종목 차트를 보고 있는 동안만 8초마다 시세 갱신 */
+  setInterval(function(){
+    if(FXL.busy || FXL.cgBusy) return;
+    var kind = FXL.open ? FXL.kind : fxlChartKind();
+    if(!kind) return;
+    var gap = kind === "cn" ? 14000 : 7500;
+    if(FXL.at && Date.now() - FXL.at < gap) return;
+    fxlRefresh();
+  }, 1000);
 
   /* ───────── 분봉 (1분 · 5분 · 10분 · 30분) ─────────
      "오늘 하루 변화를 보는 건 분봉" — 일봉 앞에 분봉을 두고, 고른 간격으로 각 자산의
@@ -8804,6 +9413,15 @@
             ASSETS:ASSETS.map(function(a){ return {id:a.id, yahoo:a.yahoo, nv:a.nvCode, yhV:a.yhV, px:(state[a.id]&&state[a.id].px)||null}; }),
             YSYMS:YSYMS.slice()};
   };
+
+  if(DBG) window.__amFxl = function(){
+    return {open:FXL.open, kind:FXL.kind, at:FXL.at, busy:FXL.busy,
+            fxq:Object.keys(FXQ), fx:FXLK(FX_ROWS), cm:FXLK(CM_ROWS), cn:COIN_ROWS.slice(0,30)};
+  };
+  if(DBG) window.__amFxTest = function(syms){ return sparkQuotes(syms || ["EURUSD=X","TRY=X"]); };
+  function FXLK(rows){
+    return rows.map(function(r){ return {nm:r.nm, code:r.code, q:fxlQuote(r), state:(r.id && state[r.id]) || null}; });
+  }
 
   /* ───────── 시작 ───────── */
   applyPendingShare();             // 공유 링크(?z=·?j=)로 열었으면 그 설정을 먼저 저장소에 넣는다
