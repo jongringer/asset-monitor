@@ -8046,9 +8046,16 @@
     }
 
     function blocked(node){ return !!(o.block && node && node.closest && node.closest(o.block)); }
+    var act = {};                             // 손가락이 여러 개면(핀치) 스와이프 닫기는 하지 않는다
     /* 가로 — 포인터 이벤트(데스크톱 마우스 포함) */
     card.addEventListener("pointerdown", function(e){
       if(e.button != null && e.button > 0) return;
+      act[e.pointerId] = 1;
+      if(Object.keys(act).length > 1){
+        if(g && g.sw){ g = null; reset(); }
+        g = null;
+        return;
+      }
       if(!o.isOpen()) return;
       if(blocked(e.target)) return;
       var m = metrics(e.target);
@@ -8072,6 +8079,7 @@
       if(e.cancelable) e.preventDefault();
     });
     function endX(e){
+      delete act[e.pointerId];
       if(!g || e.pointerId !== g.id) return;
       var s = g; g = null;
       if(!s.sw) return;
@@ -8085,7 +8093,8 @@
 
     /* 세로 — 터치 이벤트. 목록의 맨 위/맨 아래(또는 머리)에서 더 밀 때만 창을 따라 내린다 */
     card.addEventListener("touchstart", function(e){
-      if(e.touches.length !== 1 || !o.isOpen()) return;
+      if(e.touches.length !== 1){ if(tG && tG.axis === "y"){ tG = null; reset(); } return; }   // 핀치
+      if(!o.isOpen()) return;
       if(blocked(e.target)) return;
       var t = e.touches[0], m = metrics(e.target);
       tG = {x0:t.clientX, y0:t.clientY, axis:null, dy:0, m:m};
