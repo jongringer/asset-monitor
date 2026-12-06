@@ -441,6 +441,7 @@
     transform:translateX(0);will-change:transform;
     transition:transform .22s cubic-bezier(.2,.7,.25,1),opacity .18s ease}
   .cvcard.swiping{transition:none}
+  .liqcard.swiping{transition:none}
   /* 큰 창 전체 확대 중에는 창의 스크롤을 JS가 받는다 */
   .cvcard.zoomed{touch-action:none}
   .liqcard.zoomed{touch-action:none}
@@ -1057,7 +1058,8 @@
   @media (prefers-reduced-motion: reduce){ .liqp.on{animation:none} }
   .liqcard{height:100%;display:flex;flex-direction:column;min-height:0;overflow:hidden;
     background:#0A0D12;border:1px solid rgba(255,255,255,.12);border-radius:.92em;
-    box-shadow:0 22px 60px rgba(0,0,0,.74),inset 0 1px 0 rgba(255,255,255,.045)}
+    box-shadow:0 22px 60px rgba(0,0,0,.74),inset 0 1px 0 rgba(255,255,255,.045);
+    touch-action:pan-y}   /* 가로 스와이프는 창 닫기로 받고, 브라우저 뒤로가기 제스처에 내주지 않는다 */
   /* 청산맵 — 머리(제목·링크·확대·닫기)는 고정, 통계·청산 막대 전체가 통째로 확대·스크롤되는 영역 */
   .lqw{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;overscroll-behavior:contain}
   .lqw.zoomon{overflow:auto;overflow-anchor:none;-webkit-overflow-scrolling:touch;
@@ -7996,6 +7998,126 @@
     return {apply:apply, cycle:cycle, toggleAt:toggleAt, reset:reset,
             isZoom:function(){ return S > 1.001; }, s:function(){ return S; }};
   }
+  /* ── 큰 창 공통 스와이프 닫기 (2026-12-06 사용자 요청) ──
+     · 좌→우·우→좌 어느 쪽으로 밀어도 닫힌다(✕ 버튼과 같은 역할)
+     · 위/아래로도 닫힌다 — 머리에서 당기거나, 내용이 맨 위인데 더 당기거나, 맨 아래인데 더 밀 때
+     · 🔍로 확대(>1x)한 상태에서는 스크롤·패닝이 먼저고, 머리에서 당길 때만 닫힌다
+     · 가로는 포인터 이벤트로, 세로는 브라우저 스크롤과 겹치지 않도록 터치 이벤트로 직접 처리한다
+       (세로로 밀기 시작하면 그 제스처의 스크롤을 막고 창을 따라 내린다) */
+  function wireSwipeClose(o){
+    var card = o.card, el = o.el, head = o.head || ".cvh";
+    var SX = 64, SY = 70, g = null, tG = null;
+    function reset(){
+      card.classList.remove("swiping");
+      card.style.transition = ""; card.style.transform = ""; card.style.opacity = "";
+      if(el) el.style.background = "";
+    }
+    function out(axis, dir){
+      var W = card.clientWidth || 340, H = card.clientHeight || 640;
+      card.classList.remove("swiping");
+      card.style.transition = "transform .18s cubic-bezier(.4,0,.7,1),opacity .18s ease";
+      card.style.transform = (axis === "y")
+        ? ("translateY(" + (dir > 0 ? 70 : -70) + "px) scale(.985)")
+        : ("translateX(" + (dir * W * 1.02).toFixed(0) + "px)");
+      card.style.opacity = "0";
+      if(el) el.style.background = "rgba(4,6,9,0)";
+      setTimeout(function(){ reset(); try{ o.onClose(); }catch(e){} }, 190);
+    }
+    function metrics(node){
+      var box = o.scrollBox ? o.scrollBox() : null;
+      return {
+        head:!!(node && node.closest && node.closest(head)),
+        atTop: box ? (box.scrollTop <= 0) : true,
+        atBot: box ? ((box.scrollTop + box.clientHeight) >= (box.scrollHeight - 2)) : true,
+        zoom: !!(o.isZoom && o.isZoom())
+      };
+    }
+    function paintY(dy){
+      var H = card.clientHeight || 640, d2 = Math.max(-H, Math.min(H, dy));
+      card.style.transform = "translateY(" + d2.toFixed(1) + "px)";
+      card.style.opacity = String(Math.max(.25, 1 - Math.abs(d2) / (H * 1.35)).toFixed(3));
+      if(el) el.style.background = "rgba(4,6,9," + (0.76 * Math.max(0, 1 - Math.abs(d2) / (H * 1.2))).toFixed(3) + ")";
+    }
+    function paintX(dx){
+      var W = card.clientWidth || 340, dd = Math.max(-W, Math.min(W, dx));
+      card.style.transform = "translateX(" + dd.toFixed(1) + "px)";
+      card.style.opacity = String(Math.max(.25, 1 - Math.abs(dd) / (W * 1.25)).toFixed(3));
+      if(el) el.style.background = "rgba(4,6,9," + (0.76 * Math.max(0, 1 - Math.abs(dd) / (W * 1.1))).toFixed(3) + ")";
+    }
+
+    function blocked(node){ return !!(o.block && node && node.closest && node.closest(o.block)); }
+    /* 가로 — 포인터 이벤트(데스크톱 마우스 포함) */
+    card.addEventListener("pointerdown", function(e){
+      if(e.button != null && e.button > 0) return;
+      if(!o.isOpen()) return;
+      if(blocked(e.target)) return;
+      var m = metrics(e.target);
+      g = {id:e.pointerId, x0:e.clientX, y0:e.clientY, t:Date.now(), axis:null, sw:null, dx:0, dy:0, m:m};
+    });
+    card.addEventListener("pointermove", function(e){
+      if(!g || e.pointerId !== g.id) return;
+      var dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+      g.dx = dx; g.dy = dy;
+      if(!g.axis){
+        if(Math.abs(dx) < 9 && Math.abs(dy) < 9) return;
+        if(Math.abs(dx) > Math.abs(dy) * 1.15){
+          g.axis = "x";
+          if(!g.m.zoom || g.m.head){ g.sw = "x"; card.classList.add("swiping"); }
+        }else{
+          g.axis = "y";                    // 세로는 터치 쪽이 처리한다
+        }
+      }
+      if(g.sw !== "x") return;
+      paintX(dx);
+      if(e.cancelable) e.preventDefault();
+    });
+    function endX(e){
+      if(!g || e.pointerId !== g.id) return;
+      var s = g; g = null;
+      if(!s.sw) return;
+      card.classList.remove("swiping");
+      if(e.type === "pointercancel"){ reset(); return; }
+      if(Math.abs(s.dx) >= SX){ out("x", s.dx > 0 ? 1 : -1); return; }
+      reset();
+    }
+    card.addEventListener("pointerup", endX);
+    card.addEventListener("pointercancel", endX);
+
+    /* 세로 — 터치 이벤트. 목록의 맨 위/맨 아래(또는 머리)에서 더 밀 때만 창을 따라 내린다 */
+    card.addEventListener("touchstart", function(e){
+      if(e.touches.length !== 1 || !o.isOpen()) return;
+      if(blocked(e.target)) return;
+      var t = e.touches[0], m = metrics(e.target);
+      tG = {x0:t.clientX, y0:t.clientY, axis:null, dy:0, m:m};
+    }, {passive:true});
+    card.addEventListener("touchmove", function(e){
+      if(!tG || e.touches.length !== 1) return;
+      var t = e.touches[0], dx = t.clientX - tG.x0, dy = t.clientY - tG.y0;
+      if(!tG.axis){
+        if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if(Math.abs(dx) > Math.abs(dy) * 1.15){ tG = null; return; }      // 가로는 포인터 쪽이 맡는다
+        tG.axis = "y";
+        var pd = (dy > 0 && tG.m.atTop), pu = (dy < 0 && tG.m.atBot);
+        if(!(tG.m.head || (!tG.m.zoom && (pd || pu)))){ tG = null; return; }   // 그냥 목록 스크롤
+        card.classList.add("swiping");
+      }
+      if(tG.axis !== "y") return;
+      tG.dy = dy;
+      if(e.cancelable) e.preventDefault();     // 브라우저 스크롤 대신 창을 따라 내린다
+      paintY(dy);
+    }, {passive:false});
+    function endY(){
+      var s = tG; tG = null;
+      if(!s || s.axis !== "y") return;
+      card.classList.remove("swiping");
+      if(Math.abs(s.dy) >= SY){ out("y", s.dy > 0 ? 1 : -1); return; }
+      reset();
+    }
+    card.addEventListener("touchend", endY);
+    card.addEventListener("touchcancel", endY);
+    return {reset:reset};
+  }
+
   var CVZ = null, LQZ = null, CVZ_DRAW = 0;
   (function(){
     var w = document.getElementById("cvWrap"), b = document.getElementById("cvBody"),
@@ -8150,6 +8272,9 @@
       g = {id:e.pointerId, x0:e.clientX, y0:e.clientY, x:e.clientX, y:e.clientY, t:Date.now(),
            mode:mode, axis:null, swiping:false, dx:0, pan0:CV.ve, btn:isBtn(e.target),
            sl0: wrap ? wrap.scrollLeft : 0, st0: wrap ? wrap.scrollTop : 0,
+           head:!!(e.target && e.target.closest && e.target.closest(".cvh")),
+           atTop:(function(){ var bb = document.getElementById("cvBody"); return bb ? bb.scrollTop <= 0 : true; })(),
+           atBot:(function(){ var bb = document.getElementById("cvBody"); return bb ? ((bb.scrollTop + bb.clientHeight) >= (bb.scrollHeight - 2)) : true; })(),
            zoomed: !!(CVZ && CVZ.isZoom())};
     });
     card.addEventListener("pointermove", function(e){
@@ -8188,7 +8313,7 @@
         var lim = (g.mode === "chart") ? 3 : 8;
         if(Math.abs(dx) < lim && Math.abs(dy) < lim) return;
         g.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? "x" : "y";
-        if(g.mode === "close" && g.axis === "x"){ g.swiping = true; card.classList.add("swiping"); }
+        /* 창을 닫는 스와이프는 wireSwipeClose 가 맡는다 — 차트 캔버스 안 드래그는 봉 이동만 */
       }
       if(g.mode === "pan"){                       // 확대 중: 한 손가락으로 창을 상하좌우로 민다
         wrap.scrollLeft = g.sl0 - dx;
@@ -8236,9 +8361,7 @@
       var dx = s.x - s.x0, dy = s.y - s.y0;
       var still = !s.axis || (Math.abs(dx) < 10 && Math.abs(dy) < 10);
       if(s.mode === "chart"){
-        /* 더 옮길 곳이 없는 전체 보기에서만 큰 가로 플릭 = 닫기 */
-        if(!cancel && s.axis === "x" && Math.abs(dx) >= 80 && Math.abs(dx) > Math.abs(dy) * 1.5 &&
-           CV.g && CV.vs >= CV.g.n && !s.zoomed){ cvClose(dx > 0 ? 1 : -1); return; }
+        /* 차트 캔버스 안의 가로 드래그는 봉 이동(패닝)뿐 — 창 닫기로는 쓰지 않는다(2026-12-06 사용자 요청) */
         if(!cancel && still && Date.now() - s.t < 800) pickAt(s.x0);
         return;
       }
@@ -8250,8 +8373,7 @@
       if(s.swiping){
         card.classList.remove("swiping");
         if(cancel){ resetCard(); return; }
-        if(Math.abs(s.dx) >= CV_SWIPE_MIN) cvClose(s.dx > 0 ? 1 : -1);
-        else resetCard();
+        cvClose(s.dx > 0 ? 1 : -1);
         return;
       }
       if(!cancel && still && Date.now() - s.t < 800 && !s.btn) doubleTap(s.x0, s.y0);
@@ -8301,6 +8423,14 @@
       if(!CV_OPEN) return;
       CV.pushed = false;                          // 이 뒤로가기가 우리가 건 상태를 되돌린 것
       cvTeardown();
+    });
+    /* ✕ 어시에 밀어 닫기 — 차트 캔버스(#cvBox) 안은 봉 이동이라 건드리지 않는다 */
+    wireSwipeClose({
+      card:card, el:el, head:".cvh", block:"#cvBox",
+      isOpen:function(){ return CV_OPEN && !CV.closing; },
+      isZoom:function(){ return !!(CVZ && CVZ.isZoom()); },
+      scrollBox:function(){ return document.getElementById("cvBody"); },
+      onClose:function(){ try{ cvTeardown(); }catch(e){} }
     });
     function redraw(){ if(CV_OPEN) try{ cvDraw(); }catch(e){} }
     window.addEventListener("resize", redraw);
@@ -8875,6 +9005,14 @@
     }
     card.addEventListener("pointerup", up);
     card.addEventListener("pointercancel", up);
+    /* ✕ 옆으로 밀어 닫기 — 좌→우·우→좌, 그리고 목록 맨 위/아래에서 당길 때 */
+    wireSwipeClose({
+      card:card, el:el, head:".cvh",
+      isOpen:function(){ return FXL.open; },
+      isZoom:function(){ return !!(FXLZ && FXLZ.isZoom()); },
+      scrollBox:function(){ return document.getElementById("fxBody"); },
+      onClose:function(){ fxlClose(true); }
+    });
   })();
 
   /* 환율·원자재·코인 창이 열려 있거나 그 계열 임시 종목 차트를 보고 있는 동안만 8초마다 시세 갱신 */
@@ -10402,6 +10540,14 @@
         }
         lcard.addEventListener("pointerup", function(e){ lEnd(e, false); });
         lcard.addEventListener("pointercancel", function(e){ lEnd(e, true); });
+        /* ✕ 어시에 밀어 닫기 — 좌→우·우→좌, 그리고 머리나 청산 막대 맨 위/아래에서 당길 때 */
+        wireSwipeClose({
+          card:lcard, el:null, head:".liqhead",
+          isOpen:function(){ return !!OPEN; },
+          isZoom:function(){ return !!(LQZ && LQZ.isZoom()); },
+          scrollBox:function(){ return el("lqRows"); },
+          onClose:function(){ toggle(false); }
+        });
       }
       document.addEventListener("keydown", function(e){
         if(e.key === "Escape" && OPEN){ e.preventDefault(); toggle(false); }
