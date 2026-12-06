@@ -7837,11 +7837,12 @@
        한 번 더 받아 그린다(30초 안에 이미 받았으면 그대로, 네이버가 막히면 10분간 Yahoo 봉). */
     if(have && isMin(tf) && nvKlineSym(a) && !(NVCOOL[a.id] > Date.now()) &&
        !(NVMIN_AT[a.id] && (Date.now() - NVMIN_AT[a.id]) < 30000)) have = false;
-    if(have){ cvLoad(false); cvFit(); cvStrip(); cvDraw(); cvApplyPendLater(); return; }
+    if(have){ athFromBars(a); cvLoad(false); cvFit(); cvStrip(); cvDraw(); cvApplyPendLater(); return; }
     cvLoad(true);
     cvStrip();
     cvFetch(a, tf).then(function(){
       if(!CV_OPEN || CV.tf !== tf) return;
+      athFromBars(a);
       cvLoad(false);
       cvFit(); cvStrip(); cvDraw(); cvApplyPendLater();
     }, function(){
@@ -8721,6 +8722,25 @@
     if(b2) b2.hidden = !cm;
     if(b3) b3.hidden = !cn;
     box.hidden = !(fx || cm || cn);
+  }
+
+  /* 목록에서 연 임시 종목은 차트가 이미 받은 3년 월봉으로 최고점을 바로 채운다(네트워크를 한 번 더 쓰지 않는다) */
+  function athFromBars(a){
+    if(!a || !a.temp || a.ath > 0) return;
+    var b = (BARS["1mo"] || {})[a.id];
+    if(!b || !b.h || b.h.length < 2) return;
+    var best = 0, bi = -1;
+    for(var i = 0; i < b.h.length; i++){
+      var v = b.h[i];
+      if(v != null && isFinite(v) && v > best){ best = v; bi = i; }
+    }
+    if(!(best > 0)) return;
+    a.ath = best;
+    a.athDate = (bi >= 0 && b.t && b.t[bi] ? ymd2(b.t[bi]) : ymd2(Date.now() / 1000)) + " 장중";
+    ATHC[String(a.yahoo || a.id)] = {v:a.ath, d:a.athDate};
+    try{ localStorage.setItem(ATH_KEY, JSON.stringify(ATHC)); }catch(e){}
+    a._athq = 0;
+    if(CV_OPEN && CV.id === a.id){ try{ cvHead(); }catch(e){} }
   }
 
   /* ── 배선: 버튼 · 닫기(✕·바탕·ESC·뒤로가기) · 창 전체 확대(🔍·핀치·스크롤) ── */
