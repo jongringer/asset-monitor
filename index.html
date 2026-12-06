@@ -2144,19 +2144,51 @@
     }
     return (S.length >= 2) ? { t: T, fr: F, de: D, sp: S } : null;
   }
-  /* 3년 일별 계열 — 일·주·월봉과 3년 고점·저점을 모두 여기서 만든다 */
+  /* 일별 계열은 기기에도 남겨 둔다 — 다시 열 때 3년 고·저와 그래프가 바로 보인다 */
+  var SP_LS = "apm.spread.daily.v1";
+  function spSaveDaily(){
+    try{
+      localStorage.setItem(SP_LS, JSON.stringify({ at: SP_DAILY.at, t: SP_DAILY.t,
+        fr: SP_DAILY.fr, de: SP_DAILY.de, sp: SP_DAILY.sp }));
+    }catch(e){}
+  }
+  function spRestoreDaily(){
+    try{
+      var c = JSON.parse(localStorage.getItem(SP_LS) || "null");
+      if(!c || !c.t || c.t.length < 30 || !c.sp) return false;
+      SP_DAILY.t = c.t; SP_DAILY.fr = c.fr; SP_DAILY.de = c.de; SP_DAILY.sp = c.sp;
+      SP_DAILY.at = c.at || 0;
+      var now = Date.now();
+      SPHIST["1d"] = spAgg("1d"); SPHIST["1wk"] = spAgg("1wk"); SPHIST["1mo"] = spAgg("1mo");
+      SP_AT["1d"] = SP_AT["1wk"] = SP_AT["1mo"] = (SP_DAILY.at || (now - HIST_TTL - 1));
+      spSetStats();
+      if(DBG) dg("spls " + SP_DAILY.sp.length);
+      return true;
+    }catch(e){ return false; }
+  }
+  /* 3년 일별 계열 — 일·주·월봉과 고점·저점을 모두 여기서 만든다.
+     한 번에 받는 봉이 많으면(800) 프록시가 자주 끊어서, 실패하면 500 → 260으로 줄여 다시 시도한다. */
   function spLoadDaily(){
     if(SP_DAILY.busy) return SP_DAILY.busy;
     if(SP_DAILY.at && (Date.now() - SP_DAILY.at) < HIST_TTL && SP_DAILY.sp.length > 2) return Promise.resolve(SP_DAILY);
-    SP_DAILY.busy = Promise.all([spCandles(SP_LEGS.fr, "p1d", 800), spCandles(SP_LEGS.de, "p1d", 800)])
-      .then(function(r){
-        var j = spJoin(r[0], r[1], false);
-        if(!j) throw new Error("no join");
-        SP_DAILY.t = j.t; SP_DAILY.fr = j.fr; SP_DAILY.de = j.de; SP_DAILY.sp = j.sp;
-        SP_DAILY.at = Date.now(); SP_DAILY.busy = 0;
-        spSetStats();
-        return SP_DAILY;
-      }, function(e){ SP_DAILY.busy = 0; throw e; });
+    var tries = [800, 500, 260], k = 0;
+    function attempt(){
+      var lim = tries[k++];
+      return Promise.all([spCandles(SP_LEGS.fr, "p1d", lim), spCandles(SP_LEGS.de, "p1d", lim)])
+        .then(function(r){
+          var j = spJoin(r[0], r[1], false);
+          if(!j) throw new Error("no join");
+          SP_DAILY.t = j.t; SP_DAILY.fr = j.fr; SP_DAILY.de = j.de; SP_DAILY.sp = j.sp;
+          SP_DAILY.at = Date.now();
+          spSetStats(); spSaveDaily();
+          return SP_DAILY;
+        }, function(e){
+          if(k < tries.length) return attempt();          // 더 적은 봉으로 한 번 더
+          throw e;
+        });
+    }
+    SP_DAILY.busy = attempt().then(function(d){ SP_DAILY.busy = 0; return d; },
+                                   function(e){ SP_DAILY.busy = 0; throw e; });
     return SP_DAILY.busy;
   }
   /* 3년 고점·저점(스프레드 기준)을 자산 정의에 채운다 — 행의 '최고' 줄에 쓴다 */
@@ -2174,6 +2206,8 @@
     a.spHi = hi; a.spLo = lo;
     a.spHiDate = ymd2(SP_DAILY.t[hiI]); a.spLoDate = ymd2(SP_DAILY.t[loI]);
     a.ath = hi; a.athDate = a.spHiDate;   // 일별 종가 기준(장중 고가 아님)
+    var days = (SP_DAILY.t[SP_DAILY.t.length - 1] - SP_DAILY.t[0]) / 86400;
+    a.spSpan = (days >= 900) ? "3년" : (days >= 330 ? "1년" : (days >= 55 ? Math.max(2, Math.round(days / 30)) + "개월" : Math.max(7, Math.round(days)) + "일"));
     if(DBG) dg("sp3y " + hi + "/" + lo + " n" + SP_DAILY.sp.length);
   }
   /* 일별 계열 → 봉 단위(일·주·월). 주·월은 그 기간 마지막 종가의 차를 쓴다 */
@@ -2401,7 +2435,7 @@
     pEl.className = "pct spcell";
     pEl.innerHTML = '<span class="spbadge sp-' + lv + '">' + SP_TXT[lv] + '</span>';
     if(a.spHi != null){
-      athEl.innerHTML = '3년 고 <b>' + nf(a.spHi, 1) + 'bp</b> ' + a.spHiDate +
+      athEl.innerHTML = (a.spSpan || "3년") + ' 고 <b>' + nf(a.spHi, 1) + 'bp</b> ' + a.spHiDate +
                         ' · 저 <b>' + nf(a.spLo, 1) + 'bp</b>';
     }else{
       athEl.textContent = "3년 고·저 조회 중…";
@@ -7138,7 +7172,7 @@
     if(ah){
       if(a.kind === "spread"){
         ah.innerHTML = (a.spHi != null)
-          ? ("3년 고 <b>" + nf(a.spHi, 1) + "bp</b> " + escHtml(a.spHiDate || "") +
+          ? ((a.spSpan || "3년") + " 고 <b>" + nf(a.spHi, 1) + "bp</b> " + escHtml(a.spHiDate || "") +
              " · 저 <b>" + nf(a.spLo, 1) + "bp</b> " + escHtml(a.spLoDate || ""))
           : "3년 고·저 조회 중…";
       }else{
@@ -8312,6 +8346,7 @@
   if(isMin(TF)) minRestoreLS();    // 저장해 둔 분봉으로 앱을 열자마자 먼저 그린다
   histAt = HISTS_T[TF] || 0;
   tfUI();
+  try{ spRestoreDaily(); }catch(e){}      // FR vs DE 10Y: 저장된 일별 계열로 고·저·그래프를 먼저 그린다
   ordRestore();                    // 저장된 사용자 순서가 있으면 먼저 되살리고 그 순서로 그린다
   buildList();
   /* 꺼 둔 캐시로 **네트워크를 기다리지 않고 0ms에 가깝게** 모든 행의 그래프를 먼저 그린다.
