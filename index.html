@@ -7273,7 +7273,7 @@
     var lim = Math.min(3, Math.abs(k)), i;
     for(i = 0; i < lim; i++){ if(CV.g) cvZoom(k > 0 ? 1 : -1); }
     if(CV.g){
-      cvHint("확대를 적용했어요 · 핀치 확대 · 탭 시점 · 위쪽 밀면 닫기", false);
+      cvHint("누른 조작을 차트에 반영했어요 · 핀치 확대 · 탭 시점 · 위쪽 밀면 닫기", false);
       setTimeout(function(){ if(CV_OPEN) cvHint("핀치 확대 · 탭 시점 · 위쪽 밀면 닫기", false); }, 2500);
     }
   }
