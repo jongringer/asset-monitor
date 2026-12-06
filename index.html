@@ -8524,7 +8524,7 @@
     for(var i = 0; i < arr.length && n < 25; i++){
       var c = arr[i] || {}, s = String(c.symbol || "").toUpperCase();
       if(!s || STABLE_SYM[s.toLowerCase()]) continue;
-      if(/(USD|Dollar|Heloc|Tether Gold)/i.test(String(c.name || ""))) continue;
+      if(/(USD|Dollar|Heloc|Fund|Overnight|Treasury|Yield|Note|Stable)/i.test(String(c.name || ""))) continue;
       var px = Number(c.current_price);
       if(!isFinite(px) || px <= 0) continue;
       var pct = Number(c.price_change_percentage_24h), abs = Number(c.price_change_24h);
@@ -8581,8 +8581,9 @@
         var v = Number(q.pct);
         cls = v > 0.0001 ? "up" : (v < -0.0001 ? "down" : "");
         var ab = (q.abs != null && isFinite(q.abs)) ? Number(q.abs) : null;
+        var pd = (Math.abs(v) < 0.01) ? 3 : 2;             // 아주 작은 등락은 0.00% 로 보이지 않게 한 자리 더
         chgTxt = (ab != null ? ((ab > 0 ? "+" : (ab < 0 ? "-" : "")) + nf(Math.abs(ab), dec) + " ") : "") +
-                 "(" + (v > 0 ? "+" : "") + v.toFixed(2) + "%)";
+                 "(" + (v > 0 ? "+" : "") + v.toFixed(pd) + "%)";
       }
       h += '<button class="frow' + (r.top ? " top" : "") + '" type="button" data-id="' + escHtml(r.id || "") + '">' +
              (r.rk ? '<span class="rk">' + r.rk + '</span>' : '') +
