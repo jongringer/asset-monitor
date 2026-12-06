@@ -2436,6 +2436,22 @@
     }
     return { hi: hi, lo: lo, hiI: hiI, loI: loI, cur: (i1 >= 0 ? s.sp[i1] : null), curT: (i1 >= 0 ? s.t[i1] : null) };
   }
+  /* 아직 데이터가 없을 때 정보칸 — 다른 봉 단위의 숫자가 남아 보이지 않게 비운다 */
+  function spIdleCards(){
+    var box = document.getElementById("cvSp");
+    if(box){
+      var C = spLineColors();
+      box.innerHTML =
+        '<div class="c hi"><span>이 구간 스프레드 고점</span><b>—</b><span class="dt">불러오는 중…</span></div>' +
+        '<div class="c lo"><span>이 구간 스프레드 저점</span><b>—</b><span class="dt"> </span></div>' +
+        '<div class="lg"><span><i style="background:' + C.fr + '"></i>프랑스 10Y</span>' +
+          '<span><i style="background:' + C.de + '"></i>독일 10Y</span>' +
+          '<span style="margin-left:auto">음영 = 갭(스프레드)</span></div>';
+      box.classList.add("on");
+    }
+    var per = document.getElementById("cvPer");
+    if(per) per.textContent = tfMeta(CV.tf).hint + " · " + tfMeta(CV.tf).label;
+  }
   function spFillCvCards(s, i0, i1){
     var box = document.getElementById("cvSp");
     if(!box) return;
@@ -2462,7 +2478,12 @@
     svg.setAttribute("width", W);
     svg.setAttribute("height", H);
     var s = SPHIST[CV.tf];
-    if(!s || !s.sp || s.sp.length < 2){ svg.innerHTML = ""; CV.g = null; return; }
+    if(!s || !s.sp || s.sp.length < 2){                 // 아직 안 왔거나 다른 봉 단위 값만 있을 때
+      svg.innerHTML = ""; CV.g = null;
+      spIdleCards();
+      try{ spStrip(); }catch(e){}
+      return;
+    }
     var n = s.sp.length, i;
     if(!CV.vs || CV.vs > n) CV.vs = n;
     if(CV.vs < Math.min(n, CV_MINSPAN)) CV.vs = Math.min(n, CV_MINSPAN);
@@ -2597,19 +2618,28 @@
     if(s && s.sp && s.sp.length > 1 && SP_AT[tf] && (Date.now() - SP_AT[tf]) < (isMin(tf) ? MIN_TTL : HIST_TTL)){
       cvLoad(false); cvFit(); spStrip(); cvDraw(); return;
     }
-    cvLoad(true); spStrip();
-    spLoad(tf).then(function(n){
-      if(!CV_OPEN || CV.tf !== tf) return;
-      cvLoad(false);
-      var s2 = SPHIST[tf];
-      if(!(s2 && s2.sp && s2.sp.length > 1)){
-        cvHint(tf === "m1" || tf === "m5" || tf === "m10" || tf === "m30"
-          ? "분봉 스프레드를 받지 못했습니다 · 일봉으로 봐 주세요"
-          : "스프레드 시세를 받지 못했습니다 · 잠시 뒤 다시 열어 주세요", true);
-        return;
-      }
-      cvFit(); spStrip(); cvDraw();
-    });
+    cvLoad(true); spStrip(); spIdleCards();
+    function onceRetry(tried){
+      spLoad(tf).then(function(n){
+        if(!CV_OPEN || CV.tf !== tf) return;
+        var s2 = SPHIST[tf];
+        if(!(s2 && s2.sp && s2.sp.length > 1)){
+          if(!tried){                                   // 프록시가 한 번 막혀도 다시 한 번은 시도한다
+            cvHint("스프레드 시세를 다시 받는 중…", false);
+            setTimeout(function(){ if(CV_OPEN && CV.tf === tf) onceRetry(true); }, 6000);
+            return;
+          }
+          cvLoad(false);
+          cvHint(tf === "m1" || tf === "m5" || tf === "m10" || tf === "m30"
+            ? "분봉 스프레드를 받지 못했습니다 · 일봉으로 봐 주세요"
+            : "스프레드 시세를 받지 못했습니다 · 잠시 후 다시 열어 주세요", true);
+          return;
+        }
+        cvLoad(false);
+        cvFit(); spStrip(); cvDraw();
+      });
+    }
+    onceRetry(false);
   }
   /* 기준값을 바꾸면 화면 전체(행·미니 그래프·확대 차트·설정)를 즉시 다시 그린다 */
   function spApply(){
@@ -7071,6 +7101,8 @@
     var spBox = document.getElementById("cvSp");
     if(spBox && a.kind !== "spread") spBox.classList.remove("on");   // 스프레드 정보칸은 스프레드에서만
     if(spBox && a.kind === "spread") spBox.classList.add("on");
+    var per0 = document.getElementById("cvPer");
+    if(per0) per0.textContent = tfMeta(CV.tf).hint + " · " + tfMeta(CV.tf).label;   // 봉 개수는 그린 뒤에
     var s = priceOf(a);
     var px = (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null;
     var cvFlash = 0;
