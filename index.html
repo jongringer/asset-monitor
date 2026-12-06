@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="자산 변동률">
 <meta name="format-detection" content="telephone=no">
-<meta name="build" content="2026-12-06-fxl">
+<meta name="build" content="2026-12-06-liq">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
 <meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·S&P 500 VIX·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·FR vs DE 10Y 스프레드(프랑스 − 독일 10년물)·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 62개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
@@ -1029,7 +1029,8 @@
   html[data-theme="day"] .ibp .ibx{color:#8A8175}
 
   /* ── 🔥 BTC 추정 청산맵 (OKX OI·거래량 기반) ─────────────────────────
-     헤더의 한 줄 칩은 늘 보이고, 누르면 그 아래로 시트가 펼쳐진다.
+     헤더의 한 줄 칩은 ⚙️ 설정의 'BTC 청산맵 막대 표시'를 켰을 때만 보이고(기본 OFF),
+     누르면 그 아래로 시트가 펼쳐진다.
      · 위 = 숏 추정 청산(청록) · 아래 = 롱 추정 청산(주황·빨강) · 가운데 현재가 기준선
      · 실제 거래소 내부 포지션 데이터가 아니라 OKX 공개 데이터로 계산한 추정치다(화면에도 명시). */
   .liqbar{
@@ -1038,6 +1039,7 @@
     border:1px solid rgba(255,255,255,.11);background:#11171D;cursor:pointer;
     font-size:.74em;font-weight:800;color:#DEE6EF;letter-spacing:-.005em;line-height:1.2;
     -webkit-tap-highlight-color:transparent;transition:background .15s ease,border-color .15s ease}
+  .liqbar[hidden]{display:none}   /* 기본은 숨김 — ⚙️ 설정에서 켜야 보인다 */
   .liqbar:active{background:#1A222B}
   .liqbar:focus-visible{outline:2px solid #6FB6FF;outline-offset:1px}
   .liqbar .lqfill{position:absolute;inset:0;pointer-events:none;
@@ -1741,6 +1743,13 @@
 
         <div class="scard">
           <div class="srow">
+            <div class="srl"><b>BTC 청산맵 막대 표시</b><span>헤더에 BTC 추정 청산맵 막대를 띄웁니다 · 켜야 OKX 데이터를 조회합니다</span></div>
+            <button class="sw" id="swLiq" type="button" role="switch" aria-checked="false" aria-label="BTC 청산맵 막대 표시"><i aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <div class="scard">
+          <div class="srow">
             <div class="srl"><b>실시간 자동 갱신</b><span id="vAutoNote">2초마다 시세를 새로 받습니다</span></div>
             <button class="sw" id="swAuto" type="button" role="switch" aria-checked="true" aria-label="실시간 자동 갱신"><i aria-hidden="true"></i></button>
           </div>
@@ -2248,6 +2257,9 @@
   /* 설정(⚙️)에서 고른 값 — localStorage 에 남겨 다음에 열어도 그대로 쓴다.
      · CYCLE : 실시간 자동 갱신 주기(기본 2초) · AUTO_ON : 자동 갱신 켜짐 · FLASH_ON : 가격 변동 점멸 */
   var CYCLE_KEY = "apm.cycle.v1", AUTO_KEY = "apm.auto.v1", FLASH_KEY = "apm.flash.v1";
+  /* LIQ_ON : 상단 BTC 추정 청산맵 막대 표시 — 기본 OFF(숨김). 켤 때만 OKX 조회가 돈다 */
+  var LIQ_KEY = "apm.liq.v1";
+  var LIQ_ON = (function(){ try{ return localStorage.getItem(LIQ_KEY) === "1"; }catch(e){ return false; } })();
   var CYCLES = [2000, 5000, 10000, 30000];
   var CYCLE = (function(){ try{ var v = parseInt(localStorage.getItem(CYCLE_KEY) || "", 10); return CYCLES.indexOf(v) >= 0 ? v : 2000; }catch(e){ return 2000; } })();
   var AUTO_ON = (function(){ try{ return localStorage.getItem(AUTO_KEY) !== "0"; }catch(e){ return true; } })();
@@ -9952,6 +9964,8 @@
     if(swF){ swF.classList.toggle("on", FLASH_ON); swF.setAttribute("aria-checked", FLASH_ON ? "true" : "false"); }
     var swA = document.getElementById("swAuto");
     if(swA){ swA.classList.toggle("on", AUTO_ON); swA.setAttribute("aria-checked", AUTO_ON ? "true" : "false"); }
+    var swL = document.getElementById("swLiq");
+    if(swL){ swL.classList.toggle("on", LIQ_ON); swL.setAttribute("aria-checked", LIQ_ON ? "true" : "false"); }
     var cyBox = document.getElementById("sgCycle");
     if(cyBox){
       setSegOn(cyBox, function(b){ return Number(b.getAttribute("data-cyc")) === CYCLE; });
@@ -10018,6 +10032,15 @@
     }
     syncSettingsUI();
     toast(FLASH_ON ? "가격 변동 점멸 켜짐" : "가격 변동 점멸 꺼짐");
+  }
+  function setLiq(on){
+    LIQ_ON = !!on;
+    try{ localStorage.setItem(LIQ_KEY, LIQ_ON ? "1" : "0"); }catch(e){}
+    var bar = document.getElementById("liqbar");
+    if(bar) bar.hidden = !LIQ_ON;
+    if(window.__amLiq){ try{ window.__amLiq(LIQ_ON); }catch(e){} }
+    syncSettingsUI();
+    toast(LIQ_ON ? "BTC 청산맵 막대 표시 · OKX 조회 시작" : "BTC 청산맵 막대 숨김 · OKX 조회 중지");
   }
   function setAuto(on){
     AUTO_ON = !!on;
@@ -10123,6 +10146,7 @@
         if(!b || b.disabled) return;
         if(b.id === "setx"){ closeSettings(); return; }
         if(b.id === "swFlash"){ setFlash(!FLASH_ON); return; }
+        if(b.id === "swLiq"){ setLiq(!LIQ_ON); return; }
         if(b.id === "swAuto"){ setAuto(!AUTO_ON); return; }
         if(b.id === "setCopy"){ copyAppLink(); return; }
         if(b.id === "setRefresh"){ manualRefresh(); return; }
@@ -10309,6 +10333,7 @@
       return (now - (AT[k] || 0)) >= iv;
     }
     function pump(){
+      if(!LIQ_ON) return;                    // 설정에서 숨기면 OKX 조회를 아예 하지 않는다
       if(document.hidden || !el("liqbar")) return;
       var now = Date.now();
       var jobs = [["px", fPx], ["ls", fLs], ["oi", fOi], ["fr", fFr], ["cd", fCd]];
@@ -10402,6 +10427,7 @@
       return h.join("");
     }
     function draw(){
+      if(!LIQ_ON) return;                    // 숨김 상태에서는 칩·시트를 건드리지 않는다
       var bar = el("liqbar");
       if(!bar) return;
       var m = model();
@@ -10482,6 +10508,12 @@
     (function wire(){
       var b = el("liqbar");
       if(!b) return;
+      /* ⚙️ 설정 'BTC 청산맵 막대 표시' — 기본 OFF. 꺼져 있으면 칩을 숨기고 OKX 조회도 쉰다. */
+      b.hidden = !LIQ_ON;
+      window.__amLiq = function(on){
+        if(!on){ if(OPEN) toggle(false); }
+        else { pump(); draw(); }
+      };
       b.addEventListener("click", function(e){ e.preventDefault(); toggle(); });
       var x = el("lqx");
       if(x) x.addEventListener("click", function(){ toggle(false); });
@@ -10566,7 +10598,7 @@
       document.addEventListener("visibilitychange", function(){ if(!document.hidden) pump(); });
       setTimeout(pump, 1600);
       setInterval(pump, 2000);
-      draw();
+      draw();   // 숨김 상태에서는 draw()가 바로 돌아간다
     })();
   })();
 
