@@ -1059,6 +1059,16 @@
   .cvsp .lg{flex:1 1 100%;display:flex;gap:.9em;align-items:center;font-size:.74em;font-weight:800;color:#AEB9C6}
   .cvsp .lg i{display:inline-block;width:1.15em;height:.24em;border-radius:99px;margin-right:.34em;vertical-align:.11em}
   html[data-theme="day"] .cvsp .lg{color:#6E655A}
+  /* 상태 기준 범례 — 안정·경계·위험·발작 4칸, 기준값은 ⚙️ 설정에서 읽어 채운다.
+     지금 값이 들어가는 칸은 색 테두리로 살짝 강조한다(자바스크립트가 인라인으로 칠함). */
+  .cvsp .stl{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3em;margin-top:.14em}
+  .cvsp .stl .sc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:.26em;
+    min-width:0;padding:.32em .1em .36em;border-radius:.44em;border:1.5px solid transparent}
+  .cvsp .stl .sc i{flex:0 0 auto;width:.5em;height:.5em;border-radius:99px}
+  .cvsp .stl .sc b{font-size:.84em;font-weight:900;letter-spacing:-.01em;line-height:1.18}
+  .cvsp .stl .sc em{flex:1 1 100%;margin-top:.08em;font-style:normal;text-align:center;font-size:.74em;
+    font-weight:800;color:#AEB9C6;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.15}
+  html[data-theme="day"] .cvsp .stl .sc em{color:#6E655A}
 
   /* 설정 — 스프레드 기준값 입력 */
   .sprow{display:flex;gap:.44em;margin-top:.6em}
@@ -2472,6 +2482,28 @@
     }
     return { hi: hi, lo: lo, hiI: hiI, loI: loI, cur: (i1 >= 0 ? s.sp[i1] : null), curT: (i1 >= 0 ? s.t[i1] : null) };
   }
+  /* 상태 기준 범례 — ⚙️ 설정에 저장된 기준값(SP_TH)을 그대로 읽어 네 칸을 채운다.
+     설정을 바꾸면 다시 그려지면서 수치도 함께 바뀐다. lv 는 지금 값의 상태(강조용). */
+  function spStateLegend(lv){
+    function bp(v){ return String(Math.round(Number(v) * 10) / 10); }
+    var W = bp(SP_TH.warn), R = bp(SP_TH.risk), P = bp(SP_TH.panic);
+    var seg = [
+      ["calm",  "<" + W + "bp"],
+      ["warn",  W + "~" + R],
+      ["risk",  R + "~" + P],
+      ["panic", "≥" + P + "bp"]
+    ];
+    var h = '<div class="stl" role="group" aria-label="스프레드 상태 기준">', i, k, c, on;
+    for(i=0;i<seg.length;i++){
+      k = seg[i][0]; c = spColor(k); on = (lv === k);
+      h += '<span class="sc" style="background:' + rgbaOf(c, on ? .18 : .07) +
+             ';border-color:' + rgbaOf(c, on ? .95 : .28) + '">' +
+             '<i style="background:' + c + '"></i>' +
+             '<b style="color:' + c + '">' + SP_TXT[k] + '</b>' +
+             '<em>' + seg[i][1] + '</em></span>';
+    }
+    return h + '</div>';
+  }
   /* 아직 데이터가 없을 때 정보칸 — 다른 봉 단위의 숫자가 남아 보이지 않게 비운다 */
   function spIdleCards(){
     var box = document.getElementById("cvSp");
@@ -2482,7 +2514,8 @@
         '<div class="c lo"><span>이 구간 스프레드 저점</span><b>—</b><span class="dt"> </span></div>' +
         '<div class="lg"><span><i style="background:' + C.fr + '"></i>프랑스 10Y</span>' +
           '<span><i style="background:' + C.de + '"></i>독일 10Y</span>' +
-          '<span style="margin-left:auto">음영 = 갭(스프레드)</span></div>';
+          '<span style="margin-left:auto">음영 = 갭(스프레드)</span></div>' +
+        spStateLegend(null);
       box.classList.add("on");
     }
     var per = document.getElementById("cvPer");
@@ -2501,7 +2534,8 @@
         '</b><span class="dt">' + loT + '</span></div>' +
       '<div class="lg"><span><i style="background:' + C.fr + '"></i>프랑스 10Y</span>' +
         '<span><i style="background:' + C.de + '"></i>독일 10Y</span>' +
-        '<span style="margin-left:auto">음영 = 갭(스프레드)</span></div>';
+        '<span style="margin-left:auto">음영 = 갭(스프레드)</span></div>' +
+      spStateLegend(lv);
     box.classList.add("on");
   }
   function cvDrawSpread(a){
