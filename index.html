@@ -8391,7 +8391,7 @@
                     XLM:1, NEAR:1, BCH:1, LTC:1, AVAX:1, DOT:1};
 
   var TEMP_BY = {}, FXQ = {};
-  var FXL = {kind:null, open:false, busy:0, cgBusy:0, at:0, pushed:false};
+  var FXL = {kind:null, open:false, busy:0, cgBusy:0, at:0, pushed:false, pending:0};
   var FXLZ = null;
 
   function coinDec(px){
@@ -8624,16 +8624,28 @@
     FXL.open = false;
     if(FXLZ) FXLZ.reset();
     var el = document.getElementById("fxl"); if(el) el.classList.remove("on");
-    if(back && FXL.pushed){ FXL.pushed = false; try{ history.back(); }catch(e){} }
-    else FXL.pushed = false;
+    if(back && FXL.pushed){
+      FXL.pushed = false;
+      FXL.pending = 1;                       // 이 번 popstate 는 이 창을 닫은 것이다 — 큰 차트까지 닫히지 않게
+      try{ history.back(); }catch(e){ FXL.pending = 0; }
+    }else FXL.pushed = false;
   }
   function fxlIsOpen(){ return !!(FXL && FXL.open); }
-  function fxlFromBack(){ if(!FXL.open) return false; FXL.pushed = false; fxlClose(false); return true; }
+  function fxlFromBack(){
+    if(FXL.pending){ FXL.pending = 0; return true; }
+    if(!FXL.open) return false;
+    FXL.pushed = false; fxlClose(false); return true;
+  }
   /* 목록의 행을 누르면 그 종목 큰 차트로 갈아 끼운다(창은 닫고 아래 차트를 바꾼다) */
   function fxlOpenRow(id){
     var a = BY[id]; if(!a) return;
     if(!CV_OPEN){ fxlClose(false); cvOpenById(id); }
-    else { fxlClose(false); cvSwitchTo(id); }
+    else {
+      fxlClose(false);
+      /* 이 창이 쌓아 둔 history 칸을 그대로 큰 차트가 이어 쓰게 한다(주소 깊이가 늘지 않게) */
+      try{ history.replaceState({amCv:1}, ""); CV.pushed = true; }catch(e){ CV.pushed = false; }
+      cvSwitchTo(id);
+    }
     if(a.temp) ensureAth(a);          // 목록에서 연 종목은 3년 최고점을 그때 한 번 조회해 채운다
   }
 
