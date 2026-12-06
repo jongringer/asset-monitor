@@ -2095,32 +2095,49 @@
     for(var i=0;i<ASSETS.length;i++) if(ASSETS[i] && ASSETS[i].kind === "spread") return ASSETS[i];
     return null;
   }
-  /* ── 두 종목의 시세 받기 (오름차순 {t, c}) ── */
-  function spRows(pair, from, to, invTF){
-    var url = INV_HOME + pair + "?start-date=" + invDate(from) + "&end-date=" + invDate(to) +
-              "&time-frame=" + (invTF || "Daily") + "&add-missing-rows=false&_=" + Date.now();
-    return invGet(url, 13000).then(function(d){
-      var rows = d && d.data;
-      if(!Array.isArray(rows) || rows.length < 2) throw new Error("no rows");
-      var out = [];
-      rows.forEach(function(r){
-        var ts = invRowTs(r), c = invNum(r.last_closeRaw != null ? r.last_closeRaw : r.last_close);
-        if(ts == null || c == null || !(c > 0)) return;
-        out.push({ t: ts, c: c });
-      });
-      out.sort(function(a, b){ return a.t - b.t; });
-      if(out.length < 2) throw new Error("short");
-      return out;
+  /* ── 두 종목의 봉 받기 (investing.com 공개 캔들 API) ──
+     https://endpoints.investing.com/pd-instruments/v1/instruments/{pair}/charts/candles/{period}?limit=N&domain_id=1
+       · 기간: p1d(일) · p1w(주) · p1m(월) · pt1m/pt5m/pt30m(분)
+       · 응답: {"candles":[{"t":"2026-12-04T00:00:00Z","o":…,"h":…,"l":…,"c":…,"v":0}]}
+       · 이 주소는 사이트 차트가 쓰는 공개 API라 domain-id 헤더가 필요 없다(간단 GET → 사전 요청 없음).
+         CORS가 막힌 네트워크에서는 앱의 프록시 체인(jina → codetabs → allorigins → cors.lol)으로 이어 받는다. */
+  var SP_API = "https://endpoints.investing.com/pd-instruments/v1/instruments/";
+  function spPlain(url, ms){
+    return netRun(0, function(){
+      var ctl = new AbortController();
+      var timer = setTimeout(function(){ ctl.abort(); }, ms || 12000);
+      return fetch(url, { signal: ctl.signal, cache: "no-store", mode: "cors", credentials: "omit" })
+        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then(function(t){ clearTimeout(timer); return jsonLoose(t); },
+              function(e){ clearTimeout(timer); throw e; });
     });
   }
-  /* 두 계열을 시각으로 짝지어 (FR − DE) × 100 = bp 계열을 만든다.
-     일별은 같은 날짜(UTC 날짜)로, 분봉은 같은 분으로 짝짓는다 — 파리·프랑크푸르트가 같은 시각에 고시되므로 맞는다. */
+  function spCandles(pair, period, limit){
+    var url = SP_API + pair + "/charts/candles/" + period + "?limit=" + limit + "&domain_id=1&_=" + Date.now();
+    function grab(d){
+      var c = d && d.candles;
+      if(!Array.isArray(c) || c.length < 2) throw new Error("no candles");
+      var out = [];
+      c.forEach(function(x){
+        var ts = Date.parse(String(x && x.t));
+        var cl = invNum(x && x.c);
+        if(!isFinite(ts) || cl == null || !(cl > 0)) return;
+        out.push({ t: Math.floor(ts / 1000), c: cl });
+      });
+      if(out.length < 2) throw new Error("short");
+      out.sort(function(a, b){ return a.t - b.t; });
+      return out;
+    }
+    return spPlain(url, 12000).then(grab, function(){ return histGet(url, 1).then(grab); });
+  }
+  /* 두 계열을 같은 시각으로 짝지어 (FR − DE) × 100 = bp 계열을 만든다.
+     investing.com은 두 종목의 봉 시작 시각을 같은 경계(일 00:00Z · 주 시작 · 월 1일 · 분)로 주므로
+     시각이 정확히 같은 봉끼리 짝지으면 된다. 한쪽만 있는 날(휴장 차이)은 건너뛴다. */
   function spJoin(fr, de, exact){
     var m = {}, i, T = [], F = [], D = [], S = [], k, d;
-    for(i=0;i<de.length;i++) m[exact ? Math.floor(de[i].t / 60) : barYmd(de[i].t)] = de[i].c;
+    for(i=0;i<de.length;i++) m[Math.floor(de[i].t / 60)] = de[i].c;
     for(i=0;i<fr.length;i++){
-      k = exact ? Math.floor(fr[i].t / 60) : barYmd(fr[i].t);
-      d = m[k];
+      d = m[Math.floor(fr[i].t / 60)];
       if(d == null) continue;
       T.push(fr[i].t); F.push(fr[i].c); D.push(d);
       S.push(Math.round((fr[i].c - d) * 1000) / 10);            // bp, 0.1 단위
@@ -2131,8 +2148,7 @@
   function spLoadDaily(){
     if(SP_DAILY.busy) return SP_DAILY.busy;
     if(SP_DAILY.at && (Date.now() - SP_DAILY.at) < HIST_TTL && SP_DAILY.sp.length > 2) return Promise.resolve(SP_DAILY);
-    var now = new Date(), from = new Date(now.getFullYear() - 3, now.getMonth(), 1);
-    SP_DAILY.busy = Promise.all([spRows(SP_LEGS.fr, from, now), spRows(SP_LEGS.de, from, now)])
+    SP_DAILY.busy = Promise.all([spCandles(SP_LEGS.fr, "p1d", 800), spCandles(SP_LEGS.de, "p1d", 800)])
       .then(function(r){
         var j = spJoin(r[0], r[1], false);
         if(!j) throw new Error("no join");
@@ -2157,7 +2173,7 @@
     if(hi == null) return;
     a.spHi = hi; a.spLo = lo;
     a.spHiDate = ymd2(SP_DAILY.t[hiI]); a.spLoDate = ymd2(SP_DAILY.t[loI]);
-    a.ath = hi; a.athDate = a.spHiDate + " 장중";
+    a.ath = hi; a.athDate = a.spHiDate;   // 일별 종가 기준(장중 고가 아님)
     if(DBG) dg("sp3y " + hi + "/" + lo + " n" + SP_DAILY.sp.length);
   }
   /* 일별 계열 → 봉 단위(일·주·월). 주·월은 그 기간 마지막 종가의 차를 쓴다 */
@@ -2202,9 +2218,9 @@
   }
   /* 분봉 — 두 종목의 PT1M·PT5M·PT30M을 시각으로 짝지어 차를 낸다 */
   function spMinRows(miv){
-    var iv = (miv === 1) ? "PT1M" : (miv === 30 ? "PT30M" : "PT5M");
-    var now = new Date(), from = new Date(now.getTime() - 3 * 86400000);
-    return Promise.all([spRows(SP_LEGS.fr, from, now, iv), spRows(SP_LEGS.de, from, now, iv)]).then(function(r){
+    var per = (miv === 1) ? "pt1m" : (miv === 30 ? "pt30m" : "pt5m");
+    var lim = (miv === 1) ? 400 : (miv === 30 ? 300 : 400);
+    return Promise.all([spCandles(SP_LEGS.fr, per, lim), spCandles(SP_LEGS.de, per, lim)]).then(function(r){
       var j = spJoin(r[0], r[1], true);
       if(!j) throw new Error("no min join");
       if(miv === 10) j = spResample(j, 10);
@@ -2246,8 +2262,7 @@
   function getSpread(){
     var a = spAsset();
     if(!a) return Promise.resolve(0);
-    var now = new Date(), from = new Date(now.getTime() - 20 * 86400000);
-    return Promise.all([spRows(SP_LEGS.fr, from, now), spRows(SP_LEGS.de, from, now)]).then(function(r){
+    return Promise.all([spCandles(SP_LEGS.fr, "p1d", 6), spCandles(SP_LEGS.de, "p1d", 6)]).then(function(r){
       var j = spJoin(r[0], r[1], false);
       if(!j || !j.sp.length) throw new Error("no quote");
       var i = j.sp.length - 1, px = j.sp[i], prev = (i > 0) ? j.sp[i - 1] : null;
