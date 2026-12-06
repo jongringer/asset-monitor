@@ -16,8 +16,12 @@
   (function(){
     var m = /[?&]s=([0-9.]+)/.exec(location.search);
     if(m) document.documentElement.style.setProperty("--s", m[1]);
-    var d = /[?&]dy=([0-9.]+)/.exec(location.search);
+    var d = /[?&#]dy=([0-9.]+)/.exec(location.search + location.hash);
     if(d) document.documentElement.style.setProperty("--dy", d[1]);
+    window.addEventListener("hashchange", function(){
+      var h = /#dy=([0-9.]+)/.exec(location.hash);
+      document.documentElement.style.setProperty("--dy", h ? h[1] : "0");
+    });
   })();
 </script>
 </body></html>
