@@ -8392,7 +8392,7 @@
                     XLM:1, NEAR:1, BCH:1, LTC:1, AVAX:1, DOT:1};
 
   var TEMP_BY = {}, FXQ = {};
-  var FXL = {kind:null, open:false, busy:0, cgBusy:0, at:0, pushed:false, pending:0};
+  var FXL = {kind:null, open:false, busy:0, cgBusy:0, at:0, pushed:false, pending:0, miss:0};
   var FXLZ = null;
 
   function coinDec(px){
@@ -8570,7 +8570,7 @@
   }
   function fxlRender(){
     var box = document.getElementById("fxRows"); if(!box) return;
-    var kind = FXL.kind, rows = fxlRows(kind), h = "", shown = 0;
+    var kind = FXL.kind, rows = fxlRows(kind), h = "", shown = 0, filled = 0;
     rows.forEach(function(r){
       if(!r) return;
       if(r.grp){ h += '<div class="frg">' + escHtml(r.grp) + '</div>'; return; }
@@ -8592,9 +8592,11 @@
              '<span class="frv"><b>' + pxTxt + '</b><i class="' + cls + '">' + chgTxt + '</i></span>' +
            '</button>';
       shown++;
+      if(pxTxt !== "—") filled++;
     });
     if(!shown && kind === "cn") h = '<div class="fxnote">주요 코인 시세를 불러오는 중…</div>';
     box.innerHTML = h;
+    FXL.miss = Math.max(0, shown - filled);
     var at = document.getElementById("fxlAt");
     if(at) at.textContent = FXL.at ? (kstTime(new Date(FXL.at)) + " 갱신") : "불러오는 중…";
   }
@@ -8832,7 +8834,7 @@
     if(FXL.busy || FXL.cgBusy) return;
     var kind = FXL.open ? FXL.kind : fxlChartKind();
     if(!kind) return;
-    var gap = kind === "cn" ? 14000 : 7500;
+    var gap = kind === "cn" ? (COIN_ROWS.length ? 14000 : 3000) : (FXL.miss > 0 ? 3000 : 8000);
     if(FXL.at && Date.now() - FXL.at < gap) return;
     fxlRefresh();
   }, 1000);
