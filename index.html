@@ -2402,7 +2402,7 @@
     pEl.innerHTML = '<span class="spbadge sp-' + lv + '">' + SP_TXT[lv] + '</span>';
     if(a.spHi != null){
       athEl.innerHTML = '3년 고 <b>' + nf(a.spHi, 1) + 'bp</b> ' + a.spHiDate +
-                        ' · 저 <b>' + nf(a.spLo, 1) + 'bp</b> ' + a.spLoDate;
+                        ' · 저 <b>' + nf(a.spLo, 1) + 'bp</b>';
     }else{
       athEl.textContent = "3년 고·저 조회 중…";
     }
@@ -2512,10 +2512,12 @@
     function mark(idx, txt, col, dy){
       if(idx < i0 || idx > i1) return "";
       var xm = xOf(idx), ym = (yOf(s.fr[idx]) + yOf(s.de[idx])) / 2;
+      var tw = txt.length * 6.3 + 10;                                  // 라벨이 좌우 끝에서 잘리지 않게 안쪽으로 민다
+      var tx = Math.max(padL + tw / 2, Math.min(padL + pw - tw / 2, xm));
       return '<circle cx="' + xm.toFixed(1) + '" cy="' + ym.toFixed(1) + '" r="3" fill="' + col + '" stroke="' + P.dotStroke + '" stroke-width="1"/>' +
              '<line x1="' + xm.toFixed(1) + '" y1="' + yOf(s.fr[idx]).toFixed(1) + '" x2="' + xm.toFixed(1) + '" y2="' + yOf(s.de[idx]).toFixed(1) +
                '" stroke="' + col + '" stroke-width="1" stroke-dasharray="2 2"/>' +
-             '<text x="' + xm.toFixed(1) + '" y="' + (ym + dy).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="' + col + '">' + txt + '</text>';
+             '<text x="' + tx.toFixed(1) + '" y="' + (ym + dy).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="' + col + '">' + txt + '</text>';
     }
     out += mark(st0.hiI, nf(st0.hi, 1) + "bp", spColor(lv), -8);
     out += mark(st0.loI, nf(st0.lo, 1) + "bp", spColor("calm"), 16);
