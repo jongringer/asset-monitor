@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="build" content="2026-12-05-bigspark">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
-<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·S&P 500 VIX·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 61개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
+<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·S&P 500 VIX·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·FR vs DE 10Y 스프레드(프랑스 − 독일 10년물)·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 62개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
 <meta property="og:description" content="61개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종·마이크론·SOXL + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종 + 양자컴퓨팅 3종)의 3년내 최고점 대비 변동률 실시간 모니터">
 <meta property="og:type" content="website">
@@ -1005,8 +1005,83 @@
   html[data-theme="day"] .lqnow b{color:#241F18}
   html[data-theme="day"] .lqsums{color:#8A8175}
   html[data-theme="day"] .lqfoot{color:#8A8175;border-top-color:rgba(120,100,70,.12);background:#FFFDF9}
+
+  /* ═════════ FR vs DE 10Y 스프레드 — 상태 배지 (2026-12-06) ═════════
+     안정=녹색 · 경계=주황 · 위험=빨강 · 발작=보라(빠른 점멸).
+     노안 기준으로 글씨를 크게(배지 0.92em·굵기 900), 배지는 채운 바탕 + 진한 테두리로
+     낮(크림)·밤(차콜) 어느 쪽에서도 숫자·글자가 또렷하게 보이게 한다. */
+  .spbadge{display:inline-block;min-width:3.05em;text-align:center;padding:.16em .46em .2em;
+    border-radius:.42em;font-size:.92em;font-weight:900;letter-spacing:-.01em;line-height:1.1;
+    border:1.5px solid currentColor;font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* 밤 테마 */
+  .spbadge.sp-calm{color:#5BE3A2;background:rgba(47,191,113,.20);box-shadow:0 0 0 1px rgba(47,191,113,.28)}
+  .spbadge.sp-warn{color:#FFC061;background:rgba(245,166,35,.22);box-shadow:0 0 0 1px rgba(245,166,35,.30)}
+  .spbadge.sp-risk{color:#FF8A8C;background:rgba(239,90,92,.24);box-shadow:0 0 0 1px rgba(239,90,92,.32)}
+  .spbadge.sp-panic{color:#E7C9FF;background:rgba(176,107,255,.34);border-color:#C89BFF;
+    box-shadow:0 0 10px rgba(176,107,255,.55),inset 0 0 8px rgba(176,107,255,.22);
+    animation:spPanic .52s steps(1,end) infinite}
+  /* 낮 테마 — 크림 바탕에서도 대비가 살아 있게 조금 더 진하게 */
+  html[data-theme="day"] .spbadge.sp-calm{color:#0B6B3E;background:rgba(21,127,74,.16);box-shadow:none}
+  html[data-theme="day"] .spbadge.sp-warn{color:#8E4C00;background:rgba(196,106,7,.18);box-shadow:none}
+  html[data-theme="day"] .spbadge.sp-risk{color:#AE1F23;background:rgba(198,47,47,.18);box-shadow:none}
+  html[data-theme="day"] .spbadge.sp-panic{color:#FFFFFF;background:#6E1FC0;border-color:#4B1190;
+    box-shadow:0 0 0 1px rgba(75,17,144,.4);animation:spPanic .52s steps(1,end) infinite}
+  /* 발작: 0.52초 주기로 '켜짐/꺼짐'을 또렷하게 — 색은 그대로 두고 불투명도만 빠르게 */
+  @keyframes spPanic{0%,49%{opacity:1}50%,100%{opacity:.28}}
+  @media (prefers-reduced-motion: reduce){
+    .spbadge.sp-panic{animation:none;box-shadow:0 0 0 2px rgba(200,155,255,.7)}
+  }
+  /* 스프레드 행: 왼쪽 막대는 상태 색(자바스크립트가 칠한다) — 장중 광택은 끈다 */
+  .row.spc .ind{background:#8B939D}
+  .row.spc .ind > .gl{opacity:0;animation:none}
+  .pct.spcell{display:flex;justify-content:flex-end;align-items:center;padding-top:.1em}
+  .row.spc .ath{font-size:.78em}
+
+  /* 확대 차트의 스프레드 정보칸 — 고점·저점·현재를 한 줄 카드로 크게 */
+  .cvsp{display:none;margin:.1em 0 .5em;padding:.5em .55em;border-radius:.55em;gap:.34em;
+    background:#161C23;border:1px solid rgba(150,185,225,.22);flex-wrap:wrap}
+  .cvsp.on{display:flex}
+  .cvsp .c{flex:1 1 46%;min-width:0;padding:.26em .4em;border-radius:.4em;background:rgba(255,255,255,.045)}
+  .cvsp .c span{display:block;font-size:.68em;font-weight:700;color:#94A0AE;letter-spacing:.01em}
+  .cvsp .c b{display:block;font-size:1.02em;font-weight:900;color:#EDF0F5;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cvsp .c.hi b{color:#FF9FA1}
+  .cvsp .c.lo b{color:#8FC3FF}
+  .cvsp .c .dt{font-size:.66em;font-weight:600;color:#7C8794}
+  html[data-theme="day"] .cvsp{background:#FBF6EC;border-color:rgba(120,100,70,.2)}
+  html[data-theme="day"] .cvsp .c{background:rgba(120,100,70,.07)}
+  html[data-theme="day"] .cvsp .c span{color:#7A6F60}
+  html[data-theme="day"] .cvsp .c b{color:#24201A}
+  html[data-theme="day"] .cvsp .c.hi b{color:#B32427}
+  html[data-theme="day"] .cvsp .c.lo b{color:#1E56A8}
+  html[data-theme="day"] .cvsp .c .dt{color:#9A8F80}
+  /* 두 금리 선 범례 */
+  .cvsp .lg{flex:1 1 100%;display:flex;gap:.9em;align-items:center;font-size:.74em;font-weight:800;color:#AEB9C6}
+  .cvsp .lg i{display:inline-block;width:1.15em;height:.24em;border-radius:99px;margin-right:.34em;vertical-align:.11em}
+  html[data-theme="day"] .cvsp .lg{color:#6E655A}
+
+  /* 설정 — 스프레드 기준값 입력 */
+  .sprow{display:flex;gap:.44em;margin-top:.6em}
+  .sprow label{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.24em;
+    font-size:.74em;font-weight:800;color:var(--dim);letter-spacing:.01em}
+  .sprow input{width:100%;box-sizing:border-box;padding:.5em .4em;border-radius:.45em;
+    border:1.5px solid rgba(150,185,225,.34);background:#0F141A;color:#EDF0F5;
+    font-size:1.02em;font-weight:900;font-variant-numeric:tabular-nums;text-align:center;
+    -moz-appearance:textfield;appearance:textfield;letter-spacing:-.01em}
+  .sprow input::-webkit-outer-spin-button,.sprow input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .sprow input:focus{outline:none;border-color:#5AA0E8;box-shadow:0 0 0 2px rgba(90,160,232,.28)}
+  html[data-theme="day"] .sprow label{color:#7A6F60}
+  html[data-theme="day"] .sprow input{background:#FFFFFF;color:#24201A;border-color:rgba(120,100,70,.32)}
+  html[data-theme="day"] .sprow input:focus{border-color:#2558A8;box-shadow:0 0 0 2px rgba(37,88,168,.2)}
+  .spbtns{display:flex;gap:.44em;margin-top:.5em}
+  .spbtns button{flex:1 1 0;padding:.62em .3em;border-radius:.5em;border:1.5px solid rgba(150,185,225,.3);
+    background:#1B222A;color:#E7EEF7;font-size:.86em;font-weight:800;letter-spacing:.01em}
+  .spbtns button.go{background:linear-gradient(180deg,#2E7CE0 0%,#1E58AE 100%);border-color:#3F7BD8;color:#fff}
+  .spbtns button:active{filter:brightness(1.12)}
+  html[data-theme="day"] .spbtns button{background:#FFFFFF;color:#3A332B;border-color:rgba(120,100,70,.24)}
+  html[data-theme="day"] .spbtns button.go{background:linear-gradient(180deg,#3F7BD8 0%,#2558A8 100%);color:#fff}
 </style>
-<script src="./share-codec.js?v=22"></script>
+<script src="./share-codec.js?v=23"></script>
 <!-- share-codec.js 를 고치면 위 ?v= 값과 sw.js 의 CACHE(asset-monitor-v23)·PRECACHE 주소를 같이 올린다.
      GitHub Pages 가 이 파일을 10분 캐시해 두기 때문에 주소가 같으면 옛 코덱이 계속 쓰인다. -->
 <script>
@@ -1259,13 +1334,14 @@
         <button type="button" data-miv="10">10분</button>
         <button type="button" data-miv="30">30분</button>
       </div>
+      <div class="cvsp" id="cvSp" aria-live="polite"></div>
       <div class="cvohlc" id="cvOhlc">
-        <div class="cvo"><span>날짜</span><b id="cvD">—</b></div>
-        <div class="cvo"><span>시가</span><b id="cvO">—</b></div>
-        <div class="cvo"><span>고가</span><b id="cvH">—</b></div>
-        <div class="cvo"><span>저가</span><b id="cvL">—</b></div>
-        <div class="cvo"><span>종가</span><b id="cvC">—</b></div>
-        <div class="cvo"><span>거래량</span><b id="cvV">—</b></div>
+        <div class="cvo"><span id="cvLb1">날짜</span><b id="cvD">—</b></div>
+        <div class="cvo"><span id="cvLb2">시가</span><b id="cvO">—</b></div>
+        <div class="cvo"><span id="cvLb3">고가</span><b id="cvH">—</b></div>
+        <div class="cvo"><span id="cvLb4">저가</span><b id="cvL">—</b></div>
+        <div class="cvo"><span id="cvLb5">종가</span><b id="cvC">—</b></div>
+        <div class="cvo"><span id="cvLb6">거래량</span><b id="cvV">—</b></div>
       </div>
       <div class="cvbox" id="cvBox">
         <svg id="cvSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
@@ -1417,6 +1493,21 @@
             <button type="button" data-cyc="10000">10초</button>
             <button type="button" data-cyc="30000">30초</button>
           </div>
+        </div>
+
+        <div class="scard">
+          <div class="sh"><span class="shl">FR vs DE 10Y 스프레드 기준</span><span class="shv" id="vSpNow">—</span></div>
+          <div class="snote">프랑스 10년물 − 독일 10년물(bp). 이 값을 넘으면 행의 상태 배지·색이 바뀝니다</div>
+          <div class="sprow">
+            <label>경계 시작<input id="spWarn" type="number" inputmode="decimal" step="1" min="0" value="80" aria-label="경계 시작 bp"></label>
+            <label>위험 시작<input id="spRisk" type="number" inputmode="decimal" step="1" min="0" value="140" aria-label="위험 시작 bp"></label>
+            <label>발작 시작<input id="spPanic" type="number" inputmode="decimal" step="1" min="0" value="175" aria-label="발작 시작 bp"></label>
+          </div>
+          <div class="spbtns">
+            <button class="go" id="spSave" type="button">저장</button>
+            <button id="spReset" type="button">기본값</button>
+          </div>
+          <div class="snote" id="spMsg">기본 · 안정 &lt;80bp · 경계 80~ · 위험 140~ · 발작 175bp~</div>
         </div>
 
         <div class="scard">
@@ -1672,6 +1763,13 @@
     /* 미국채 10년물 금리(^TNX): Yahoo가 금리를 % 숫자 그대로 준다(4.936 = 4.936%). 접미사 %는 suf로 붙인다.
        3년내 최고 5.364 (2026-10-07 장중, 표시 5.36%) */
     {id:"tnx",   name:"미국채 10년물",     yahoo:"^TNX",  mkt:"us",   ath:5.364,    athDate:"26.10.07 장중", dec:2, cur:"", suf:"%", chgLabel:"전일"},
+    /* ── FR vs DE 10Y 스프레드 (프랑스 10년물 − 독일 10년물) — 2026-12-06 사용자 요청 ──
+       investing.com 두 종목의 10년물 금리를 각각 받아 (FR − DE) × 100 = bp 로 계산한다.
+         프랑스 10년물(FR10YT) = investing pair 23778 · 독일 10년물(DE10YT) = pair 23693
+       2026-12-04 종가 4.531 − 3.2248 = 130.6bp 로, investing.com '세계 국채' 표의 France · Vs. Bund
+       칸(130.6)·국채 스프레드 기사 값과 일치한다. 값의 단위는 bp(소수 1자리), 3년 최고·최저는 아래 spLoadDaily가
+       일별 종가로 계산해 채운다. 상태 배지(안정·경계·위험·발작)는 ⚙️ 설정의 기준값으로 판정한다. */
+    {id:"frde",  name:"FR vs DE 10Y",     kind:"spread", mkt:"inv", dec:1, cur:"", suf:"bp", chgLabel:"전일", ath:0, athDate:""},
     /* 미국 달러 지수(DX-Y.NYB · ICE): 유로·엔 등 6개 통화 대비 달러 가치. 3년내 최고 110.180 (2025-01-13) */
     {id:"dxy",   name:"미국 달러 지수",   yahoo:"DX-Y.NYB", mkt:"us", ath:110.180, athDate:"25.01.13 장중", dec:3, cur:"", chgLabel:"전일"},
     /* 사우디 타다울(TASI): 일~목 개장이라 주말 시장 변동을 미리 보는 창구. 3년내 최고점은 2024-03-24 장중 12,883.29
@@ -1741,7 +1839,9 @@
                     "eurkrw",
                     /* 2026-12-05 S&P 500 VIX: 기본 목록에는 미국 지수 옆에 들어가고,
                        저장된 순서가 있는 폰에서는 빠지지 않게 맨 아래에 붙인다 */
-                    "vix"];
+                    "vix",
+                    /* 2026-12-06 FR vs DE 10Y 스프레드: 기본 목록에는 미국채 10년물 옆에, 저장된 순서가 있는 폰에서는 맨 아래 */
+                    "frde"];
 
   /* 화면에 실제로 올라가는 목록: 기본 60종 − 삭제한 종목 + 사용자가 추가한 종목 */
   var ASSETS = [], BY = {}, ORDER = [], BASE_ORDER = [], YSYMS = [];
@@ -1837,7 +1937,7 @@
     googl:"stock", msft:"stock", sec:"stock", hynix:"stock", naver:"stock", skhy:"stock",
     mu:"stock", soxl:"stock",
     gold:"cmdty", wti:"cmdty", brent:"cmdty", silver:"cmdty", ng:"cmdty",
-    tnx:"etc", krw:"etc", dxy:"etc", jpy:"etc", jpykrw:"etc", eurkrw:"etc",
+    tnx:"etc", krw:"etc", dxy:"etc", jpy:"etc", jpykrw:"etc", eurkrw:"etc", frde:"etc",
     btc:"crypto", eth:"crypto",
     xsp500:"crypto", xnvda:"crypto", xsoxl:"crypto", xskhx:"crypto", xwti:"crypto",
     xmu:"crypto", xbrn:"crypto", xewy:"crypto",
@@ -3176,6 +3276,7 @@
     loadHistCSI(tf, pri);
     loadHistTASI(tf, pri);
     loadHistK200(tf, pri);
+    try{ spLoad(tf); }catch(e){}                 // FR vs DE 10Y 스프레드(두 금리 계열의 짝)
     custom.forEach(function(c, k){
       /* 야후 심볼이 붙은 종목(기본·국내주식 모두)은 위 묶음 요청에 이미 함께 실렸다.
           심볼이 없는 네이버 종목만 개별 수집(종목마다 한 번) — 지금 보고 있는 봉이면 기다리지 않고
@@ -3268,7 +3369,7 @@
     SPKC = {};                               // 캐시가 없던 봉은 이 자리에서 다시 그린다
     ORDER.forEach(function(id){ try{ drawSpark(BY[id], sparkLive(BY[id], state[id] && state[id].px)); }catch(e){} });
     tfUI();
-    if(isMin(tf)){ minPaint(tf); loadMin(false); }   // 캐시로 즉시 그리고, 없는 종목만 받는다
+    if(isMin(tf)){ minPaint(tf); loadMin(false); spLoadMin(tf); }   // 캐시로 즉시 그리고, 없는 종목만 받는다
     else loadHistFor(tf);
   }
 
@@ -3314,6 +3415,7 @@
     return null;
   }
   function drawSpark(a, live){
+    if(a && a.kind === "spread"){ return drawSpreadSpark(a); }   // 두 금리 선 + 갭 음영
     var box = document.getElementById("spk-" + a.id);
     if(!box) return;
     var v = HIST[a.id], ghost = false;
@@ -3425,6 +3527,7 @@
   }
 
   function renderRow(a){
+    if(a && a.kind === "spread"){ return renderSpreadRow(a); }   // FR vs DE 10Y: bp + 상태 배지(안정·경계·위험·발작)
     var el = document.getElementById("row-"+a.id);
     if(!el) return;
     var s = priceOf(a);
@@ -3608,6 +3711,7 @@
   /* 카드용 스파크라인 마크업 — 행 안 그리기(sparkDomain·histGhost·sparkLive)와 같은 좌표 규칙,
      다만 지금 크기(W×H)에 맞춰 한 번에 그리고 선만 조금 두껍게 그린다. */
   function bigSparkHTML(a, W, H, pad){
+    if(a && a.kind === "spread") return { html: spBigHTML(a, W, H, pad), live: null, ghost: false };
     var v = HIST[a.id], ghost = false;
     if(!v || v.length < 2){ v = histGhost(a.id); ghost = !!(v && v.length > 1); }
     var live = sparkLive(a, state[a.id] && state[a.id].px);
@@ -4363,6 +4467,7 @@
 {p:49692,s:"PSI",n:"PSEi Composite",k:"필리핀 PSEi",x:"필리핀 psei",d:2,c:""},
 {p:23705,s:"US10YT",n:"United States 10-Year",k:"미국 10년물 금리",x:"미국채 10년 국채금리 us10y treasury",d:3,c:""},
 {p:23901,s:"JP10YT",n:"Japan 10-Year",k:"일본 10년물 금리",x:"일본국채 10년 jgb",d:3,c:""},
+{p:23778,s:"FR10YT",n:"France 10-Year",k:"프랑스 10년물 금리",x:"프랑스 국채 10년 OAT france oat",d:3,c:""},
 {p:23693,s:"DE10YT",n:"Germany 10-Year",k:"독일 10년물 금리",x:"독일국채 분트 bund",d:3,c:""},
 {p:29292,s:"KR10YT",n:"South Korea 10-Year",k:"국고 10년물 금리",x:"한국 국고채 10년 ktb",d:3,c:""},
 {p:1224074,s:"DXY",n:"US Dollar Index",k:"달러인덱스 DXY",x:"달러 인덱스 달러지수 dxy",d:3,c:""},
@@ -4409,6 +4514,12 @@
 {p:511,s:"EWY",n:"iShares MSCI South Korea ETF",k:"EWY 한국ETF",x:"한국 etf ewy",d:2,c:"$"}
   ];
   var INV_HOME = "https://api.investing.com/api/financialdata/historical/";
+  /* 인베스팅닷컴 탭 맨 앞에 놓는 '스프레드' 카탈로그 — 두 종목을 빼서 한 행으로 보는 종목.
+     p 대신 kind:"sp" 로 구분하고, 추가는 addSpread()가 한다(기본 종목이라 지웠으면 되살린다). */
+  var SP_CAT = [
+    { kind:"sp", id:"frde", k:"FR vs DE 10Y", s:"FR10Y-DE10Y", n:"France 10 Year vs Germany 10 Year Spread",
+      x:"프랑스 독일 10년물 스프레드 갭차 갭 프랑스 독일 국채 금리차 oat bund france germany spread de 10y vs fr 10y fr 10y vs de 10y fr-de bond spread", d:1 }
+  ];
   var INV_TTL = 30000;                       // investing.com 행은 30초 간격으로 갱신(호출 부담 최소화)
   function invCat(p){
     for(var i=0;i<INV_CAT.length;i++) if(INV_CAT[i].p === p) return INV_CAT[i];
@@ -4632,6 +4743,18 @@
       var hay = (c.k + " " + c.n + " " + c.s + " " + c.x).toLowerCase();
       return hay.indexOf(ql) >= 0 || String(c.p).indexOf(ql) === 0;
     });
+    /* 스프레드 카탈로그(FR vs DE 10Y) — 검색어에 걸리면 맨 위에 둔다 */
+    SP_CAT.forEach(function(c){
+      var hay = (c.k + " " + c.n + " " + c.s + " " + c.x).toLowerCase();
+      if(ql && hay.indexOf(ql) < 0) return;
+      var have = false;
+      for(var i=0;i<ASSETS.length;i++){ if(ASSETS[i].kind === "spread"){ have = true; break; } }
+      IV_ROWS.push({sp:c.id, name:c.k});
+      html += '<div class="it"><div class="nm2">' + escHtml(c.k) +
+        '<span class="sub2">' + escHtml(c.s + " · " + c.n) + '</span></div>' +
+        '<button class="go' + (have ? " off" : "") + '" type="button" data-ivi="' + (IV_ROWS.length-1) + '"' +
+        (have ? " disabled" : "") + '>' + (have ? "추가됨" : "추가") + '</button></div>';
+    });
     var shown = 0;
     list.forEach(function(c){
       if(shown >= 40) return;
@@ -4654,7 +4777,19 @@
   function pickInvRow(i){
     var r = IV_ROWS[i];
     if(!r) return;
+    if(r.sp) return addSpread();
     addInvesting(r.p, r.name);
+  }
+  /* FR vs DE 10Y 스프레드 행 추가(지웠으면 원래 자리에 되살린다) */
+  function addSpread(){
+    var inList = false, i;
+    for(i=0;i<ASSETS.length;i++){ if(ASSETS[i].kind === "spread"){ inList = true; break; } }
+    if(inList){ invMsg("이미 목록에 있는 종목입니다.", true); return; }
+    restoreDefault("frde");
+    closeModal();
+    invMsg("FR vs DE 10Y 추가됨 · 프랑스 10년물 − 독일 10년물(bp)");
+    toast("FR vs DE 10Y 스프레드를 추가했어요");
+    try{ spLoad(TF); getSpread(); }catch(e){}
   }
   function invEnter(){
     var el = document.getElementById("ivq");
@@ -5774,6 +5909,7 @@
     xyz: 2000,     // Hyperliquid 직결
     okx: 2000,     // OKX 선물 직결
     inv: 30000,    // investing.com (자체 TTL 30초와 같게)
+    sp: 30000,     // FR vs DE 10Y 스프레드(investing 두 종목 — 같은 30초)
     te: 60000,     // TradingEconomics (자체 TTL 60초와 같게)
     kp: 20000,     // KOSPILAB 해외 추정가(프록시)
     k200: 25000,   // 코스피200 야간선물(프록시 — jina 부담)
@@ -5837,6 +5973,7 @@
       if(hasNvCustom) push("stk", getStocks, 12000);
     }
     if(hasInv) push("inv", getInvQuotes, 18000);
+    if(spAsset()) push("sp", getSpread, 20000);   // FR vs DE 10Y 스프레드(두 종목을 받아 차를 낸다)
     if(hasTe) push("te", getTeQuotes, 16000);
     push("k200", getK200, 11000);
     push("sa", tasiInvesting, 9000);
@@ -6289,7 +6426,10 @@
     var a = BY[CV.id]; if(!a) return;
     cvSet("cvName", rowName(a));
     var dot = document.getElementById("cvDot");
-    if(dot) dot.style.background = cvColor(a);
+    if(dot) dot.style.background = a.kind === "spread" ? (spColor(spLevel(state[a.id] && state[a.id].px)) || "#8B939D") : cvColor(a);
+    var spBox = document.getElementById("cvSp");
+    if(spBox && a.kind !== "spread") spBox.classList.remove("on");   // 스프레드 정보칸은 스프레드에서만
+    if(spBox && a.kind === "spread") spBox.classList.add("on");
     var s = priceOf(a);
     var px = (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null;
     var cvFlash = 0;
@@ -6307,18 +6447,40 @@
         LAST_CVPX[CV.id] = px;
       }
       cvSet("cvPx", cvTxt);
-      var pct = a.ath > 0 ? (px - a.ath) / a.ath * 100 : null;
-      if(pct == null) cvSet("cvPct", "—", "cvchg flat");
-      else cvSet("cvPct", (pct > 0 ? "+" : "") + pct.toFixed(2) + "%",
-                 "cvchg " + (pct > 0.0001 ? "up" : (pct < -0.0001 ? "down" : "flat")));
+      if(a.kind === "spread"){                     // 스프레드는 '최고점 대비 %' 대신 상태 배지
+        var slv = spLevel(px);
+        var el2 = document.getElementById("cvPct");
+        if(el2){
+          el2.className = "cvchg flat";
+          el2.innerHTML = '<span class="spbadge sp-' + slv + '">' + SP_TXT[slv] + '</span>';
+        }
+      }else{
+        var pct = a.ath > 0 ? (px - a.ath) / a.ath * 100 : null;
+        if(pct == null) cvSet("cvPct", "—", "cvchg flat");
+        else cvSet("cvPct", (pct > 0 ? "+" : "") + pct.toFixed(2) + "%",
+                   "cvchg " + (pct > 0.0001 ? "up" : (pct < -0.0001 ? "down" : "flat")));
+      }
     }
     var ah = document.getElementById("cvAth");
-    if(ah) ah.innerHTML = a.ath > 0
-      ? ("3년내 최고 <b>" + nf(a.ath, a.dec) + (a.suf || "") + "</b> · " + escHtml(a.athDate))
-      : "3년내 최고점 조회 중…";
+    if(ah){
+      if(a.kind === "spread"){
+        ah.innerHTML = (a.spHi != null)
+          ? ("3년 고 <b>" + nf(a.spHi, 1) + "bp</b> " + escHtml(a.spHiDate || "") +
+             " · 저 <b>" + nf(a.spLo, 1) + "bp</b> " + escHtml(a.spLoDate || ""))
+          : "3년 고·저 조회 중…";
+      }else{
+        ah.innerHTML = a.ath > 0
+          ? ("3년내 최고 <b>" + nf(a.ath, a.dec) + (a.suf || "") + "</b> · " + escHtml(a.athDate))
+          : "3년내 최고점 조회 중…";
+      }
+    }
     var ce = document.getElementById("cvChg");
     if(ce){
-      if(s && s.chg != null && isFinite(s.chg)){
+      if(a.kind === "spread" && s && s.chgBp != null && isFinite(s.chgBp)){
+        var vb = Number(s.chgBp);
+        ce.textContent = a.chgLabel + " " + (vb > 0 ? "+" : "") + vb.toFixed(1) + "bp";
+        ce.className = keepFlash(ce, "cvchg2 " + (vb > 0.05 ? "up" : (vb < -0.05 ? "down" : "")));
+      }else if(s && s.chg != null && isFinite(s.chg)){
         var v = Number(s.chg);
         ce.textContent = a.chgLabel + " " + (v > 0 ? "+" : "") + v.toFixed(2) + "%";
         ce.className = keepFlash(ce, "cvchg2 " + (v > 0.001 ? "up" : (v < -0.001 ? "down" : "")));
@@ -6353,6 +6515,12 @@
   /* 봉 하나의 날짜·시가·고가·저가·종가·거래량을 위쪽 표에 크게 보여 준다 */
   function cvStrip(){
     var a = BY[CV.id]; if(!a) return;
+    if(a.kind === "spread"){ return spStrip(); }
+    var LN = ["날짜", "시가", "고가", "저가", "종가", "거래량"];      // 스프레드에서 바뀌었던 라벨을 되돌린다
+    for(var q = 0; q < 6; q++) cvSet("cvLb" + (q + 1), LN[q]);
+    var elL = document.getElementById("cvL"), elC = document.getElementById("cvC");
+    if(elL) elL.style.color = "";
+    if(elC) elC.style.color = "";
     var b = cvView(a, CV.tf);            // 마지막 봉은 화면에 그린 값(현재가 반영) 그대로 보여 준다
     if(!b || !b.c || !b.c.length){
       cvSet("cvD", "—"); cvSet("cvO", "—"); cvSet("cvH", "—");
@@ -6375,14 +6543,14 @@
 
   /* ── 보이는 구간(확대·패닝) ── */
   function cvFit(){
-    var a = BY[CV.id], b = a ? cvView(a, CV.tf) : null;
-    var n = b ? b.c.length : 0;
+    var a = BY[CV.id], n = cvBarsN(a);
     CV.vs = n; CV.ve = n - 1; CV.sel = -1;
   }
   function cvZoomSet(nv, frac, anchor){
-    var a = BY[CV.id], b = a ? cvView(a, CV.tf) : null;
-    if(!b) return;
-    var n = b.c.length;
+    var a = BY[CV.id];
+    if(!a) return;
+    var n = cvBarsN(a);
+    if(!(n > 0)) return;
     var minS = Math.min(n, CV_MINSPAN);
     nv = Math.max(minS, Math.min(n, Math.round(nv)));
     var i0 = Math.round(anchor - frac * (nv - 1));
@@ -6402,6 +6570,7 @@
   function cvDraw(){
     if(!CV_OPEN) return;
     var a = BY[CV.id]; if(!a) return;
+    if(a.kind === "spread"){ return cvDrawSpread(a); }   // 두 금리 선 + 갭 음영 + 스프레드 고·저
     var boxEl = document.getElementById("cvBox"), svg = document.getElementById("cvSvg");
     if(!boxEl || !svg) return;
     var W = Math.round(boxEl.clientWidth), H = Math.round(boxEl.clientHeight);
@@ -6549,6 +6718,7 @@
 
   function cvEnsure(){
     var a = BY[CV.id]; if(!a) return;
+    if(a.kind === "spread"){ return spEnsure(); }        // 스프레드: 두 금리 계열을 따로 받아 그린다
     var tf = CV.tf, b = (BARS[tf] || {})[CV.id];
     var have = !!(b && b.c && b.c.length > 1);
     /* 목록의 분봉은 Yahoo spark(종가만)로 그린 경우가 많다 — 확대 캔들은 진짜 OHLCV로 한 번 받아 그린다 */
@@ -7366,6 +7536,7 @@
     var tf = TF;
     if(!isMin(tf)) return;
     var base = minBaseTf(tf);
+    try{ spLoadMin(tf); }catch(e){}              // 스프레드 분봉(두 금리의 분봉을 짝지어 차를 냄)
     if(MINRUN[base]) return;
     if(!force && MINA[base] && (Date.now() - MINA[base]) < MIN_TTL) return;
     MINRUN[base] = 1;
@@ -7392,6 +7563,14 @@
     if(CV.minAt && (Date.now() - CV.minAt) < MIN_TTL) return;
     CV.minAt = Date.now();
     var tf = CV.tf;
+    if(a.kind === "spread"){                    // 스프레드는 두 금리 분봉을 다시 받아 그린다
+      SP_AT[tf] = 0;
+      spLoadMin(tf).then(function(){
+        if(!CV_OPEN || !a || CV.tf !== tf) return;
+        try{ cvStrip(); cvDraw(); }catch(e){}
+      });
+      return;
+    }
     minBarsFor(a, tf).then(function(r){
       if(!CV_OPEN || !a || CV.tf !== tf) return;
       barsPut(tf, a.id, r.bars);
@@ -7553,6 +7732,630 @@
   })();
   setInterval(function(){ if(!busy) renderAll(); }, 30000);
 
+  /* ═════════ FR vs DE 10Y 스프레드 (2026-12-06 사용자 요청) ═════════
+     프랑스 10년물(FR10YT)과 독일 10년물(DE10YT) 금리를 investing.com에서 각각 받아
+     (FR − DE) × 100 = bp 로 계산한 '갭차(스프레드)' 한 행이다.
+       · 주소: https://api.investing.com/api/financialdata/historical/{pair}
+       · pair: FR10YT = 23778 · DE10YT = 23693  (investing.com 종목 페이지의 pair_id)
+       · 2026-12-04 확인: 4.531 − 3.2248 = 130.6bp (investing '세계 국채' 표 France · Vs. Bund 130.6과 일치)
+     값은 두 금리를 각각 받아 빼므로 '한 종목의 봉'이 아니라 두 계열의 짝이다. 그래서
+       · 현재값(getSpread) = 두 종목의 마지막 일별 종가 차
+       · 봉(일·주·월) = 두 종목 일별 종가를 날짜로 짝지어 차를 낸 계열(3년치를 한 번 받아 1d·1wk·1mo로 묶음)
+       · 분봉 = 두 종목의 분봉(PT1M·PT5M·PT30M)을 시각으로 짝지어 차를 낸 계열
+     로 만든다. 주봉·월봉은 그 기간 마지막 종가의 차를 쓰고, 기간 고점·저점도 그 기간의 일별 차 중 최대·최소다. */
+  var SP_KEY = "apm.spread.v1";
+  var SP_DEF = { warn: 80, risk: 140, panic: 175 };          // bp — 안정 <80 · 경계 80~ · 위험 140~ · 발작 175~
+  var SP_TH = (function(){
+    var o = { warn: SP_DEF.warn, risk: SP_DEF.risk, panic: SP_DEF.panic }, c;
+    try{
+      c = JSON.parse(localStorage.getItem(SP_KEY) || "null");
+      if(c && typeof c === "object"){
+        ["warn","risk","panic"].forEach(function(k2){
+          var v = Number(c[k2]);
+          if(isFinite(v) && v >= 0) o[k2] = Math.round(v * 10) / 10;
+        });
+      }
+    }catch(e){}
+    if(!(o.warn < o.risk && o.risk < o.panic)) return { warn: SP_DEF.warn, risk: SP_DEF.risk, panic: SP_DEF.panic };
+    return o;
+  })();
+  var SP_TXT = { calm: "안정", warn: "경계", risk: "위험", panic: "발작" };
+  var SP_LEGS = { fr: 23778, de: 23693 };                    // investing.com pair id
+  var SP_DAILY = { at: 0, t: [], fr: [], de: [], sp: [], busy: 0 };
+  var SPHIST = { "1mo": null, "1wk": null, "1d": null, "m1": null, "m5": null, "m10": null, "m30": null };
+  var SP_AT = {}, SP_BUSY = {};
+
+  function spLevel(bp){
+    if(bp == null || !isFinite(bp)) return null;
+    if(bp >= SP_TH.panic) return "panic";
+    if(bp >= SP_TH.risk) return "risk";
+    if(bp >= SP_TH.warn) return "warn";
+    return "calm";
+  }
+  /* 상태 색 — 안정 녹색 · 경계 주황 · 위험 빨강 · 발작 보라(배지가 빠르게 점멸) */
+  function spColor(lv){
+    var day = themeName() === "day";
+    if(lv === "panic") return day ? "#6E1FC0" : "#B06BFF";
+    if(lv === "risk")  return day ? "#C62F2F" : "#F0565A";
+    if(lv === "warn")  return day ? "#B4650A" : "#F5A623";
+    if(lv === "calm")  return day ? "#0F7A46" : "#35C983";
+    return day ? "#8A8175" : "#8B939D";
+  }
+  function spLineColors(){
+    var day = themeName() === "day";
+    return { fr: day ? "#B93A0B" : "#FFA35C", de: day ? "#1D4ED8" : "#69A9FF" };
+  }
+  function rgbaOf(hex, a){
+    var h = String(hex || "#888").replace("#", "");
+    if(h.length === 3) h = h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);
+    var n = parseInt(h, 16);
+    if(!isFinite(n)) return "rgba(136,136,136," + a + ")";
+    return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+  }
+  function spAsset(){
+    for(var i=0;i<ASSETS.length;i++) if(ASSETS[i] && ASSETS[i].kind === "spread") return ASSETS[i];
+    return null;
+  }
+  /* ── 두 종목의 시세 받기 (오름차순 {t, c}) ── */
+  function spRows(pair, from, to, invTF){
+    var url = INV_HOME + pair + "?start-date=" + invDate(from) + "&end-date=" + invDate(to) +
+              "&time-frame=" + (invTF || "Daily") + "&add-missing-rows=false&_=" + Date.now();
+    return invGet(url, 13000).then(function(d){
+      var rows = d && d.data;
+      if(!Array.isArray(rows) || rows.length < 2) throw new Error("no rows");
+      var out = [];
+      rows.forEach(function(r){
+        var ts = invRowTs(r), c = invNum(r.last_closeRaw != null ? r.last_closeRaw : r.last_close);
+        if(ts == null || c == null || !(c > 0)) return;
+        out.push({ t: ts, c: c });
+      });
+      out.sort(function(a, b){ return a.t - b.t; });
+      if(out.length < 2) throw new Error("short");
+      return out;
+    });
+  }
+  /* 두 계열을 시각으로 짝지어 (FR − DE) × 100 = bp 계열을 만든다.
+     일별은 같은 날짜(UTC 날짜)로, 분봉은 같은 분으로 짝짓는다 — 파리·프랑크푸르트가 같은 시각에 고시되므로 맞는다. */
+  function spJoin(fr, de, exact){
+    var m = {}, i, T = [], F = [], D = [], S = [], k, d;
+    for(i=0;i<de.length;i++) m[exact ? Math.floor(de[i].t / 60) : barYmd(de[i].t)] = de[i].c;
+    for(i=0;i<fr.length;i++){
+      k = exact ? Math.floor(fr[i].t / 60) : barYmd(fr[i].t);
+      d = m[k];
+      if(d == null) continue;
+      T.push(fr[i].t); F.push(fr[i].c); D.push(d);
+      S.push(Math.round((fr[i].c - d) * 1000) / 10);            // bp, 0.1 단위
+    }
+    return (S.length >= 2) ? { t: T, fr: F, de: D, sp: S } : null;
+  }
+  /* 3년 일별 계열 — 일·주·월봉과 3년 고점·저점을 모두 여기서 만든다 */
+  function spLoadDaily(){
+    if(SP_DAILY.busy) return SP_DAILY.busy;
+    if(SP_DAILY.at && (Date.now() - SP_DAILY.at) < HIST_TTL && SP_DAILY.sp.length > 2) return Promise.resolve(SP_DAILY);
+    var now = new Date(), from = new Date(now.getFullYear() - 3, now.getMonth(), 1);
+    SP_DAILY.busy = Promise.all([spRows(SP_LEGS.fr, from, now), spRows(SP_LEGS.de, from, now)])
+      .then(function(r){
+        var j = spJoin(r[0], r[1], false);
+        if(!j) throw new Error("no join");
+        SP_DAILY.t = j.t; SP_DAILY.fr = j.fr; SP_DAILY.de = j.de; SP_DAILY.sp = j.sp;
+        SP_DAILY.at = Date.now(); SP_DAILY.busy = 0;
+        spSetStats();
+        return SP_DAILY;
+      }, function(e){ SP_DAILY.busy = 0; throw e; });
+    return SP_DAILY.busy;
+  }
+  /* 3년 고점·저점(스프레드 기준)을 자산 정의에 채운다 — 행의 '최고' 줄에 쓴다 */
+  function spSetStats(){
+    var a = spAsset();
+    if(!a || !SP_DAILY.sp || SP_DAILY.sp.length < 2) return;
+    var hi = null, lo = null, hiI = -1, loI = -1, i, v;
+    for(i=0;i<SP_DAILY.sp.length;i++){
+      v = SP_DAILY.sp[i];
+      if(v == null || !isFinite(v)) continue;
+      if(hi == null || v > hi){ hi = v; hiI = i; }
+      if(lo == null || v < lo){ lo = v; loI = i; }
+    }
+    if(hi == null) return;
+    a.spHi = hi; a.spLo = lo;
+    a.spHiDate = ymd2(SP_DAILY.t[hiI]); a.spLoDate = ymd2(SP_DAILY.t[loI]);
+    a.ath = hi; a.athDate = a.spHiDate + " 장중";
+    if(DBG) dg("sp3y " + hi + "/" + lo + " n" + SP_DAILY.sp.length);
+  }
+  /* 일별 계열 → 봉 단위(일·주·월). 주·월은 그 기간 마지막 종가의 차를 쓴다 */
+  function spAgg(tf){
+    var D = SP_DAILY;
+    if(!D || !D.sp || D.sp.length < 2) return null;
+    var keep = (tf === "1d") ? Math.min(64, D.sp.length) : (tfMeta(tf).keep || 40);
+    var i, k, p, out, i0;
+    if(tf === "1d"){
+      i0 = Math.max(0, D.sp.length - keep);
+      return { t: D.t.slice(i0), fr: D.fr.slice(i0), de: D.de.slice(i0), sp: D.sp.slice(i0) };
+    }
+    out = { t: [], fr: [], de: [], sp: [] };
+    for(i=0;i<D.sp.length;i++){
+      p = cvPeriod(D.t[i], tf);
+      if(!p) continue;
+      k = out.sp.length - 1;
+      if(k < 0 || cvPeriod(out.t[k], tf) !== p){
+        out.t.push(D.t[i]); out.fr.push(D.fr[i]); out.de.push(D.de[i]); out.sp.push(D.sp[i]);
+      }else{
+        out.t[k] = D.t[i];                              // 그 기간의 마지막 거래일
+        out.fr[k] = D.fr[i]; out.de[k] = D.de[i]; out.sp[k] = D.sp[i];
+      }
+    }
+    if(out.sp.length > keep){
+      out = { t: out.t.slice(-keep), fr: out.fr.slice(-keep), de: out.de.slice(-keep), sp: out.sp.slice(-keep) };
+    }
+    return out.sp.length >= 2 ? out : null;
+  }
+  function spResample(j, miv){
+    var sec = miv * 60, out = { t: [], fr: [], de: [], sp: [] }, i, key, k;
+    for(i=0;i<j.sp.length;i++){
+      key = Math.floor(j.t[i] / sec) * sec;
+      k = out.t.length - 1;
+      if(k < 0 || Math.floor(out.t[k] / sec) * sec !== key){
+        out.t.push(key); out.fr.push(j.fr[i]); out.de.push(j.de[i]); out.sp.push(j.sp[i]);
+      }else{
+        out.t[k] = key; out.fr[k] = j.fr[i]; out.de[k] = j.de[i]; out.sp[k] = j.sp[i];
+      }
+    }
+    return out.sp.length >= 2 ? out : null;
+  }
+  /* 분봉 — 두 종목의 PT1M·PT5M·PT30M을 시각으로 짝지어 차를 낸다 */
+  function spMinRows(miv){
+    var iv = (miv === 1) ? "PT1M" : (miv === 30 ? "PT30M" : "PT5M");
+    var now = new Date(), from = new Date(now.getTime() - 3 * 86400000);
+    return Promise.all([spRows(SP_LEGS.fr, from, now, iv), spRows(SP_LEGS.de, from, now, iv)]).then(function(r){
+      var j = spJoin(r[0], r[1], true);
+      if(!j) throw new Error("no min join");
+      if(miv === 10) j = spResample(j, 10);
+      if(j.sp.length > 420){
+        j = { t: j.t.slice(-420), fr: j.fr.slice(-420), de: j.de.slice(-420), sp: j.sp.slice(-420) };
+      }
+      return j;
+    });
+  }
+  /* 지금 고른 봉 단위의 스프레드 계열을 준비한다(없을 때만 받는다) */
+  function spLoad(tf){
+    tf = tf || TF;
+    if(!spAsset()) return Promise.resolve(0);
+    if(isMin(tf)) return spLoadMin(tf);
+    var s = SPHIST[tf];
+    if(s && s.sp && s.sp.length > 1 && SP_AT[tf] && (Date.now() - SP_AT[tf]) < HIST_TTL) return Promise.resolve(0);
+    if(SP_BUSY[tf]) return SP_BUSY[tf];
+    SP_BUSY[tf] = spLoadDaily().then(function(){
+      SPHIST["1d"] = spAgg("1d"); SPHIST["1wk"] = spAgg("1wk"); SPHIST["1mo"] = spAgg("1mo");
+      var now = Date.now(); SP_AT["1d"] = now; SP_AT["1wk"] = now; SP_AT["1mo"] = now;
+      SP_BUSY[tf] = 0;
+      if(tf === TF){ var a = spAsset(); if(a) SPKC[a.id] = null; redrawSparks(); tfUI(); }
+      return 1;
+    }, function(){ SP_BUSY[tf] = 0; if(DBG) dg("sp fail"); return 0; });
+    return SP_BUSY[tf];
+  }
+  function spLoadMin(tf){
+    var s = SPHIST[tf];
+    if(s && s.sp && s.sp.length > 1 && SP_AT[tf] && (Date.now() - SP_AT[tf]) < MIN_TTL) return Promise.resolve(0);
+    if(SP_BUSY[tf]) return SP_BUSY[tf];
+    SP_BUSY[tf] = spMinRows(minMiv(tf)).then(function(j){
+      SPHIST[tf] = j; SP_AT[tf] = Date.now(); SP_BUSY[tf] = 0;
+      if(tf === TF){ var a = spAsset(); if(a) SPKC[a.id] = null; redrawSparks(); tfUI(); }
+      return 1;
+    }, function(){ SP_BUSY[tf] = 0; if(DBG) dg("spmin fail"); return 0; });
+    return SP_BUSY[tf];
+  }
+  /* 현재값 — 두 종목의 최근 20일 일별에서 마지막·직전 종가의 차 */
+  function getSpread(){
+    var a = spAsset();
+    if(!a) return Promise.resolve(0);
+    var now = new Date(), from = new Date(now.getTime() - 20 * 86400000);
+    return Promise.all([spRows(SP_LEGS.fr, from, now), spRows(SP_LEGS.de, from, now)]).then(function(r){
+      var j = spJoin(r[0], r[1], false);
+      if(!j || !j.sp.length) throw new Error("no quote");
+      var i = j.sp.length - 1, px = j.sp[i], prev = (i > 0) ? j.sp[i - 1] : null;
+      state[a.id] = {
+        px: px,
+        chg: (prev != null && prev > 0) ? (px - prev) / prev * 100 : null,
+        chgBp: (prev != null) ? Math.round((px - prev) * 10) / 10 : null,
+        fr: j.fr[i], de: j.de[i], t: Date.now()
+      };
+      return 1;
+    });
+  }
+  /* ── 미니 그래프: 두 금리 선 + 그 사이(갭) 채우기 ── */
+  function spSeriesFor(tf){
+    var s = SPHIST[tf];
+    return (s && s.sp && s.sp.length > 1) ? s : null;
+  }
+  function spGhost(){
+    var order = isMin(TF) ? ["m5","m1","m10","m30"] : ["1d","1wk","1mo"], i, s;
+    for(i=0;i<order.length;i++){
+      if(order[i] === TF) continue;
+      s = SPHIST[order[i]];
+      if(s && s.sp && s.sp.length > 1) return s;
+    }
+    return null;
+  }
+  function drawSpreadSpark(a){
+    var box = document.getElementById("spk-" + a.id);
+    if(!box) return;
+    var s = spSeriesFor(TF), ghost = false;
+    if(!s){ s = spGhost(); ghost = !!s; }
+    box.style.opacity = ghost ? ".34" : "";
+    if(!s){
+      if(!SPKC[a.id] || !SPKC[a.id].empty){ box.innerHTML = ""; SPKC[a.id] = { empty: 1 }; }
+      return;
+    }
+    SPKC[a.id] = null;
+    var n = s.sp.length, i, mn = Infinity, mx = -Infinity, v;
+    for(i=0;i<n;i++){
+      v = s.fr[i]; if(isFinite(v)){ if(v > mx) mx = v; if(v < mn) mn = v; }
+      v = s.de[i]; if(isFinite(v)){ if(v > mx) mx = v; if(v < mn) mn = v; }
+    }
+    var st = state[a.id];
+    if(st && isFinite(st.fr)){ if(st.fr > mx) mx = st.fr; if(st.fr < mn) mn = st.fr; }
+    if(st && isFinite(st.de)){ if(st.de > mx) mx = st.de; if(st.de < mn) mn = st.de; }
+    if(!isFinite(mn) || !isFinite(mx) || mx <= mn) return;
+    var pad = (mx - mn) * 0.16, top = mx + pad, span = (mx + pad) - (mn - pad);
+    var inner = SPK_H - 2 * SPK_PAD;
+    var yf = function(val){ return Math.max(0.6, Math.min(SPK_H - 0.6, SPK_PAD + (top - val) / span * inner)); };
+    var step = (SPK_W - 3.4) / n;
+    var xf = function(k){ return 1.2 + k * step; };
+    var C = spLineColors(), lv = st ? spLevel(st.px) : null;
+    var pF = "", pD = "", k;
+    for(k=0;k<n;k++){
+      pF += (k ? "L" : "M") + xf(k).toFixed(2) + "," + yf(s.fr[k]).toFixed(2);
+      pD += (k ? "L" : "M") + xf(k).toFixed(2) + "," + yf(s.de[k]).toFixed(2);
+    }
+    var fx = xf(n).toFixed(2);
+    var fF = yf(st && isFinite(st.fr) ? st.fr : s.fr[n - 1]).toFixed(2);
+    var fD = yf(st && isFinite(st.de) ? st.de : s.de[n - 1]).toFixed(2);
+    pF += "L" + fx + "," + fF; pD += "L" + fx + "," + fD;
+    var poly = "M" + xf(0).toFixed(2) + "," + yf(s.fr[0]).toFixed(2);
+    for(k=1;k<n;k++) poly += "L" + xf(k).toFixed(2) + "," + yf(s.fr[k]).toFixed(2);
+    poly += "L" + fx + "," + fF + "L" + fx + "," + fD;
+    for(k=n-1;k>=0;k--) poly += "L" + xf(k).toFixed(2) + "," + yf(s.de[k]).toFixed(2);
+    poly += "Z";
+    box.innerHTML =
+      '<svg viewBox="0 0 ' + SPK_W + ' ' + SPK_H + '" aria-hidden="true">' +
+        '<path d="' + poly + '" fill="' + rgbaOf(spColor(lv), 0.30) + '"/>' +
+        '<path d="' + pF + '" fill="none" stroke="' + C.fr + '" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<path d="' + pD + '" fill="none" stroke="' + C.de + '" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+  /* 카드용(꾹 누르면 크게 보기) — 같은 규칙, 선만 두껍게 */
+  function spBigHTML(a, W, H, pad){
+    var s = spSeriesFor(TF) || spGhost();
+    if(!s || s.sp.length < 2) return "";
+    var n = s.sp.length, i, mn = Infinity, mx = -Infinity, v;
+    for(i=0;i<n;i++){
+      v = s.fr[i]; if(isFinite(v)){ if(v > mx) mx = v; if(v < mn) mn = v; }
+      v = s.de[i]; if(isFinite(v)){ if(v > mx) mx = v; if(v < mn) mn = v; }
+    }
+    if(!isFinite(mn) || !isFinite(mx) || mx <= mn) return "";
+    var p0 = (mx - mn) * 0.14, top = mx + p0, span = (mx + p0) - (mn - p0);
+    var inner = H - 2 * pad;
+    var yf = function(val){ return Math.max(pad * 0.5, Math.min(H - pad * 0.5, pad + (top - val) / span * inner)); };
+    var step = (W - 4) / n, xf = function(k){ return 1.6 + k * step; };
+    var C = spLineColors(), st = state[a.id], lv = st ? spLevel(st.px) : null;
+    var pF = "", pD = "", k;
+    for(k=0;k<n;k++){
+      pF += (k ? "L" : "M") + xf(k).toFixed(2) + "," + yf(s.fr[k]).toFixed(2);
+      pD += (k ? "L" : "M") + xf(k).toFixed(2) + "," + yf(s.de[k]).toFixed(2);
+    }
+    var poly = "M" + xf(0).toFixed(2) + "," + yf(s.fr[0]).toFixed(2);
+    for(k=1;k<n;k++) poly += "L" + xf(k).toFixed(2) + "," + yf(s.fr[k]).toFixed(2);
+    for(k=n-1;k>=0;k--) poly += "L" + xf(k).toFixed(2) + "," + yf(s.de[k]).toFixed(2);
+    poly += "Z";
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="' + poly + '" fill="' + rgbaOf(spColor(lv), 0.28) + '"/>' +
+        '<path d="' + pF + '" fill="none" stroke="' + C.fr + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<path d="' + pD + '" fill="none" stroke="' + C.de + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<circle cx="' + xf(n - 1).toFixed(2) + '" cy="' + yf(s.fr[n - 1]).toFixed(2) + '" r="2.4" fill="' + C.fr + '"/>' +
+        '<circle cx="' + xf(n - 1).toFixed(2) + '" cy="' + yf(s.de[n - 1]).toFixed(2) + '" r="2.4" fill="' + C.de + '"/>' +
+      '</svg>';
+  }
+  /* ── 행 그리기 ── */
+  function renderSpreadRow(a){
+    var el = document.getElementById("row-" + a.id);
+    if(!el) return;
+    var s = priceOf(a);
+    var pxEl = el.querySelector(".px"), pEl = el.querySelector(".pct"),
+        dcEl = el.querySelector(".dc"), athEl = el.querySelector(".ath"),
+        nmEl = el.querySelector(".nm .nl") || el.querySelector(".nm");
+    if(nmEl && nmEl.textContent !== a.name) nmEl.textContent = a.name;
+    el.classList.remove("open", "ext");                     // 장중 광택 대신 상태 색을 쓴다
+    var lv = (s && s.px != null) ? spLevel(Number(s.px)) : null;
+    var ind = el.querySelector(".ind");
+    if(ind) ind.style.background = lv ? spColor(lv) : "";
+    el.classList.toggle("stale", !s || (Date.now() - (s.t || 0)) > STALE_MS);
+    el.classList.toggle("sp-panic", lv === "panic");
+
+    if(!s || s.px == null){
+      pxEl.textContent = "—"; pEl.className = "pct spcell"; pEl.textContent = "—";
+      dcEl.textContent = "대기"; dcEl.className = "dc";
+      athEl.textContent = "3년 고·저 조회 중…";
+      try{ drawSpreadSpark(a); }catch(e){}
+      return;
+    }
+    var px = Number(s.px), txt = nf(px, 1) + "bp";
+    if(pxEl.textContent !== txt){
+      var prevPx = LAST_PX[a.id];
+      pxEl.textContent = txt;
+      LAST_PX[a.id] = px;
+      if(prevPx != null && isFinite(prevPx) && px !== prevPx){ try{ flashDc(dcEl, px > prevPx ? 1 : -1); }catch(e){} }
+    }
+    pEl.className = "pct spcell";
+    pEl.innerHTML = '<span class="spbadge sp-' + lv + '">' + SP_TXT[lv] + '</span>';
+    if(a.spHi != null){
+      athEl.innerHTML = '3년 고 <b>' + nf(a.spHi, 1) + 'bp</b> ' + a.spHiDate +
+                        ' · 저 <b>' + nf(a.spLo, 1) + 'bp</b> ' + a.spLoDate;
+    }else{
+      athEl.textContent = "3년 고·저 조회 중…";
+    }
+    if(s.chgBp == null || !isFinite(s.chgBp)){
+      dcEl.textContent = a.chgLabel; dcEl.className = keepFlash(dcEl, "dc");
+    }else{
+      var b = Number(s.chgBp);
+      dcEl.innerHTML = '<small>' + a.chgLabel + '</small>' + (b > 0 ? "+" : "") + b.toFixed(1) + "bp";
+      dcEl.className = keepFlash(dcEl, "dc " + (b > 0.05 ? "up" : (b < -0.05 ? "down" : "")));
+    }
+    try{ drawSpreadSpark(a); }catch(e){}
+  }
+  /* ── 확대 차트: 두 금리 선 + 갭 음영 + 스프레드 고·저 ── */
+  function cvBarsN(a){
+    if(a && a.kind === "spread"){
+      var s = SPHIST[CV.tf];
+      return (s && s.sp) ? s.sp.length : 0;
+    }
+    var b = cvView(a, CV.tf);
+    return (b && b.c) ? b.c.length : 0;
+  }
+  function spStats(s, i0, i1){
+    var hi = null, lo = null, hiI = -1, loI = -1, i, v;
+    i0 = Math.max(0, i0 | 0);
+    i1 = Math.min(s.sp.length - 1, i1 | 0);
+    for(i=i0;i<=i1;i++){
+      v = s.sp[i];
+      if(v == null || !isFinite(v)) continue;
+      if(hi == null || v > hi){ hi = v; hiI = i; }
+      if(lo == null || v < lo){ lo = v; loI = i; }
+    }
+    return { hi: hi, lo: lo, hiI: hiI, loI: loI, cur: (i1 >= 0 ? s.sp[i1] : null), curT: (i1 >= 0 ? s.t[i1] : null) };
+  }
+  function spFillCvCards(s, i0, i1){
+    var box = document.getElementById("cvSp");
+    if(!box) return;
+    var st = spStats(s, i0, i1), lv = spLevel(st.cur), C = spLineColors();
+    var hiT = (st.hiI >= 0 && s.t[st.hiI] != null) ? cvDayFull(s.t[st.hiI], CV.tf) : "";
+    var loT = (st.loI >= 0 && s.t[st.loI] != null) ? cvDayFull(s.t[st.loI], CV.tf) : "";
+    box.innerHTML =
+      '<div class="c hi"><span>이 구간 스프레드 고점</span><b>' + (st.hi == null ? "—" : nf(st.hi, 1) + "bp") +
+        '</b><span class="dt">' + hiT + '</span></div>' +
+      '<div class="c lo"><span>이 구간 스프레드 저점</span><b>' + (st.lo == null ? "—" : nf(st.lo, 1) + "bp") +
+        '</b><span class="dt">' + loT + '</span></div>' +
+      '<div class="lg"><span><i style="background:' + C.fr + '"></i>프랑스 10Y</span>' +
+        '<span><i style="background:' + C.de + '"></i>독일 10Y</span>' +
+        '<span style="margin-left:auto">음영 = 갭(스프레드)</span></div>';
+    box.classList.add("on");
+  }
+  function cvDrawSpread(a){
+    var boxEl = document.getElementById("cvBox"), svg = document.getElementById("cvSvg");
+    if(!boxEl || !svg) return;
+    var W = Math.round(boxEl.clientWidth), H = Math.round(boxEl.clientHeight);
+    if(!(W > 40)) W = 320;
+    if(!(H > 60)) H = 260;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    var s = SPHIST[CV.tf];
+    if(!s || !s.sp || s.sp.length < 2){ svg.innerHTML = ""; CV.g = null; return; }
+    var n = s.sp.length, i;
+    if(!CV.vs || CV.vs > n) CV.vs = n;
+    if(CV.vs < Math.min(n, CV_MINSPAN)) CV.vs = Math.min(n, CV_MINSPAN);
+    CV.ve = Math.max(CV.vs - 1, Math.min(n - 1, CV.ve));
+    var vs = CV.vs, i1 = CV.ve, i0 = i1 - vs + 1;
+    var mn = Infinity, mx = -Infinity, v;
+    for(i=i0;i<=i1;i++){
+      v = s.fr[i]; if(isFinite(v)){ if(v > mx) mx = v; if(v < mn) mn = v; }
+      v = s.de[i]; if(isFinite(v)){ if(v > mx) mx = v; if(v < mn) mn = v; }
+    }
+    if(!isFinite(mn) || !isFinite(mx)){ svg.innerHTML = ""; CV.g = null; return; }
+    var span = mx - mn;
+    if(!(span > 0)) span = Math.abs(mx) * 0.01 || 0.01;
+    var top = mx + span * 0.12, bot = mn - span * 0.12;
+    var padL = 8, padR = 64, padT = 12, padB = 26;
+    var pw = Math.max(40, W - padL - padR), ph = Math.max(60, H - padT - padB);
+    var step = pw / vs;
+    var xOf = function(k){ return padL + (k - i0 + 0.5) * step; };
+    var yOf = function(val){ return padT + (top - val) / (top - bot) * ph; };
+    CV.g = { n: n, i0: i0, i1: i1, vs: vs, padL: padL, pw: pw, padT: padT, phC: ph, step: step, top: top, bot: bot, hasVol: false };
+    var P = pal(), C = spLineColors(), st0 = spStats(s, i0, i1), lv = spLevel(st0.cur), fill = spColor(lv);
+    var out = "";
+    if(CV.sel >= i0 && CV.sel <= i1){
+      out += '<rect x="' + (xOf(CV.sel) - step / 2).toFixed(1) + '" y="' + padT + '" width="' + step.toFixed(1) +
+             '" height="' + ph.toFixed(1) + '" fill="' + P.cvSel + '"/>';
+    }
+    for(i = 1; i < 4; i++){
+      var gy = padT + ph * i / 4;
+      out += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + gy.toFixed(1) +
+             '" stroke="' + P.cvGrid + '" stroke-width="1"/>';
+    }
+    /* 갭(두 선 사이) 음영 — 스프레드가 상태 색으로 보이게 */
+    var poly = "M" + xOf(i0).toFixed(2) + "," + yOf(s.fr[i0]).toFixed(2);
+    for(i = i0 + 1; i <= i1; i++) poly += "L" + xOf(i).toFixed(2) + "," + yOf(s.fr[i]).toFixed(2);
+    for(i = i1; i >= i0; i--) poly += "L" + xOf(i).toFixed(2) + "," + yOf(s.de[i]).toFixed(2);
+    poly += "Z";
+    out += '<path d="' + poly + '" fill="' + rgbaOf(fill, 0.30) + '"/>';
+    var pF = "M" + xOf(i0).toFixed(2) + "," + yOf(s.fr[i0]).toFixed(2);
+    var pD = "M" + xOf(i0).toFixed(2) + "," + yOf(s.de[i0]).toFixed(2);
+    for(i = i0 + 1; i <= i1; i++){
+      pF += "L" + xOf(i).toFixed(2) + "," + yOf(s.fr[i]).toFixed(2);
+      pD += "L" + xOf(i).toFixed(2) + "," + yOf(s.de[i]).toFixed(2);
+    }
+    out += '<path d="' + pF + '" fill="none" stroke="' + C.fr + '" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
+    out += '<path d="' + pD + '" fill="none" stroke="' + C.de + '" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
+    /* 보이는 구간의 스프레드 고점·저점 — 두 선 사이 중앙에 표시 */
+    function mark(idx, txt, col, dy){
+      if(idx < i0 || idx > i1) return "";
+      var xm = xOf(idx), ym = (yOf(s.fr[idx]) + yOf(s.de[idx])) / 2;
+      return '<circle cx="' + xm.toFixed(1) + '" cy="' + ym.toFixed(1) + '" r="3" fill="' + col + '" stroke="' + P.dotStroke + '" stroke-width="1"/>' +
+             '<line x1="' + xm.toFixed(1) + '" y1="' + yOf(s.fr[idx]).toFixed(1) + '" x2="' + xm.toFixed(1) + '" y2="' + yOf(s.de[idx]).toFixed(1) +
+               '" stroke="' + col + '" stroke-width="1" stroke-dasharray="2 2"/>' +
+             '<text x="' + xm.toFixed(1) + '" y="' + (ym + dy).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="' + col + '">' + txt + '</text>';
+    }
+    out += mark(st0.hiI, nf(st0.hi, 1) + "bp", spColor(lv), -8);
+    out += mark(st0.loI, nf(st0.lo, 1) + "bp", spColor("calm"), 16);
+    /* Y축 라벨(금리 %) — 최고·최저 */
+    var labX = W - 4;
+    out += '<text x="' + labX + '" y="' + (yOf(mx) + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="' + P.cvYLab + '">' + nf(mx, 3) + '</text>';
+    out += '<text x="' + labX + '" y="' + (yOf(mn) + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="' + P.cvYLab + '">' + nf(mn, 3) + '</text>';
+    /* 현재 스프레드 칩 — 두 선 사이 중앙에 */
+    if(st0.cur != null && i1 >= n - 1){
+      var ly = Math.min(padT + ph - 9, Math.max(padT + 9, (yOf(s.fr[i1]) + yOf(s.de[i1])) / 2));
+      var lstr = nf(st0.cur, 1) + "bp";
+      var lw2 = lstr.length * 7.4 + 14;
+      out += '<rect x="' + (labX - lw2).toFixed(1) + '" y="' + (ly - 9).toFixed(1) + '" width="' + lw2.toFixed(1) +
+             '" height="18" rx="5" fill="' + fill + '"/>';
+      out += '<text x="' + (labX - lw2 / 2).toFixed(1) + '" y="' + (ly + 4).toFixed(1) +
+             '" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0B0F14">' + lstr + '</text>';
+    }
+    /* X축 날짜 */
+    var ticks = [i0, i0 + Math.round((vs - 1) / 2), i1], anc = ["start", "middle", "end"];
+    for(i = 0; i < 3; i++){
+      var k2 = ticks[i];
+      if(s.t[k2] == null) continue;
+      out += '<text x="' + xOf(k2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anc[i] +
+             '" font-size="10.5" font-weight="700" fill="' + P.cvXLab + '">' + cvDay(s.t[k2], CV.tf) + '</text>';
+    }
+    /* 크로스헤어 — 고른 시점의 FR·DE 점과 스프레드 라벨 */
+    if(CV.sel >= i0 && CV.sel <= i1 && s.sp[CV.sel] != null){
+      var sx = xOf(CV.sel), slv = spLevel(s.sp[CV.sel]);
+      out += '<line x1="' + sx.toFixed(1) + '" y1="' + padT + '" x2="' + sx.toFixed(1) + '" y2="' + (padT + ph).toFixed(1) +
+             '" stroke="' + P.cross + '" stroke-width="1" stroke-dasharray="3 3"/>';
+      out += '<line x1="' + sx.toFixed(1) + '" y1="' + yOf(s.fr[CV.sel]).toFixed(1) + '" x2="' + sx.toFixed(1) + '" y2="' + yOf(s.de[CV.sel]).toFixed(1) +
+             '" stroke="' + spColor(slv) + '" stroke-width="2.2"/>';
+      out += '<circle cx="' + sx.toFixed(1) + '" cy="' + yOf(s.fr[CV.sel]).toFixed(1) + '" r="3.4" fill="' + C.fr + '" stroke="' + P.dotStroke + '" stroke-width="1.4"/>';
+      out += '<circle cx="' + sx.toFixed(1) + '" cy="' + yOf(s.de[CV.sel]).toFixed(1) + '" r="3.4" fill="' + C.de + '" stroke="' + P.dotStroke + '" stroke-width="1.4"/>';
+      var cy2 = (yOf(s.fr[CV.sel]) + yOf(s.de[CV.sel])) / 2;
+      var cs = nf(s.sp[CV.sel], 1) + "bp", cw2 = cs.length * 6.9 + 12;
+      out += '<rect x="' + (labX - cw2).toFixed(1) + '" y="' + (cy2 - 8.5).toFixed(1) + '" width="' + cw2.toFixed(1) +
+             '" height="17" rx="4" fill="' + P.closeBg + '" stroke="' + P.closeStroke + '"/>';
+      out += '<text x="' + (labX - cw2 / 2).toFixed(1) + '" y="' + (cy2 + 3.8).toFixed(1) +
+             '" text-anchor="middle" font-size="11" font-weight="800" fill="' + P.closeFg + '">' + cs + '</text>';
+    }
+    svg.innerHTML = out;
+    var per = document.getElementById("cvPer");
+    if(per) per.textContent = tfMeta(CV.tf).hint + " · " + vs + "봉" + (vs < n ? " / " + n : "") +
+      (st0.cur != null ? " · 고 " + nf(st0.hi, 1) + " · 저 " + nf(st0.lo, 1) + "bp" : "");
+    try{ spFillCvCards(s, i0, i1); }catch(e){}
+    try{ spStrip(); }catch(e){}
+  }
+  /* 위쪽 봉 정보 줄 — 스프레드는 날짜·FR·DE·스프레드·상태·3년 고점으로 바꿔 쓴다 */
+  function spStrip(){
+    var a = BY[CV.id];
+    if(!a || a.kind !== "spread") return;
+    var s = SPHIST[CV.tf];
+    var L = ["날짜", "FR 10Y", "DE 10Y", "스프레드", "상태", "3년 최고"];
+    for(var j = 0; j < 6; j++) cvSet("cvLb" + (j + 1), L[j]);
+    if(!s || !s.sp || !s.sp.length){
+      cvSet("cvD", "—"); cvSet("cvO", "—"); cvSet("cvH", "—"); cvSet("cvL", "—"); cvSet("cvC", "—"); cvSet("cvV", "—");
+      return;
+    }
+    var i = (CV.sel >= 0 && CV.sel < s.sp.length) ? CV.sel
+          : ((CV.g && CV.g.i1 < s.sp.length) ? CV.g.i1 : s.sp.length - 1);
+    var lv = spLevel(s.sp[i]);
+    cvSet("cvD", cvDayFull(s.t[i], CV.tf));
+    cvSet("cvO", nf(s.fr[i], 3) + "%");
+    cvSet("cvH", nf(s.de[i], 3) + "%");
+    var el = document.getElementById("cvL");
+    if(el){ el.textContent = (s.sp[i] > 0 ? "+" : "") + nf(s.sp[i], 1) + "bp"; el.style.color = spColor(lv); }
+    var e2 = document.getElementById("cvC");
+    if(e2){ e2.textContent = SP_TXT[lv] || "—"; e2.style.color = spColor(lv); }
+    cvSet("cvV", a.spHi != null ? nf(a.spHi, 1) + "bp" : "—");
+  }
+  /* 스프레드 모달의 계열 준비 — 없으면 받고, 있으면 바로 그린다 */
+  function spEnsure(){
+    var a = BY[CV.id];
+    if(!a || a.kind !== "spread") return;
+    var tf = CV.tf, s = SPHIST[tf];
+    if(s && s.sp && s.sp.length > 1 && SP_AT[tf] && (Date.now() - SP_AT[tf]) < (isMin(tf) ? MIN_TTL : HIST_TTL)){
+      cvLoad(false); cvFit(); spStrip(); cvDraw(); return;
+    }
+    cvLoad(true); spStrip();
+    spLoad(tf).then(function(n){
+      if(!CV_OPEN || CV.tf !== tf) return;
+      cvLoad(false);
+      var s2 = SPHIST[tf];
+      if(!(s2 && s2.sp && s2.sp.length > 1)){
+        cvHint(tf === "m1" || tf === "m5" || tf === "m10" || tf === "m30"
+          ? "분봉 스프레드를 받지 못했습니다 · 일봉으로 봐 주세요"
+          : "스프레드 시세를 받지 못했습니다 · 잠시 뒤 다시 열어 주세요", true);
+        return;
+      }
+      cvFit(); spStrip(); cvDraw();
+    });
+  }
+  /* 기준값을 바꾸면 화면 전체(행·미니 그래프·확대 차트·설정)를 즉시 다시 그린다 */
+  function spApply(){
+    var a = spAsset();
+    try{ renderAll(); }catch(e){}
+    if(a){
+      try{ drawSpreadSpark(a); }catch(e){}
+      if(CV_OPEN && CV.id === a.id){ try{ spStrip(); cvDraw(); }catch(e){} }
+      if(bigEl && bigCur === a.id){ try{ bigShow(a.id); }catch(e){} }
+    }
+    try{ syncSettingsUI(); }catch(e){}
+  }
+  function spNowText(){
+    var a = spAsset(), s = a ? state[a.id] : null;
+    if(!s || s.px == null || !isFinite(s.px)) return "—";
+    var lv = spLevel(Number(s.px));
+    return nf(Number(s.px), 1) + "bp" + (lv ? " · " + SP_TXT[lv] : "");
+  }
+  function spReadInputs(){
+    function num(id){
+      var el = document.getElementById(id);
+      if(!el) return null;
+      var v = parseFloat(String(el.value).replace(/[^\d.\-]/g, ""));
+      return isFinite(v) ? v : null;
+    }
+    return { warn: num("spWarn"), risk: num("spRisk"), panic: num("spPanic") };
+  }
+  function spSave(){
+    var v = spReadInputs(), bad = null, msg = document.getElementById("spMsg");
+    if(v.warn == null || v.risk == null || v.panic == null) bad = "세 칸을 모두 숫자로 넣어 주세요";
+    else if(v.warn < 0) bad = "0bp 이상으로 넣어 주세요";
+    else if(!(v.warn < v.risk && v.risk < v.panic)) bad = "경계 < 위험 < 발작 순서로 커야 합니다";
+    if(bad){ if(msg) msg.textContent = bad; toast(bad); return false; }
+    SP_TH = { warn: Math.round(v.warn * 10) / 10, risk: Math.round(v.risk * 10) / 10, panic: Math.round(v.panic * 10) / 10 };
+    try{ localStorage.setItem(SP_KEY, JSON.stringify(SP_TH)); }catch(e){}
+    spApply();
+    if(msg) msg.textContent = "저장됨 · 안정 <" + SP_TH.warn + " · 경계 <" + SP_TH.risk + " · 위험 <" + SP_TH.panic + "bp ≤ 발작";
+    toast("스프레드 기준 저장 · 경계 " + SP_TH.warn + " · 위험 " + SP_TH.risk + " · 발작 " + SP_TH.panic + "bp");
+    return true;
+  }
+  function spDefaults(){
+    SP_TH = { warn: SP_DEF.warn, risk: SP_DEF.risk, panic: SP_DEF.panic };
+    try{ localStorage.setItem(SP_KEY, JSON.stringify(SP_TH)); }catch(e){}
+    var w = document.getElementById("spWarn"), r = document.getElementById("spRisk"), p = document.getElementById("spPanic");
+    if(w) w.value = String(SP_TH.warn);
+    if(r) r.value = String(SP_TH.risk);
+    if(p) p.value = String(SP_TH.panic);
+    spApply();
+    var msg = document.getElementById("spMsg");
+    if(msg) msg.textContent = "기본값으로 되돌렸습니다 · 경계 80 · 위험 140 · 발작 175bp";
+    toast("스프레드 기준을 기본값으로 되돌렸어요");
+  }
+  /* 입력하는 즉시 화면 상태를 바꾼다(저장은 '저장' 버튼 — 숫자 순서가 맞을 때만 미리 보기) */
+  function spPreview(){
+    var v = spReadInputs();
+    if(v.warn == null || v.risk == null || v.panic == null) return;
+    if(!(v.warn < v.risk && v.risk < v.panic)) return;
+    if(SP_TH.warn === v.warn && SP_TH.risk === v.risk && SP_TH.panic === v.panic) return;
+    SP_TH = { warn: v.warn, risk: v.risk, panic: v.panic };
+    spApply();
+  }
+
   /* ───────── ⚙️ 설정 시트 ─────────
      · 화면 테마·기본 봉 단위는 헤더 버튼과 같은 상태를 양방향으로 맞춘다(applyTheme · setTF 와 동기).
      · 점멸·자동 갱신(주기)은 localStorage 에 저장해 다음에 열어도 그대로다.
@@ -7594,7 +8397,8 @@
       deleted: Object.keys(deleted),          // 숨긴(삭제한) 종목
       tf: TF, miv: MIV,                       // 봉 단위·분봉 간격
       theme: themeName(),                     // night · day
-      flash: FLASH_ON ? 1 : 0, auto: AUTO_ON ? 1 : 0, cycle: CYCLE
+      flash: FLASH_ON ? 1 : 0, auto: AUTO_ON ? 1 : 0, cycle: CYCLE,
+      spread: SP_TH                          // FR vs DE 10Y 상태 기준(bp) — 기본값과 다를 때만 링크에 실린다
     };
   }
   function sharePacked(){
@@ -7691,6 +8495,10 @@
     put("apm.auto.v1", String(st.auto));
     put("apm.cycle.v1", String(st.cycle));
     put("apm.theme.v1", st.theme);
+    if(st.spread){                          // FR vs DE 10Y 상태 기준이 링크에 실려 왔으면 그것으로 시작한다
+      SP_TH = { warn: Number(st.spread.warn), risk: Number(st.spread.risk), panic: Number(st.spread.panic) };
+      put("apm.spread.v1", JSON.stringify(SP_TH));
+    }
     /* 이미 읽어 둔 메모리 값도 같이 맞춘다(이 변수들은 파일 앞쪽에서 저장소를 읽어 초기화된다) */
     FLASH_ON = !!st.flash;
     AUTO_ON = !!st.auto;
@@ -7752,12 +8560,26 @@
     var vS = document.getElementById("vStore");
     if(vS) vS.textContent = "이 기기에 저장된 앱 데이터 " + st.n + "개 · 약 " + (st.kb < 1024 ? Math.round(st.kb) + "KB" : (st.kb/1024).toFixed(1) + "MB");
     var u = document.getElementById("vUrl"); if(u) u.textContent = SHARE.short || APP_URL;
+    /* FR vs DE 10Y 스프레드 — 지금 값·상태와 기준값(입력 중인 칸은 건드리지 않는다) */
+    var vSp = document.getElementById("vSpNow"); if(vSp) vSp.textContent = spNowText();
+    var spIn = { spWarn: SP_TH.warn, spRisk: SP_TH.risk, spPanic: SP_TH.panic }, spId;
+    for(spId in spIn){
+      if(!Object.prototype.hasOwnProperty.call(spIn, spId)) continue;
+      var iEl = document.getElementById(spId);
+      if(iEl && document.activeElement !== iEl) iEl.value = String(spIn[spId]);
+    }
     try{ syncShareUI(); }catch(e){}
     if(document.getElementById("setov") && document.getElementById("setov").classList.contains("on")) shareBuild();
   }
   function openSettings(){
     var ov = document.getElementById("setov");
     if(!ov) return;
+    var w = document.getElementById("spWarn"), r = document.getElementById("spRisk"), p = document.getElementById("spPanic");
+    if(w) w.value = String(SP_TH.warn);
+    if(r) r.value = String(SP_TH.risk);
+    if(p) p.value = String(SP_TH.panic);
+    var sm = document.getElementById("spMsg");
+    if(sm) sm.textContent = "저장됨 · 안정 <" + SP_TH.warn + " · 경계 <" + SP_TH.risk + " · 위험 <" + SP_TH.panic + "bp ≤ 발작";
     syncSettingsUI();
     var b = document.getElementById("setbtn");
     if(b) b.setAttribute("aria-expanded", "true");
@@ -7891,6 +8713,8 @@
         if(b.id === "swAuto"){ setAuto(!AUTO_ON); return; }
         if(b.id === "setCopy"){ copyAppLink(); return; }
         if(b.id === "setRefresh"){ manualRefresh(); return; }
+        if(b.id === "spSave"){ spSave(); return; }
+        if(b.id === "spReset"){ spDefaults(); return; }
         var th = b.getAttribute("data-theme");
         if(th){
           if(themeName() !== th) applyTheme(th, true);
@@ -7912,6 +8736,22 @@
     }
     document.addEventListener("keydown", function(e){
       if(e.key === "Escape" && ov && ov.classList.contains("on")){ e.preventDefault(); closeSettings(); }
+    });
+    /* 기준값을 치는 즉시 상태 배지·색을 바꿔 본다(저장은 버튼) */
+    var spT = 0;
+    document.addEventListener("input", function(e){
+      var t = e.target;
+      if(!t || !t.id || ["spWarn", "spRisk", "spPanic"].indexOf(t.id) < 0) return;
+      if(spT) clearTimeout(spT);
+      spT = setTimeout(function(){ spT = 0; try{ spPreview(); }catch(err){} }, 220);
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key !== "Enter") return;
+      var t = e.target;
+      if(!t || !t.id || ["spWarn", "spRisk", "spPanic"].indexOf(t.id) < 0) return;
+      e.preventDefault();
+      try{ t.blur(); }catch(err){}
+      spSave();
     });
   })();
 

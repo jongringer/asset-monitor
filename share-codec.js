@@ -301,7 +301,8 @@
   }
 
   /* 기본 설정 — 받는 쪽이 아무것도 싣지 않은 항목에 쓰는 값 */
-  var DEF = { tf: "1mo", miv: 5, theme: "night", flash: 1, auto: 1, cycle: 2000 };
+  var DEF = { tf: "1mo", miv: 5, theme: "night", flash: 1, auto: 1, cycle: 2000,
+              spread: { warn: 80, risk: 140, panic: 175 } };   // FR vs DE 10Y 상태 기준(bp)
   var TFS = ["1mo", "1wk", "1d", "m1", "m5", "m10", "m30"];
   var MIVS = [1, 5, 10, 30];
   var CYCS = [2000, 5000, 10000, 30000];
@@ -382,6 +383,12 @@
     if (!st.flash) out.fl = 0;
     if (!st.auto) out.au = 0;
     if (Number(st.cycle) !== DEF.cycle) out.cy = Number(st.cycle);
+    /* FR vs DE 10Y 상태 기준(bp) — 기본값(80·140·175)과 다를 때만 싣는다 */
+    if (st.spread && typeof st.spread === "object") {
+      var sW = Number(st.spread.warn), sR = Number(st.spread.risk), sP = Number(st.spread.panic);
+      if (isFinite(sW) && isFinite(sR) && isFinite(sP) && sW >= 0 && sW < sR && sR < sP &&
+          (sW !== DEF.spread.warn || sR !== DEF.spread.risk || sP !== DEF.spread.panic)) out.sp = [sW, sR, sP];
+    }
     return out;
   }
 
@@ -398,8 +405,14 @@
       flash: (d.fl === 0) ? 0 : DEF.flash,
       auto: (d.au === 0) ? 0 : DEF.auto,
       cycle: (CYCS.indexOf(Number(d.cy)) >= 0) ? Number(d.cy) : DEF.cycle,
+      spread: null,
       order: null, custom: null, deleted: null
     };
+    if (Array.isArray(d.sp) && d.sp.length === 3) {
+      var spW = Number(d.sp[0]), spR = Number(d.sp[1]), spP = Number(d.sp[2]);
+      if (isFinite(spW) && isFinite(spR) && isFinite(spP) && spW >= 0 && spW < spR && spR < spP)
+        res.spread = { warn: spW, risk: spR, panic: spP };
+    }
 
     var idx = {};
     for (i = 0; i < defs.length; i++) idx[defs[i]] = i;
