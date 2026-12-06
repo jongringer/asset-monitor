@@ -468,9 +468,9 @@
 
   /* ── 큰 차트 안 '계열 전체 보기' 버튼 — 환율·원자재·코인 큰 차트에서만 나온다(2026-12-06 사용자 요청)
      제목·🔍·✕가 있는 머리와 겹치지 않게 가격 줄 바로 아래에 두 칸 칩으로 놓는다. */
-  .cvopen{display:flex;gap:.4em;margin-top:.5em}
+  .cvopen{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.5em}
   .cvopen[hidden],.cob[hidden]{display:none}
-  .cob{all:unset;cursor:pointer;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:.34em;
+  .cob{all:unset;cursor:pointer;flex:1 1 calc(50% - .2em);min-width:0;display:flex;align-items:center;justify-content:center;gap:.34em;
     font-size:.76em;font-weight:800;letter-spacing:-.012em;color:#DCE9F7;line-height:1.1;
     padding:.64em .4em;border-radius:.62em;text-align:center;
     border:1px solid rgba(124,160,220,.44);background:linear-gradient(180deg,#1B2635 0%,#141C27 100%);
@@ -1528,6 +1528,9 @@
         </button>
         <button class="cob" id="cvOpenCn" type="button" aria-label="주요 코인 전체 창 열기" hidden>
           <i aria-hidden="true">🪙</i><b>주요 코인</b><span class="ca" aria-hidden="true">›</span>
+        </button>
+        <button class="cob" id="cvOpenIx" type="button" aria-label="주요국 지수 전체 창 열기" hidden>
+          <i aria-hidden="true">📈</i><b>주요국 지수</b><span class="ca" aria-hidden="true">›</span>
         </button>
       </div>
       <!-- 연관 지표 바: 한국타이어테크놀로지 차트에서만 — 누르면 그 지표의 큰 차트로 -->
@@ -8365,9 +8368,38 @@
     {id:"cm:he",  nm:"돈육",            code:"HE=F", dec:3, sym:"HE=F"}
   ];
 
+  /* 주가지수 — 한국·미국·아시아·유럽 20종 (2026-12-06 사용자 요청) */
+  var IDX_ROWS = [
+    {grp:"한국"},
+    {id:"kospi",  nm:"코스피",            code:"KOSPI",   dec:2},
+    {id:"kosdaq", nm:"코스닥",            code:"KOSDAQ",  dec:2},
+    {id:"idx:ks200", nm:"코스피200",      code:"KOSPI200", dec:2, sym:"^KS200", mkt:"kr", cat:"idx"},
+    {grp:"미국"},
+    {id:"sp500",  nm:"S&P 500",         code:"SPX",     dec:2},
+    {id:"ixic",   nm:"나스닥 종합",        code:"IXIC",    dec:2},
+    {id:"ndx",    nm:"나스닥 100",        code:"NDX",     dec:2},
+    {id:"dji",    nm:"다우존스",          code:"DJI",     dec:2},
+    {id:"rut",    nm:"러셀 2000",        code:"RUT",     dec:2},
+    {id:"sox",    nm:"필라델피아 반도체",  code:"SOX",     dec:2},
+    {id:"vix",    nm:"VIX 변동성",        code:"VIX",     dec:2},
+    {grp:"아시아"},
+    {id:"n225",   nm:"일본 니케이 225",    code:"N225",    dec:2},
+    {id:"idx:twii", nm:"대만 가권",       code:"TWII",    dec:2, sym:"^TWII", mkt:"cn", cat:"idx"},
+    {id:"idx:ssec", nm:"중국 상해종합",    code:"SSEC",    dec:2, sym:"000001.SS", mkt:"cn", cat:"idx"},
+    {id:"idx:hsi",  nm:"홍콩 항셍",        code:"HSI",     dec:2, sym:"^HSI", mkt:"cn", cat:"idx"},
+    {id:"idx:nsei", nm:"인도 니프티 50",   code:"NSEI",    dec:2, sym:"^NSEI", mkt:"cn", cat:"idx"},
+    {id:"idx:axjo", nm:"호주 ASX 200",    code:"AXJO",    dec:2, sym:"^AXJO", mkt:"us", cat:"idx"},
+    {grp:"유럽"},
+    {id:"idx:sx5e", nm:"유로스톡스 50",    code:"SX5E",    dec:2, sym:"^STOXX50E", mkt:"us", cat:"idx"},
+    {id:"idx:dax",  nm:"독일 DAX",        code:"DAX",     dec:2, sym:"^GDAXI", mkt:"us", cat:"idx"},
+    {id:"idx:cac",  nm:"프랑스 CAC 40",   code:"CAC",     dec:2, sym:"^FCHI", mkt:"us", cat:"idx"},
+    {id:"idx:ftse", nm:"영국 FTSE 100",   code:"FTSE",    dec:2, sym:"^FTSE", mkt:"us", cat:"idx"}
+  ];
+
   var FX_NOTE = "Yahoo Finance 전일 대비 시세 · 금·은은 COMEX 선물(GC=F · SI=F) 기준입니다(Yahoo에 현물 금 심볼이 없어 현물가와 조금 다를 수 있습니다).";
   var CM_NOTE = "Yahoo Finance 전일 대비 시세 · 금·은은 COMEX 선물가입니다. LME 아연·니켈·납과 런던 코코아·런던 가스 오일은 Yahoo에 시세가 없어 목록에서 뺐습니다.";
   var CN_NOTE = "CoinGecko 시총 상위 · 스테이블코인 제외 24시간 전일 대비 · 값은 USD입니다. 행을 누르면 그 코인의 큰 차트가 열립니다.";
+  var IX_NOTE = "Yahoo Finance 전일 대비 시세 · 코스피·코스닥은 네이버 증권 실시간 시세입니다. 행을 누르면 그 지수의 큰 차트가 열립니다.";
 
   /* 코인 — CoinGecko 응답으로 채운다(스테이블코인 제외, 시총 상위 25종) */
   var COIN_ROWS = [];
@@ -8406,6 +8438,7 @@
   function fxlRows(kind){
     if(kind === "cm") return CM_ROWS;
     if(kind === "cn") return COIN_ROWS;
+    if(kind === "ix") return IDX_ROWS;
     return FX_ROWS;
   }
   /* 목록의 임시 자산을 BY 에 등록 — 행을 누르면 그 종목의 큰 차트가 그대로 열린다 */
@@ -8415,7 +8448,7 @@
       var a = TEMP_BY[r.id];
       if(!a){
         var g = guessDef(r.sym);
-        a = {id:r.id, name:r.nm, yahoo:r.sym, histSym:r.sym, mkt:g.mkt, cat:"etc",
+        a = {id:r.id, name:r.nm, yahoo:r.sym, histSym:r.sym, mkt:(r.mkt || g.mkt), cat:(r.cat || "etc"),
              ath:0, athDate:"", dec:(r.dec != null ? r.dec : g.dec), cur:"", chgLabel:"전일"};
         TEMP_BY[r.id] = a;
       }
@@ -8601,7 +8634,7 @@
     if(at) at.textContent = FXL.at ? (kstTime(new Date(FXL.at)) + " 갱신") : "불러오는 중…";
   }
   function fxlTitleOf(kind){
-    return kind === "cm" ? "주요 원자재" : (kind === "cn" ? "주요 코인" : "주요국 환율");
+    return kind === "cm" ? "주요 원자재" : (kind === "cn" ? "주요 코인" : (kind === "ix" ? "주요국 지수" : "주요국 환율"));
   }
   function fxlOpen(kind){
     var el = document.getElementById("fxl"); if(!el) return;
@@ -8614,10 +8647,12 @@
     }
     if(FXLZ) FXLZ.reset();
     document.getElementById("fxlTitle").textContent = fxlTitleOf(kind);
-    document.getElementById("fxlDot").style.background = kind === "cm" ? "#C99A4E" : (kind === "cn" ? "#F0B64A" : "#6AA8FF");
+    document.getElementById("fxlDot").style.background = kind === "cm" ? "#C99A4E" : (kind === "cn" ? "#F0B64A" : (kind === "ix" ? "#8FA8FF" : "#6AA8FF"));
     document.getElementById("fxlSub").textContent = kind === "cm" ? "주요 원자재 22종 · 전일 대비"
-      : (kind === "cn" ? "시총 상위 25종 · 24시간 등락" : "미국 달러 지수부터 22종 · 전일 대비");
-    document.getElementById("fxlNote").textContent = kind === "cm" ? CM_NOTE : (kind === "cn" ? CN_NOTE : FX_NOTE);
+      : (kind === "cn" ? "시총 상위 25종 · 24시간 등락"
+      : (kind === "ix" ? "한국·미국·아시아·유럽 20종 · 전일 대비" : "미국 달러 지수부터 22종 · 전일 대비"));
+    document.getElementById("fxlNote").textContent = kind === "cm" ? CM_NOTE
+      : (kind === "cn" ? CN_NOTE : (kind === "ix" ? IX_NOTE : FX_NOTE));
     if(kind !== "cn") fxlEnsureTemp(kind);
     fxlRender();
     fxlRefresh();
@@ -8716,14 +8751,25 @@
     if(a.okx && /USDT$/i.test(String(a.okx))) return true;     // OKX 현물로 추가한 코인(SWAP 선물은 제외)
     return false;
   }
+  /* 주가지수 — 코스피·코스닥·S&P500·닛케이 등 지수 종목이면 📈 주요국 지수 버튼 */
+  function isIxChart(a){
+    if(!a) return false;
+    if(a.kind === "spread") return false;
+    if(String(a.id || "").indexOf("idx:") === 0) return true;
+    try{ if(catOf(a) === "idx") return true; }catch(e){}
+    if(/^\^(KS|KQ|GSPC|IXIC|NDX|DJI|RUT|SOX|VIX|N225|TWII|HSI|NSEI|AXJO|STOXX50E|GDAXI|FCHI|FTSE|TASI|SSEC)/i.test(String(a.yahoo || a.histSym || ""))) return true;
+    return false;
+  }
   function fxListUI(a){
     var box = document.getElementById("cvOpen"); if(!box) return;
-    var fx = isFxChart(a), cm = isCmChart(a), cn = isCnChart(a);
-    var b1 = document.getElementById("cvOpenFx"), b2 = document.getElementById("cvOpenCm"), b3 = document.getElementById("cvOpenCn");
+    var fx = isFxChart(a), cm = isCmChart(a), cn = isCnChart(a), ix = isIxChart(a);
+    var b1 = document.getElementById("cvOpenFx"), b2 = document.getElementById("cvOpenCm"),
+        b3 = document.getElementById("cvOpenCn"), b4 = document.getElementById("cvOpenIx");
     if(b1) b1.hidden = !fx;
     if(b2) b2.hidden = !cm;
     if(b3) b3.hidden = !cn;
-    box.hidden = !(fx || cm || cn);
+    if(b4) b4.hidden = !ix;
+    box.hidden = !(fx || cm || cn || ix);
   }
 
   /* 목록에서 연 임시 종목은 차트가 이미 받은 3년 월봉으로 최고점을 바로 채운다(네트워크를 한 번 더 쓰지 않는다) */
@@ -8749,10 +8795,12 @@
   (function wireFxl(){
     var el = document.getElementById("fxl"), card = document.getElementById("fxlCard"),
         wrap = document.getElementById("fxWrap"), body = document.getElementById("fxBody");
-    var ob1 = document.getElementById("cvOpenFx"), ob2 = document.getElementById("cvOpenCm"), ob3 = document.getElementById("cvOpenCn");
+    var ob1 = document.getElementById("cvOpenFx"), ob2 = document.getElementById("cvOpenCm"), ob3 = document.getElementById("cvOpenCn"),
+        ob4 = document.getElementById("cvOpenIx");
     if(ob1) ob1.addEventListener("click", function(e){ e.stopPropagation(); fxlOpen("fx"); });
     if(ob2) ob2.addEventListener("click", function(e){ e.stopPropagation(); fxlOpen("cm"); });
     if(ob3) ob3.addEventListener("click", function(e){ e.stopPropagation(); fxlOpen("cn"); });
+    if(ob4) ob4.addEventListener("click", function(e){ e.stopPropagation(); fxlOpen("ix"); });
     if(!el || !card || !wrap || !body) return;
 
     if(document.getElementById("fxMz")) FXLZ = makeWinZoom({wrap:wrap, body:body, card:card, autoHeight:true,
