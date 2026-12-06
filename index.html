@@ -435,12 +435,15 @@
     background:#0B0D11;border:1px solid rgba(255,255,255,.11);border-radius:1em;
     padding:.8em .8em calc(.66em + env(safe-area-inset-bottom,0px));
     box-shadow:0 26px 64px rgba(0,0,0,.74),inset 0 1px 0 rgba(255,255,255,.04);
-    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    overflow:hidden;overscroll-behavior:contain;
     user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;   /* 드래그가 텍스트 선택·네이티브 드래그로 새지 않게 */
     touch-action:pan-y;          /* 세로만 브라우저에 맡기고 가로는 스와이프 닫기로 받는다 */
     transform:translateX(0);will-change:transform;
     transition:transform .22s cubic-bezier(.2,.7,.25,1),opacity .18s ease}
   .cvcard.swiping{transition:none}
+  /* 큰 창 전체 확대 중에는 창의 스크롤을 JS가 받는다 */
+  .cvcard.zoomed{touch-action:none}
+  .liqcard.zoomed{touch-action:none}
   .cvh{display:flex;align-items:flex-start;gap:.5em}
   .cvtl{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:.1em}
   .cvtl .dotm{flex:0 0 auto;width:.6em;height:.6em;border-radius:99px !important;
@@ -451,6 +454,26 @@
     width:2.1em;height:2.1em;border-radius:99px;border:1px solid rgba(255,255,255,.16);
     background:#171D24;color:#D7DEE7;font-size:.86em;font-weight:800;line-height:1}
   .cvx:active{background:#252E38}
+  /* 큰 창 전체 확대 버튼 — 닫기(×) 왼쪽 옆. 1x → 1.3x → 1.6x → 1x 순환 */
+  .cvmz,.lqmz{all:unset;cursor:pointer;flex:0 0 auto;box-sizing:border-box;
+    display:inline-flex;align-items:center;justify-content:center;gap:.24em;
+    height:2.1em;padding:0 .56em;border-radius:99px;
+    border:1px solid rgba(255,255,255,.16);background:#171D24;color:#D7DEE7;
+    font-size:.78em;font-weight:800;line-height:1;letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+  .cvmz span[aria-hidden],.lqmz span[aria-hidden]{font-size:1.04em;line-height:1;transform:translateY(.02em)}
+  .cvmz:active,.lqmz:active{background:#252E38}
+  .cvmz[aria-pressed="true"],.lqmz[aria-pressed="true"]{color:#0B0F14;border-color:#CBD8E7;
+    background:linear-gradient(180deg,#E9F0F8 0%,#BFCFE1 100%)}
+  /* 확대 차트 — 머리(제목·확대·닫기)는 고정, 그 아래 데이터·차트 전체가 통째로 확대·스크롤되는 영역 */
+  .cvw{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;overscroll-behavior:contain}
+  .cvw.zoomon{overflow:auto;overflow-anchor:none;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+  .cvw.zoomon::-webkit-scrollbar{width:4px;height:4px}
+  .cvw.zoomon::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}
+  .cvbody{height:100%;display:flex;flex-direction:column;min-height:0;
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .cvbody.winzoom{overflow:hidden;touch-action:none}
   .cvprice{display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap;margin-top:.26em}
   .cvpx2{font-size:1.86em;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;
     letter-spacing:-.032em;line-height:1.04}
@@ -908,6 +931,13 @@
     border-color:rgba(120,100,70,.16)}
   html[data-theme="day"] .cvzoom button{border-color:rgba(120,100,70,.20);background:rgba(255,255,255,.94);color:#4A4338}
   html[data-theme="day"] .cvzoom button:active{background:#F1EAD9}
+  html[data-theme="day"] .cvmz,html[data-theme="day"] .lqmz{color:#4A4338;
+    border-color:rgba(120,100,70,.24);background:#F5EFE4}
+  html[data-theme="day"] .cvmz:active,html[data-theme="day"] .lqmz:active{background:#EBE2D1}
+  html[data-theme="day"] .cvmz[aria-pressed="true"],html[data-theme="day"] .lqmz[aria-pressed="true"]{
+    color:#FFFFFF;border-color:#2558A8;background:linear-gradient(180deg,#3F7BD8 0%,#2558A8 100%)}
+  html[data-theme="day"] .cvw.zoomon{scrollbar-color:rgba(120,100,70,.28) transparent}
+  html[data-theme="day"] .cvw.zoomon::-webkit-scrollbar-thumb{background:rgba(120,100,70,.26)}
   html[data-theme="day"] .cvload{color:#6E655A;background:rgba(255,253,249,.74)}
   html[data-theme="day"] .cvper{color:#3A332B}
   html[data-theme="day"] .cvhint{color:#A2988A}
@@ -957,6 +987,16 @@
   .liqcard{height:100%;display:flex;flex-direction:column;min-height:0;overflow:hidden;
     background:#0A0D12;border:1px solid rgba(255,255,255,.12);border-radius:.92em;
     box-shadow:0 22px 60px rgba(0,0,0,.74),inset 0 1px 0 rgba(255,255,255,.045)}
+  /* 청산맵 — 머리(제목·링크·확대·닫기)는 고정, 통계·청산 막대 전체가 통째로 확대·스크롤되는 영역 */
+  .lqw{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;overscroll-behavior:contain}
+  .lqw.zoomon{overflow:auto;overflow-anchor:none;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+  .lqw.zoomon::-webkit-scrollbar{width:4px;height:4px}
+  .lqw.zoomon::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}
+  .lqbody{height:100%;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .lqbody.winzoom{overflow:hidden;touch-action:none}
+  /* 확대 중에는 가격대 막대를 창 안에서 한 번에 스크롤한다(안쪽 스크롤 없이) */
+  .lqbody.winzoom .lqrows{overflow:visible;flex:0 0 auto}
   .liqhead{flex:0 0 auto;display:flex;align-items:center;gap:.4em;padding:.62em .66em .18em}
   .liqtl{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:.34em}
   .liqtl .lqfire{flex:0 0 auto;font-size:.92em;line-height:1}
@@ -1386,8 +1426,14 @@
     <div class="cvcard" id="cvCard">
       <div class="cvh">
         <div class="cvtl"><i class="dotm" id="cvDot"></i><b id="cvName">—</b></div>
+        <!-- 큰 창 전체 확대: 1x → 1.3x → 1.6x → 1x (두 손가락 핀치로 2.2x까지) -->
+        <button class="cvmz" id="cvMz" type="button" aria-label="큰 창 전체 확대" aria-pressed="false"
+                title="큰 창 전체 확대 (1x → 1.3x → 1.6x)"><span aria-hidden="true">🔍</span><span id="cvMzL">1x</span></button>
         <button class="cvx" id="cvx" type="button" aria-label="확장 차트 닫기">✕</button>
       </div>
+      <!-- 머리(제목·확대·닫기)는 고정, 아래 데이터·차트 영역만 통째로 확대·스크롤된다 -->
+      <div class="cvw" id="cvWrap">
+      <div class="cvbody" id="cvBody">
       <div class="cvprice">
         <div class="cvpx2" id="cvPx">—</div>
         <div class="cvchg flat" id="cvPct">—</div>
@@ -1448,6 +1494,8 @@
         <span class="cvper" id="cvPer">—</span>
         <span class="cvhint" id="cvHint">핀치 확대 · 탭 시점 · 위쪽 밀면 닫기</span>
       </div>
+      </div><!-- /cvbody -->
+      </div><!-- /cvw -->
     </div>
   </div>
 
@@ -1456,9 +1504,15 @@
     <div class="liqcard">
       <div class="liqhead">
         <div class="liqtl"><span class="lqfire" aria-hidden="true">🔥</span><b id="liqTitle">BTC 추정 청산맵</b><span class="lqtag">OKX</span></div>
-        <a class="lqlink" id="lqlink" href="https://www.coinglass.com/pro/futures/LiquidationMap" target="_blank" rel="noopener noreferrer">코인글래스 실제 맵 ↗</a>
+        <a class="lqlink" id="lqlink" href="https://www.coinglass.com/pro/futures/LiquidationMap" target="_blank" rel="noopener noreferrer" title="코인글래스 실제 청산맵 열기">코인글래스 맵 ↗</a>
+        <!-- 청산맵 큰 창 전체 확대: 1x → 1.3x → 1.6x → 1x (핀치 2.2x) -->
+        <button class="lqmz" id="lqMz" type="button" aria-label="청산맵 창 전체 확대" aria-pressed="false"
+                title="청산맵 창 전체 확대 (1x → 1.3x → 1.6x)"><span aria-hidden="true">🔍</span><span id="lqMzL">1x</span></button>
         <button class="lqx" id="lqx" type="button" aria-label="청산맵 닫기">✕</button>
       </div>
+      <!-- 머리(제목·링크·확대·닫기)는 고정, 통계·청산 막대 영역이 통째로 확대·스크롤된다 -->
+      <div class="lqw" id="lqWrap">
+      <div class="lqbody" id="lqBody">
       <div class="lqnote" id="lqnote">OKX OI·거래량 기반 추정치 · 실제 거래소 청산 데이터 아님</div>
       <div class="lqstats" id="lqstats">
         <div class="lqst"><span>BTC 현재가</span><b id="lqPx">—</b></div>
@@ -1477,6 +1531,8 @@
         <div class="lqrow"><span class="px">불러오는 중…</span></div>
       </div>
       <div class="lqfoot" id="lqfoot">레버리지 10·20·25·50·100배 가정 · 최근 100봉(1H) 거래대금 가중 · 유지증거금 0.4% · OKX BTC-USDT 무기한</div>
+      </div><!-- /lqbody -->
+      </div><!-- /lqw -->
     </div>
   </section>
 
@@ -7733,6 +7789,7 @@
   function cvTeardown(){
     var el = document.getElementById("cv"), card = document.getElementById("cvCard");
     if(CV.closing){ clearTimeout(CV.closing); CV.closing = 0; }
+    if(CVZ) CVZ.reset();                       // 창을 닫을 땐 전체 확대도 1x로 돌려 둔다
     CV_OPEN = false; CV.id = null; CV.sel = -1; CV.g = null; CV.vs = 0; CV.ve = 0; CV_PEND = 0;
     if(el){ el.classList.remove("on"); el.style.background = ""; }
     if(card){
@@ -7761,6 +7818,90 @@
     }
     CV.closing = setTimeout(cvTeardown, 200);
   }
+
+  /* ── 큰 창 전체 줌 (모든 종목 확대 차트 · BTC 청산맵 공통) ─────────────────
+     2026-12-06 사용자 요청: "모든 큰 창을 줌인해서 전체를 확대해 볼 수 있게".
+       · 두 손가락 핀치(차트 캔버스 밖 데이터·머리·청산맵 창) = 창 전체 1.0x ~ 2.2x
+       · 우상단 🔍 버튼(닫기 × 왼쪽 옆) = 1x → 1.3x → 1.6x → 1x 순환, 두 번 탭 = 1x ↔ 1.6x
+       · 확대는 CSS zoom — 글씨·SVG가 다시 그려지지 않고 선명하게 커지며,
+         레이아웃 폭은 그대로라 차트·표의 모양이 바뀌지 않는다.
+       · 머리(제목·버튼)는 확대 영역 밖에 두어 확대·스크롤 중에도 늘 닫기·축소를 누를 수 있고,
+         확대한 상태에서는 wrap 이 스크롤 컨테이너가 되어 상하좌우로 밀어 볼 수 있다. */
+  function makeWinZoom(opt){
+    var wrap = opt.wrap, body = opt.body, card = opt.card, btn = opt.btn, lbl = opt.lbl;
+    var S = 1, BW = 0, BH = 0, MAXS = 2.2, autoH = !!opt.autoHeight;
+    function clamp(v){ return Math.max(1, Math.min(MAXS, v)); }
+    function label(){
+      if(lbl) lbl.textContent = (S <= 1.001) ? "1x" : (Math.round(S * 10) / 10).toFixed(1) + "x";
+      if(btn) btn.setAttribute("aria-pressed", S > 1.001 ? "true" : "false");
+    }
+    function apply(ns, fx, fy){
+      ns = clamp(Math.round(ns * 100) / 100);
+      if(Math.abs(ns - S) < 0.004) return;
+      var old = S, sl = wrap.scrollLeft, stp = wrap.scrollTop;
+      if(old <= 1.001 && ns > 1.001){         // 1x 에서 처음 확대할 때 기준 크기를 잰다
+        BW = body.offsetWidth || wrap.clientWidth;
+        BH = body.offsetHeight || wrap.clientHeight;
+        sl = 0; stp = 0;
+      }
+      if(ns <= 1.001){
+        wrap.classList.remove("zoomon");
+        body.classList.remove("winzoom");
+        card.classList.remove("zoomed");
+        body.style.zoom = ""; body.style.width = ""; body.style.height = ""; body.style.flex = "";
+        S = 1; label();
+        wrap.scrollLeft = 0; wrap.scrollTop = 0;
+        if(opt.onChange) try{ opt.onChange(1); }catch(e){}
+        return;
+      }
+      wrap.classList.add("zoomon");
+      body.classList.add("winzoom");
+      card.classList.add("zoomed");
+      body.style.zoom = String(ns);
+      body.style.width = Math.round(BW) + "px";
+      body.style.height = autoH ? "auto" : Math.round(BH) + "px";
+      body.style.flex = "0 0 auto";
+      S = ns;
+      /* 손가락(없으면 화면 가운데) 밑의 내용이 제자리에 남도록 스크롤을 맞춘다 */
+      if(fx == null) fx = wrap.clientWidth / 2;
+      if(fy == null) fy = wrap.clientHeight / 2;
+      var ux = (sl + fx) / old, uy = (stp + fy) / old;
+      wrap.scrollLeft = Math.max(0, Math.round(ux * ns - fx));
+      wrap.scrollTop = Math.max(0, Math.round(uy * ns - fy));
+      label();
+      if(opt.onChange) try{ opt.onChange(ns); }catch(e){}
+    }
+    function cycle(){
+      apply(S < 1.2 ? 1.3 : (S < 1.5 ? 1.6 : 1), 0, 0);   // 버튼은 왼쪽 위 모서리를 기준으로 키운다
+      try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
+    }
+    function toggleAt(x, y){ apply(S > 1.001 ? 1 : 1.6, x, y); }
+    function reset(){ if(S > 1.001) apply(1, null, null); }
+    if(btn) btn.addEventListener("click", function(e){
+      if(e){ e.preventDefault(); e.stopPropagation(); }
+      cycle();
+    });
+    label();
+    return {apply:apply, cycle:cycle, toggleAt:toggleAt, reset:reset,
+            isZoom:function(){ return S > 1.001; }, s:function(){ return S; }};
+  }
+  var CVZ = null, LQZ = null, CVZ_DRAW = 0;
+  (function(){
+    var w = document.getElementById("cvWrap"), b = document.getElementById("cvBody"),
+        c = document.getElementById("cvCard");
+    if(w && b && c) CVZ = makeWinZoom({wrap:w, body:b, card:c,
+      btn:document.getElementById("cvMz"), lbl:document.getElementById("cvMzL"),
+      onChange:function(){                     // 확대 배율이 바뀌면 봉·눈금을 새 크기에 맞춰 다시 그린다
+        if(CVZ_DRAW) clearTimeout(CVZ_DRAW);
+        CVZ_DRAW = setTimeout(function(){ CVZ_DRAW = 0;
+          if(CV_OPEN){ try{ cvStrip(); cvDraw(); }catch(e){} }
+        }, 130);
+      }});
+    var lw = document.getElementById("lqWrap"), lb = document.getElementById("lqBody"),
+        lc = document.querySelector("#liqp .liqcard");
+    if(lw && lb && lc) LQZ = makeWinZoom({wrap:lw, body:lb, card:lc, autoHeight:true,
+      btn:document.getElementById("lqMz"), lbl:document.getElementById("lqMzL")});
+  })();
 
   /* ── 배선: 닫기(상단 스와이프) · 차트 이동/핀치 · 탭 시점 ── */
   (function wireChart(){
@@ -7829,10 +7970,11 @@
     });
 
     /* 차트 위 봉 고르기 */
+    function zfac(){ return (CVZ && CVZ.isZoom()) ? CVZ.s() : 1; }   // 창 전체 확대 배율(화면 좌표 → 차트 좌표)
     function pickAt(clientX){
       var g2 = CV.g; if(!g2) return;
       var r = box.getBoundingClientRect();
-      var k = Math.floor((clientX - r.left - g2.padL) / g2.step);
+      var k = Math.floor(((clientX - r.left) / zfac() - g2.padL) / g2.step);
       k = Math.max(0, Math.min(g2.vs - 1, k));
       var idx = g2.i0 + k;
       if(idx === CV.sel) return;
@@ -7840,49 +7982,87 @@
       cvStrip(); cvDraw();
     }
 
-    var down = {}, g = null, P = null;
+    var down = {}, g = null, P = null, MP = null;
+    var wrap = document.getElementById("cvWrap");
+    var lastTap = {t:0, x:0, y:0};
+    function isBtn(t){ return !!(t && t.closest && t.closest("button,a")); }
     function zoneOf(t){
       if(t && t.closest && t.closest(".cvzoom")) return "none";
       if(t && t.closest && t.closest(".cvbox")) return "chart";
-      return "close";
+      return "data";
+    }
+    /* 창 전체 확대: 데이터 영역 두 번 탭 = 1x ↔ 1.6x */
+    function doubleTap(x, y){
+      var now = Date.now();
+      if(now - lastTap.t < 340 && Math.abs(x - lastTap.x) < 34 && Math.abs(y - lastTap.y) < 34){
+        lastTap.t = 0;
+        var wr = wrap.getBoundingClientRect();
+        CVZ.toggleAt(x - wr.left, y - wr.top);
+        return;
+      }
+      lastTap = {t:now, x:x, y:y};
     }
     card.addEventListener("pointerdown", function(e){
       if(e.button != null && e.button > 0) return;
       if(CV.closing) return;
-      down[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var zz = zoneOf(e.target);
+      down[e.pointerId] = {x:e.clientX, y:e.clientY, zone:zz};
       var ids = Object.keys(down);
-      if(ids.length === 2){                       // 두 손가락 = 핀치 확대
+      if(ids.length === 2){                       // 두 손가락 = 핀치
         var a1 = down[ids[0]], b1 = down[ids[1]];
         var r = box.getBoundingClientRect();
         var cx = (a1.x + b1.x) / 2 - r.left, cy = (a1.y + b1.y) / 2 - r.top;
-        if(cx < -60 || cx > r.width + 60 || cy < -60 || cy > r.height + 60){ P = null; return; }
-        var g3 = CV.g;
-        P = {d0: Math.max(24, Math.sqrt(Math.pow(a1.x - b1.x, 2) + Math.pow(a1.y - b1.y, 2))),
-             vs0: CV.vs,
-             frac: g3 ? Math.max(0, Math.min(1, (cx - g3.padL) / g3.pw)) : 0.5,
-             anchor: g3 ? (g3.i0 + Math.max(0, Math.min(1, (cx - g3.padL) / g3.pw)) * (g3.vs - 1)) : 0};
+        var d0 = Math.max(24, Math.sqrt(Math.pow(a1.x - b1.x, 2) + Math.pow(a1.y - b1.y, 2)));
         if(g && g.swiping){ card.classList.remove("swiping"); resetCard(); }
         g = null;
+        /* 어느 영역에서 손가락을 대었는지로 가른다 — 차트 캔버스면 봉, 그 밖이면 큰 창 전체 */
+        var z1 = a1.zone, z2 = b1.zone, inChart = (z1 === "chart" || z2 === "chart");
+        if(z1 === "none" || z2 === "none"){ P = null; MP = null; return; }
+        if(inChart){
+          /* 차트 캔버스 위 핀치 = 봉 확대·축소(기존 그대로) */
+          var g3 = CV.g, zf0 = zfac(), cx0 = cx / zf0;
+          P = {d0: d0, vs0: CV.vs,
+               frac: g3 ? Math.max(0, Math.min(1, (cx0 - g3.padL) / g3.pw)) : 0.5,
+               anchor: g3 ? (g3.i0 + Math.max(0, Math.min(1, (cx0 - g3.padL) / g3.pw)) * (g3.vs - 1)) : 0};
+          MP = null;
+        }else{
+          /* 그 밖(상단 수치·OHLC·고저 카드·범례)에서 핀치 = 큰 창 전체 확대·축소 */
+          P = null;
+          MP = {d0: d0, s0: (CVZ ? CVZ.s() : 1)};
+        }
         return;
       }
       if(ids.length > 1) return;
-      var z = zoneOf(e.target);
+      var z = zz;
+      var mode = (z === "chart") ? "chart" : ((CVZ && CVZ.isZoom()) ? "pan" : "close");
+      if(z === "none") mode = "none";
       g = {id:e.pointerId, x0:e.clientX, y0:e.clientY, x:e.clientX, y:e.clientY, t:Date.now(),
-           mode:z, axis:null, swiping:false, dx:0, pan0:CV.ve};
+           mode:mode, axis:null, swiping:false, dx:0, pan0:CV.ve, btn:isBtn(e.target),
+           sl0: wrap ? wrap.scrollLeft : 0, st0: wrap ? wrap.scrollTop : 0,
+           zoomed: !!(CVZ && CVZ.isZoom())};
     });
     card.addEventListener("pointermove", function(e){
       if(down[e.pointerId]){ down[e.pointerId].x = e.clientX; down[e.pointerId].y = e.clientY; }
       var n2 = Object.keys(down).length;
+      if(MP && n2 >= 2 && CVZ){                   // 창 전체 핀치 — 손가락 사이 중심의 내용이 제자리에
+        var im = Object.keys(down);
+        var a3 = down[im[0]], b3 = down[im[1]];
+        var d3 = Math.max(24, Math.sqrt(Math.pow(a3.x - b3.x, 2) + Math.pow(a3.y - b3.y, 2)));
+        var wr = wrap.getBoundingClientRect();
+        CVZ.apply(MP.s0 * d3 / MP.d0, (a3.x + b3.x) / 2 - wr.left, (a3.y + b3.y) / 2 - wr.top);
+        if(e.cancelable) e.preventDefault();
+        return;
+      }
       if(P && n2 >= 2){                           // 핀치 (+ 두 손가락 중심 이동 = 그 자리에서 pan)
         var ids2 = Object.keys(down);
         var a2 = down[ids2[0]], b2 = down[ids2[1]];
         var d = Math.max(24, Math.sqrt(Math.pow(a2.x - b2.x, 2) + Math.pow(a2.y - b2.y, 2)));
         var nv = P.vs0 * (P.d0 / d);
-        /* 중심이 음직이면 그 자리의 봉을 중심으로 잡아 자연스럽게 따라오게 한다 */
+        /* 중심이 움직이면 그 자리의 봉을 중심으로 잡아 자연스럽게 따라오게 한다 */
         var g3 = CV.g;
         if(g3){
           var rb = box.getBoundingClientRect();
-          var cx2 = (a2.x + b2.x) / 2 - rb.left;
+          var cx2 = ((a2.x + b2.x) / 2 - rb.left) / zfac();
           P.frac = Math.max(0, Math.min(1, (cx2 - g3.padL) / g3.pw));
         }
         cvZoomSet(nv, P.frac, P.anchor);
@@ -7893,19 +8073,37 @@
       g.x = e.clientX; g.y = e.clientY;
       var dx = e.clientX - g.x0, dy = e.clientY - g.y0;
       if(!g.axis){
-        /* 차트 안에서는 3px만 음직여도 바로 pan이 따라오게(손가락에 1:1로 붙는 감각) */
+        /* 차트 안에서는 3px만 움직여도 바로 pan이 따라오게(손가락에 1:1로 붙는 감각) */
         var lim = (g.mode === "chart") ? 3 : 8;
         if(Math.abs(dx) < lim && Math.abs(dy) < lim) return;
         g.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? "x" : "y";
         if(g.mode === "close" && g.axis === "x"){ g.swiping = true; card.classList.add("swiping"); }
       }
+      if(g.mode === "pan"){                       // 확대 중: 한 손가락으로 창을 상하좌우로 민다
+        wrap.scrollLeft = g.sl0 - dx;
+        wrap.scrollTop = g.st0 - dy;
+        if(e.cancelable) e.preventDefault();
+        return;
+      }
       if(g.mode === "chart"){                     // 차트 안: 이동만, 닫기 없음
-        if(g.axis === "x" && CV.g && CV.vs < CV.g.n){
-          var step = CV.g.step || 1;
-          var ve = Math.round(g.pan0 - dx / step);
-          ve = Math.max(CV.vs - 1, Math.min(CV.g.n - 1, ve));
-          if(ve !== CV.ve){ CV.ve = ve; CV.sel = -1; cvDraw(); }
+        if(g.axis === "y" && g.zoomed){           // 확대 중 세로 끌기는 창 전체 스크롤
+          wrap.scrollTop = g.st0 - dy;
           if(e.cancelable) e.preventDefault();
+          return;
+        }
+        if(g.axis === "x"){
+          if(CV.g && CV.vs < CV.g.n){
+            var step = CV.g.step || 1;
+            var ve = Math.round(g.pan0 - (dx / zfac()) / step);
+            ve = Math.max(CV.vs - 1, Math.min(CV.g.n - 1, ve));
+            if(ve !== CV.ve){ CV.ve = ve; CV.sel = -1; cvDraw(); }
+            if(e.cancelable) e.preventDefault();
+            return;
+          }
+          if(g.zoomed){                           // 더 옮길 봉이 없으면 창을 옆으로 민다
+            wrap.scrollLeft = g.sl0 - dx;
+            if(e.cancelable) e.preventDefault();
+          }
         }
         return;
       }
@@ -7920,25 +8118,32 @@
     });
     function endG(e, cancel){
       delete down[e.pointerId];
+      if(MP){ if(Object.keys(down).length < 2) MP = null; return; }
       if(P){ if(Object.keys(down).length < 2) P = null; return; }
       if(!g || e.pointerId !== g.id) return;
       var s = g; g = null;
       var dx = s.x - s.x0, dy = s.y - s.y0;
+      var still = !s.axis || (Math.abs(dx) < 10 && Math.abs(dy) < 10);
       if(s.mode === "chart"){
         /* 더 옮길 곳이 없는 전체 보기에서만 큰 가로 플릭 = 닫기 */
         if(!cancel && s.axis === "x" && Math.abs(dx) >= 80 && Math.abs(dx) > Math.abs(dy) * 1.5 &&
-           CV.g && CV.vs >= CV.g.n){ cvClose(dx > 0 ? 1 : -1); return; }
-        if(!cancel && (!s.axis || (Math.abs(dx) < 10 && Math.abs(dy) < 10)) && Date.now() - s.t < 800)
-          pickAt(s.x0);
+           CV.g && CV.vs >= CV.g.n && !s.zoomed){ cvClose(dx > 0 ? 1 : -1); return; }
+        if(!cancel && still && Date.now() - s.t < 800) pickAt(s.x0);
         return;
       }
       if(s.mode === "none") return;
+      if(s.mode === "pan"){
+        if(!cancel && still && Date.now() - s.t < 800 && !s.btn) doubleTap(s.x0, s.y0);
+        return;
+      }
       if(s.swiping){
         card.classList.remove("swiping");
         if(cancel){ resetCard(); return; }
         if(Math.abs(s.dx) >= CV_SWIPE_MIN) cvClose(s.dx > 0 ? 1 : -1);
         else resetCard();
+        return;
       }
+      if(!cancel && still && Date.now() - s.t < 800 && !s.btn) doubleTap(s.x0, s.y0);
     }
     card.addEventListener("pointerup", function(e){ endG(e, false); });
     card.addEventListener("pointercancel", function(e){ endG(e, true); });
@@ -7957,7 +8162,7 @@
       if(!g4){ cvZoom(dir); return; }
       /* 마우스 커서 밑의 봉이 제자리에 남도록 그 자리를 중심으로 확대·축소 */
       var rw = box.getBoundingClientRect();
-      var fx = Math.max(0, Math.min(1, (e.clientX - rw.left - g4.padL) / g4.pw));
+      var fx = Math.max(0, Math.min(1, ((e.clientX - rw.left) / zfac() - g4.padL) / g4.pw));
       var anchor = g4.i0 + fx * (g4.vs - 1);
       var k = Math.min(1.6, 0.55 + Math.abs(e.deltaY) / 220);   // 휠을 세게 굴리면 더 크게
       var f = dir > 0 ? Math.max(0.45, 1 - 0.32 * k) : (1 + 0.45 * k);
@@ -9407,7 +9612,7 @@
       p.hidden = !OPEN;
       if(OPEN) p.classList.add("on"); else p.classList.remove("on");
       if(b) b.setAttribute("aria-expanded", OPEN ? "true" : "false");
-      if(!OPEN) return;
+      if(!OPEN){ if(LQZ) LQZ.reset(); return; }
       place();
       draw();
       if(!CENTERED){ CENTERED = true; setTimeout(centerMap, 60); }
@@ -9425,6 +9630,71 @@
       b.addEventListener("click", function(e){ e.preventDefault(); toggle(); });
       var x = el("lqx");
       if(x) x.addEventListener("click", function(){ toggle(false); });
+
+      /* ── 청산맵 큰 창 전체 확대 (2026-12-06) ──
+         핀치로 1.0x~2.2x, 우상단 🔍 버튼으로 1x → 1.3x → 1.6x, 두 번 탭으로 1x ↔ 1.6x.
+         확대한 상태에서는 한 손가락으로 창을 상하좌우로 밀어 본다. */
+      var lcard = el("liqp") && el("liqp").querySelector(".liqcard");
+      var lwrap = el("lqWrap");
+      if(lcard && lwrap && LQZ){
+        var ldown = {}, lG = null, lMP = null, lLast = 0;
+        lcard.addEventListener("pointerdown", function(e){
+          if(e.button != null && e.button > 0) return;
+          ldown[e.pointerId] = {x:e.clientX, y:e.clientY};
+          var ids = Object.keys(ldown);
+          if(ids.length === 2){
+            var a1 = ldown[ids[0]], b1 = ldown[ids[1]];
+            lMP = {d0: Math.max(24, Math.sqrt(Math.pow(a1.x - b1.x, 2) + Math.pow(a1.y - b1.y, 2))),
+                   s0: LQZ.s()};
+            lG = null;
+            return;
+          }
+          if(ids.length > 1) return;
+          lG = {id:e.pointerId, x0:e.clientX, y0:e.clientY, t:Date.now(), axis:null,
+                sl0:lwrap.scrollLeft, st0:lwrap.scrollTop,
+                zoomed:LQZ.isZoom(), btn:!!(e.target && e.target.closest && e.target.closest("button,a"))};
+        });
+        lcard.addEventListener("pointermove", function(e){
+          if(ldown[e.pointerId]){ ldown[e.pointerId].x = e.clientX; ldown[e.pointerId].y = e.clientY; }
+          var n2 = Object.keys(ldown).length;
+          if(lMP && n2 >= 2){                     // 핀치 = 청산맵 창 전체 확대·축소
+            var im = Object.keys(ldown), a2 = ldown[im[0]], b2 = ldown[im[1]];
+            var d = Math.max(24, Math.sqrt(Math.pow(a2.x - b2.x, 2) + Math.pow(a2.y - b2.y, 2)));
+            var r = lwrap.getBoundingClientRect();
+            LQZ.apply(lMP.s0 * d / lMP.d0, (a2.x + b2.x) / 2 - r.left, (a2.y + b2.y) / 2 - r.top);
+            if(e.cancelable) e.preventDefault();
+            return;
+          }
+          if(!lG || e.pointerId !== lG.id) return;
+          var dx = e.clientX - lG.x0, dy = e.clientY - lG.y0;
+          if(!lG.axis){
+            if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+            lG.axis = Math.abs(dx) > Math.abs(dy) * 1.1 ? "x" : "y";
+          }
+          if(!lG.zoomed) return;                 // 1x에서는 목록의 원래 스크롤을 그대로 둔다
+          lwrap.scrollLeft = lG.sl0 - dx;
+          lwrap.scrollTop = lG.st0 - dy;
+          if(e.cancelable) e.preventDefault();
+        });
+        function lEnd(e, cancel){
+          delete ldown[e.pointerId];
+          if(lMP){ if(Object.keys(ldown).length < 2) lMP = null; return; }
+          if(!lG || e.pointerId !== lG.id) return;
+          var s = lG; lG = null;
+          if(cancel || s.axis || s.btn) return;
+          if(Date.now() - s.t > 800) return;
+          var now = Date.now();
+          if(now - lLast < 340){                   // 두 번 탭 = 1x ↔ 1.6x
+            lLast = 0;
+            var r2 = lwrap.getBoundingClientRect();
+            LQZ.toggleAt(e.clientX - r2.left, e.clientY - r2.top);
+            return;
+          }
+          lLast = now;
+        }
+        lcard.addEventListener("pointerup", function(e){ lEnd(e, false); });
+        lcard.addEventListener("pointercancel", function(e){ lEnd(e, true); });
+      }
       document.addEventListener("keydown", function(e){
         if(e.key === "Escape" && OPEN){ e.preventDefault(); toggle(false); }
       });
