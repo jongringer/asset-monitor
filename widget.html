@@ -37,7 +37,8 @@
   body{display:flex;justify-content:center;align-items:stretch;overflow:hidden}
 
   #app{
-    position:relative;width:100%;height:100dvh;overflow:hidden;display:flex;flex-direction:column;
+    position:relative;width:100%;max-width:560px;height:100dvh;margin:0 auto;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;
     font-size:16px;
     font-size:clamp(13.5px, min(4.9vh, 4.5vw), 24px);
     background:linear-gradient(180deg,#0E1319 0%,#0C1014 42%,#090C10 100%);
@@ -69,9 +70,11 @@
   .wbtn i{font-style:normal;font-size:1.05em;line-height:1}
   .wbtn.go{color:#DCE6F2}
 
-  /* ── 목록 카드(= index.html main) — 한 행이 카드 전체를 채운다 ── */
-  main{flex:1 1 auto;display:flex;min-height:0;padding-bottom:0;
-    background:var(--panel);border:1px solid var(--edge);border-radius:.68em;overflow:hidden}
+  /* ── 목록 카드(= index.html main) — 한 행이 카드를 채운다.
+     세로로 긴 폰 화면에서는 카드가 위아래 여백을 두고 '위젯 카드'처럼 앉고,
+     작은 위젯 창에서는 남는 높이를 그대로 다 쓴다(2026-12-09). */
+  main{flex:0 1 auto;display:flex;width:100%;min-height:0;aspect-ratio:13/15;max-height:100%;
+    padding-bottom:0;background:var(--panel);border:1px solid var(--edge);border-radius:.68em;overflow:hidden}
   .row{
     position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
     min-height:0;min-width:0;padding:.55em .5em .55em .9em;overflow:hidden;
@@ -150,7 +153,7 @@
   @media (prefers-reduced-motion: reduce){.dc.fu::after,.dc.fd::after{animation:none;opacity:1}}
 
   /* 미니 그래프 — index.html 의 .spk 상자 그대로(은은한 바탕 + 안쪽 테두리), 위젯에서는 칸을 꽉 채운다 */
-  .spk{grid-column:2;grid-row:1/5;align-self:stretch;justify-self:stretch;position:relative;
+  .spk{grid-column:2;grid-row:1/5;align-self:center;justify-self:stretch;position:relative;
     min-width:0;min-height:2em;margin:0;overflow:hidden;border-radius:.42em;
     background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
@@ -719,6 +722,16 @@ function pal(){
 }
 var svgEl = document.getElementById("chart");
 var spkEl = document.getElementById("spk");
+/* 그래프 칸의 세로는 카드가 허용하는 만큼만 쓰되, 가로의 1.35배를 넘기지 않는다.
+   (폰 세로 화면에서 그래프가 기둥처럼 길쭉해지는 것을 막고, 작은 위젯에선 남는 높이를 다 쓴다) */
+function fitChart(){
+  var rc = document.querySelector(".rc");
+  if(!rc) return;
+  var w = spkEl.clientWidth, area = rc.clientHeight;
+  if(w < 12 || area < 24) return;
+  var h = Math.max(34, Math.min(area, Math.round(w * 1.35)));
+  if(Math.abs((spkEl.offsetHeight || 0) - h) > 1) spkEl.style.height = h + "px";
+}
 function dom(v, minSpan){
   var mn = 0, mx = 0, i;
   for(i = 0; i < v.length; i++){ if(v[i] < mn) mn = v[i]; if(v[i] > mx) mx = v[i]; }
@@ -729,6 +742,7 @@ function dom(v, minSpan){
 }
 var CH = {sig:"", lv:null, yF:null, xa:0, ya:0, xb:0};
 function drawChart(){
+  fitChart();
   var a = cur(), P = pal();
   var W = spkEl.clientWidth, H = spkEl.clientHeight;
   if(W < 12 || H < 12) return;
