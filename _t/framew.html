@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>widget.html · 크기 검증 프레임</title>
+<style>
+  html,body{margin:0;height:100%;background:#15181c;overflow:hidden}
+  body{display:flex;align-items:flex-start;justify-content:center}
+  #fit{position:relative;width:calc(var(--w) * 1px * var(--s));height:calc(var(--h) * 1px * var(--s))}
+  #f{width:calc(var(--w) * 1px);height:calc(var(--h) * 1px);border:0;display:block;background:#000;
+     transform:scale(var(--s));transform-origin:top left}
+</style></head>
+<body>
+<!-- widget.html 을 지정한 크기(기본 390×844)로 띄우는 검증용 프레임.
+     사용: _t/framew.html?w=360&h=240&sym=btc&s=1   (s = 화면에 맞추는 배율) -->
+<div id="fit"><iframe id="f" title="widget.html 검증"></iframe></div>
+<script>
+  (function(){
+    var q = new URLSearchParams(location.search);
+    var w = +(q.get("w") || 390), h = +(q.get("h") || 844), s = +(q.get("s") || 1);
+    var st = document.documentElement.style;
+    st.setProperty("--w", w); st.setProperty("--h", h); st.setProperty("--s", s);
+    document.getElementById("f").src = "../widget.html" + (q.get("sym") ? "?sym=" + encodeURIComponent(q.get("sym")) : "");
+  })();
+</script>
+</body></html>
