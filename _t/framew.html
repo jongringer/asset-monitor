@@ -18,7 +18,11 @@
     var w = +(q.get("w") || 390), h = +(q.get("h") || 844), s = +(q.get("s") || 1);
     var st = document.documentElement.style;
     st.setProperty("--w", w); st.setProperty("--h", h); st.setProperty("--s", s);
-    document.getElementById("f").src = "../widget.html" + (q.get("sym") ? "?sym=" + encodeURIComponent(q.get("sym")) : "");
+    var src = "../widget.html";
+    var qs = [];
+    if(q.get("sym")) qs.push("sym=" + encodeURIComponent(q.get("sym")));
+    if(q.get("v")) qs.push("v=" + encodeURIComponent(q.get("v")));      /* 캐시 무효화용 */
+    document.getElementById("f").src = src + (qs.length ? "?" + qs.join("&") : "");
   })();
 </script>
 </body></html>
