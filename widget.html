@@ -555,14 +555,35 @@ function qWorld(a){
 }
 function qCoin(a){
   var inst = (a.id === "eth") ? "ETH-USDT" : "BTC-USDT";
-  return textOf("https://www.okx.com/api/v5/market/ticker?instId=" + inst + "&_=" + Date.now(), 5000)
-    .then(function(t){
-      var d = JSON.parse(t), row = d && d.data && d.data[0];
-      if(!row) throw new Error("bad okx ticker");
-      var last = parseFloat(row.last), open = parseFloat(row.open24h);
-      if(!isFinite(last)) throw new Error("no price");
-      return {px:last, chg:(isFinite(open) && open) ? (last - open) / open * 100 : null, src:"OKX"};
-    });
+  var name = (a.id === "eth") ? "ethereum" : "bitcoin";
+  function byOkx(){
+    return textOf("https://www.okx.com/api/v5/market/ticker?instId=" + inst + "&_=" + Date.now(), 5000)
+      .then(function(t){
+        var d = JSON.parse(t), row = d && d.data && d.data[0];
+        if(!row) throw new Error("bad okx ticker");
+        var last = parseFloat(row.last), open = parseFloat(row.open24h);
+        if(!isFinite(last)) throw new Error("no price");
+        return {px:last, chg:(isFinite(open) && open) ? (last - open) / open * 100 : null, src:"OKX"};
+      });
+  }
+  /* OKX가 막힐 때 index.html 과 같은 대체 경로(CoinGecko → Upbit) */
+  function byGecko(){
+    return textOf("https://api.coingecko.com/api/v3/simple/price?ids=" + name + "&vs_currencies=usd&include_24hr_change=true&_=" + Date.now(), 5000)
+      .then(function(t){
+        var d = JSON.parse(t), row = d && d[name];
+        if(!row || !isFinite(row.usd)) throw new Error("bad gecko");
+        return {px:Number(row.usd), chg:isFinite(row.usd_24h_change) ? Number(row.usd_24h_change) : null, src:"CoinGecko"};
+      });
+  }
+  function byUpbit(){
+    return textOf("https://api.upbit.com/v1/ticker?markets=USDT-" + (a.id === "eth" ? "ETH" : "BTC") + "&_=" + Date.now(), 5000)
+      .then(function(t){
+        var d = JSON.parse(t), row = d && d[0];
+        if(!row) throw new Error("bad upbit");
+        return {px:Number(row.trade_price), chg:isFinite(row.signed_change_rate) ? Number(row.signed_change_rate) * 100 : null, src:"Upbit"};
+      });
+  }
+  return byOkx().catch(byGecko).catch(byUpbit);
 }
 function qOKX(a){
   return textOf("https://www.okx.com/api/v5/market/ticker?instId=" + encodeURIComponent(a.okx) + "&_=" + Date.now(), 5000)
@@ -1035,7 +1056,8 @@ function tick(force){
     v.t = Date.now();
     ST.px = v.px; ST.chg = v.chg; ST.t = v.t; ST.src = v.src || "";
     render();
-  }).catch(function(){
+  }).catch(function(e){
+    window.__wLastErr = String((e && e.message) || e);
     if(a.id === cur().id && ST.px == null) render();
     lastAt = Date.now() - wait + 1200;      // 실패하면 조금 뒤 다시
   }).then(function(){ busy = false; });
