@@ -992,7 +992,7 @@ function applySym(){
   saveCfg();
   ST.px = null; ST.chg = null; ST.prevPx = null; ST.t = 0; ST.src = "";
   SER.key = ""; SER.bars = null; SER.fail = false;
-  lastAt = 0;
+  lastAt = 0; busy = false; busyAt = 0;      // 이전 종목 요청 결과는 버리고 곧바로 새로 받는다
   render();
   loadBars(true);
   tick(true);
@@ -1047,15 +1047,28 @@ thmEl.addEventListener("click", function(){
   applyTheme(document.documentElement.getAttribute("data-theme") === "day" ? "night" : "day", true);
 });
 
-/* ───────── 2초 갱신 고리 ───────── */
-var busy = false, lastAt = 0;
+/* ───────── 2초 갱신 고리 ─────────
+   거래소·프록시가 응답을 닫지 않을 때 한 번의 요청에 목이 올리지 않도록,
+   시세 요청 전체에 감시 시간(12초)과 갈힘 풀기(14초)를 둔다. */
+function withTimeout(p, ms, tag){
+  return new Promise(function(resolve, reject){
+    var done = false;
+    var t = setTimeout(function(){ if(!done){ done = true; reject(new Error("timeout " + tag)); } }, ms);
+    p.then(function(v){ if(done) return; done = true; clearTimeout(t); resolve(v); },
+           function(e){ if(done) return; done = true; clearTimeout(t); reject(e); });
+  });
+}
+var busy = false, lastAt = 0, busyAt = 0;
 function tick(force){
-  if(busy) return;
+  if(busy){
+    if(Date.now() - busyAt < 14000) return;      // 아직 응답 기다리는 중
+    busy = false;                                // 너무 오래 잡혀 있으면 풀어 준다
+  }
   var a = cur();
   var wait = cadence(a);
   if(!force && Date.now() - lastAt < wait) return;
-  busy = true; lastAt = Date.now();
-  quote(a).then(function(v){
+  busy = true; lastAt = busyAt = Date.now();
+  withTimeout(quote(a), 12000, a.id).then(function(v){
     if(a.id !== cur().id) return;
     v.t = Date.now();
     ST.px = v.px; ST.chg = v.chg; ST.t = v.t; ST.src = v.src || "";
