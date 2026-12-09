@@ -1133,6 +1133,13 @@ window.addEventListener("resize", function(){
   if(rzT) clearTimeout(rzT);
   rzT = setTimeout(function(){ rzT = 0; drawChart(); }, 120);
 });
+/* 글꼴·줄 높이가 나중에 바뀌어 그래프 칸 크기가 달라져도 바로 다시 그린다 */
+if(window.ResizeObserver){
+  try{
+    var ro = new ResizeObserver(function(){ if(rzT) clearTimeout(rzT); rzT = setTimeout(function(){ rzT = 0; drawChart(); }, 60); });
+    ro.observe(spkEl);
+  }catch(e){}
+}
 })();
 </script>
 </body>
