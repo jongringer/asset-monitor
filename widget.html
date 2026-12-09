@@ -953,6 +953,7 @@ function render(){
     pctEl.textContent = "—"; pctEl.className = "pct flat";
     dcEl.innerHTML = "<small>" + (a.chgLabel || "전일") + "</small>—";
     dcEl.className = "dc";
+    srcEl.textContent = "";                       // 종목을 바꾸면 이전 종목의 출처는 지운다
     athEl.textContent = a.ath > 0 ? ("최고 " + nf(a.ath, a.dec) + (a.suf || "") + " · " + (a.athDate || "")) : (a.kind === "spread" ? "프랑스 10Y − 독일 10Y" : "최고점 조회 중…");
     drawChart();
     return;
