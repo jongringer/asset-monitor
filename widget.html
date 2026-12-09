@@ -834,12 +834,18 @@ function drawChart(){
       g.appendChild(el("rect", {x:cx - bw / 2, y:y1, width:bw, height:Math.max(1, y2 - y1), fill:col, rx:Math.min(1.2, bw / 3)}));
     }
     svgEl.appendChild(g);
-    /* 마지막 값 눈금 */
+    /* 마지막 값 눈금 (숫자가 캔들에 묻히지 않게 바탕 상자 위에) */
     var last = bars[n - 1].c;
     svgEl.appendChild(el("line", {x1:0, x2:W, y1:yOf(last), y2:yOf(last), stroke:P.grid, "stroke-width":1, "stroke-dasharray":"4 4"}));
-    var t = el("text", {x:W - 4, y:Math.max(10, Math.min(H - 4, yOf(last) - 4)), "text-anchor":"end",
-      fill:P.lab, "font-size":Math.max(9, Math.min(13, H / 9)), "font-family":"inherit", "font-weight":"700"});
-    t.textContent = nf(last, a.dec);
+    var fs = Math.max(9, Math.min(13, H / 9));
+    var lab = nf(last, a.dec) + (a.suf || "");
+    var tw = Math.min(W - 8, lab.length * fs * 0.64 + 8);
+    var ty = Math.max(2, Math.min(H - fs - 4, yOf(last) - fs - 2));
+    svgEl.appendChild(el("rect", {x:W - 4 - tw, y:ty, width:tw, height:fs + 5, rx:3,
+      fill:P.labBg, stroke:P.grid, "stroke-width":1}));
+    var t = el("text", {x:W - 8, y:ty + fs + 1, "text-anchor":"end",
+      fill:P.lab, "font-size":fs, "font-family":"inherit", "font-weight":"700"});
+    t.textContent = lab;
     svgEl.appendChild(t);
     return;
   }
