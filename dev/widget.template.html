@@ -107,12 +107,14 @@
 
   /* 3본 기둥: 이름 · 그래프 · 숫자(현재가 위 / 최고 대비 % 아래) + 맨 아래 최고·등락 줄.
      위젯은 세로로 긴 만큼 그래프가 남는 높이를 모두 받는다. */
+  /* 3본 기둥: 이름 · 그래프 · 숫자(현재가 위 / 최고 대비 % 아래) + 맨 아래 최고·등락 줄.
+     내용은 한 덩어리로 카드 가운데에 앉고, 그래프가 세로 공간을 차지한다. */
   .row .rc{display:grid;height:100%;min-height:0;width:100%;
     grid-template-columns:minmax(0,26%) minmax(0,1fr) minmax(0,auto);
-    grid-template-rows:minmax(0,1fr) auto auto auto minmax(0,1fr);
+    grid-template-rows:auto auto auto;align-content:center;
     column-gap:.38em;row-gap:0;align-items:center}
   .top{display:contents}
-  .nm{grid-column:1;grid-row:1/4;align-self:center;min-width:0;font-size:1.02em;font-weight:700;color:#FFFFFF;
+  .nm{grid-column:1;grid-row:1/3;align-self:center;min-width:0;font-size:1.02em;font-weight:700;color:#FFFFFF;
     letter-spacing:-.025em;line-height:1.16;white-space:normal;overflow:hidden;
     word-break:keep-all;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none}
   .nm .tag{display:inline-block;margin-left:.3em;padding:.14em .38em .18em;border-radius:.32em;
@@ -120,9 +122,9 @@
     color:#D8CBFF;background:rgba(139,110,255,.24);border:1px solid rgba(167,139,250,.62)}
   .row.okx .nm .tag{color:#04241A;background:#19D08A;border-color:#5BE7B4;
     box-shadow:0 0 9px rgba(25,208,138,.38)}
-  .px{grid-column:3;grid-row:2;text-align:right;font-size:1.16em;font-weight:800;color:#fff;
+  .px{grid-column:3;grid-row:1;text-align:right;font-size:1.16em;font-weight:800;color:#fff;
     font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.1;white-space:nowrap}
-  .pct{grid-column:3;grid-row:3;text-align:right;font-size:1em;font-weight:800;margin-top:.06em;
+  .pct{grid-column:3;grid-row:2;text-align:right;font-size:1em;font-weight:800;margin-top:.06em;
     font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1;color:#3F5F9E;white-space:nowrap}
   .pct.up{color:var(--up)}
   .pct.flat{color:#A7AFB9}
@@ -131,7 +133,7 @@
   .pct.lv-dg{color:#FF6B6B}
   .pct.lv-ex{color:#B98BFF}
 
-  .bot{grid-column:1/-1;grid-row:4;display:flex;align-items:baseline;justify-content:space-between;
+  .bot{grid-column:1/-1;grid-row:3;display:flex;align-items:baseline;justify-content:space-between;
     gap:.5em;min-width:0;margin-top:.2em}
   .ath{font-size:.8em;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.002em}
@@ -153,7 +155,7 @@
   @media (prefers-reduced-motion: reduce){.dc.fu::after,.dc.fd::after{animation:none;opacity:1}}
 
   /* 미니 그래프 — index.html 의 .spk 상자 그대로(은은한 바탕 + 안쪽 테두리), 위젯에서는 칸을 꽉 채운다 */
-  .spk{grid-column:2;grid-row:1/4;align-self:center;justify-self:stretch;position:relative;
+  .spk{grid-column:2;grid-row:1/3;align-self:center;justify-self:stretch;position:relative;
     min-width:0;min-height:2em;margin:0;overflow:hidden;border-radius:.42em;
     background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
@@ -750,9 +752,8 @@ function fitChart(){
   if(!rc) return;
   var bot = rc.querySelector(".bot"), px = rc.querySelector(".px"), pct = rc.querySelector(".pct");
   var w = spkEl.clientWidth;
-  /* 그래프 칸이 쓸 수 있는 세로 = 카드 안쪽 − 현재가·최고 대비 %·맨 아래 '최고 · 전일' 줄 */
-  var area = rc.clientHeight - (bot ? bot.offsetHeight + 4 : 0)
-           - (px ? px.offsetHeight : 0) - (pct ? pct.offsetHeight : 0) - 6;
+  /* 그래프 칸이 쓸 수 있는 세로 = 카드 안쪽 − 맨 아래 '최고 · 전일' 줄 */
+  var area = rc.clientHeight - (bot ? bot.offsetHeight + 4 : 0);
   if(w < 12 || area < 20) return;
   var h = Math.max(30, Math.min(area, Math.round(w * 1.35)));
   if(Math.abs((spkEl.offsetHeight || 0) - h) > 1) spkEl.style.height = h + "px";
