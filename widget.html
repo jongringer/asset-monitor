@@ -761,8 +761,8 @@ function fitChart(){
   if(!rc) return;
   var bot = rc.querySelector(".bot"), px = rc.querySelector(".px"), pct = rc.querySelector(".pct");
   var w = spkEl.clientWidth;
-  /* 그래프 칸이 쓸 수 있는 세로 = 카드 안쪽 − 맨 아래 '최고 · 전일' 줄 */
-  var area = rc.clientHeight - (bot ? bot.offsetHeight + 4 : 0);
+  /* 그래프 칸이 쓸 수 있는 세로 = 카드 안쪽 − 맨 아래 '최고 · 전일' 줄(-여유 10px) */
+  var area = rc.clientHeight - (bot ? bot.offsetHeight + 10 : 0);
   if(w < 12 || area < 20) return;
   var h = Math.max(30, Math.min(area, Math.round(w * 1.5)));
   if(Math.abs((spkEl.offsetHeight || 0) - h) > 1) spkEl.style.height = h + "px";
