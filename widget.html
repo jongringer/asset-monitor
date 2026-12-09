@@ -73,7 +73,7 @@
   /* ── 목록 카드(= index.html main) — 한 행이 카드를 채운다.
      세로로 긴 폰 화면에서는 카드가 위아래 여백을 두고 '위젯 카드'처럼 앉고,
      작은 위젯 창에서는 남는 높이를 그대로 다 쓴다(2026-12-09). */
-  main{flex:0 1 auto;display:flex;width:100%;min-height:0;aspect-ratio:13/15;max-height:100%;
+  main{flex:0 1 auto;display:flex;width:100%;min-height:0;aspect-ratio:13/11.6;max-height:100%;
     padding-bottom:0;background:var(--panel);border:1px solid var(--edge);border-radius:.68em;overflow:hidden}
   .row{
     position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
@@ -697,7 +697,7 @@ var TFQ = {
   "1wk":{range:"1y",  iv:"1wk", live:600000},
   "1mo":{range:"3y",  iv:"1mo", live:900000}
 };
-var SER = {tf:"", sym:"", bars:null, at:0, busy:false, fail:false};
+var SER = {tf:"", sym:"", bars:null, at:0, busy:false, busyAt:0, fail:false};
 function chartSym(a){
   if(a.kind === "spread" || a.mkt === "night") return null;      // investing·야간선물은 위젯 차트 없음
   if(a.histSym || a.yahoo) return a.histSym || a.yahoo;
@@ -709,7 +709,11 @@ function loadBars(force){
   if(!sym){ SER.bars = null; SER.fail = false; drawChart(); return Promise.resolve(); }
   var key = cfg.sym + "|" + cfg.tf;
   if(!force && SER.key === key && SER.bars && (Date.now() - SER.at) < q.live) return Promise.resolve();
-  if(SER.busy) return SER.busy;
+  if(SER.busy){
+    if(Date.now() - (SER.busyAt || 0) < 40000) return SER.busy;   /* 아직 응답 기다리는 중 */
+    SER.busy = false;                                            /* 오래 모사리면 한 번 포기하고 새로 */
+  }
+  SER.busyAt = Date.now();
   var alt = (a.nvCode && !a.nvIdx && /\.KS$/.test(sym)) ? a.nvCode + ".KQ" : null;
   function grab(s){
     var url = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(s) +
