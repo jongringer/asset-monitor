@@ -698,6 +698,19 @@ var TFQ = {
   "1mo":{range:"3y",  iv:"1mo", live:900000}
 };
 var SER = {tf:"", sym:"", bars:null, at:0, busy:false, busyAt:0, fail:false};
+/* 마지막으로 받은 봉을 기기에 남겨 둔다 — 다시 열 때 그래프가 바로 보이고,
+   프록시·Yahoo가 잠시 막혀도 마지막 모양을 그대로 보여 줄 수 있다(index.html 의 apm.hist 와 같은 취지). */
+var BARS_KEY = "apm.widget.bars.v1";
+function barsRestore(key){
+  try{
+    var c = JSON.parse(localStorage.getItem(BARS_KEY) || "null");
+    if(c && c.key === key && c.bars && c.bars.length > 1) return c.bars;
+  }catch(e){}
+  return null;
+}
+function barsSave(key, bars){
+  try{ localStorage.setItem(BARS_KEY, JSON.stringify({key:key, at:Date.now(), bars:bars})); }catch(e){}
+}
 function chartSym(a){
   if(a.kind === "spread" || a.mkt === "night") return null;      // investing·야간선물은 위젯 차트 없음
   if(a.histSym || a.yahoo) return a.histSym || a.yahoo;
@@ -715,6 +728,8 @@ function loadBars(force){
   }
   SER.busyAt = Date.now();
   var alt = (a.nvCode && !a.nvIdx && /\.KS$/.test(sym)) ? a.nvCode + ".KQ" : null;
+  var cached = barsRestore(key);
+  if(!SER.bars && cached){ SER.bars = cached; SER.key = key; SER.fail = false; drawChart(); }
   function grab(s){
     var url = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(s) +
               "?range=" + q.range + "&interval=" + q.iv + "&includePrePost=false&_=" + Date.now();
@@ -736,9 +751,12 @@ function loadBars(force){
   SER.busy = grab(sym).catch(function(e){ if(alt) return grab(alt); throw e; }).then(function(bars){
     if(cfg.sym !== a.id) return;
     SER.bars = bars; SER.key = key; SER.at = Date.now(); SER.fail = false;
+    var lastT = bars[bars.length - 1].t;
+    if(!SER.savedT || SER.savedT !== lastT){ barsSave(key, bars); SER.savedT = lastT; }
     drawChart();
   }, function(){
     if(cfg.sym !== a.id) return;
+    if(SER.key === key && SER.bars && SER.bars.length > 1){ drawChart(); return; }   /* 캐시로 버틴다 */
     SER.bars = null; SER.key = ""; SER.fail = true;
     drawChart();
   }).then(function(){ SER.busy = false; });
