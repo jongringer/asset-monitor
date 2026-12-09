@@ -775,6 +775,14 @@ function dom(v, minSpan){
   if(span < need){ lo = hi - need; span = need; }
   return {top:hi + span * 0.10, total:span + span * 0.18};
 }
+/* 0%를 꼭 넣지 않는 눈금(1분봉 오늘 흐름) — 데이터 폭에만 맞춘다 */
+function domFree(v, minSpan){
+  var mn = v[0], mx = v[0], i;
+  for(i = 1; i < v.length; i++){ if(v[i] < mn) mn = v[i]; if(v[i] > mx) mx = v[i]; }
+  var span = mx - mn, need = minSpan || 0.2;
+  if(span < need){ var mid = (mx + mn) / 2; mn = mid - need / 2; mx = mid + need / 2; span = need; }
+  return {top:mx + span * 0.10, total:span + span * 0.18};
+}
 var CH = {sig:"", lv:null, yF:null, xa:0, ya:0, xb:0};
 function drawChart(){
   fitChart();
@@ -849,24 +857,30 @@ function drawChart(){
     svgEl.appendChild(t);
     return;
   }
-  /* 선 그래프: 3년 최고점 대비 %(0% = 3년 최고) — index.html 미니 그래프와 같은 규칙 */
+  /* 선 그래프 — 월·주·일봉은 0% = 3년 최고점(index.html 미니 그래프와 같은 규칙),
+     1분봉은 '오늘 첫 봉'을 0%로 둔 오늘 흐름(3년 최고 기준으로는 하루 안의 꿈지럭이 보이지 않는다). */
+  var intraday = (cfg.tf === "m1");
+  var base0 = intraday ? bars[0].c : 0;
+  function lineV(v){ return intraday ? (v / base0 - 1) * 100 : pctOf(a, v); }
   var vals = [];
   for(var k = 0; k < bars.length; k++){
-    var p = pctOf(a, bars[k].c);
+    var p = lineV(bars[k].c);
     if(p != null) vals.push(p);
   }
   if(vals.length < 2) return;
-  var liveP = pctOf(a, ST.px != null ? ST.px : bars[bars.length - 1].c);
+  var liveP = lineV(ST.px != null ? ST.px : bars[bars.length - 1].c);
   var all = vals.slice();
   if(liveP != null) all.push(liveP);
-  var dm = dom(all, cfg.tf === "m1" ? 0.3 : 1.0), inner = H - 4;
+  var dm = intraday ? domFree(all, 0.2) : dom(all, 2.0), inner = H - 4;
   var yF = function(v){ return Math.max(1, Math.min(H - 1, 2 + (dm.top - v) / dm.total * inner)); };
   var nn = vals.length, step2 = (W - 4) / (nn + 1);
   var lw = nn > 60 ? 1.4 : 2;
   var xF = function(idx){ return 2 + idx * step2; };
   var g2 = el("g", {});
   var y0 = yF(0);
-  g2.appendChild(el("line", {x1:2, x2:W - 2, y1:y0, y2:y0, stroke:P.base, "stroke-width":1, "stroke-dasharray":"3 3.4"}));
+  if(0 <= dm.top && 0 >= dm.top - dm.total){
+    g2.appendChild(el("line", {x1:2, x2:W - 2, y1:y0, y2:y0, stroke:P.base, "stroke-width":1, "stroke-dasharray":"3 3.4"}));
+  }
   for(var s = 1; s < nn; s++){
     var rise = vals[s] >= vals[s - 1];
     g2.appendChild(el("line", {x1:xF(s - 1).toFixed(2), y1:yF(vals[s - 1]).toFixed(2),
