@@ -124,6 +124,9 @@
     box-shadow:0 0 9px rgba(25,208,138,.38)}
   .px{grid-column:3;grid-row:1;text-align:right;font-size:1.16em;font-weight:800;color:#fff;
     font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.1;white-space:nowrap}
+  /* 현재가와 최고 대비 %는 한 덩어리로 — 그래프가 세로로 길어도 둘이 떨어지지 않게 */
+  .pr{grid-column:3;grid-row:1/3;align-self:center;min-width:0;display:flex;flex-direction:column;
+    align-items:flex-end;justify-content:center}
   .pct{grid-column:3;grid-row:2;text-align:right;font-size:1em;font-weight:800;margin-top:.06em;
     font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1;color:#3F5F9E;white-space:nowrap}
   .pct.up{color:var(--up)}
@@ -269,8 +272,10 @@
         <div class="top">
           <div class="nm"><span class="nl">비트코인</span></div>
           <div class="spk" id="spk" role="img" aria-label="미니 그래프"><svg id="chart" aria-hidden="true"></svg></div>
-          <div class="px">—</div>
-          <div class="pct flat">—</div>
+          <div class="pr">
+            <div class="px">—</div>
+            <div class="pct flat">—</div>
+          </div>
         </div>
         <div class="bot">
           <div class="ath">최고점 조회 중…</div>
@@ -755,7 +760,7 @@ function fitChart(){
   /* 그래프 칸이 쓸 수 있는 세로 = 카드 안쪽 − 맨 아래 '최고 · 전일' 줄 */
   var area = rc.clientHeight - (bot ? bot.offsetHeight + 4 : 0);
   if(w < 12 || area < 20) return;
-  var h = Math.max(30, Math.min(area, Math.round(w * 1.35)));
+  var h = Math.max(30, Math.min(area, Math.round(w * 1.5)));
   if(Math.abs((spkEl.offsetHeight || 0) - h) > 1) spkEl.style.height = h + "px";
 }
 function dom(v, minSpan){
