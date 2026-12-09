@@ -717,6 +717,22 @@ function chartSym(a){
   if(a.nvCode && !a.nvIdx) return a.nvCode + ".KS";              // 앱에서 더한 국내 주식 — 없으면 .KQ 로 한 번 더
   return null;
 }
+/* 코인(BTC·ETH)은 OKX 캔들을 직접 받는다 — 프록시를 거치지 않아 위젯 기본 종목의 그래프가 가장 빨리 뜬다. */
+function okxBars(a, tf){
+  var bar = {m1:"1m", "1d":"1D", "1wk":"1W", "1mo":"1M"}[tf] || "1D";
+  var lim = (tf === "m1") ? 300 : (tf === "1d" ? 90 : (tf === "1wk" ? 53 : 37));
+  var inst = (a.id === "eth") ? "ETH-USDT" : "BTC-USDT";
+  return textOf("https://www.okx.com/api/v5/market/candles?instId=" + inst + "&bar=" + bar + "&limit=" + lim + "&_=" + Date.now(), 6000)
+    .then(function(t){
+      var d = JSON.parse(t), rows = d && d.data;
+      if(!Array.isArray(rows) || rows.length < 2) throw new Error("bad okx candles");
+      var out = rows.map(function(r){
+        return {t:Math.floor(Number(r[0]) / 1000), o:Number(r[1]), h:Number(r[2]), l:Number(r[3]), c:Number(r[4])};
+      });
+      out.sort(function(x, y){ return x.t - y.t; });
+      return out;
+    });
+}
 function loadBars(force){
   var a = cur(), sym = chartSym(a), q = TFQ[cfg.tf] || TFQ["1mo"];
   if(!sym){ SER.bars = null; SER.fail = false; drawChart(); return Promise.resolve(); }
@@ -748,7 +764,10 @@ function loadBars(force){
       return out;
     });
   }
-  SER.busy = grab(sym).catch(function(e){ if(alt) return grab(alt); throw e; }).then(function(bars){
+  SER.busy = ((a.mkt === "coin")
+      ? okxBars(a, cfg.tf).catch(function(){ return grab(sym); })
+      : grab(sym).catch(function(e){ if(alt) return grab(alt); throw e; })
+    ).then(function(bars){
     if(cfg.sym !== a.id) return;
     SER.bars = bars; SER.key = key; SER.at = Date.now(); SER.fail = false;
     var lastT = bars[bars.length - 1].t;
