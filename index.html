@@ -1200,7 +1200,7 @@
   .spbadge.sp-calm{color:#5BE3A2;background:rgba(47,191,113,.20);box-shadow:0 0 0 1px rgba(47,191,113,.28)}
   .spbadge.sp-warn{color:#FFC061;background:rgba(245,166,35,.22);box-shadow:0 0 0 1px rgba(245,166,35,.30)}
   .spbadge.sp-risk{color:#FF8A8C;background:rgba(239,90,92,.24);box-shadow:0 0 0 1px rgba(239,90,92,.32);
-    animation:spRisk 1.15s ease-in-out infinite}
+    animation:spRisk 1.15s ease-in-out infinite;will-change:opacity}
   .spbadge.sp-panic{color:#E7C9FF;background:rgba(176,107,255,.34);border-color:#C89BFF;
     box-shadow:0 0 10px rgba(176,107,255,.55),inset 0 0 8px rgba(176,107,255,.22);
     animation:spPanic .52s steps(1,end) infinite}
@@ -1213,8 +1213,9 @@
   /* 발작: 0.52초 주기로 '켜짐/꺼짐'을 또렷하게 — 색은 그대로 두고 불투명도만 빠르게 */
   @keyframes spPanic{0%,49%{opacity:1}50%,100%{opacity:.28}}
   /* 위험: 발작보다 느리고 부드러운 1.15초 호흡 — 두 단계 모두 '깜박'이되 위험이 더 차분하게 보이도록
-     색은 그대로 두고 불투명도만 오간다(밤·낮 어느 테마에서도 같은 규칙). */
-  @keyframes spRisk{0%,100%{opacity:1}46%{opacity:.38}}
+     색은 그대로 두고 불투명도만 오간다(밤·낮 어느 테마에서도 같은 규칙).
+     낮은 0.38까지 내리면 크림 바탕에서 배지가 거의 사라져 읽기 어렵다 → 바로 .55까지만 내린다. */
+  @keyframes spRisk{0%,100%{opacity:1}46%{opacity:.55}}
   @media (prefers-reduced-motion: reduce){
     .spbadge.sp-panic{animation:none;box-shadow:0 0 0 2px rgba(200,155,255,.7)}
     .spbadge.sp-risk{animation:none;box-shadow:0 0 0 2px rgba(239,90,92,.55)}
