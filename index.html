@@ -1199,7 +1199,8 @@
   /* 밤 테마 */
   .spbadge.sp-calm{color:#5BE3A2;background:rgba(47,191,113,.20);box-shadow:0 0 0 1px rgba(47,191,113,.28)}
   .spbadge.sp-warn{color:#FFC061;background:rgba(245,166,35,.22);box-shadow:0 0 0 1px rgba(245,166,35,.30)}
-  .spbadge.sp-risk{color:#FF8A8C;background:rgba(239,90,92,.24);box-shadow:0 0 0 1px rgba(239,90,92,.32)}
+  .spbadge.sp-risk{color:#FF8A8C;background:rgba(239,90,92,.24);box-shadow:0 0 0 1px rgba(239,90,92,.32);
+    animation:spRisk 1.15s ease-in-out infinite}
   .spbadge.sp-panic{color:#E7C9FF;background:rgba(176,107,255,.34);border-color:#C89BFF;
     box-shadow:0 0 10px rgba(176,107,255,.55),inset 0 0 8px rgba(176,107,255,.22);
     animation:spPanic .52s steps(1,end) infinite}
@@ -1211,9 +1212,21 @@
     box-shadow:0 0 0 1px rgba(75,17,144,.4);animation:spPanic .52s steps(1,end) infinite}
   /* 발작: 0.52초 주기로 '켜짐/꺼짐'을 또렷하게 — 색은 그대로 두고 불투명도만 빠르게 */
   @keyframes spPanic{0%,49%{opacity:1}50%,100%{opacity:.28}}
+  /* 위험: 발작보다 느리고 부드러운 1.15초 호흡 — 두 단계 모두 '깜박'이되 위험이 더 차분하게 보이도록
+     색은 그대로 두고 불투명도만 오간다(밤·낮 어느 테마에서도 같은 규칙). */
+  @keyframes spRisk{0%,100%{opacity:1}46%{opacity:.38}}
   @media (prefers-reduced-motion: reduce){
     .spbadge.sp-panic{animation:none;box-shadow:0 0 0 2px rgba(200,155,255,.7)}
+    .spbadge.sp-risk{animation:none;box-shadow:0 0 0 2px rgba(239,90,92,.55)}
+    html[data-theme="day"] .spbadge.sp-risk{box-shadow:0 0 0 2px rgba(198,47,47,.5)}
   }
+  /* 목록 행 이름 바로 옆 상태 배지(달러/엔 — 2026-12-11 사용자 요청).
+     이름 기둥은 390px 화면에서 내용 폭이 약 114px이라 '달러/엔'(56.6px) 뒤에 남는 57px 안에
+     접히지 않고 들어가야 한다 → 글씨 0.78em(≈13px)·좌우 여백 축소·최소폭 2.6em로 줄였다.
+     (넘치면 inline-block 이 다음 줄로 접혀 이름 두 줄 + 행 높이 증가가 된다) */
+  .nm .nmsb{font-size:.78em;min-width:2.6em;margin-left:.34em;padding:.12em .34em .16em;
+    border-radius:.34em;vertical-align:.14em;letter-spacing:-.02em}
+  .nm .nmsb[hidden]{display:none}
   /* 스프레드 행: 왼쪽 막대는 상태 색(자바스크립트가 칠한다) — 장중 광택은 끈다 */
   .row.spc .ind{background:#8B939D}
   .row.spc .ind > .gl{opacity:0;animation:none}
@@ -4585,7 +4598,8 @@
         '</div>'+
         '<div class="rc">'+
         '<div class="top">'+
-          '<div class="nm"><span class="nl">'+rowName(a)+'</span>'+(a.tag?'<span class="tag">'+a.tag+'</span>':'')+'</div>'+
+          '<div class="nm"><span class="nl">'+rowName(a)+'</span>'+(a.tag?'<span class="tag">'+a.tag+'</span>':'')+
+            (a.id==="jpy"?'<span class="spbadge nmsb" id="nmsb-'+a.id+'" hidden></span>':'')+'</div>'+
           '<span class="spk" id="spk-'+a.id+'" role="button" tabindex="0" aria-label="확대 차트 보기"></span>'+
           '<div class="px">—</div>'+
           '<div class="pct flat">—</div>'+
@@ -4628,6 +4642,9 @@
     var pxEl = el.querySelector(".px"), pEl = el.querySelector(".pct"),
         dcEl = el.querySelector(".dc"), athEl = el.querySelector(".ath"),
         nmEl = el.querySelector(".nm .nl") || el.querySelector(".nm");
+    /* 이름 옆 상태 배지(지금은 달러/엔만) — 값이 없으면 숨기고, 있으면 단계 색·글자를 맞춘다.
+       진짜인 위험은 .sp-risk·발작은 .sp-panic 이 붙어 CSS가 깜박임을 준다(2026-12-11 사용자 요청). */
+    var nmsbEl = el.querySelector(".nm .nmsb");
 
     // 장중/마감에 따라 행 이름 자동 전환: 삼성전자 ↔ 삼성전자 예상가
     var nm = rowName(a);
@@ -4643,11 +4660,22 @@
       LAST_PX[a.id] = null;                       // 값이 사라졌다 돌아올 때 점멸하지 않도록
       pxEl.textContent = "—"; pEl.textContent = "—"; pEl.className = "pct flat";
       dcEl.textContent = "대기";
+      if(nmsbEl){ nmsbEl.hidden = true; nmsbEl.textContent = ""; }
       try{ drawSpark(a, null); }catch(e){}
       return;
     }
 
     var px = Number(s.px);
+    if(nmsbEl){                                     // 달러/엔: 155·160·165엔 기준 네 단계
+      var jlv = jpyLevel(px);
+      if(jlv){
+        nmsbEl.hidden = false;
+        nmsbEl.className = "spbadge nmsb sp-" + jlv;
+        nmsbEl.textContent = JPY_TXT[jlv];
+      }else{
+        nmsbEl.hidden = true; nmsbEl.textContent = "";
+      }
+    }
     pf("px", a.id);
     var hasAth = a.ath > 0;
     var isNew = hasAth && px > a.ath;             // 3년내 최고점 갱신 시 자동 반영
