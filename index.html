@@ -561,28 +561,31 @@
   .cvfx .fx2 .fxp{font-size:.74em;font-weight:800;color:#A7AFB9}
   .cvfx .fx2 .fxp.up{color:var(--up)}
   .cvfx .fx2 .fxp.down{color:var(--down)}
-  /* 연관 지표 바 — 한국타이어테크놀로지 큰 차트에서만 나오는 두 칩(유로/원 · FR vs DE) */
-  .cvmb{display:flex;gap:.4em;margin-top:.52em}
+  /* 연관 지표 바 — 한국타이어테크놀로지 큰 차트에서만 나오는 세 칸(유로/원 · FR vs DE · 고무).
+     390px 폰에서도 한 줄에 나란히 들어가게 3열 그리드로 두고 글씨·여백을 조금씩 좁혔다(2026-12-10). */
+  .cvmb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.26em;margin-top:.52em}
   .cvmb[hidden]{display:none}
   .cvmb .mb[hidden]{display:none}
   .cvmb .mbv .spbadge[hidden]{display:none}
-  .cvmb .mb{all:unset;cursor:pointer;flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.18em;
-    padding:.5em .58em .54em;border-radius:.66em;border:1px solid rgba(255,255,255,.13);
+  .cvmb .mb{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:.16em;
+    padding:.44em .44em .48em;border-radius:.62em;border:1px solid rgba(255,255,255,.13);
     background:linear-gradient(180deg,#161D27 0%,#121820 100%);
     box-shadow:0 1px 2px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);
     transition:background .12s ease,transform .08s ease}
   .cvmb .mb:active{background:#1D2632;transform:translateY(1px)}
-  .cvmb .mbl{display:flex;align-items:center;justify-content:space-between;gap:.3em;
-    font-size:.6em;font-weight:800;letter-spacing:.055em;color:#9FB0C4;line-height:1}
-  .cvmb .mba{color:#7C8899;font-size:1.35em;font-weight:800;line-height:.82}
-  .cvmb .mbv{display:flex;align-items:baseline;gap:.3em;min-width:0;
-    font-size:.96em;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;
-    letter-spacing:-.014em;line-height:1.16;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cvmb .mbd{font-size:.66em;font-weight:800;color:#98A2AD;font-variant-numeric:tabular-nums;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cvmb .mbl{display:flex;align-items:center;justify-content:space-between;gap:.24em;
+    font-size:.56em;font-weight:800;letter-spacing:.03em;color:#9FB0C4;line-height:1;
+    white-space:nowrap;overflow:hidden}
+  .cvmb .mbt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .cvmb .mba{flex:0 0 auto;color:#7C8899;font-size:1.3em;font-weight:800;line-height:.82}
+  .cvmb .mbv{display:flex;align-items:baseline;gap:.22em;min-width:0;
+    font-size:.84em;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;
+    letter-spacing:-.03em;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cvmb .mbd{font-size:.76em;font-weight:900;color:#98A2AD;font-variant-numeric:tabular-nums;
+    letter-spacing:-.02em;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cvmb .mbd.up{color:var(--up)}
   .cvmb .mbd.down{color:var(--down)}
-  .cvmb .mbv .spbadge{font-size:.8em;min-width:2.9em;padding:.1em .38em .14em}
+  .cvmb .mbv .spbadge{font-size:.66em;min-width:2.5em;padding:.1em .3em .14em;letter-spacing:0}
   .cvseg{display:flex;gap:.3em;margin-top:.62em}
   .cvseg button{all:unset;cursor:pointer;flex:1 1 0;text-align:center;font-size:.84em;font-weight:800;
     color:#96A0AB;padding:.76em .2em;border-radius:.55em;letter-spacing:.02em;
@@ -1548,6 +1551,11 @@
           <span class="mbl"><span class="mbt">FR vs DE 10Y</span><span class="mba" aria-hidden="true">›</span></span>
           <span class="mbv"><span id="cvMbSpPx">—</span><span class="spbadge sp-calm" id="cvMbSpLv" hidden>—</span></span>
           <span class="mbd" id="cvMbSpChg">불러오는 중…</span>
+        </button>
+        <button class="mb" id="cvMbRb" type="button" aria-label="고무(Rubber) 가격 확대 차트 열기">
+          <span class="mbl"><span class="mbt">고무 (Rubber)</span><span class="mba" aria-hidden="true">›</span></span>
+          <span class="mbv"><span id="cvMbRbPx">—</span></span>
+          <span class="mbd" id="cvMbRbChg">불러오는 중…</span>
         </button>
       </div>
       <div class="cvseg" id="cvSeg" role="group" aria-label="차트 봉 단위">
@@ -5967,18 +5975,18 @@
   /* 추가: 3년 시세를 먼저 받아 3년 최고점을 정하고 목록에 붙인다 */
   function addTe(sym, optName, optSs){
     sym = String(sym||"").trim().toUpperCase();
-    if(!sym){ teMsg("종목 심볼을 확인해 주세요.", true); return; }
+    if(!sym){ teMsg("종목 심볼을 확인해 주세요.", true); return Promise.resolve(false); }
     for(var i=0;i<ASSETS.length;i++){
       if(String(ASSETS[i].te||"").toUpperCase() === sym || (optSs && ASSETS[i].ss === optSs)){
-        teMsg("이미 목록에 있는 종목입니다.", true); return;
+        teMsg("이미 목록에 있는 종목입니다.", true); return Promise.resolve(false);
       }
     }
     var c = teCatBySym(sym);
     var name = (optName && String(optName).trim()) || (c ? (c.sh || c.k) : sym);
     var id = "t:" + sym.replace(/[^A-Z0-9]/g, "");
     teMsg(name + " · 3년 시세를 조회하는 중…");
-    teSeries(sym, true).then(function(ser){
-      if(BY[id]){ teMsg("이미 목록에 있는 종목입니다.", true); return; }
+    return teSeries(sym, true).then(function(ser){
+      if(BY[id]){ teMsg("이미 목록에 있는 종목입니다.", true); return false; }
       var def = {id:id, custom:true, name:name, te:sym, ss:(optSs || null), mkt:"te", cat:pickCat("cmdty"),
                  yahoo:null, ath:0, athDate:"", dec:(c ? c.d : ser.meta.dec || 2), cur:"", chgLabel:"전일",
                  tag:(optSs ? "SunSirs" : "TE")};
@@ -5993,8 +6001,10 @@
       teMsg(def.name + (c && c.k && c.k !== def.name ? " (" + c.k + ")" : "") + " 추가됨 · 3년 최고 " +
             nf(def.ath, def.dec) + " (" + def.athDate + ")" + (ser.meta.unit ? " · " + ser.meta.unit : ""));
       teHist(def, TF);
+      return true;
     }).catch(function(e){
       teMsg("추가하지 못했습니다: " + ((e && e.message) || e) + " — URL·이름을 확인해 주세요.", true);
+      return false;
     });
   }
   /* SunSirs 상품 추가: 번호를 알면 바로, 모르면 페이지에서 이름을 읽어 TradingEconomics 심볼을 찾는다 */
@@ -7552,7 +7562,60 @@
     }
     if(px == null) fxPrime();
   }
-  /* 한국타이어테크놀로지 차트의 연관 지표 바 — 유로/원 · FR vs DE 10Y */
+  /* 고무(Rubber · TradingEconomics JN1:COM) — 한국타이어 원가의 핵심 원자재.
+     · 목록에 넣어 둔 종목이 있으면 그 시세(priceOf)를 그대로 쓴다.
+     · 목록에 없으면 이 심볼만 따로 받아 와서(3년 시세 캐시 10분) 칩에 보여 준다.
+     · 누르면 고무 큰 차트로 — 목록에 없으면 목록에 더한 뒤 차트로 넘어간다. 2026-12-10 사용자 요청. */
+  var RB_SYM = "JN1:COM", RB_ID = "t:JN1COM", RB_TRY_AT = 0;
+  function rbCat(){ return teCatBySym(RB_SYM); }
+  function rbAsset(){
+    for(var i = 0; i < ASSETS.length; i++){
+      var a = ASSETS[i]; if(!a) continue;
+      if(String(a.te || "").toUpperCase() === RB_SYM) return a;   // addTe가 만든 종목(te 심볼)
+      if(a.id === RB_ID) return a;
+      if(String(a.name || "").trim() === "고무 (Rubber)") return a;
+    }
+    return null;
+  }
+  /* 칩에 쓸 현재가·전일 등락률 — 목록 종목 우선, 없으면 따로 받아 둔 값 */
+  function rbQuote(){
+    var a = rbAsset();
+    if(a){
+      var s = priceOf(a);
+      if(s && s.px != null) return {px:s.px, chg:s.chg, dec:(a.dec > 0 ? a.dec : 2), a:a};
+      return null;                      // 정규 세션이 이 종목을 곧 갱신해 온다
+    }
+    var s2 = state[RB_ID];
+    if(s2 && s2.px != null) return {px:s2.px, chg:s2.chg, dec:((rbCat() && rbCat().d > 0) ? rbCat().d : 2), a:null};
+    return null;
+  }
+  function rbPrime(){
+    if(rbAsset()) return;               // 목록에 있으면 정규 시세 갱신(getTeQuotes)이 맡는다
+    var now = Date.now(), s = state[RB_ID];
+    if(s && s.px != null && (now - (s.t || 0)) < 60000) return;
+    if(now - RB_TRY_AT < 15000) return;
+    RB_TRY_AT = now;
+    teSeries(RB_SYM).then(function(ser){
+      var r = ser.rows[ser.rows.length - 1]; if(!r) return;
+      state[RB_ID] = {px:Number(r[1]),
+                      chg:(r[2] != null && isFinite(Number(r[2]))) ? Number(r[2]) : null,
+                      t:Date.now()};
+      try{ cvMacroUI(BY[CV.id]); }catch(e){}
+    }).catch(function(){});
+  }
+  /* 고무 칩 클릭 — 목록에 있으면 바로 그 차트로, 없으면 더한 뒤 차트로 */
+  function cvRubberGo(){
+    var a = rbAsset();
+    if(a){ cvSwitchTo(a.id); return; }
+    cvHint("고무 (Rubber) 시세를 불러와 차트를 여는 중…", false);
+    var p = addTe(RB_SYM, "고무 (Rubber)");
+    if(p && p.then) p.then(function(){
+      var b = rbAsset();
+      if(b) cvSwitchTo(b.id);
+      else cvHint("고무 시세를 불러오지 못했습니다 · 잠시 뒤 다시 눌러 주세요", true);
+    });
+  }
+  /* 한국타이어테크놀로지 차트의 연관 지표 바 — 유로/원 · FR vs DE 10Y · 고무 (Rubber) */
   function cvMacroUI(a){
     var bar = document.getElementById("cvMacro"); if(!bar) return;
     var on = isHankook(a);
@@ -7591,6 +7654,20 @@
     }
     var cSp = document.getElementById("cvMbSp");
     if(cSp) cSp.hidden = !sp;                       // 목록에서 지운 지표는 칩도 숨긴다
+    /* 3) 고무 (Rubber) — 목록에 없으면 이 심볼만 따로 받아 온다 */
+    var rq = rbQuote(), ra = rq ? rq.a : null;
+    var rpx = (rq && rq.px != null && isFinite(Number(rq.px))) ? Number(rq.px) : null;
+    var rch = (rq && rq.chg != null && isFinite(Number(rq.chg))) ? Number(rq.chg) : null;
+    var rpe = document.getElementById("cvMbRbPx");
+    if(rpe) rpe.textContent = rpx == null ? "로딩…" : (ra ? pxs(ra, rpx) : nf(rpx, rq.dec));
+    var rce = document.getElementById("cvMbRbChg");
+    if(rce){
+      rce.textContent = rch == null ? "불러오는 중…" : "전일 " + (rch > 0 ? "+" : "") + rch.toFixed(2) + "%";
+      setChgCls(rce, rch == null ? 0 : rch);
+    }
+    var cRb = document.getElementById("cvMbRb");
+    if(cRb) cRb.hidden = !!deleted[RB_ID];
+    if(rpx == null) rbPrime();
   }
   function cvSegUI(){
     var box = document.getElementById("cvSeg");
@@ -8186,6 +8263,8 @@
       var s2 = spAsset();
       if(s2) cvSwitchTo(s2.id);
     });
+    var mrb = document.getElementById("cvMbRb");
+    if(mrb) mrb.addEventListener("click", function(e){ e.stopPropagation(); cvRubberGo(); });
     var sb = document.getElementById("cvSeg");
     if(sb) sb.addEventListener("click", function(e){
       var b = e.target && e.target.closest ? e.target.closest("button[data-tf]") : null;
