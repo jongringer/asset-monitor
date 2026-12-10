@@ -7921,18 +7921,17 @@
       { v: JPY_TOP,   t: "170",      k: "panic" }
     ] : null, jpLab = "";
     if(jpLv){
-      var jpLast = -99;
+      var jpLast = -99, jpX = padL + 86;      // 왼쪽 위 확대 버튼(+ − ⤢)을 지나친 자리에 글자를 둔다
       for(i = 0; i < jpLv.length; i++){
         var jv = jpLv[i].v;
         if(!(jv >= bot && jv <= top)) continue;
         var jy = yOf(jv), jc = spColor(jpLv[i].k);
         out += '<line x1="' + padL + '" y1="' + jy.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + jy.toFixed(1) +
                '" stroke="' + jc + '" stroke-width="1.1" stroke-dasharray="5 4" opacity=".62"/>';
-        if(Math.abs(jy - jpLast) < 15) continue;          // 라벨끼리 겹치면 선만 남긴다
-        jpLast = jy;
-        var jty = jy - 4;
-        if(jty < padT + 18) jty = jy + 14;                // 왼쪽 위 확대 버튼(+ − ⤢) 자리를 비켜 아래로
-        jpLab += '<text x="' + (padL + 4) + '" y="' + jty.toFixed(1) + '" font-size="11.5" font-weight="900" fill="' + jc +
+        var jty = Math.min(padT + phC - 3, Math.max(padT + 13, jy - 4));   // 글자가 차트 밖으로 나가지 않게
+        if(Math.abs(jty - jpLast) < 13) continue;          // 라벨끼리 겹치면 선만 남긴다
+        jpLast = jty;
+        jpLab += '<text x="' + jpX + '" y="' + jty.toFixed(1) + '" font-size="11.5" font-weight="900" fill="' + jc +
                  '" stroke="' + P.spLabBg + '" stroke-width="3.8" paint-order="stroke" stroke-linejoin="round">' +
                  jpLv[i].t + '</text>';
       }
