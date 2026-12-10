@@ -2832,7 +2832,8 @@
     if(px == null){ nlb = "위험선 160엔까지"; ndt = "160~165엔 = 위험"; ncol = spColor("risk"); }
     else if(px < JPY_RISK){ nlb = "위험선 160엔까지"; nx = JPY_RISK - px; ndt = "넘으면 위험 160~165엔"; ncol = spColor("risk"); }
     else if(px < JPY_PANIC){ nlb = "발작선 165엔까지"; nx = JPY_PANIC - px; ndt = "165~170엔 급등 구간"; ncol = spColor("panic"); }
-    else { nlb = "170엔 돌파까지"; nx = JPY_TOP - px; ndt = "발작 구간 · 당국 개입 경계"; ncol = spColor("panic"); }
+    else if(px < JPY_TOP){ nlb = "170엔 돌파까지"; nx = JPY_TOP - px; ndt = "발작 구간 · 당국 개입 경계"; ncol = spColor("panic"); }
+    else { nlb = "170엔 돌파"; nx = px - JPY_TOP; ndt = "발작 구간 · 당국 개입 경계"; ncol = spColor("panic"); }
     var ntxt = (nx == null) ? "—"
       : ((nx > 0.0001 ? "+" : (nx < -0.0001 ? "−" : "")) + nf(Math.abs(nx), 2) + "엔");
     var dtTxt = lv ? (JPY_TXT[lv] + " · " + (lv === "calm" ? "&lt;155엔" : lv === "warn" ? "155~160엔" :
