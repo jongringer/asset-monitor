@@ -532,11 +532,12 @@
   .cvchg.up{color:var(--up)}
   .cvchg.down{color:var(--down)}
   .cvchg.flat{color:#A7AFB9}
-  .cvsub{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;margin-top:.3em;
+  .cvsub{display:flex;align-items:baseline;justify-content:space-between;gap:.44em;margin-top:.3em;
     font-size:.66em;font-weight:700;color:#98A2AD;font-variant-numeric:tabular-nums;letter-spacing:.002em}
   .cvsub > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .cvsub b{color:#C4CDD7;font-weight:800}
-  .cvchg2{flex:0 0 auto;color:#98A2AD}
+  /* 전일 대비 — 노안에도 한눈에 들어오게 크고 굵게(2026-12-10 사용자 요청). 좁은 화면에서는 왼쪽 3년 최고 문구가 줄어든다 */
+  .cvchg2{flex:0 0 auto;color:#98A2AD;font-size:1.46em;font-weight:900;letter-spacing:-.028em;line-height:1}
   .cvchg2.up{color:var(--up)}
   .cvchg2.down{color:var(--down)}
   /* 확대 차트 우상단 유로/원 환율 배지 — FR vs DE 10Y 스프레드를 볼 때만 나온다.
