@@ -699,6 +699,21 @@
   .setbtn:active{background:#1B232C;transform:scale(.94)}
   .setbtn[aria-expanded="true"]{background:#22303E;border-color:rgba(124,160,220,.55)}
 
+  /* ───────── 🗺️ 주식테마맵 버튼 (헤더 · 🌙 바로 왼쪽) ─────────
+     피클비서의 테마맵(thememap.html)을 같은 탭으로 연다 → 기기 뒤로가기로 이 화면에 돌아온다.
+     높이는 + 추가·설정과 같고(390px 폭 약 37px), 폭은 360px 화면에서도
+     '주요 자산 현황 · N' 제목이 잘리거나 줄바꿈되지 않도록 알약형 한 줄로 맞춘다. */
+  .tmbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:.7em;font-weight:900;letter-spacing:-.02em;color:#A9C6F0;white-space:nowrap;
+    min-height:3.3em;padding:0 .7em;border-radius:99px;
+    background:#12181E;border:1px solid var(--edge);
+    box-shadow:0 1px 3px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.045);
+    -webkit-tap-highlight-color:transparent;
+    transition:background .16s ease,border-color .16s ease,transform .1s ease}
+  .tmbtn:active{background:#1B232C;transform:scale(.94)}
+  .tmbtn:focus-visible{outline:2px solid #6FA0E6;outline-offset:2px}
+
   /* ───────── ⚙️ 설정 시트 ───────── */
   .setsh{max-height:94%}
   .setbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
@@ -813,6 +828,9 @@
     box-shadow:0 1px 3px rgba(120,100,70,.16),inset 0 1px 0 #FFF}
   html[data-theme="day"] .setbtn:active{background:#F2EBDD}
   html[data-theme="day"] .setbtn[aria-expanded="true"]{background:#F2EBDD;border-color:rgba(37,99,235,.4)}
+  html[data-theme="day"] .tmbtn{background:#FFFFFF;border-color:rgba(120,100,70,.20);color:#1E58AE;
+    box-shadow:0 1px 3px rgba(120,100,70,.16),inset 0 1px 0 #FFF}
+  html[data-theme="day"] .tmbtn:active{background:#F2EBDD}
   html[data-theme="day"] .scard{background:#FDFBF7;border-color:rgba(120,100,70,.16)}
   html[data-theme="day"] .shl{color:#3A332B}
   html[data-theme="day"] .shv{color:#1E58AE}
@@ -1416,6 +1434,8 @@
         <div class="ttl">주요 자산 현황 · <span id="cnt">28</span></div>
       </div>
       <div class="hright">
+        <a class="tmbtn" id="tmbtn" href="https://jongringer.github.io/assist/thememap.html?from=asset"
+           aria-label="주식 테마맵 열기" title="주식테마맵 — 국장·미장 테마별 등락">테마맵</a>
         <button class="thm" id="thm" type="button" aria-label="밤 모드 — 누르면 낮 모드로 전환" aria-pressed="false" title="밤 모드 · 누르면 낮으로"><i aria-hidden="true">🌙</i></button>
         <button class="addbtn" id="addbtn" type="button" aria-label="종목 추가">+ 추가</button>
         <button class="setbtn" id="setbtn" type="button" aria-label="설정" aria-haspopup="dialog" aria-expanded="false" title="설정"><i aria-hidden="true">⚙️</i></button>
