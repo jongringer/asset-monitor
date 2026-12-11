@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>asset-monitor · 폭 검증 프레임</title>
+<style>
+  html,body{margin:0;height:100%;background:#15181c;overflow:hidden}
+  body{display:flex;align-items:flex-start;justify-content:center}
+  #fit{width:calc(var(--w) * 1px * var(--s,1));height:calc(var(--h) * 1px * var(--s,1));position:relative;
+       transform:translateY(calc(-1px * var(--dy,0)))}
+  #f{width:calc(var(--w) * 1px);height:calc(var(--h) * 1px);border:0;display:block;background:#000;
+     transform:scale(var(--s,1));transform-origin:top left}
+</style></head>
+<body>
+<!-- 배포본 index.html 을 지정한 뷰포트(기본 390×844)로 띄우는 검증용 프레임.
+     사용: _t/frame.html?w=360&h=780&s=1&v=40   (s = 화면에 맞추는 배율, v = 캐시 무효화) -->
+<div id="fit"><iframe id="f" title="asset-monitor 검증 프레임"></iframe></div>
+<script>
+  (function(){
+    var q = new URLSearchParams(location.search);
+    var w = +(q.get("w") || 390), h = +(q.get("h") || 844), s = +(q.get("s") || 1);
+    var st = document.documentElement.style;
+    st.setProperty("--w", w); st.setProperty("--h", h); st.setProperty("--s", s);
+    var src = "/asset-monitor/" + (q.get("v") ? "?v=" + encodeURIComponent(q.get("v")) : "");
+    document.getElementById("f").src = src;
+    var d = /[?&#]dy=([0-9.]+)/.exec(location.search + location.hash);
+    if(d) st.setProperty("--dy", d[1]);
+    window.addEventListener("hashchange", function(){
+      var m = /#dy=([0-9.]+)/.exec(location.hash);
+      st.setProperty("--dy", m ? m[1] : "0");
+    });
+  })();
+</script>
+</body></html>
