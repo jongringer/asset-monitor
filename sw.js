@@ -4,7 +4,7 @@
    - GitHub Pages 는 Cache-Control: max-age=600 을 주므로, 페이지(HTML)·precache 요청은
      cache: 'no-store' 로 브라우저 HTTP 캐시를 우회한다.
    - CACHE 이름을 올리면 activate 단계에서 이전 캐시를 즉시 삭제한다(v1 → v43). */
-const CACHE = 'asset-monitor-v43';
+const CACHE = 'asset-monitor-v44';
 const PRECACHE = ['./', './index.html', './widget.html', './share-codec.js?v=23', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg'];
 
 const INDEX_URL = new URL('./index.html', self.location.href).href;
@@ -28,7 +28,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      /* 자기 앱(asset-monitor-) 캐시만 지운다 — 같은 도메인의 다른 앱 캐시는 남긴다 */
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('asset-monitor-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -43,6 +44,7 @@ self.addEventListener('fetch', (event) => {
 
   const isNav = req.mode === 'navigate';
   const path = url.pathname;
+  if (path !== '/asset-monitor' && !path.startsWith('/asset-monitor/')) return;   // 같은 도메인의 다른 앱 경로는 가로채지 않는다
   /* 페이지 문서 자체(HTML)인지: navigate, document, '/', './'(루트), '*.html' */
   const isHtml = isNav || req.destination === 'document' ||
     path.endsWith('/') || path.endsWith('.html');
@@ -73,13 +75,14 @@ self.addEventListener('fetch', (event) => {
     }
     if (res) return res;
 
-    /* 네트워크 실패(오프라인)일 때만 캐시로 연다 */
-    const hit = await caches.match((isHtml && isRootDoc) ? INDEX_URL : req);
+    /* 네트워크 실패(오프라인)일 때만 자기 앱(CACHE) 안에서만 찾는다 — 다른 앱 캐시는 읽지 않는다 */
+    const own = await caches.open(CACHE);
+    const hit = await own.match((isHtml && isRootDoc) ? INDEX_URL : req);
     if (hit) return hit;
-    const any = await caches.match(req);
+    const any = await own.match(req);
     if (any) return any;
     if (isNav) {
-      const root = await caches.match(ROOT_URL);
+      const root = await own.match(ROOT_URL);
       if (root) return root;
     }
     return Response.error();
