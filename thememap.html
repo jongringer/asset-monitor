@@ -18,13 +18,15 @@ function draw(m){document.getElementById('kr').className=m==='KR'?'on':'';docume
 var ts=D.markets[m].themes.slice().sort(function(a,b){return b.mktCap-a.mktCap});var tot=ts.reduce(function(s,t){return s+t.mktCap},0);
 document.getElementById('map').innerHTML=ts.map(function(t,i){var share=t.mktCap/tot;var cs=i===0?6:Math.max(2,Math.round(share*24));var rs=i===0?4:Math.max(1,Math.round(share*10));var cc=col(t.change);
 return '<div class=theme style="grid-column:span '+cs+';grid-row:span '+rs+';background:'+cc[0]+';color:'+cc[1]+'"><b>'+t.name+'</b><span>'+(t.change>0?'+':'')+t.change.toFixed(2)+'%</span><div class=stocks>'+t.stocks.slice(0,4).map(function(s){return s.name+' '+(s.changeRate>0?'+':'')+s.changeRate.toFixed(2)+'%'}).join(' · ')+'</div></div>'}).join('')}
-function session(){var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));var h=n.getHours()+n.getMinutes()/60;
+function session(){if(cur==='US'){var n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));var h=n.getHours()+n.getMinutes()/60;
+if(h>=4&&h<9.5)return'프리마켓';if(h>=9.5&&h<16)return'장중';if(h>=16&&h<20)return'애프터마켓';return'장마감'}
+var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));var h=n.getHours()+n.getMinutes()/60;
 if(h>=8&&h<9)return'프리마켓';if(h>=9&&h<15.5)return'장중';if(h>=15.5&&h<20)return'애프터마켓';return'장마감'}
 function load(){fetch('themes.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;
 tick();draw(cur)}).catch(function(){})}
 var cur='KR';var _draw=draw;draw=function(m){cur=m;if(D)_draw(m)};
 function tick(){var n=new Date();document.getElementById('ts').textContent=session()+' · '+n.toLocaleTimeString('ko-KR',{hour12:false})}
 setInterval(tick,1000);load();setInterval(load,30000);
-setInterval(function(){var n=new Date();document.getElementById('clock').textContent='서울 '+n.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false})+' · 뉴욕 '+n.toLocaleTimeString('ko-KR',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false})},1000);
+setInterval(function(){var n=new Date();document.getElementById('clock').textContent='서울 '+n.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' · 뉴욕 '+n.toLocaleTimeString('ko-KR',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})},1000);
 </script>
 <details style='margin:10px 8vw;background:#fff;border-radius:16px;padding:18px'><summary style='font-weight:900;cursor:pointer'>요약 정리함 데이터 · 기준</summary><p>출처: 네이버 증권 시세 스냅샷 · 타일 크기 시가총액 비례 · 타일 색 등락 7단계(±1%·±3% 경계)</p></details>
