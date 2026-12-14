@@ -17,7 +17,7 @@ header{display:flex;justify-content:space-between;padding:18px 28px;font-weight:
 function col(c){if(c>=3)return['#A4161A','#fff'];if(c>=1)return['#C1272D','#fff'];if(c>0)return['#F6C6C6','#222'];if(c<=-3)return['#1D4E89','#fff'];if(c<=-1)return['#3A7CA5','#fff'];if(c<0)return['#BFD9EA','#222'];return['#EEE','#222']}
 function draw(m){document.getElementById('kr').className=m==='KR'?'on':'';document.getElementById('us').className=m==='US'?'on':'';
 var ts=D.markets[m].themes.slice().sort(function(a,b){return b.mktCap-a.mktCap});var tot=ts.reduce(function(s,t){return s+t.mktCap},0);
-document.getElementById('map').innerHTML=ts.map(function(t,i){var share=t.mktCap/tot;var cs=i===0?6:(share>0.12?3:2);var rs=i===0?4:(share>0.08?2:1);var cc=col(t.change);
+document.getElementById('map').innerHTML=ts.map(function(t,i){var share=t.mktCap/tot;var mob=window.innerWidth<=700;var cs=mob?(i===0?4:2):(i===0?6:(share>0.12?3:2));var rs=mob?(i===0?3:(share>0.08?2:1)):(i===0?4:(share>0.08?2:1));var cc=col(t.change);
 return '<div class=theme style="grid-column:span '+cs+';grid-row:span '+rs+';background:'+cc[0]+';color:'+cc[1]+'"><b>'+t.name+'</b><span>'+(t.change>0?'+':'')+t.change.toFixed(2)+'%</span><div class=stocks>'+t.stocks.slice(0,4).map(function(s){return s.name+' '+(s.changeRate>0?'+':'')+s.changeRate.toFixed(2)+'%'}).join(' · ')+'</div></div>'}).join('')}
 function session(){if(cur==='US'){var n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));var h=n.getHours()+n.getMinutes()/60;
 if(h>=4&&h<9.5)return'프리마켓';if(h>=9.5&&h<16)return'장중';if(h>=16&&h<20)return'애프터마켓';return'장마감'}
