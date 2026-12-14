@@ -1,41 +1,90 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>주식 테마맵 · 국장·미장</title><style>
-body{margin:0;font-family:Pretendard,sans-serif;background:#FAF7F0;color:#222}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;padding:10px 16px;font-weight:800;white-space:nowrap}
-.tabs{text-align:center;margin:6px}.tabs button{padding:14px 44px;border-radius:16px;border:1px solid #ddd;background:#fff;font-size:22px;font-weight:900;cursor:pointer}
-.tabs button.on{background:#FBEED3;border-color:#D9A441}.badge{display:inline-block;background:#E8F0FE;color:#2456C8;border-radius:99px;padding:10px 20px;font-weight:800;margin-left:10px}
-.map{position:relative;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:3px;margin:10px 4vw;height:calc(100vh - 175px)}@media(min-width:701px){.map{height:calc(100vh - 175px);grid-auto-rows:1fr}.stocks{font-size:9px;line-height:1.25}.theme b{font-size:19px}.theme span{font-size:22px}}
-.theme{padding:16px;overflow:hidden;border-radius:4px}.theme b{font-size:24px;display:block}.theme span{font-size:28px;font-weight:900}
-.stocks{font-size:14px;font-weight:700;line-height:1.6;margin-top:8px}
-@media(max-width:700px){header{gap:4px;padding:8px;font-size:11px}header a{border:1px solid #ddd;border-radius:99px;padding:8px 12px;background:#fff;white-space:nowrap}.map{grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;height:calc(100dvh - 185px);padding:8px}.theme:first-child{grid-column:span 4!important;grid-row:span 3!important}.theme{padding:4px}.theme b{font-size:16px;word-break:keep-all}.theme span{font-size:18px}.stocks{font-size:11px}.tabs{display:flex;gap:6px;align-items:center;padding:0 8px}.tabs button{padding:10px 0;flex:1;font-size:18px}.badge{margin:0;padding:10px 8px;font-size:12px;white-space:nowrap}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:#FAF7F0;color:#222;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;font-weight:800;white-space:nowrap;font-size:15px}
+header a{color:#222;text-decoration:none}
+header button{border:0;background:#fff;border-radius:99px;padding:7px 13px;font-weight:900;cursor:pointer;font-size:14px}
+.tabs{display:flex;justify-content:center;align-items:center;gap:8px;padding:2px 10px 8px}
+.tabs button{padding:10px 42px;border-radius:16px;border:1px solid #ddd;background:#fff;font-size:21px;font-weight:900;cursor:pointer}
+.tabs button.on{background:#FBEED3;border-color:#D9A441}
+.badge{background:#E8F0FE;color:#2456C8;border-radius:99px;padding:9px 16px;font-weight:800;white-space:nowrap}
+.map{position:relative;flex:1;min-height:0;margin:0 8px 8px}
+.theme{position:absolute;overflow:hidden;border:1.5px solid #FAF7F0;border-radius:4px;padding:6px 8px;line-height:1.12}
+.theme b{display:block;font-weight:900;word-break:keep-all}
+.theme .pct{font-weight:900}
+.stocks{font-weight:700;line-height:1.45;margin-top:5px;word-break:keep-all}
+details{position:relative;text-align:right;padding:0 12px 7px;font-size:12.5px}
+details p{position:absolute;right:12px;bottom:34px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 4px 18px rgba(0,0,0,.18);max-width:min(92vw,460px);text-align:left;z-index:5;margin:0}
+details summary{font-weight:900;cursor:pointer}
+@media(max-width:700px){
+ header{padding:7px 9px;font-size:11.5px}
+ header a{border:1px solid #ddd;border-radius:99px;padding:7px 10px;background:#fff}
+ header button{padding:6px 9px;font-size:12px}
+ .tabs{gap:6px;padding:2px 8px 7px}
+ .tabs button{flex:1;padding:9px 0;font-size:18px}
+ .badge{padding:9px 8px;font-size:12px}
+ .map{margin:0 4px 4px}
+ .theme{padding:4px 5px}
+}
 </style>
-<header><a href='./' style='color:#222;text-decoration:none'>‹ 자산 모니터</a><span><span id=clock></span> <button onclick='load()' style='border:0;background:#fff;border-radius:99px;padding:8px 14px;font-weight:900;cursor:pointer'>↻ 새로고침</button></span></header>
-<div class=tabs><button id=kr class=on onclick="draw('KR')">국장</button> <button id=us onclick="draw('US')">미장</button><span class=badge id=ts></span></div>
+<header><a href='./'>‹ 자산 모니터</a><span><span id=clock></span> <button onclick='load()'>↻ 새로고침</button></span></header>
+<div class=tabs><button id=kr class=on onclick="draw('KR')">국장</button><button id=us onclick="draw('US')">미장</button><span class=badge id=ts></span></div>
 <div class=map id=map></div>
-<script>var D=null;
-
+<details><summary>요약 정리함 데이터 · 기준</summary><p>출처: 네이버 증권 실시간 시세(프리·애프터마켓 포함) · 타일 면적 = 테마 대표 종목 시가총액 합계 비례 · 타일 색 등락 7단계(±1%·±3% 경계)</p></details>
+<script>var D=null,cur=sessionStorage.getItem('tmMarket')||'KR';
 function col(c){if(c>=3)return['#A4161A','#fff'];if(c>=1)return['#C1272D','#fff'];if(c>0)return['#F6C6C6','#222'];if(c<=-3)return['#1D4E89','#fff'];if(c<=-1)return['#3A7CA5','#fff'];if(c<0)return['#BFD9EA','#222'];return['#EEE','#222']}
-function draw(m){document.getElementById('kr').className=m==='KR'?'on':'';document.getElementById('us').className=m==='US'?'on':'';
-var ts=D.markets[m].themes.slice().sort(function(a,b){return b.mktCap-a.mktCap});var tot=ts.reduce(function(s,t){return s+t.mktCap},0);
-document.getElementById('map').style.position='relative';var W=100,H=100,tot2=tot,items=ts.map(function(t){return{t:t,a:t.mktCap/tot2*W*H}});
-var rects=[];(function layout(list,x,y,w,h){if(!list.length)return;if(list.length===1){rects.push({t:list[0].t,x:x,y:y,w:w,h:h});return}
-var sum=list.reduce(function(s,i){return s+i.a},0),acc=0,k=0;
-while(k<list.length-1&&acc+list[k].a<sum/2){acc+=list[k].a;k++}
-var first=list.slice(0,k+1),rest=list.slice(k+1),fs=first.reduce(function(s,i){return s+i.a},0);
-if(w>=h){var fw=w*fs/sum;layout(first,x,y,fw,h);layout(rest,x+fw,y,w-fw,h)}
-else{var fh=h*fs/sum;layout(first,x,y,w,fh);layout(rest,x,y+fh,w,h-fh)}})(items,0,0,W,H);
-document.getElementById('map').innerHTML=rects.map(function(r,i){var t=r.t;var cc=col(t.change);
-var mob2=window.innerWidth<=700;var vh=window.innerHeight<850?0.75:1;var fs=vh*(mob2?(r.h<8?9:(r.h<12?11:16)):(r.h<10?11:(r.h<16?14:19)));var ps=vh*(mob2?(r.h<8?11:(r.h<12?13:20)):(r.h<10?13:(r.h<16?17:22)));
-return '<div class=theme style="font-size:'+fs+'px;position:absolute;left:'+r.x+'%;top:'+r.y+'%;width:'+r.w+'%;height:'+r.h+'%;background:'+cc[0]+';color:'+cc[1]+'"><b style="font-size:'+fs+'px">'+t.name+'</b><span style="font-size:'+ps+'px">'+(t.change>0?'+':'')+t.change.toFixed(2)+'%</span><div class=stocks>'+t.stocks.slice(0,r.h>18&&r.w>25?4:(r.h>13&&r.w>18?2:0)).map(function(s){return s.name+' '+(s.changeRate>0?'+':'')+s.changeRate.toFixed(2)+'%'}).join(' · ')+'</div></div>'}).join('')}
-function session(){if(cur==='US'){var n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));var h=n.getHours()+n.getMinutes()/60;
-if(h>=4&&h<9.5)return'프리마켓';if(h>=9.5&&h<16)return'장중';if(h>=16&&h<20)return'애프터마켓';return'장마감'}
-var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));var h=n.getHours()+n.getMinutes()/60;
-if(h>=8&&h<9)return'프리마켓';if(h>=9&&h<15.5)return'장중';if(h>=15.5&&h<20)return'애프터마켓';return'장마감'}
-function load(){fetch('themes.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;
-tick();draw(cur)}).catch(function(){})}
-var cur=sessionStorage.getItem('tmMarket')||'KR';var _draw=draw;draw=function(m){cur=m;sessionStorage.setItem('tmMarket',m);if(D)_draw(m)};
-function tick(){var n=new Date();document.getElementById('ts').textContent=session()+' · '+n.toLocaleTimeString('ko-KR',{hour12:false})}
+/* Squarified treemap: tile area is exactly proportional to value. */
+function squarify(items,x,y,w,h){
+  var rects=[],total=items.reduce(function(s,i){return s+i.v},0),scale=w*h/total;
+  var list=items.map(function(i){return{t:i.t,a:i.v*scale}});
+  function worst(row,side){var s=row.reduce(function(a,i){return a+i.a},0),mx=Math.max.apply(null,row.map(function(i){return i.a})),mn=Math.min.apply(null,row.map(function(i){return i.a}));
+    return Math.max(side*side*mx/(s*s),s*s/(side*side*mn));}
+  function layoutRow(row,x,y,w,h){
+    var s=row.reduce(function(a,i){return a+i.a},0);
+    if(w>=h){var rw=s/h,cy=y;row.forEach(function(i){var rh=i.a/rw;rects.push({t:i.t,x:x,y:cy,w:rw,h:rh});cy+=rh});return{x:x+rw,y:y,w:w-rw,h:h};}
+    var rh2=s/w,cx=x;row.forEach(function(i){var rw2=i.a/rh2;rects.push({t:i.t,x:cx,y:y,w:rw2,h:rh2});cx+=rw2});return{x:x,y:y+rh2,w:w,h:h-rh2};
+  }
+  var row=[];
+  while(list.length){
+    var side=Math.min(w,h);
+    if(!row.length||worst(row,side)>=worst(row.concat(list[0]),side)){row.push(list.shift());}
+    else{var r=layoutRow(row,x,y,w,h);x=r.x;y=r.y;w=r.w;h=r.h;row=[];}
+  }
+  if(row.length)layoutRow(row,x,y,w,h);
+  return rects;
+}
+function draw(m){cur=m;sessionStorage.setItem('tmMarket',m);
+  document.getElementById('kr').className=m==='KR'?'on':'';document.getElementById('us').className=m==='US'?'on':'';
+  if(!D)return;
+  var map=document.getElementById('map'),W=map.clientWidth,H=map.clientHeight;
+  var ts=D.markets[m].themes.slice().sort(function(a,b){return b.mktCap-a.mktCap});
+  var rects=squarify(ts.map(function(t){return{t:t,v:t.mktCap}}),0,0,W,H);
+  map.innerHTML=rects.map(function(r){var t=r.t,cc=col(t.change);
+    /* Font sized from the tile's real pixel box so text stays inside it. */
+    var padY=r.h<24?0:(r.h<60?2:6),padX=r.w<70?4:8;var availH=r.h-padY*2-3;
+    var nameFs=Math.max(5.5,Math.min(22,Math.min((r.w-padX*2-3)/(t.name.length*0.92),availH*(r.h<45?0.30:0.34))));
+    var pctFs=Math.max(6,Math.min(26,Math.min((r.w-padX*2-3)/3.6,availH*(r.h<45?0.36:0.40))));
+    var showPct=r.w>=34&&r.h>=30;
+    var showStocks=(r.w>=150&&r.h>=120)?4:((r.w>=140&&r.h>=100)?2:0);
+    var stockFs=r.w>=260?11.5:10;
+    return '<div class=theme style="padding:'+padY+'px '+padX+'px;left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px;background:'+cc[0]+';color:'+cc[1]+'">'
+      +'<b style="font-size:'+nameFs+'px">'+t.name+'</b>'
+      +(showPct?'<span class=pct style="font-size:'+pctFs+'px">'+(t.change>0?'+':'')+t.change.toFixed(2)+'%</span>':'')
+      +(showStocks?'<div class=stocks style="font-size:'+stockFs+'px">'+t.stocks.slice(0,showStocks).map(function(s){return s.name+' '+(s.changeRate>0?'+':'')+s.changeRate.toFixed(2)+'%'}).join(' · ')+'</div>':'')
+      +'</div>'}).join('');
+  tick();
+}
+function session(){var tz=cur==='US'?'America/New_York':'Asia/Seoul';
+  var n=new Date(new Date().toLocaleString('en-US',{timeZone:tz})),h=n.getHours()+n.getMinutes()/60;
+  if(cur==='US'){if(h>=4&&h<9.5)return'프리마켓';if(h>=9.5&&h<16)return'장중';if(h>=16&&h<20)return'애프터마켓';return'장마감';}
+  if(h>=8&&h<9)return'프리마켓';if(h>=9&&h<15.5)return'장중';if(h>=15.5&&h<20)return'애프터마켓';return'장마감';}
+function tick(){document.getElementById('ts').textContent=session()+' · '+new Date().toLocaleTimeString('ko-KR',{timeZone:cur==='US'?'America/New_York':'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  var n=new Date();
+  document.getElementById('clock').textContent='서울 '+n.toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})
+   +' · 뉴욕 '+n.toLocaleTimeString('ko-KR',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});}
+function load(){fetch('themes.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;draw(cur)}).catch(function(){})}
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){draw(cur)},120)});
 setInterval(tick,1000);load();setInterval(load,30000);
-setInterval(function(){var n=new Date();document.getElementById('clock').textContent='서울 '+n.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' · 뉴욕 '+n.toLocaleTimeString('ko-KR',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})},1000);
 </script>
-<details style='margin:10px 8vw;background:#fff;border-radius:16px;padding:18px'><summary style='font-weight:900;cursor:pointer'>요약 정리함 데이터 · 기준</summary><p>출처: 네이버 증권 시세 스냅샷 · 타일 크기 시가총액 비례 · 타일 색 등락 7단계(±1%·±3% 경계)</p></details>
