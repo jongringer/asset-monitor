@@ -91,4 +91,9 @@ document.getElementById('summary').innerHTML='<p><b>장시황 테마별 요약</
 function load(){fetch('themes.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;draw(cur)}).catch(function(){})}
 var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){draw(cur)},120)});
 setInterval(tick,1000);load();setInterval(load,30000);
+var tx=0,ty=0;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+if(dy>90&&Math.abs(dx)<60){load()}
+else if(Math.abs(dx)>70&&Math.abs(dy)<60){draw(dx<0?'US':'KR')}},{passive:true});
 </script>
