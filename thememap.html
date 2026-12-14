@@ -8,7 +8,7 @@ header{display:flex;justify-content:space-between;padding:18px 28px;font-weight:
 .theme{padding:16px;overflow:hidden;border-radius:4px}.theme b{font-size:24px;display:block}.theme span{font-size:28px;font-weight:900}
 .stocks{font-size:14px;font-weight:700;line-height:1.6;margin-top:8px}
 </style>
-<header><a href='./' style='color:#222;text-decoration:none'>‹ 자산 모니터</a><span id=clock></span></header>
+<header><a href='./' style='color:#222;text-decoration:none'>‹ 자산 모니터</a><span><span id=clock></span> <button onclick='load()' style='border:0;background:#fff;border-radius:99px;padding:8px 14px;font-weight:900;cursor:pointer'>↻ 새로고침</button></span></header>
 <div class=tabs><button id=kr class=on onclick="draw('KR')">국장</button> <button id=us onclick="draw('US')">미장</button><span class=badge id=ts></span></div>
 <div class=map id=map></div>
 <script>var D=null;
