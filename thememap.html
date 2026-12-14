@@ -32,7 +32,7 @@ details summary{font-weight:900;cursor:pointer}
 <header><a href='./'>‹ 자산 모니터</a><span><span id=clock></span> <button onclick='load()'>↻ 새로고침</button></span></header>
 <div class=tabs><button id=kr class=on onclick="draw('KR')">국장</button><button id=us onclick="draw('US')">미장</button><span class=badge id=ts></span></div>
 <div class=map id=map></div>
-<details><summary>요약 정리함 데이터 · 기준</summary><p>출처: 네이버 증권 실시간 시세(프리·애프터마켓 포함) · 타일 면적 = 테마 대표 종목 시가총액 합계 비례 · 타일 색 등락 7단계(±1%·±3% 경계)</p></details>
+<details style='overflow:auto;max-height:40vh;background:#fff;margin:4px 8px;border-radius:12px;padding:8px 14px'><summary style='font-weight:900;cursor:pointer'>요약 정리함 데이터 · 기준</summary><div id=summary></div><p>출처: 네이버 증권 실시간 시세(프리·애프터마켓 포함) · 타일 면적 = 테마 대표 종목 시가총액 합계 비례 · 타일 색 등락 7단계(±1%·±3% 경계)</p></details>
 <script>var D=null,cur=sessionStorage.getItem('tmMarket')||'KR';
 function col(c){if(c>=3)return['#A4161A','#fff'];if(c>=1)return['#C1272D','#fff'];if(c>0)return['#F6C6C6','#222'];if(c<=-3)return['#1D4E89','#fff'];if(c<=-1)return['#3A7CA5','#fff'];if(c<0)return['#BFD9EA','#222'];return['#EEE','#222']}
 /* Squarified treemap: tile area is exactly proportional to value. */
@@ -84,6 +84,10 @@ function tick(){document.getElementById('ts').textContent=session()+' · '+new D
   var n=new Date();
   document.getElementById('clock').textContent='서울 '+n.toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})
    +' · 뉴욕 '+n.toLocaleTimeString('ko-KR',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});}
+function summary(){if(!D)return;var ts=D.markets[cur].themes.slice().sort(function(a,b){return b.change-a.change});
+var up=ts.filter(function(t){return t.change>0}).length,dn=ts.filter(function(t){return t.change<0}).length;
+var tot=ts.reduce(function(s,t){return s+t.mktCap},0);
+document.getElementById('summary').innerHTML='<p><b>장시황 테마별 요약</b> · 상승 '+up+' · 하락 '+dn+' · 전체 시가총액 '+(tot/1e12).toFixed(1)+'조</p><ol>'+ts.map(function(t){return '<li>'+t.name+' '+(t.change>0?'+':'')+t.change.toFixed(2)+'% · 대표 '+t.stocks[0].name+'</li>'}).join('')+'</ol>'}
 function load(){fetch('themes.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;draw(cur)}).catch(function(){})}
 var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){draw(cur)},120)});
 setInterval(tick,1000);load();setInterval(load,30000);
