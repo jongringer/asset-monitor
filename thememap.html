@@ -2,7 +2,7 @@
 <title>주식 테마맵 · 국장·미장</title><style>
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:#FAF7F0;color:#222;display:flex;flex-direction:column;height:100svh;overflow:hidden}
+body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:#FAF7F0;color:#222;display:flex;flex-direction:column;min-height:100svh}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;font-weight:800;white-space:nowrap;font-size:15px}
 header a{color:#222;text-decoration:none}
 header button{border:0;background:#fff;border-radius:99px;padding:7px 13px;font-weight:900;cursor:pointer;font-size:14px}
@@ -32,7 +32,7 @@ details summary{font-weight:900;cursor:pointer}
 <header><a href='./'>‹ 자산 모니터</a><span><span id=clock></span> <button onclick='load()'>↻ 새로고침</button></span></header>
 <div class=tabs><button id=kr class=on onclick="draw('KR')">국장</button><button id=us onclick="draw('US')">미장</button><span class=badge id=ts></span></div>
 <div class=map id=map></div>
-<details style='overflow:auto;max-height:40vh;background:#fff;margin:4px 8px;border-radius:12px;padding:8px 14px'><summary style='font-weight:900;cursor:pointer'>요약 정리함 데이터 · 기준</summary><div id=summary></div><p>출처: 네이버 증권 실시간 시세(프리·애프터마켓 포함) · 타일 면적 = 테마 대표 종목 시가총액 합계 비례 · 타일 색 등락 7단계(±1%·±3% 경계)</p></details>
+<details style='background:#fff;margin:4px 8px;border-radius:12px;padding:8px 14px'><summary style='font-weight:900;cursor:pointer'>요약 정리함 데이터 · 기준</summary><div id=summary></div><p>출처: 네이버 증권 실시간 시세(프리·애프터마켓 포함) · 타일 면적 = 테마 대표 종목 시가총액 합계 비례 · 타일 색 등락 7단계(±1%·±3% 경계)</p></details>
 <script>var D=null,cur=sessionStorage.getItem('tmMarket')||'KR';
 function col(c){if(c>=3)return['#A4161A','#fff'];if(c>=1)return['#C1272D','#fff'];if(c>0)return['#F6C6C6','#222'];if(c<=-3)return['#1D4E89','#fff'];if(c<=-1)return['#3A7CA5','#fff'];if(c<0)return['#BFD9EA','#222'];return['#EEE','#222']}
 /* Squarified treemap: tile area is exactly proportional to value. */
