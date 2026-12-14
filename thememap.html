@@ -25,7 +25,7 @@ var first=list.slice(0,k+1),rest=list.slice(k+1),fs=first.reduce(function(s,i){r
 if(w>=h){var fw=w*fs/sum;layout(first,x,y,fw,h);layout(rest,x+fw,y,w-fw,h)}
 else{var fh=h*fs/sum;layout(first,x,y,w,fh);layout(rest,x,y+fh,w,h-fh)}})(items,0,0,W,H);
 document.getElementById('map').innerHTML=rects.map(function(r,i){var t=r.t;var cc=col(t.change);
-var mob2=window.innerWidth<=700;var vh=window.innerHeight<850?0.75:1;var fs=vh*(mob2?(r.h<12?7:10):(r.h<10?11:(r.h<16?14:19)));var ps=vh*(mob2?(r.h<12?10:13):(r.h<10?13:(r.h<16?17:22)));
+var mob2=window.innerWidth<=700;var vh=window.innerHeight<850?0.75:1;var fs=vh*(mob2?(r.h<8?9:(r.h<12?11:16)):(r.h<10?11:(r.h<16?14:19)));var ps=vh*(mob2?(r.h<8?11:(r.h<12?13:20)):(r.h<10?13:(r.h<16?17:22)));
 return '<div class=theme style="font-size:'+fs+'px;position:absolute;left:'+r.x+'%;top:'+r.y+'%;width:'+r.w+'%;height:'+r.h+'%;background:'+cc[0]+';color:'+cc[1]+'"><b style="font-size:'+fs+'px">'+t.name+'</b><span style="font-size:'+ps+'px">'+(t.change>0?'+':'')+t.change.toFixed(2)+'%</span><div class=stocks>'+t.stocks.slice(0,r.h>18&&r.w>25?4:(r.h>13&&r.w>18?2:0)).map(function(s){return s.name+' '+(s.changeRate>0?'+':'')+s.changeRate.toFixed(2)+'%'}).join(' · ')+'</div></div>'}).join('')}
 function session(){if(cur==='US'){var n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));var h=n.getHours()+n.getMinutes()/60;
 if(h>=4&&h<9.5)return'프리마켓';if(h>=9.5&&h<16)return'장중';if(h>=16&&h<20)return'애프터마켓';return'장마감'}
