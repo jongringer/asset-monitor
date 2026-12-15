@@ -34,7 +34,7 @@ details summary{font-weight:900;cursor:pointer}
 <header><a href='./'>‹ 자산 모니터</a><span><span id=clock></span> <button onclick='load()'>↻ 새로고침</button></span></header>
 <div class=tabs><button id=kr class=on onclick="draw('KR')">국장</button><button id=us onclick="draw('US')">미장</button><span class=badge id=ts></span></div>
 <div class=map id=map></div>
-<details style='background:#fff;margin:4px 8px;border-radius:12px;padding:8px 14px'><summary style='font-weight:900;cursor:pointer'>요약 정리함 데이터 · 기준</summary><div id=summary></div><p>출처: 네이버 증권 실시간 시세(프리·애프터마켓 포함) · 타일 면적 = 테마 대표 종목 시가총액 합계 비례 · 타일 색 등락 7단계(±1%·±3% 경계)</p></details>
+<details style='background:#fff;margin:4px 8px;border-radius:12px;padding:8px 14px'><summary style='font-weight:900;cursor:pointer'>요약 정리함 데이터 · 기준</summary><div id=summary></div><p id=srcNote>출처: 네이버 증권 실시간 시세(프리·애프터마켓 포함) · 타일 면적 = 테마 대표 종목 시가총액 합계 비례 · 타일 색 등락 7단계(±1%·±3% 경계)</p></details>
 <script>var D=null,cur=sessionStorage.getItem('tmMarket')||'KR';
 function col(c){if(c>=3)return['#A4161A','#fff'];if(c>=1)return['#C1272D','#fff'];if(c>0)return['#F6C6C6','#222'];if(c<=-3)return['#1D4E89','#fff'];if(c<=-1)return['#3A7CA5','#fff'];if(c<0)return['#BFD9EA','#222'];return['#EEE','#222']}
 /* Squarified treemap: tile area is exactly proportional to value. */
@@ -91,12 +91,87 @@ function summary(){if(!D)return;var ts=D.markets[cur].themes.slice().sort(functi
 var up=ts.filter(function(t){return t.change>0}).length,dn=ts.filter(function(t){return t.change<0}).length;
 var tot=ts.reduce(function(s,t){return s+t.mktCap},0);
 document.getElementById('summary').innerHTML='<p><b>장시황 테마별 요약</b> · 상승 '+up+' · 하락 '+dn+' · 전체 시가총액 '+(tot>=1e16?(tot/1e16).toFixed(2)+'경':(tot/1e12).toFixed(1)+'조')+'원</p><ol>'+ts.map(function(t){return '<li>'+t.name+' '+(t.change>0?'+':'')+t.change.toFixed(2)+'% · 대표 '+t.stocks[0].name+'</li>'}).join('')+'</ol>'}
-function load(){fetch('themes.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;draw(cur)}).catch(function(){})}
+var liveAt=null,loading=false;
+function proxyFetch(url){
+  var proxies=['https://api.allorigins.win/raw?url=','https://api.codetabs.com/v1/proxy?quest='];
+  function attempt(i){
+    if(i>=proxies.length)return Promise.reject(new Error('proxy'));
+    var ctrl=new AbortController(),to=setTimeout(function(){ctrl.abort()},30000);
+    return fetch(proxies[i]+encodeURIComponent(url),{signal:ctrl.signal}).then(function(r){
+      clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();
+    }).catch(function(){clearTimeout(to);return attempt(i+1)});
+  }
+  return attempt(0);
+}
+function applyQuote(s,x,key){
+  var over=x.overMarketPriceInfo||{};
+  if(over.overMarketStatus==='OPEN'&&over.overPrice){
+    s.price=parseFloat(String(over.overPrice).replace(/,/g,''));
+    s.changeRate=parseFloat(over.fluctuationsRatio||0);
+  }else{
+    s.price=parseFloat(String(x.closePrice||'0').replace(/,/g,''));
+    s.changeRate=parseFloat(x.fluctuationsRatio||0);
+  }
+  if(x[key])s.mktCap=parseFloat(x[key]);
+}
+function chunks(a,n){var r=[];for(var i=0;i<a.length;i+=n)r.push(a.slice(i,i+n));return r}
+function fetchMarket(m){
+  var codes=[];D.markets[m].themes.forEach(function(t){t.stocks.forEach(function(s){codes.push(s.code)})});
+  var jobs=[];
+  if(m==='KR'){
+    chunks(codes,20).forEach(function(c){
+      jobs.push(proxyFetch('https://polling.finance.naver.com/api/realtime/domestic/stock/'+c.join(','))
+        .then(function(r){var map={};(r.datas||[]).forEach(function(x){map[x.itemCode]=x});return map}));
+    });
+  }else{
+    return chunks(codes,20).reduce(function(chain,c){
+      return chain.then(function(data){
+        function go(suf,list){
+          if(!list.length)return Promise.resolve(data);
+          return proxyFetch('https://polling.finance.naver.com/api/realtime/worldstock/stock/'+list.map(function(x){return x+suf}).join(','))
+            .then(function(r){(r.datas||[]).forEach(function(x){data[x.symbolCode]=x});
+              var miss=list.filter(function(x){return!data[x]});
+              return suf==='.O'?go('.K',miss):(suf==='.K'?go('',miss):data);})
+            .catch(function(){return data});
+        }
+        return go('.O',c);
+      });
+    },Promise.resolve({})).then(function(data){return applyData(m,data)});
+  }
+  return Promise.all(jobs).then(function(maps){
+    var data={};maps.forEach(function(mp){Object.keys(mp).forEach(function(k){data[k]=mp[k]})});
+    return applyData(m,data);
+  });
+}
+function applyData(m,data){
+    var hit=0;
+    D.markets[m].themes.forEach(function(t){
+      t.stocks.forEach(function(s){if(data[s.code]){applyQuote(s,data[s.code],m==='KR'?'marketValueFullRaw':'marketValueKrwRaw');hit++}});
+      var tot=t.stocks.reduce(function(a,s){return a+s.mktCap},0);t.mktCap=tot;
+      t.change=tot?Math.round(t.stocks.reduce(function(a,s){return a+s.mktCap*s.changeRate},0)/tot*100)/100:0;
+    });
+    return hit;
+}
+function note(){
+  var el=document.getElementById('srcNote');if(!el||!D)return;
+  var base=liveAt?('접속 시 실시간 갱신 '+liveAt.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' 기준')
+    :('실시간 갱신 실패 · 저장 데이터 '+(D.updatedAt?D.updatedAt.slice(0,16).replace('T',' '):'')+' 기준');
+  el.textContent='출처: 네이버 증권 실시간 시세(프리·애프터마켓 포함) · '+base+' · 타일 면적 = 테마 대표 종목 시가총액 합계 비례 · 타일 색 등락 7단계(±1%·±3% 경계)';
+}
+function load(){
+  if(loading)return;loading=true;
+  document.getElementById('ts').textContent='실시간 불러오는 중…';
+  var base=D?Promise.resolve():fetch('themes.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;draw(cur)});
+  base.then(function(){return Promise.all([fetchMarket('KR'),fetchMarket('US')])})
+    .then(function(hits){liveAt=(hits[0]+hits[1])>0?new Date():null})
+    .catch(function(){liveAt=null})
+    .then(function(){loading=false;draw(cur);note()});
+}
 var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){draw(cur)},120)});
-setInterval(tick,1000);load();setInterval(load,30000);
+setInterval(tick,1000);load();
 var tx=0,ty=0;
 document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
 if(dy>90&&Math.abs(dx)<60){load()}
-else if(Math.abs(dx)>70&&Math.abs(dy)<60){draw(dx<0?'US':'KR')}},{passive:true});
+else if(Math.abs(dx)>70&&Math.abs(dy)<60){draw(dx<0?'US':'KR');load()}},{passive:true});
 </script>
