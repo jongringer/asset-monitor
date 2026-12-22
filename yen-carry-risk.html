@@ -354,6 +354,38 @@ body.lb-open{overflow:hidden}
 .yc-steps span{display:block;width:100%;text-align:center;font-size:12.5px;font-weight:800;line-height:1.45;color:#1B365D;word-break:keep-all}
 .yc-steps span b{font-weight:900;color:#B8635F}
 .yc-steps i{font-style:normal;font-size:10px;line-height:1;color:#7FA1C3;font-weight:900}
+/* 05 · 실전 대응 해법 3가지 (48시간 MVP · Kill-Switch) — UI 16번 파스텔 카드 3장 (2026-12-23) */
+.yc-pcards{display:flex;flex-direction:column;gap:9px}
+.yc-pcard{position:relative;border:1px solid #E6E0D4;border-radius:13px;background:#FFFFFF;
+  overflow:hidden;box-shadow:0 5px 14px rgba(27,54,93,.06)}
+.yc-pcard::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:#7FA1C3}
+.yc-pcard.p2::before{background:#DE8E8B}
+.yc-pcard.p3::before{background:#67A6A4}
+.yc-phead{display:flex;align-items:flex-start;gap:8px;padding:10px 10px 9px;background:#F2F6FA}
+.yc-pcard.p2 .yc-phead{background:#FCF4F4}
+.yc-pcard.p3 .yc-phead{background:#F1F8F7}
+.yc-phead .ic{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;line-height:1;
+  background:#FFFFFF;border:1px solid #C9D9E8}
+.yc-pcard.p2 .yc-phead .ic{border-color:#F0D2D1}
+.yc-pcard.p3 .yc-phead .ic{border-color:#C5E0DE}
+.yc-phead b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.35;word-break:keep-all}
+.yc-phead em{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-style:normal;
+  font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1.45;word-break:keep-all;
+  background:#FFFFFF;border:1px solid #D6E2EE;color:#24507F}
+.yc-pcard.p2 .yc-phead em{border-color:#F2D9D8;color:#A24E4B}
+.yc-pcard.p3 .yc-phead em{border-color:#C5E0DE;color:#2E6B69}
+.yc-pbody{padding:9px 10px 10px}
+.yc-pdesc{margin:0 0 7px;font-size:12.5px;font-weight:500;line-height:1.6;letter-spacing:-.25px;color:#3E4756;word-break:keep-all}
+.yc-pdesc b{font-weight:800;color:#1B365D}
+.yc-pstep{display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:9px;border:1px solid #D6E2EE;background:#F7FAFD}
+.yc-pstep + .yc-pstep{margin-top:6px}
+.yc-pstep i{font-style:normal;font-size:10.5px;font-weight:900;letter-spacing:-.01em;color:#24507F;line-height:1.4}
+.yc-pstep p{margin:0;font-size:12.5px;font-weight:600;line-height:1.55;letter-spacing:-.25px;color:#3E4756;word-break:keep-all}
+.yc-pstep p b{font-weight:900;color:#1B365D}
+.yc-pstep.kill{background:#FDF6F6;border-color:#F2D3D3}
+.yc-pstep.kill i{color:#B91C1C}
+.yc-pstep.kill p b{color:#8E1F1F}
+.yc-pnote{margin:8px 2px 0;font-size:10.5px;font-weight:700;line-height:1.5;color:#7D7462;word-break:keep-all}
 @media (min-width:640px){
   .backlink{font-size:12.5px}
   .yc-th,.yc-rw{grid-template-columns:26px minmax(0,1fr) 82px 120px;column-gap:8px}
@@ -366,8 +398,20 @@ body.lb-open{overflow:hidden}
   .yc-steps span{font-size:14px}
   .yc-steps i{font-size:12px}
   .yc-chip{height:26px;font-size:12px;padding:0 11px}
+  .yc-pcards{gap:11px}
+  .yc-pcard{border-radius:15px}
+  .yc-phead{gap:10px;padding:13px 14px 11px}
+  .yc-phead .ic{width:34px;height:34px;border-radius:11px;font-size:18px}
+  .yc-phead b{font-size:16px}
+  .yc-phead em{font-size:11.5px;padding:3px 9px}
+  .yc-pbody{padding:12px 14px 13px}
+  .yc-pdesc{font-size:14px;margin-bottom:9px}
+  .yc-pstep{padding:10px 12px;border-radius:11px}
+  .yc-pstep + .yc-pstep{margin-top:8px}
+  .yc-pstep i{font-size:11.5px}
+  .yc-pstep p{font-size:14px}
+  .yc-pnote{font-size:11.5px}
 }
-
 </style>
 </head>
 <body>
@@ -496,6 +540,46 @@ body.lb-open{overflow:hidden}
         <li><span class="fk-ic ic-ok" aria-hidden="true">✓</span><p><b>단기 안전자산 비중 점검</b> — 당장은 빚 부담이 큰 주식·장기 채권을 줄이고, 현금처럼 빨리 꺼내 쓸 수 있는 단기 안전 자산을 챙기세요.</p></li>
         <li><span class="fk-ic ic-ok" aria-hidden="true">✓</span><p><b>매주 JP30Y vs KR30Y 체크</b> — 일본 30년 금리가 한국보다 계속 높은지만 보면, 한국 주식·부동산에 돈이 들어올 타이밍인지 아닌지 가장 쉽게 읽을 수 있어요.</p></li>
       </ul>
+    </section>
+
+    <section class="fk-sec yc-play" id="ycPlay">
+      <div class="fk-sh"><span class="fk-num">05</span><h4>실전 대응 해법 3가지 (48시간 MVP · Kill-Switch)</h4></div>
+      <div class="yc-pcards">
+        <article class="yc-pcard p1">
+          <div class="yc-phead">
+            <span class="ic" aria-hidden="true">🛡️</span>
+            <div><b>해법 1 · 단기 현금·달러 방어력 확보</b><em>엔화 방향성 베팅 ✕ → 만기 짧은 안전자산 ✓</em></div>
+          </div>
+          <div class="yc-pbody">
+            <p class="yc-pdesc">엔화 폭등에 걸지 말고, 일본 초장기 금리가 오를수록 흔들리는 <b>장기채·고평가 빚 많은 기업</b> 비중을 줄이고 단기 금리형 자산(<b>MMF·단기국채·예금</b>)에 탄약을 둡니다.</p>
+            <div class="yc-pstep mvp"><i>① 48시간 MVP</i><p>내 계좌에서 <b>만기 10년 이상 장기채</b>와 <b>부채비율 높은 성장주</b> 비중이 전체의 몇 %인지만 숫자로 적어 보기.</p></div>
+            <div class="yc-pstep kill"><i>② Kill-Switch</i><p>일본 30년물 금리가 <b>3.5% 아래로 2주 연속</b> 꺾이거나 <b>BOJ가 금리 인상을 공식 중단</b>하면 방어 비중을 줄이고 성장자산으로 재전환.</p></div>
+          </div>
+        </article>
+        <article class="yc-pcard p2">
+          <div class="yc-phead">
+            <span class="ic" aria-hidden="true">🏦</span>
+            <div><b>해법 2 · 일본 금리 상승 수혜주(금융)만 선별 관찰</b><em>제조·수출주 ✕ → 대형 은행·보험주 NIM↑ ✓</em></div>
+          </div>
+          <div class="yc-pbody">
+            <p class="yc-pdesc">제조업·수출주와 달리, <b>순이자마진(NIM)</b>이 실제로 커지는 일본 대형 은행·보험주는 금리 정상화와 재정 불안 국면에서 가장 단순하게 이익이 늘어나는 창구입니다.</p>
+            <div class="yc-pstep mvp"><i>① 48시간 MVP</i><p>일본 3대 메가뱅크 ETF 또는 대표 금융주 1~2개를 관심종목에 등록해 최근 3개월 추이와 <b>일본 10년물</b>(2.71% 실측 · 메모 참고 2.73%) 연동성 확인하기.</p></div>
+            <div class="yc-pstep kill"><i>② Kill-Switch</i><p>일본은행이 경기 침체로 기준금리를 <b>동결·인하 시사</b>하거나 일본 10년물이 <b>2.2% 아래</b>로 밀리면 접근 중단.</p></div>
+          </div>
+        </article>
+        <article class="yc-pcard p3">
+          <div class="yc-phead">
+            <span class="ic" aria-hidden="true">🇰🇷</span>
+            <div><b>해법 3 · JP30Y − KR30Y 스프레드로 한국 자산 타이밍 잡기</b><em>일본 30년 &gt; 한국 30년 역전 구간 → 외국인 자금 유입 지연</em></div>
+          </div>
+          <div class="yc-pbody">
+            <p class="yc-pdesc">지금처럼 일본 30년물이 한국보다 높은 기형적 역전 구간에서는 외국인 자금이 한국으로 쉽게 들어오기 어렵습니다.</p>
+            <div class="yc-pstep mvp"><i>① 48시간 MVP</i><p>주 1회(금요일) <b>JP30Y − KR30Y</b> 차이와 외국인 코스피 순매도 추이만 메모하기.</p></div>
+            <div class="yc-pstep kill"><i>② Kill-Switch</i><p><b>JP30Y − KR30Y ≥ +0.30%p</b>(일본 30년물이 한국보다 0.3%p 이상 더 벌어지면) 국내 주식·부동산의 레버리지 확대는 즉시 보류하고 현금 비중을 유지합니다.</p></div>
+          </div>
+        </article>
+      </div>
+      <p class="yc-pnote">ℹ️ 정리한 정보 제공용이며 투자 권유·자문이 아닙니다.</p>
     </section>
   </div>
 

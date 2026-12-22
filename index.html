@@ -1359,6 +1359,48 @@
   html[data-theme="day"] .cvsp .ec{background:rgba(120,100,70,.05);border-color:rgba(120,100,70,.2)}
   html[data-theme="day"] .cvsp .ec .et b{color:#2B2A26}
   html[data-theme="day"] .cvsp .ec .et em{color:#6E655A}
+  /* 🧭 실전 대응 해법 3가지 (48시간 MVP · Kill-Switch) — 엔 캐리 청산 체크 조건 바로 아래 접이 카드 (2026-12-23 사용자 요청)
+     JP vs KR 30Y · 달러/엔 두 큰 차트에서만 보인다(#cvPlay). 접기는 native details라 1초 갱신에도 열림 상태가 유지된다. */
+  .cvsp .jn.pbook{padding:.34em .44em;border-color:rgba(230,194,122,.42);background:rgba(230,194,122,.07)}
+  .cvsp details.pbk{margin:0}
+  .cvsp details.pbk > summary{list-style:none;display:flex;align-items:center;gap:.36em;cursor:pointer;
+    padding:.14em .02em;font-size:.94em;font-weight:900;letter-spacing:-.01em;color:#F3D48A;line-height:1.4}
+  .cvsp details.pbk > summary::-webkit-details-marker{display:none}
+  .cvsp details.pbk > summary .pbsub{font-weight:800;font-size:.86em;color:#B8C4D4;letter-spacing:-.01em}
+  .cvsp details.pbk > summary .pbchev{margin-left:auto;flex:none;font-size:1.08em;line-height:1;color:#C9B37A;
+    transition:transform .18s ease}
+  .cvsp details.pbk[open] > summary .pbchev{transform:rotate(180deg)}
+  html[data-theme="day"] .cvsp .jn.pbook{background:rgba(230,194,122,.13);border-color:rgba(180,140,50,.34)}
+  html[data-theme="day"] .cvsp details.pbk > summary{color:#7A5A14}
+  html[data-theme="day"] .cvsp details.pbk > summary .pbsub{color:#6B655B}
+  html[data-theme="day"] .cvsp details.pbk > summary .pbchev{color:#8A6A22}
+  .cvsp .pblist{display:flex;flex-direction:column;gap:.38em;margin-top:.34em}
+  .cvsp .pb{border-radius:.48em;padding:.48em .52em;background:rgba(255,255,255,.045);
+    border:1px solid rgba(150,185,225,.16);border-left:3px solid #7FA1C3}
+  .cvsp .pb.pb2{border-left-color:#67A6A4}
+  .cvsp .pb.pb3{border-left-color:#DFBE7A}
+  .cvsp .pb .pbt{display:block;font-size:1em;font-weight:900;color:#EDF0F5;letter-spacing:-.01em;line-height:1.4;word-break:keep-all}
+  .cvsp .pb .pbc{display:inline-block;margin-top:.22em;padding:.14em .46em;border-radius:99px;
+    font-size:.8em;font-weight:800;letter-spacing:-.01em;line-height:1.4;color:#B8C6D8;
+    background:rgba(255,255,255,.06);border:1px solid rgba(150,185,225,.2);word-break:keep-all}
+  .cvsp .pb .pbd{margin:.3em 0 0;font-size:.94em;font-weight:700;color:#AEB9C6;line-height:1.48;word-break:keep-all}
+  .cvsp .pb .pbr{display:flex;align-items:flex-start;gap:.4em;margin-top:.34em}
+  .cvsp .pb .pbr i{flex:none;font-style:normal;font-size:.76em;font-weight:900;padding:.16em .44em;border-radius:.36em;
+    line-height:1.35;white-space:nowrap}
+  .cvsp .pb .pbr.mvp i{color:#8FC3FF;background:rgba(90,160,232,.16);border:1px solid rgba(90,160,232,.34)}
+  .cvsp .pb .pbr.kill i{color:#FF9FA1;background:rgba(220,38,38,.14);border:1px solid rgba(220,38,38,.34)}
+  .cvsp .pb .pbr span{flex:1;min-width:0;font-size:.94em;font-weight:700;color:#CDD6E1;line-height:1.46;word-break:keep-all}
+  .cvsp .pb .pbr span b{font-weight:900;color:#F1F5FA}
+  .cvsp .pbook .pbfoot{margin-top:.36em;font-size:.78em;font-weight:700;color:#8E99A8;line-height:1.42;word-break:keep-all}
+  html[data-theme="day"] .cvsp .pb{background:rgba(120,100,70,.045);border-color:rgba(120,100,70,.18)}
+  html[data-theme="day"] .cvsp .pb .pbt{color:#24201A}
+  html[data-theme="day"] .cvsp .pb .pbc{color:#6B655B;background:rgba(120,100,70,.07);border-color:rgba(120,100,70,.2)}
+  html[data-theme="day"] .cvsp .pb .pbd{color:#5B5348}
+  html[data-theme="day"] .cvsp .pb .pbr.mvp i{color:#1E56A8;background:rgba(37,88,168,.08);border-color:rgba(37,88,168,.28)}
+  html[data-theme="day"] .cvsp .pb .pbr.kill i{color:#B91C1C;background:rgba(185,28,28,.08);border-color:rgba(185,28,28,.28)}
+  html[data-theme="day"] .cvsp .pb .pbr span{color:#4A4238}
+  html[data-theme="day"] .cvsp .pb .pbr span b{color:#24201A}
+  html[data-theme="day"] .cvsp .pbook .pbfoot{color:#7D7462}
 </style>
 <script src="./share-codec.js?v=23"></script>
 <!-- share-codec.js 를 고치면 위 ?v= 값과 sw.js 의 CACHE(asset-monitor-v23)·PRECACHE 주소를 같이 올린다.
@@ -1662,6 +1704,39 @@
       <div class="cvsp" id="cvSp" aria-live="polite"></div>
       <!-- 달러/엔 전용 — 엔 캐리 위험 단계·확산 경고 (달러/엔 큰 차트에서만 보인다) -->
       <div class="cvsp" id="cvJpy" aria-live="polite"></div>
+      <!-- 🧭 엔 캐리 실전 대응 해법 3가지 (48시간 MVP · Kill-Switch) — JP vs KR 30Y · 달러/엔 큰 차트에서만 보인다 (2026-12-23)
+           엔 캐리 체크 조건 바로 아래의 접이 카드. 내용은 고정이라 여기 두고, 열림 상태는 native details가 지킨다. -->
+      <div class="cvsp" id="cvPlay" role="region" aria-label="엔 캐리 실전 대응 해법 3가지">
+        <div class="jn pbook">
+          <details class="pbk">
+            <summary>🧭 실전 대응 해법 3가지 <span class="pbsub">48시간 MVP · Kill-Switch</span><span class="pbchev" aria-hidden="true">▾</span></summary>
+            <div class="pblist">
+              <div class="pb pb1">
+                <span class="pbt">해법 1 · 🛡️ 단기 현금·달러 방어력 확보</span>
+                <span class="pbc">엔화 방향성 베팅 ✕ → 만기 짧은 안전자산 ✓</span>
+                <p class="pbd">엔화 폭등에 걸지 말고, 일본 초장기 금리가 오를수록 흔들리는 장기채·고평가 빚 많은 기업 비중을 줄이고 단기 금리형 자산(MMF·단기국채·예금)에 탄약을 둡니다.</p>
+                <div class="pbr mvp"><i>① 48시간 MVP</i><span>내 계좌에서 <b>만기 10년 이상 장기채 + 부채비율 높은 성장주</b> 비중이 전체의 몇 %인지만 숫자로 적어 보기</span></div>
+                <div class="pbr kill"><i>② Kill-Switch</i><span>일본 30년물 금리가 <b>3.5% 아래로 2주 연속</b> 꺾이거나 <b>BOJ가 금리 인상을 공식 중단</b>하면 방어 비중을 줄이고 성장자산으로 재전환</span></div>
+              </div>
+              <div class="pb pb2">
+                <span class="pbt">해법 2 · 🏦 일본 금리 상승 수혜주(금융)만 선별 관찰</span>
+                <span class="pbc">제조·수출주 ✕ → 대형 은행·보험주 NIM↑ ✓</span>
+                <p class="pbd">제조업·수출주와 달리, 순이자마진(NIM)이 실제로 커지는 일본 대형 은행·보험주는 금리 정상화와 재정 불안 국면에서 가장 단순하게 이익이 늘어나는 창구입니다.</p>
+                <div class="pbr mvp"><i>① 48시간 MVP</i><span>일본 3대 메가뱅크 ETF 또는 대표 금융주 1~2개를 관심종목에 등록해 최근 3개월 추이와 <b>일본 10년물</b>(2.71% 실측 · 메모 참고 2.73%) 연동성 확인하기</span></div>
+                <div class="pbr kill"><i>② Kill-Switch</i><span>일본은행이 경기 침체로 기준금리를 <b>동결·인하 시사</b>하거나 일본 10년물이 <b>2.2% 아래</b>로 밀리면 접근 중단</span></div>
+              </div>
+              <div class="pb pb3">
+                <span class="pbt">해법 3 · 🇰🇷 JP30Y − KR30Y 스프레드로 한국 자산 타이밍 잡기</span>
+                <span class="pbc">일본 30년 &gt; 한국 30년 역전 구간 → 외국인 자금 유입 지연</span>
+                <p class="pbd">지금처럼 일본 30년물이 한국보다 높은 기형적 역전 구간에서는 외국인 자금이 한국으로 쉽게 들어오기 어렵습니다.</p>
+                <div class="pbr mvp"><i>① 48시간 MVP</i><span>주 1회(금요일) <b>JP30Y − KR30Y</b> 차이와 외국인 코스피 순매도 추이만 메모하기</span></div>
+                <div class="pbr kill"><i>② Kill-Switch</i><span><b>JP30Y − KR30Y ≥ +0.30%p</b> 벌어지면 국내 주식·부동산의 레버리지 확대는 즉시 보류하고 현금 비중을 유지</span></div>
+              </div>
+            </div>
+            <div class="pbfoot">ℹ️ 공개 시세·보도를 정리한 정보 제공용이며 투자 권유·자문이 아닙니다.</div>
+          </details>
+        </div>
+      </div>
       <div class="cvohlc" id="cvOhlc">
         <div class="cvo"><span id="cvLb1">날짜</span><b id="cvD">—</b></div>
         <div class="cvo"><span id="cvLb2">시가</span><b id="cvO">—</b></div>
@@ -8018,6 +8093,8 @@
     if(spBox && a.kind !== "spread") spBox.classList.remove("on");   // 스프레드 정보칸은 스프레드에서만
     if(spBox && a.kind === "spread") spBox.classList.add("on");
     try{ cvJpyUI(a); }catch(e){}                      // 달러/엔 엔 캐리 위험 칸(다른 종목에선 숨김)
+    var playBox = document.getElementById("cvPlay");
+    if(playBox) playBox.classList.toggle("on", !!(a && (a.id === "jpkr30y" || a.id === "jpy")));   // 🧭 엔 캐리 해법 3가지 — JP vs KR 30Y · 달러/엔 두 큰 차트에서만
     var per0 = document.getElementById("cvPer");
     if(per0) per0.textContent = tfMeta(CV.tf).hint + " · " + tfMeta(CV.tf).label;   // 봉 개수는 그린 뒤에
     var s = priceOf(a);
