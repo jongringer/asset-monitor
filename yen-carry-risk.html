@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔캐리 트레이드 청산 위험 조건 &amp; 체크리스트 (2026년 12월)</title>
+<meta name="description" content="일본 30년 국채 3.961% · 한국 30년 국채 3.825% · JP−KR 스프레드 +0.136%p 역전 · 달러/엔 161.67엔. 4대 엔캐리 청산 트리거(일본 30년물 ≥4.00% · JP−KR &gt;0%p 역전 · USD/JPY ≥162엔/급락 전환 · 미·일 10Y 금리차 축소+VIX 급등)를 한 장에 쉽게 정리했습니다.">
+<meta name="theme-color" content="#FBF9F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚨%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://jongringer.github.io/asset-monitor/yen-carry-risk.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="🚨 엔캐리 트레이드 청산 위험 조건 &amp; 체크리스트 (2026년 12월)">
+<meta property="og:description" content="일본 30년 국채 3.961% · 한국 30년 국채 3.825% · JP−KR +0.136%p 역전 · 달러/엔 161.67엔 — 4대 엔캐리 청산 트리거와 색상 단계를 한 장에.">
+<meta property="og:url" content="https://jongringer.github.io/asset-monitor/yen-carry-risk.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🚨 엔캐리 트레이드 청산 위험 조건 &amp; 체크리스트 (2026년 12월)">
+<meta name="twitter:description" content="일본 30년 국채 3.961% · 한국 30년 국채 3.825% · JP−KR +0.136%p 역전 · 달러/엔 161.67엔 — 4대 엔캐리 청산 트리거 총정리.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+
+
+/* ── 2026 외국인 코스피 역대급 순매도 & 개인 체감 타격 — 공개 공유용 단일 페이지
+   UI 16번(크림·딥네이비 파스텔 데이터보드): 바탕 #FBF9F4 · 화이트 프레임 #FFFFFF/#E6E0D4
+   딥네이비 #1B365D · 골드 #E6C27A · 2×2 파스텔 4색 KPI(스틸 블루·더스티 로즈·틸 세이지·소프트 골드).
+   모바일 390px 한 벌 기준 — 넓은 화면에서는 760px 가운데 정렬로 키워 읽는다. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F6F1E6;color:#3E3A33;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Samsung One UI',system-ui,sans-serif;
+  font-size:15px;line-height:1.5;letter-spacing:-0.2px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;letter-spacing:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.wrap{max-width:760px;margin:0 auto;padding:10px 16px calc(30px + env(safe-area-inset-bottom))}
+
+/* 상단 공유 바 — 링크 복사 버튼 하나만 */
+.sharebar{display:flex;justify-content:flex-end;align-items:center;min-height:38px;margin:0 2px 10px}
+.copybtn{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:999px;
+  border:1px solid #D8CAA8;background:#FFFDF8;color:#1B365D;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;
+  cursor:pointer;box-shadow:0 2px 8px rgba(27,54,93,.08);transition:transform .12s ease,background .15s ease,color .15s ease,border-color .15s ease}
+.copybtn:active{transform:scale(.96)}
+.copybtn.done{background:#1B365D;border-color:#1B365D;color:#F7E7BC}
+.copybtn .ic{font-size:13px;line-height:1}
+
+/* ── .in-note 기본 골격(인사이트 카드와 동일한 값) ─────────────────────── */
+.in-note{
+  margin:0;padding:16px 15px 15px;border-radius:18px;
+  background:linear-gradient(180deg,#FFFDF9 0%,#FCF7EC 100%);
+  border:1px solid #EAE0C8;
+  box-shadow:0 10px 24px rgba(150,138,116,.11),inset 0 1px 0 #FFF;
+  position:relative;overflow:hidden;
+}
+.in-note::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#B9382C 0%,#C79A3B 55%,#26395E 100%);
+}
+.in-note-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+.in-note-ttl{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.in-note-ic{
+  flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  font-size:16px;background:linear-gradient(160deg,#FFF 0%,#F9E8E6 100%);
+  border:1px solid #F0D2CE;box-shadow:0 2px 6px rgba(185,56,44,.12);
+}
+.in-note-ttl h3{
+  margin:0;font-size:16.5px;font-weight:900;letter-spacing:-0.6px;color:#1E2E4E;
+  line-height:1.3;word-break:keep-all;
+}
+.in-note-ttl p{
+  margin:3px 0 0;font-size:12px;font-weight:700;color:#7D7462;letter-spacing:-0.25px;
+  line-height:1.4;word-break:keep-all;
+}
+.in-note-date{
+  flex:none;font-size:11px;font-weight:800;color:#8E5C1B;
+  background:#FFF8E7;border:1px solid #EEDB9E;border-radius:999px;
+  padding:4px 9px;font-variant-numeric:tabular-nums;
+}
+.in-note-fig{
+  position:relative;display:block;width:100%;padding:0;margin:0;text-align:left;cursor:pointer;
+  border-radius:14px;overflow:hidden;border:1px solid #E2D9C2;background:#FFF;
+  box-shadow:0 6px 16px rgba(30,46,78,.08);
+  transition:transform .14s ease,box-shadow .14s ease;
+}
+.in-note-fig:active{transform:scale(.993)}
+.in-note-pic{display:block;background:#F8F6F0;line-height:0;overflow:hidden}
+.in-note-pic img{display:block;width:100%;height:auto}
+.in-note-pic.is-wide img{aspect-ratio:2048/1343;object-fit:cover}
+.in-note-cap{
+  display:flex;align-items:center;gap:7px;padding:9px 12px;
+  background:linear-gradient(180deg,#24375C 0%,#1A2947 100%);
+  color:#FAF2DF;font-size:12.5px;font-weight:800;letter-spacing:-0.3px;line-height:1.35;
+}
+.in-note-cap b{
+  flex:none;font-size:10.5px;font-weight:900;color:#1D2A46;
+  background:linear-gradient(180deg,#F5D997 0%,#DEAE4E 100%);
+  border-radius:6px;padding:2px 7px;
+}
+.in-note-body{display:flex;flex-direction:column;gap:11px}
+
+/* ── fk 카드 규칙 ─────────────────────────────────────────────────────── */
+.in-note.fk{
+  background:#FBF9F4;border:1px solid #E6E0D4;border-radius:16px;
+  box-shadow:0 10px 24px rgba(27,54,93,.08);padding:14px 12px 13px;
+}
+.in-note.fk::before{background:linear-gradient(90deg,#1B365D 0%,#7FA1C3 52%,#E6C27A 100%)}
+.fk .in-note-hd{margin-bottom:8px;align-items:flex-start}
+.fk .in-note-ic{background:#FFFFFF;border:1px solid #E6E0D4;color:#1B365D}
+.fk .in-note-ttl h3{font-size:17px;color:#1B365D;letter-spacing:-.6px}
+.fk .in-note-ttl p{color:#6B655B}
+.fk .in-note-date{color:#8A6A22;background:#FCF8EE;border-color:#E6C27A}
+.fk-rule{position:relative;height:4px;border-radius:2px;margin:0 1px 12px;
+  background:linear-gradient(#EAE5DC,#EAE5DC) center/100% 1.5px no-repeat}
+.fk-rule::before{content:'';position:absolute;left:0;top:0;width:72px;height:4px;border-radius:2px;background:#E6C27A}
+.fk-sectitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 3px 7px}
+.fk-sectitle h4{margin:0;font-size:14px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.35}
+.fk-sectitle>span{flex:none;font-size:10.5px;font-weight:800;color:#6B655B;white-space:nowrap}
+.fk-sectitle>span.fk-badge-src{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;
+  background:#FCF8EE;border:1px solid #EFE1C0;color:#8A6A22;font-size:9.5px;font-weight:900;letter-spacing:-.01em}
+.fk-tbltitle{margin-top:14px}
+
+/* 2×2 파스텔 4색 KPI */
+.fk-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fk-qcard{position:relative;min-width:0;background:#FFFFFF;border:1px solid #E6E0D4;border-radius:13px;
+  overflow:hidden;box-shadow:0 5px 14px rgba(27,54,93,.06)}
+.fk-qcard::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:#1B365D}
+.fk-qcard.b::before{background:#7FA1C3}
+.fk-qcard.o::before{background:#DE8E8B}
+.fk-qcard.g::before{background:#67A6A4}
+.fk-qcard.p::before{background:#DFBE7A}
+.fk-qhead{height:36px;display:flex;align-items:center;gap:6px;padding:0 9px;color:#1B365D}
+.fk-qhead.b{background:#F2F6FA}
+.fk-qhead.o{background:#FCF4F4}
+.fk-qhead.g{background:#F1F8F7}
+.fk-qhead.p{background:#FCF8EE}
+.fk-qhead .ic{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;line-height:1;
+  background:#FFFFFF;border:1px solid #D8E0EA}
+.fk-qcard.b .fk-qhead .ic{border-color:#C9D9E8}
+.fk-qcard.o .fk-qhead .ic{border-color:#F0D2D1}
+.fk-qcard.g .fk-qhead .ic{border-color:#C5E0DE}
+.fk-qcard.p .fk-qhead .ic{border-color:#EBD9B4}
+.fk-qhead b{font-size:11.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fk-qbody{padding:8px 9px 9px}
+.fk-qbody .ival{font-size:20px;font-weight:900;line-height:1.14;letter-spacing:-.045em;color:#1B365D;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.fk-qcard.b .fk-qbody .ival{color:#1E40AF}
+.fk-qcard.p .fk-qbody .ival{font-size:17px;letter-spacing:-.05em}
+.fk-qbody .idesc{font-size:10.5px;color:#6B655B;line-height:1.42;margin-top:3px;font-weight:700;word-break:keep-all}
+
+/* 차트 버튼 */
+.fk-fig{width:100%;border-radius:13px;border-color:#E6E0D4;background:#FFFFFF;box-shadow:0 6px 16px rgba(27,54,93,.08)}
+.fk-fig .in-note-pic{background:#FBF9F4}
+.fk-fig .in-note-pic.is-wide img{aspect-ratio:1280/760;object-fit:contain}
+.fk-fig .in-note-cap{background:linear-gradient(180deg,#24497E 0%,#1B365D 100%);color:#FFFFFF}
+.fk-fig .in-note-cap b{background:linear-gradient(180deg,#F0D08C 0%,#E6C27A 100%);color:#3A2A05}
+.fk-src{margin:6px 2px 0;font-size:10.5px;line-height:1.5;font-weight:700;color:#7D7462;word-break:keep-all}
+
+/* 쉬운 요약 섹션 */
+.fk-body{gap:9px;margin-top:11px}
+.fk-sec{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:13px;padding:12px 12px 11px}
+.fk-sh{display:flex;align-items:center;gap:7px;margin:0 0 8px}
+.fk-num{flex:none;display:grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:999px;
+  background:#EEF3F8;border:1px solid #D8E0EA;color:#1B365D;font-size:10.5px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.fk-sh h4{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.04em;color:#1B365D;line-height:1.35;word-break:keep-all}
+.fk-hero{margin:0 0 8px;padding:9px 11px;border-radius:11px;background:#F2F6FA;border:1px solid #D6E2EE;text-align:center}
+.fk-hero b{display:block;font-size:24px;font-weight:900;letter-spacing:-.05em;line-height:1.15;color:#1B365D;font-variant-numeric:tabular-nums}
+.fk-hero span{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#5B6472;line-height:1.4;word-break:keep-all}
+.fk-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.fk-list li{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.fk-list .fk-ic{flex:none;width:18px;text-align:center;font-size:12.5px;font-weight:900;line-height:1.55;color:#3D8482}
+.fk-list p{margin:0;flex:1;min-width:0;font-size:12.5px;font-weight:500;line-height:1.6;letter-spacing:-.25px;color:#3E4756;word-break:keep-all}
+.fk-list p b{font-weight:800;color:#1B365D}
+.fk-flow{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0 0 9px;padding:9px 8px;border-radius:11px;
+  background:#FCF4F4;border:1px solid #F2D9D8}
+.fk-flow span{display:block;width:100%;text-align:center;font-size:12.5px;font-weight:800;line-height:1.45;
+  color:#1B365D;letter-spacing:-.03em;word-break:keep-all}
+.fk-flow span b{font-weight:900;color:#B8635F}
+.fk-flow i{font-style:normal;font-size:10px;line-height:1;color:#DE8E8B;font-weight:900}
+.fk-sec.fk-check{background:#FCF8EE;border-color:#EFE1C0}
+.fk-check .fk-num{background:#FFFFFF;border-color:#E6C27A;color:#8A6A22}
+.fk-check .fk-list .fk-ic{color:#A57E2E}
+
+/* 연도별 미니 비교표 — 화이트 프레임 · #EEF3F8 헤더 · #EAE5DC 가로선 */
+.fk-table{border:1px solid #EAE5DC;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 4px 12px rgba(27,54,93,.04)}
+.fk-thead,.fk-row{display:grid;grid-template-columns:48px minmax(0,1fr) 62px;column-gap:6px;align-items:center}
+.fk-thead{padding:8px 10px;background:#EEF3F8;border-bottom:1px solid #EAE5DC;font-size:10px;font-weight:800;
+  color:#1B365D;letter-spacing:-.02em;white-space:nowrap}
+.fk-thead span:nth-child(2){text-align:right}
+.fk-thead span:nth-child(3){text-align:center}
+.fk-row{padding:7px 10px;border-top:1px solid #EAE5DC;background:#FFFFFF}
+.fk-thead+.fk-row{border-top:0}
+.fk-row:nth-child(odd){background:#FAF8F3}
+.fk-row .c-yr{font-size:12px;font-weight:900;color:#1B365D;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fk-row .c-val{text-align:right;font-size:12.5px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fk-row .c-val.up{color:#B8635F}
+.fk-row .c-val.down{color:#2B5B9E}
+.fk-row .c-tag{display:flex;justify-content:flex-end}
+.fk-row .c-tag i{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 7px;border-radius:999px;
+  font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.fk-row .c-tag i.up{background:#FCF4F4;border:1px solid #F2D9D8;color:#B8635F}
+.fk-row .c-tag i.down{background:#F2F6FA;border:1px solid #D6E2EE;color:#2B5B9E}
+.fk-row.is26{background:linear-gradient(135deg,#24497E 0%,#1B365D 100%)}
+.fk-row.is26 .c-yr{color:#E6C27A}
+.fk-row.is26 .c-val{color:#FFFFFF}
+.fk-row.is26 .c-tag i{background:#E6C27A;border-color:#E6C27A;color:#3A2A05}
+
+/* 수치 교차 확인 */
+.fk-verify{margin-top:11px;padding:11px 12px 10px;border-radius:13px;background:#FFFFFF;border:1px dashed #D8E0EA}
+.fk-verify h5{margin:0 0 7px;font-size:12.5px;font-weight:900;color:#1B365D;letter-spacing:-.03em;
+  display:flex;align-items:center;gap:5px;line-height:1.3}
+.fk-verify ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.fk-verify li{display:flex;align-items:flex-start;gap:6px}
+.fk-verify li>span{flex:none;width:16px;text-align:center;font-size:11px;font-weight:900;line-height:1.62;color:#3D8482}
+.fk-verify li.warn>span{color:#A57E2E}
+.fk-verify li p{margin:0;flex:1;min-width:0;font-size:11.5px;font-weight:500;line-height:1.6;letter-spacing:-.2px;color:#4A5361;word-break:keep-all}
+.fk-verify li p b{color:#1B365D;font-weight:800}
+.fk-verify em{font-style:normal;display:inline-block;margin-left:2px;padding:0 5px;border-radius:6px;background:#F1F8F7;
+  border:1px solid #CDE4E3;color:#3D8482;font-size:9.5px;font-weight:900;white-space:nowrap}
+.fk-verify li.warn em{background:#FCF8EE;border-color:#EFE1C0;color:#8A6A22}
+
+/* 안내 문구 */
+.pg-foot{margin:14px 4px 0;font-size:11px;line-height:1.6;font-weight:600;color:#8A8374;text-align:center;word-break:keep-all}
+.pg-foot b{color:#6B655B;font-weight:800}
+
+/* ── PC: 760px 가운데 정렬 + 글씨·간격을 키워 읽기 편하게 ─────────────── */
+@media (min-width:640px){
+  .wrap{padding:22px 20px 48px}
+  .sharebar{min-height:42px;margin-bottom:12px}
+  .copybtn{height:36px;padding:0 15px;font-size:13px}
+  .in-note.fk{padding:22px 22px 20px;border-radius:20px}
+  .in-note-hd{gap:14px}
+  .in-note-ttl{gap:11px}
+  .in-note-ic{width:36px;height:36px;border-radius:12px;font-size:19px}
+  .fk .in-note-ttl h3{font-size:21px;letter-spacing:-.7px}
+  .fk .in-note-ttl p{font-size:13px}
+  .fk .in-note-date{font-size:12px;padding:5px 11px}
+  .fk-rule{margin-bottom:14px}
+  .fk-sectitle{margin:15px 4px 9px}
+  .fk-sectitle h4{font-size:16.5px}
+  .fk-sectitle>span{font-size:11.5px}
+  .fk-sectitle>span.fk-badge-src{height:22px;font-size:10.5px}
+  .fk-quad{gap:10px}
+  .fk-qcard{border-radius:15px}
+  .fk-qhead{height:42px;gap:8px;padding:0 12px}
+  .fk-qhead .ic{width:26px;height:26px;border-radius:8px;font-size:14px}
+  .fk-qhead b{font-size:13px}
+  .fk-qbody{padding:11px 13px 12px}
+  .fk-qbody .ival{font-size:26px}
+  .fk-qcard.p .fk-qbody .ival{font-size:22px}
+  .fk-qbody .idesc{font-size:12px;margin-top:4px}
+  .fk-fig{border-radius:15px}
+  .fk-fig .in-note-cap{font-size:14px;padding:11px 14px}
+  .fk-fig .in-note-cap b{font-size:11.5px}
+  .fk-src{font-size:11.5px;margin-top:7px}
+  .fk-body{gap:11px;margin-top:13px}
+  .fk-sec{padding:16px 17px 15px;border-radius:15px}
+  .fk-sh{gap:8px;margin-bottom:10px}
+  .fk-num{min-width:30px;height:25px;font-size:12px}
+  .fk-sh h4{font-size:17px}
+  .fk-hero{padding:14px 12px;margin-bottom:11px;border-radius:13px}
+  .fk-hero b{font-size:32px}
+  .fk-hero span{font-size:12px;margin-top:3px}
+  .fk-list{gap:8px}
+  .fk-list .fk-ic{width:20px;font-size:14px}
+  .fk-list p{font-size:14px;letter-spacing:-.2px}
+  .fk-flow{padding:13px 10px;margin-bottom:11px;gap:4px;border-radius:13px}
+  .fk-flow span{font-size:14px}
+  .fk-flow i{font-size:12px}
+  .fk-table{border-radius:14px}
+  .fk-thead,.fk-row{grid-template-columns:64px minmax(0,1fr) 88px;column-gap:8px}
+  .fk-thead{padding:10px 14px;font-size:11.5px}
+  .fk-row{padding:9px 14px}
+  .fk-row .c-yr{font-size:13.5px}
+  .fk-row .c-val{font-size:14.5px}
+  .fk-row .c-tag i{height:23px;padding:0 9px;font-size:11px}
+  .fk-verify{padding:15px 16px 14px;border-radius:15px}
+  .fk-verify h5{font-size:14px;margin-bottom:9px}
+  .fk-verify ul{gap:8px}
+  .fk-verify li>span{width:18px;font-size:12px}
+  .fk-verify li p{font-size:13px}
+  .fk-verify em{font-size:10.5px}
+  .pg-foot{font-size:12px;margin-top:18px}
+}
+
+/* ── 공유 토스트 ──────────────────────────────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:200;
+  padding:10px 17px;border-radius:999px;background:#1B365D;color:#FBEFD4;font-size:13px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 8px 24px rgba(27,54,93,.35);opacity:0;pointer-events:none;white-space:nowrap;
+  transition:opacity .2s ease,transform .2s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 차트 라이트박스 ───────────────────────────────────────────────────── */
+.lb{position:fixed;inset:0;z-index:150;background:rgba(12,20,34,.95)}
+.lb[hidden]{display:none}
+.lb-scroll{position:absolute;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;
+  padding:52px 0 58px;-webkit-overflow-scrolling:touch}
+.lb-inner{padding:0 10px;flex:none}
+.lb-img{display:block;width:min(1280px,calc(100vw - 20px));max-width:none;height:auto;border-radius:10px;background:#FFFFFF;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);cursor:zoom-in}
+.lb-scroll.zoom{align-items:flex-start;justify-content:flex-start}
+.lb-scroll.zoom .lb-img{width:1280px;cursor:zoom-out}
+.lb-x{position:fixed;top:10px;right:10px;z-index:2;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(20,30,48,.78);color:#FFFFFF;font-size:16px;font-weight:700;
+  display:grid;place-items:center;cursor:pointer}
+.lb-x:active{transform:scale(.94)}
+.lb-cap{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;
+  font-size:12px;font-weight:700;line-height:1.45;color:#E9E4D6;background:linear-gradient(180deg,rgba(10,16,28,0),rgba(10,16,28,.9) 45%);
+  pointer-events:none;word-break:keep-all}
+body.lb-open{overflow:hidden}
+
+/* ── 엔캐리 청산 위험 조건 페이지 전용 추가분 (UI 16번 정석 위에 얹음) ── */
+.sharebar{gap:8px}
+.backlink{display:inline-flex;align-items:center;gap:4px;margin-right:auto;font-size:11.5px;font-weight:800;color:#6B655B;
+  text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.fk-qcard.r::before{background:#DC2626}
+.fk-qcard.r .fk-qhead{background:#FDECEC}
+.fk-qcard.r .fk-qhead .ic{border-color:#F5C2C2}
+.fk-qcard.r .fk-qbody .ival{color:#B91C1C}
+.fk-qcard .fk-qbody .ival.sm{font-size:17px;letter-spacing:-.04em}
+.fk-qcard .fk-qbody .ival.warnc{color:#8A5A00}
+.fk-qcard .fk-qbody .ival.riskc{color:#B91C1C}
+.yc-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+.yc-chip{display:inline-flex;align-items:center;gap:4px;height:23px;padding:0 9px;border-radius:999px;
+  font-size:10.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.yc-chip.c{background:#ECF8F2;border:1px solid #BFE3D1;color:#0F7E52}
+.yc-chip.w{background:#FCF4E6;border:1px solid #EED3A4;color:#8A5A00}
+.yc-chip.r{background:#FDECEC;border:1px solid #F2B8B8;color:#B91C1C}
+.yc-tbl{border:1px solid #EAE5DC;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 4px 12px rgba(27,54,93,.04)}
+.yc-th,.yc-rw{display:grid;grid-template-columns:20px minmax(0,1fr) 56px 84px;column-gap:5px;align-items:center}
+.yc-th{padding:8px 8px;background:#EEF3F8;border-bottom:1px solid #EAE5DC;font-size:9.5px;font-weight:800;
+  color:#1B365D;letter-spacing:-.01em;white-space:nowrap}
+.yc-th span:last-child{text-align:right}
+.yc-rw{padding:8px 8px;border-top:1px solid #EAE5DC;font-size:10.5px;font-weight:700;color:#3E4756}
+.yc-th+.yc-rw{border-top:0}
+.yc-rw:nth-child(odd){background:#FAF8F3}
+.yc-rw .n{font-weight:900;color:#1B365D;font-size:11.5px;font-variant-numeric:tabular-nums}
+.yc-rw .cond{font-weight:900;color:#1B365D;line-height:1.3;word-break:keep-all;min-width:0}
+.yc-rw .cond small{display:block;font-size:9.5px;font-weight:700;color:#7D7462;margin-top:1px;line-height:1.35}
+.yc-rw .th{font-weight:900;color:#1B365D;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yc-rw .now{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.yc-rw .now.w{color:#8A5A00}
+.yc-rw .now.r{color:#B91C1C}
+.yc-rw .now.c{color:#0F7E52}
+.yc-rw.on{background:#FCF4F4}
+.yc-rw.on .now.r{color:#B91C1C}
+.yc-rw .now small{display:block;font-size:9px;font-weight:800;color:#8A6A22}
+.fk-sec.yc-warn{background:#FDF6F6;border-color:#F2D3D3}
+.fk-sec.yc-warn .fk-num{background:#FFFFFF;border-color:#E9B7B7;color:#B91C1C}
+.fk-sec.yc-warn .fk-list .fk-ic{color:#B8635F}
+.fk-list .ic-no{color:#B8635F}
+.fk-list .ic-ok{color:#2F8B62}
+.yc-steps{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0 0 9px;padding:9px 8px;border-radius:11px;
+  background:#F2F6FA;border:1px solid #D6E2EE}
+.yc-steps span{display:block;width:100%;text-align:center;font-size:12.5px;font-weight:800;line-height:1.45;color:#1B365D;word-break:keep-all}
+.yc-steps span b{font-weight:900;color:#B8635F}
+.yc-steps i{font-style:normal;font-size:10px;line-height:1;color:#7FA1C3;font-weight:900}
+@media (min-width:640px){
+  .backlink{font-size:12.5px}
+  .yc-th,.yc-rw{grid-template-columns:26px minmax(0,1fr) 82px 120px;column-gap:8px}
+  .yc-th{padding:10px 13px;font-size:11px}
+  .yc-rw{padding:10px 13px;font-size:12.5px}
+  .yc-rw .n{font-size:13px}
+  .yc-rw .cond small{font-size:10.5px}
+  .yc-rw .now small{font-size:10px}
+  .yc-steps{padding:13px 10px;margin-bottom:11px;border-radius:13px}
+  .yc-steps span{font-size:14px}
+  .yc-steps i{font-size:12px}
+  .yc-chip{height:26px;font-size:12px;padding:0 11px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="sharebar">
+    <a class="backlink" href="./" aria-label="자산 모니터 앱으로 돌아가기">📈 자산 모니터</a>
+    <button class="copybtn" id="copyBtn" type="button" aria-label="이 페이지 링크를 복사하기"><span class="ic" aria-hidden="true">🔗</span> 링크 복사</button>
+  </header>
+
+  <main>
+<article class="in-note fk" id="inYenCarryRisk" aria-label="엔캐리 트레이드 청산 위험 조건과 체크리스트">
+  <div class="in-note-hd">
+    <div class="in-note-ttl">
+      <span class="in-note-ic" aria-hidden="true">🚨</span>
+      <div>
+        <h3>🚨 엔캐리 트레이드 청산 위험 조건 &amp; 체크리스트</h3>
+        <p>일본 30년물 · 한국 30년물 · 달러/엔 · 미·일 10Y · VIX (2026년 12월 기준)</p>
+      </div>
+    </div>
+    <span class="in-note-date">2026.12.23</span>
+  </div>
+  <div class="fk-rule" aria-hidden="true"></div>
+
+  <div class="fk-sectitle"><h4>지금 숫자 4개</h4><span>2026.12.22 종가 · 실측 기준</span></div>
+  <div class="fk-quad" role="group" aria-label="엔캐리 핵심 지표 4개">
+    <article class="fk-qcard o">
+      <div class="fk-qhead o"><span class="ic" aria-hidden="true">🇯🇵</span><b>일본 30년 국채</b></div>
+      <div class="fk-qbody"><div class="ival warnc">3.961%</div><div class="idesc">위험선 ≥ 4.00% · <b>0.039%p</b> 남음 · 🟠 주의</div></div>
+    </article>
+    <article class="fk-qcard b">
+      <div class="fk-qhead b"><span class="ic" aria-hidden="true">🇰🇷</span><b>한국 30년 · JP−KR</b></div>
+      <div class="fk-qbody"><div class="ival sm">3.825%</div><div class="idesc">JP−KR <b>+0.136%p</b> (+13.6bp) · 🔴 <b>역전</b> (일본이 더 높음)</div></div>
+    </article>
+    <article class="fk-qcard r">
+      <div class="fk-qhead r"><span class="ic" aria-hidden="true">💱</span><b>달러/엔 (USD/JPY)</b></div>
+      <div class="fk-qbody"><div class="ival">161.67엔</div><div class="idesc">≥ 162엔 강한 레드 경계 · <b>0.33엔</b> 남음 · 🟠 주의</div></div>
+    </article>
+    <article class="fk-qcard g">
+      <div class="fk-qhead g"><span class="ic" aria-hidden="true">📊</span><b>현재 충족 위험 조건</b></div>
+      <div class="fk-qbody"><div class="ival">1 / 4개</div><div class="idesc">✓ ② JP−KR 역전 지속 · 나머지 3개는 아직</div></div>
+    </article>
+  </div>
+  <p class="fk-src">자료: investing.com Japan 30-Year(JP30YT)·South Korea 30-Year(KR30YT) 12/22 종가, 달러/엔·VIX·미국채 10년물 12/23 06:40 KST 실시간, 일본 10년물 12/22 종가. 실시간 값은 <a href="./" style="text-decoration:underline">자산 모니터</a>의 <b>JP vs KR 30Y</b>·<b>달러/엔</b>에서 볼 수 있어요.</p>
+
+  <div class="in-note-body fk-body">
+    <section class="fk-sec">
+      <div class="fk-sh"><span class="fk-num">01</span><h4>일본 30년 금리가 한국보다 높아진 이유</h4></div>
+      <div class="fk-hero"><b>일본 30년 3.961% &gt; 한국 30년 3.825%</b><span>원래 일본은 전 세계에서 이자가 가장 싼 나라였어요</span></div>
+      <ul class="fk-list">
+        <li><span class="fk-ic" aria-hidden="true">🇯🇵</span><p>일본이 <b>30년 넘게 이어온 "거의 공짜로 돈 빌려주던 시대"</b>를 끝냈다는 신호예요.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">🏦</span><p>12월 18일 일본은행(BOJ)이 기준금리를 <b>1.50%</b>로 올렸어요. <b>31년 만의 최고</b> 수준이에요.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">📜</span><p>나라 빚이 워낙 많다 보니 "일본에 <b>30~40년 동안 돈 빌려주려면 불안하니 이자를 더 달라</b>"는 요구가 커졌고, <b>40년물은 4.15%</b>까지 뛰었어요.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">💱</span><p>보통은 금리를 올리면 그 나라 돈(엔화)이 비싸지지만, 지금은 <b>미국 10년물도 5%대</b>로 높고 일본 빚 걱정도 커서 엔화는 오히려 <b>162엔대 약세</b>를 겪고 있어요.</p></li>
+      </ul>
+    </section>
+
+    <section class="fk-sec">
+      <div class="fk-sh"><span class="fk-num">02</span><h4>앞으로 벌어질 일 3가지</h4></div>
+      <div class="yc-steps" role="group" aria-label="엔캐리 자금 회수 → 바깥 시장 유동성 압박 → 일본 금융주 수혜">
+        <span>① 🇯🇵 싼 엔화로 미국·한국 주식을 사던 자금이 <b>본국으로 회수</b></span>
+        <i aria-hidden="true">▼</i>
+        <span>② 🇺🇸🇰🇷 미국·한국 시장의 <b>돈줄이 마르고</b> 금리가 쉽게 안 내려감</span>
+        <i aria-hidden="true">▼</i>
+        <span>③ 🏦 일본 은행·보험사는 이자가 오를수록 <b>돈을 더 잘 벌</b></span>
+      </div>
+      <ul class="fk-list">
+        <li><span class="fk-ic" aria-hidden="true">①</span><p><b>엔화 자금 회수</b> — 일본 큰 회사·보험사가 굳이 위험하게 남의 나라까지 가지 않고, 자기 나라 <b>30~40년짜리 4% 이자</b> 받는 안전한 곳으로 돈을 되돌리기 시작해요.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">②</span><p><b>바깥 시장 유동성 압박</b> — 미국·한국 같은 바깥 시장의 돈줄이 마르고 금리가 쉽게 안 내려가요. 빚이 많은 회사나 만기가 아주 긴 채권은 앞으로 더 버티기 힘들어집니다.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">③</span><p><b>일본 금융주 수혜</b> — 일본 안에서도 공장이 아니라 이자를 받아 먹고사는 큰 은행·보험사들은 이자가 오를수록 오히려 돈을 더 잘 벌게 돼요.</p></li>
+      </ul>
+    </section>
+
+    <section class="fk-sec yc-warn">
+      <div class="fk-sh"><span class="fk-num">03</span><h4>4대 엔캐리 청산 트리거</h4></div>
+      <div class="yc-chips" role="group" aria-label="색상 단계">
+        <span class="yc-chip c">🟢 안정</span>
+        <span class="yc-chip w">🟠 주의 · 임박</span>
+        <span class="yc-chip r">🔴 위험 · 청산 가능성 높음</span>
+      </div>
+      <div class="yc-tbl" role="table" aria-label="4대 엔캐리 청산 트리거 조건·임계치·색상 단계·현재값">
+        <div class="yc-th" role="row"><span role="columnheader">#</span><span role="columnheader">조건</span><span role="columnheader">임계치</span><span role="columnheader">지금</span></div>
+        <div class="yc-rw" role="row">
+          <span role="cell" class="n">①</span>
+          <span role="cell" class="cond">🇯🇵 일본 30년물<small>초장기 국채 발작 · 본국 회귀 압력</small></span>
+          <span role="cell" class="th">≥ 4.00%</span>
+          <span role="cell" class="now w">3.961%<small>🟠 주의 (3.80~3.99)</small></span>
+        </div>
+        <div class="yc-rw on" role="row">
+          <span role="cell" class="n">②</span>
+          <span role="cell" class="cond">🇰🇷 JP30Y − KR30Y<small>일본 장기금리가 한국보다 높음(역전)</small></span>
+          <span role="cell" class="th">&gt; 0%p</span>
+          <span role="cell" class="now r">+0.136%p<small>✓ 역전 지속 (+13.6bp)</small></span>
+        </div>
+        <div class="yc-rw" role="row">
+          <span role="cell" class="n">③</span>
+          <span role="cell" class="cond">💱 USD/JPY<small>≥162엔 강한 레드 · 당일 −1.5%↓ 급락 전환</small></span>
+          <span role="cell" class="th">≥ 162엔</span>
+          <span role="cell" class="now w">161.67엔<small>🟠 주의 (158~161.9)</small></span>
+        </div>
+        <div class="yc-rw" role="row">
+          <span role="cell" class="n">④</span>
+          <span role="cell" class="cond">📊 미·일 10Y 금리차 축소<small>+ VIX 급등(20↑ 또는 +8%↑) 동반</small></span>
+          <span role="cell" class="th">둘 다 동시</span>
+          <span role="cell" class="now c">금리차 2.30%p<small>VIX 17.37 · 🟢 아직</small></span>
+        </div>
+      </div>
+      <ul class="fk-list" style="margin-top:9px">
+        <li><span class="fk-ic" aria-hidden="true">①</span><p><b>일본 30년물 ≥ 4.00%</b> — 3.80~3.99%면 🟠 주의(임박), <b>4.00% 이상</b>이면 🔴 위험 + 은은한 깜박임. 30~40년 장기금리가 더 뛰면 일본 자금의 본국 회귀가 빨라져요.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">②</span><p><b>JP30Y − KR30Y &gt; 0%p 역전 지속</b> — 일본 30년 금리가 한국보다 높은 상태가 이어지는지. 지금은 <b>+0.136%p (+13.6bp)</b>로 <b>이미 역전</b>이에요.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">③</span><p><b>USD/JPY ≥ 162엔 또는 급락 전환</b> — 158~161.9엔은 🟠 주의, <b>162엔 이상</b>이나 <b>당일 −1.5% 이상 급락(엔화 강세 급전환)</b>이면 🔴 강한 레드 · 청산 가능성 높음.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">④</span><p><b>미·일 10년물 금리차 축소 + VIX 급등</b> — 미·일 금리차가 줄고 변동성(VIX)까지 뛰면 본격 디레버리징 경계. 지금은 금리차 2.30%p·VIX 17.37로 아직 여유.</p></li>
+      </ul>
+      <div class="yc-chips" style="margin-top:8px">
+        <span class="yc-chip w">① 3.80~3.99% 🟠 주의</span>
+        <span class="yc-chip r">① ≥ 4.00% 🔴 위험</span>
+        <span class="yc-chip w">③ 158~161.9엔 🟠 주의</span>
+        <span class="yc-chip r">③ ≥ 162엔 · 급락 −1.5%↓ 🔴 청산 위험</span>
+      </div>
+    </section>
+
+    <section class="fk-sec fk-check">
+      <div class="fk-sh"><span class="fk-num">04</span><h4>개인이 조심하고 챙길 것</h4></div>
+      <ul class="fk-list">
+        <li><span class="fk-ic ic-no" aria-hidden="true">✕</span><p><b>엔화 몰빵 ✕</b> — "이제 엔화가 무조건 오르겠지" 하고 엔화에만 몰빵하는 건 위험해요.</p></li>
+        <li><span class="fk-ic ic-no" aria-hidden="true">✕</span><p><b>일본 30~40년 장기채 덜컥 매수 ✕</b> — "이자 4%면 대박" 하고 사면, 이자가 더 오를 때 채권 값은 떨어져요.</p></li>
+        <li><span class="fk-ic ic-ok" aria-hidden="true">✓</span><p><b>단기 안전자산 비중 점검</b> — 당장은 빚 부담이 큰 주식·장기 채권을 줄이고, 현금처럼 빨리 꺼내 쓸 수 있는 단기 안전 자산을 챙기세요.</p></li>
+        <li><span class="fk-ic ic-ok" aria-hidden="true">✓</span><p><b>매주 JP30Y vs KR30Y 체크</b> — 일본 30년 금리가 한국보다 계속 높은지만 보면, 한국 주식·부동산에 돈이 들어올 타이밍인지 아닌지 가장 쉽게 읽을 수 있어요.</p></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="fk-verify">
+    <h5><span aria-hidden="true">🔎</span> 수치 교차 확인 · 2026.12.22 종가 (KST)</h5>
+    <ul>
+      <li><span aria-hidden="true">✓</span><p><b>일본 30년물 3.961%</b> — investing.com Japan 30-Year(JP30YT) 12/22 종가(전일 3.937)와 일치 <em>실측 확인값</em></p></li>
+      <li><span aria-hidden="true">✓</span><p><b>한국 30년물 3.825%</b> — investing.com South Korea 30-Year(KR30YT) 12/22 종가(전일 3.866)와 일치</p></li>
+      <li><span aria-hidden="true">✓</span><p><b>JP−KR 스프레드 +0.136%p (+13.6bp)</b> — 3.961 − 3.825, 전일 대비 +6.5bp (3.937 − 3.866 = +0.071%p)</p></li>
+      <li><span aria-hidden="true">✓</span><p><b>달러/엔 161.67엔</b> — 12/23 06:40 KST · 3년 고점 163.98엔(26.07.23) 대비 −1.4% · 전일 +0.01%</p></li>
+      <li><span aria-hidden="true">✓</span><p><b>VIX 17.37 (+2.17%) · 미 10년물 5.01% · 일 10년물 2.71%</b> — 미·일 10년물 금리차 2.30%p</p></li>
+      <li class="warn"><span aria-hidden="true">⚠️</span><p>일본은행 기준금리 <b>1.50%(12/18)</b>·40년물 <b>4.15%</b>는 언론 보도 기준이며, 시세는 조회 시점에 따라 달라질 수 있어요.</p></li>
+    </ul>
+  </div>
+</article>
+  </main>
+
+  <p class="pg-foot"><b>공개 공유용 정리</b> · 공개된 시세·보도를 알기 쉽게 정리한 정보 제공용 자료이며 투자 권유·자문이 아닙니다.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var toast = document.getElementById('toast');
+  var tT = 0, bT = 0;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(tT);
+    tT = setTimeout(function () { toast.classList.remove('on'); }, 2200);
+  }
+  function markDone() {
+    btn.classList.add('done');
+    btn.innerHTML = '<span class="ic" aria-hidden="true">✓</span> 링크 복사됨';
+    clearTimeout(bT);
+    bT = setTimeout(function () {
+      btn.classList.remove('done');
+      btn.innerHTML = '<span class="ic" aria-hidden="true">🔗</span> 링크 복사';
+    }, 2200);
+    say('링크를 복사했어요');
+  }
+  function legacyCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = location.href;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  btn.addEventListener('click', function () {
+    var fallback = function () {
+      if (legacyCopy()) markDone();
+      else say('주소창의 링크를 길게 눌러 복사해 주세요');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(markDone, fallback);
+    } else fallback();
+  });
+})();
+</script>
+</body>
+</html>
