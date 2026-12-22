@@ -3559,16 +3559,16 @@
     JP30_TH = { warn: Math.round(v.warn * 100) / 100, risk: Math.round(v.risk * 100) / 100 };
     try{ localStorage.setItem(JP30_KEY, JSON.stringify(JP30_TH)); }catch(e){}
     spApply();
-    if(msg) msg.textContent = "저장됨 · 안정 <" + JP30_TH.warn + "% · 주의 " + JP30_TH.warn + "~ · 위험 " + JP30_TH.risk + "% ≤";
-    toast("일본 30년물 기준 저장 · 주의 " + JP30_TH.warn + "% · 위험 " + JP30_TH.risk + "%");
+    if(msg) msg.textContent = "저장됨 · 안정 <" + Number(JP30_TH.warn).toFixed(2) + "% · 주의 " + Number(JP30_TH.warn).toFixed(2) + "~ · 위험 " + Number(JP30_TH.risk).toFixed(2) + "% ≤";
+    toast("일본 30년물 기준 저장 · 주의 " + Number(JP30_TH.warn).toFixed(2) + "% · 위험 " + Number(JP30_TH.risk).toFixed(2) + "%");
     return true;
   }
   function j30Defaults(){
     JP30_TH = { warn: JP30_DEF.warn, risk: JP30_DEF.risk };
     try{ localStorage.setItem(JP30_KEY, JSON.stringify(JP30_TH)); }catch(e){}
     var w = document.getElementById("j30Warn"), r = document.getElementById("j30Risk");
-    if(w) w.value = String(JP30_TH.warn);
-    if(r) r.value = String(JP30_TH.risk);
+    if(w) w.value = Number(JP30_TH.warn).toFixed(2);
+    if(r) r.value = Number(JP30_TH.risk).toFixed(2);
     spApply();
     var msg = document.getElementById("j30Msg");
     if(msg) msg.textContent = "기본값으로 되돌렸습니다 · 주의 3.80% · 위험 4.00%";
@@ -10671,7 +10671,7 @@
     /* JP vs KR 30Y — 일본 30년물 기준값·지금 값 */
     var vJ = document.getElementById("vJ30Now");
     if(vJ) vJ.textContent = spNowTextOf(findAssetById("jpkr30y"));
-    var jIn = { j30Warn: JP30_TH.warn, j30Risk: JP30_TH.risk };
+    var jIn = { j30Warn: Number(JP30_TH.warn).toFixed(2), j30Risk: Number(JP30_TH.risk).toFixed(2) };
     for(spId in jIn){
       if(!Object.prototype.hasOwnProperty.call(jIn, spId)) continue;
       var jEl = document.getElementById(spId);
@@ -10690,10 +10690,10 @@
     var sm = document.getElementById("spMsg");
     if(sm) sm.textContent = "저장됨 · 안정 <" + SP_TH.warn + " · 경계 <" + SP_TH.risk + " · 위험 <" + SP_TH.panic + "bp ≤ 발작";
     var jw = document.getElementById("j30Warn"), jr = document.getElementById("j30Risk");
-    if(jw) jw.value = String(JP30_TH.warn);
-    if(jr) jr.value = String(JP30_TH.risk);
+    if(jw) jw.value = Number(JP30_TH.warn).toFixed(2);
+    if(jr) jr.value = Number(JP30_TH.risk).toFixed(2);
     var jm = document.getElementById("j30Msg");
-    if(jm) jm.textContent = "저장됨 · 안정 <" + JP30_TH.warn + "% · 주의 " + JP30_TH.warn + "~ · 위험 " + JP30_TH.risk + "% ≤";
+    if(jm) jm.textContent = "저장됨 · 안정 <" + Number(JP30_TH.warn).toFixed(2) + "% · 주의 " + Number(JP30_TH.warn).toFixed(2) + "~ · 위험 " + Number(JP30_TH.risk).toFixed(2) + "% ≤";
     syncSettingsUI();
     var b = document.getElementById("setbtn");
     if(b) b.setAttribute("aria-expanded", "true");
