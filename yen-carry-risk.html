@@ -507,6 +507,68 @@ body.lb-open{overflow:hidden}
   .fii-note p{font-size:12px;gap:6px}
   .fii-note p>.ic{width:17px;font-size:13px}
 }
+/* 02 · 일본·한국 30년물 국채금리 추세 그래프 + 역전 구간 깜빡임 경고 (2026-12-23) */
+#sec-yields{scroll-margin-top:10px}
+.yc-y-lead{margin:0 0 8px;padding:8px 10px;border-radius:11px;background:#F2F6FA;border:1px solid #D6E2EE;
+  font-size:11.5px;font-weight:700;line-height:1.55;letter-spacing:-.2px;color:#3E4756;word-break:keep-all}
+.yc-y-lead b{font-weight:900;color:#1B365D;font-variant-numeric:tabular-nums}
+.yc-y-lead .flag{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#FDECEC;
+  border:1px solid #F2B8B8;color:#B91C1C;font-size:10.5px;font-weight:900;white-space:nowrap;line-height:1.5}
+.yc-y-card{position:relative;margin:0 0 8px;padding:8px 8px 7px;border-radius:13px;background:#FBF9F4;border:1px solid #E6E0D4;min-width:0}
+.yc-y-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:1px 2px 7px}
+.yc-y-legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10.5px;font-weight:800;color:#4A5361;line-height:1.35;min-width:0}
+.yc-lgy{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.yc-lgy b{font-weight:900;color:#1B365D;font-variant-numeric:tabular-nums}
+.yc-lgy i.line{display:inline-block;width:15px;height:3px;border-radius:2px}
+.yc-lgy.jp i.line{background:#B91C1C}
+.yc-lgy.kr i.line{background:#1B365D}
+.yc-lgy.inv{color:#B91C1C}
+.yc-lgy i.box{display:inline-block;width:11px;height:11px;border-radius:3px;background:rgba(220,38,38,.14);border:1px solid rgba(220,38,38,.5)}
+.yc-y-tabs{display:inline-flex;margin-left:auto;padding:2px;gap:2px;border-radius:999px;background:#FFFFFF;border:1px solid #E6E0D4}
+.yc-y-tabs button{height:28px;padding:0 11px;border:0;border-radius:999px;background:transparent;font-size:11px;font-weight:800;
+  color:#6B655B;cursor:pointer;white-space:nowrap;letter-spacing:-.02em}
+.yc-y-tabs button.on{background:#1B365D;color:#F7E7BC}
+.yc-y-plot{position:relative;width:100%;line-height:0;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.yc-y-plot svg{display:block;width:100%;height:auto}
+.yc-y-tip{position:absolute;z-index:4;left:0;top:4px;pointer-events:none;min-width:170px;max-width:calc(100% - 12px);
+  padding:8px 10px;border-radius:11px;background:#FFFFFF;border:1px solid #E6E0D4;
+  box-shadow:0 8px 22px rgba(27,54,93,.18);font-size:11.5px;line-height:1.5;color:#3E3A33;letter-spacing:-.2px}
+.yc-y-tip[hidden]{display:none}
+.yc-y-tip .td{font-size:11px;font-weight:900;color:#1B365D;letter-spacing:-.01em;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.yc-y-tip .tr{display:flex;align-items:center;gap:5px;white-space:nowrap;font-weight:700}
+.yc-y-tip .tr i{flex:none;display:inline-block;width:11px;height:3px;border-radius:2px}
+.yc-y-tip .tr i.jp{background:#B91C1C}
+.yc-y-tip .tr i.kr{background:#1B365D}
+.yc-y-tip .tr b{margin-left:auto;padding-left:10px;font-weight:900;font-variant-numeric:tabular-nums;color:#1B365D}
+.yc-y-tip .tr.jp b{color:#B91C1C}
+.yc-y-tip .ts{margin-top:4px;padding-top:5px;border-top:1px solid #EAE5DC;display:flex;align-items:center;gap:4px;white-space:nowrap;font-weight:900}
+.yc-y-tip .ts.inv{color:#B91C1C}
+.yc-y-tip .ts.ok{color:#1F726E}
+.yc-y-tip .ts b{font-variant-numeric:tabular-nums}
+.yc-y-foot{display:flex;flex-wrap:wrap;gap:2px 8px;padding:6px 3px 1px;font-size:10.5px;font-weight:700;line-height:1.45;color:#6B655B}
+.yc-y-foot b{font-weight:900;color:#1B365D;font-variant-numeric:tabular-nums}
+.yc-y-foot b.inv{color:#B91C1C}
+.yc-y-note{margin:6px 2px 0;font-size:10.5px;font-weight:700;line-height:1.55;color:#7D7462;word-break:keep-all}
+.yc-y-note b{color:#1B365D;font-weight:800}
+/* 역전 구간 경고 사각형 — 옅은 레드로 은은하게 깜빡임. reduced-motion 이면 멈추고 정적 경고 박스로 남는다 */
+.yc-inv{fill:rgba(220,38,38,.12);stroke:rgba(220,38,38,.45);stroke-width:1.2;fill-opacity:1;stroke-opacity:1;
+  animation:ycInvPulse 2.1s ease-in-out infinite}
+.yc-inv.cur{stroke:rgba(220,38,38,.78);stroke-width:1.6}
+@keyframes ycInvPulse{0%,100%{fill-opacity:.4;stroke-opacity:.45}50%{fill-opacity:1;stroke-opacity:1}}
+@media (prefers-reduced-motion: reduce){ .yc-inv{animation:none;fill-opacity:1;stroke-opacity:1} }
+@media (min-width:640px){
+  .yc-y-lead{font-size:13.5px;padding:11px 13px;border-radius:13px}
+  .yc-y-lead .flag{font-size:12px;padding:2px 9px}
+  .yc-y-card{border-radius:15px;padding:12px 12px 10px}
+  .yc-y-legend{font-size:12.5px;gap:4px 14px}
+  .yc-lgy i.line{width:20px;height:4px}
+  .yc-lgy i.box{width:14px;height:14px}
+  .yc-y-tabs button{height:32px;padding:0 15px;font-size:12.5px}
+  .yc-y-tip{font-size:13px;min-width:200px;padding:10px 12px}
+  .yc-y-tip .td{font-size:12.5px}
+  .yc-y-foot{font-size:12px;padding-top:8px}
+  .yc-y-note{font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -563,8 +625,33 @@ body.lb-open{overflow:hidden}
       </ul>
     </section>
 
+    <section class="fk-sec" id="sec-yields" aria-label="일본·한국 30년물 국채금리 추세와 역전 구간 경고">
+      <div class="fk-sh"><span class="fk-num">02</span><h4>📈 일본·한국 30년물 국채금리 추세 (역전 구간 경고)</h4></div>
+      <p class="yc-y-lead">기준일 <b>2026.12.22 종가</b> · 출처 <b>Investing.com 일별 종가</b> · 현재 <b>JP − KR = +0.136%p (+13.6bp)</b><span class="flag">🔴 역전</span></p>
+      <div class="yc-y-card">
+        <div class="yc-y-top">
+          <div class="yc-y-legend" aria-hidden="true">
+            <span class="yc-lgy jp"><i class="line"></i>🇯🇵 일본 30년물 <b>3.961%</b></span>
+            <span class="yc-lgy kr"><i class="line"></i>🇰🇷 한국 30년물 <b>3.825%</b></span>
+            <span class="yc-lgy inv"><i class="box"></i>역전 구간 (JP &gt; KR)</span>
+          </div>
+          <div class="yc-y-tabs" role="tablist" aria-label="그래프 기간 선택">
+            <button type="button" role="tab" data-yr="3" aria-selected="false">3개월</button>
+            <button type="button" role="tab" data-yr="6" aria-selected="true" class="on">6개월</button>
+            <button type="button" role="tab" data-yr="0" aria-selected="false">전체</button>
+          </div>
+        </div>
+        <div class="yc-y-plot" id="ycPlot">
+          <svg id="ycSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="일본·한국 30년물 국채금리 일별 추세 라인 그래프"></svg>
+          <div class="yc-y-tip" id="ycTip" hidden></div>
+        </div>
+        <div class="yc-y-foot" id="ycFoot"></div>
+      </div>
+      <p class="yc-y-note" id="ycNote">자료: Investing.com JP30YT(23904)·KR30YT(1052525) <b>일별 종가</b> 중 두 시장 <b>공통 거래일 712일(2023.11.13~2026.12.22)</b>만 짝지어 계산 — 한쪽 시장 휴장일은 직전 값으로 채우지 않고 제외했어요. <b>역전</b>은 일본 30년물이 한국 30년물보다 높은 날(JP30Y &gt; KR30Y)이고, 빨간 사각형이 역전 구간이에요. 최근 연속 역전은 <b>2026.12.17~12.22(4거래일)</b>, 그 직전에는 <b>12.09~12.15(5거래일)</b> 역전 → 12.16 하루 정상(−0.2bp) → 12.17부터 다시 역전이에요. 11.25·11.30에도 하루씩 역전이 있었어요. 빨간 사각형은 은은하게 깜빡이며, 기기의 ‘운동 줄이기’ 설정에서는 깜빡임 없이 정적으로 표시돼요.</p>
+    </section>
+
     <section class="fk-sec">
-      <div class="fk-sh"><span class="fk-num">02</span><h4>앞으로 벌어질 일 3가지</h4></div>
+      <div class="fk-sh"><span class="fk-num">03</span><h4>앞으로 벌어질 일 3가지</h4></div>
       <div class="yc-steps" role="group" aria-label="엔캐리 자금 회수 → 바깥 시장 유동성 압박 → 일본 금융주 수혜">
         <span>① 🇯🇵 싼 엔화로 미국·한국 주식을 사던 자금이 <b>본국으로 회수</b></span>
         <i aria-hidden="true">▼</i>
@@ -580,7 +667,7 @@ body.lb-open{overflow:hidden}
     </section>
 
     <section class="fk-sec yc-warn">
-      <div class="fk-sh"><span class="fk-num">03</span><h4>4대 엔캐리 청산 트리거</h4></div>
+      <div class="fk-sh"><span class="fk-num">04</span><h4>4대 엔캐리 청산 트리거</h4></div>
       <div class="yc-chips" role="group" aria-label="색상 단계">
         <span class="yc-chip c">🟢 안정</span>
         <span class="yc-chip w">🟠 주의 · 임박</span>
@@ -628,7 +715,7 @@ body.lb-open{overflow:hidden}
     </section>
 
     <section class="fk-sec fk-check">
-      <div class="fk-sh"><span class="fk-num">04</span><h4>개인이 조심하고 챙길 것</h4></div>
+      <div class="fk-sh"><span class="fk-num">05</span><h4>개인이 조심하고 챙길 것</h4></div>
       <ul class="fk-list">
         <li><span class="fk-ic ic-no" aria-hidden="true">✕</span><p><b>엔화 몰빵 ✕</b> — "이제 엔화가 무조건 오르겠지" 하고 엔화에만 몰빵하는 건 위험해요.</p></li>
         <li><span class="fk-ic ic-no" aria-hidden="true">✕</span><p><b>일본 30~40년 장기채 덜컥 매수 ✕</b> — "이자 4%면 대박" 하고 사면, 이자가 더 오를 때 채권 값은 떨어져요.</p></li>
@@ -638,7 +725,7 @@ body.lb-open{overflow:hidden}
     </section>
 
     <section class="fk-sec yc-play" id="ycPlay">
-      <div class="fk-sh"><span class="fk-num">05</span><h4>실전 대응 해법 3가지 (48시간 MVP · Kill-Switch)</h4></div>
+      <div class="fk-sh"><span class="fk-num">06</span><h4>실전 대응 해법 3가지 (48시간 MVP · Kill-Switch)</h4></div>
       <div class="yc-pcards">
         <article class="yc-pcard p1">
           <div class="yc-phead">
@@ -678,7 +765,7 @@ body.lb-open{overflow:hidden}
     </section>
 
     <section class="fk-sec" id="sec-fii" aria-label="아시아 외국인 수급 비교 — 왜 일본만 순매수일까">
-      <div class="fk-sh"><span class="fk-num">06</span><h4>🌏 왜 일본만 순매수(+$667억), 한국·대만은 폭탄 순매도일까?</h4></div>
+      <div class="fk-sh"><span class="fk-num">07</span><h4>🌏 왜 일본만 순매수(+$667억), 한국·대만은 폭탄 순매도일까?</h4></div>
       <p class="fii-lead">한국은 <a href="kospi-foreign-2026.html">12월 18일 기준 외국인 코스피 순매도 −230조 4,861억 원</a>으로 역대 최대급인데, 같은 아시아에서 <b>일본만 외국인 순매수(+$667억)</b>이에요. 골드만삭스 <b>FII Flows</b> 표를 보면 이유가 4가지로 깔끔하게 갈립니다.</p>
       <div class="fk-hero"><b>한국 + 대만 = −$2,629억</b><span>EM Asia(중국 제외) 외국인 순유출 −$2,838억의 92.6% · 2026 YTD · 단위 US$bn</span></div>
 
@@ -764,7 +851,7 @@ body.lb-open{overflow:hidden}
 
       <div class="fk-sectitle fii-reasons"><h4>왜 일본만 순매수일까 — 핵심 이유 4가지</h4></div>
       <ul class="fk-list">
-        <li><span class="fk-ic" aria-hidden="true">🔄</span><p><b>엔캐리 자금 회귀 &amp; 금리 역전</b> — 일본 30년 <b>3.96%</b>가 한국 30년 <b>3.83%</b>보다 높아졌어요(위 01·02번). 금리 상승의 수혜는 일본 메가뱅크·보험주(<b>NIM↑</b>)로 갑니다.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">🔄</span><p><b>엔캐리 자금 회귀 &amp; 금리 역전</b> — 일본 30년 <b>3.96%</b>가 한국 30년 <b>3.83%</b>보다 높아졌어요(위 01·02번 그래프). 금리 상승의 수혜는 일본 메가뱅크·보험주(<b>NIM↑</b>)로 갑니다.</p></li>
         <li><span class="fk-ic" aria-hidden="true">🏢</span><p><b>일본 밸류업(지배구조 개혁) &amp; 디플레 탈출</b> — 자사주 매입·배당·PBR 개선이 실제 숫자로 찍히면서 글로벌 자금이 일본을 아시아의 안전자산처럼 사들이고 있어요.</p></li>
         <li><span class="fk-ic" aria-hidden="true">💻</span><p><b>한국·대만 AI 반도체 집중 타격</b> — EM Asia(중국 제외) 순유출 −$2,838억의 <b>92.6%</b>가 한국+대만. 미 AI 칩 수출통제·엔비디아 변동성·달러 강세 때 <b>가장 먼저 현금화되는 시장</b>이에요. (인도는 4분기 +$170억으로 반등)</p></li>
         <li><span class="fk-ic" aria-hidden="true">💱</span><p><b>환율의 비대칭 효과</b> — 엔저(162엔대)는 일본 수출 대기업 실적에 호재인데, 원화 약세는 한국 외국인에게 <b>환차손 공포</b>로 다가와 매도가 매도를 부릅니다.</p></li>
@@ -839,6 +926,253 @@ body.lb-open{overflow:hidden}
       navigator.clipboard.writeText(location.href).then(markDone, fallback);
     } else fallback();
   });
+})();
+</script>
+
+<script>
+/* ═════ 02 · 일본·한국 30년물 국채금리 추세 그래프 (역전 구간 깜빡임 경고) — 2026-12-23 ═════
+   데이터: Investing.com JP30YT(23904)·KR30YT(1052525) 일별 종가 중 공통 거래일만.
+   값은 [YYYYMMDD, JP×1000, KR×1000] — dev/gen_jpkr30y.py 로 다시 받아 YC_Y 블록에 주입한다.
+   역전 = JP30Y > KR30Y 인 날 → 옅은 레드 사각형(.yc-inv, 깜빡임) + ⚠ 역전 구간 배지 */
+(function () {
+  var host = document.getElementById('ycPlot');
+  var svg = document.getElementById('ycSvg');
+  var tip = document.getElementById('ycTip');
+  var foot = document.getElementById('ycFoot');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.yc-y-tabs button'));
+  if (!host || !svg) return;
+  /* YC_Y_START */var YC_Y = [[20231113,1775,3771],[20231114,1764,3796],[20231115,1719,3639],[20231116,1732,3631],[20231117,1695,3650],[20231120,1690,3635],[20231121,1625,3599],[20231122,1675,3623],[20231124,1704,3660],[20231127,1716,3665],[20231128,1725,3600],[20231129,1662,3508],[20231130,1685,3558],[20231201,1689,3551],[20231204,1691,3509],[20231205,1687,3485],[20231206,1633,3414],[20231207,1712,3466],[20231208,1758,3455],[20231211,1767,3482],[20231212,1742,3428],[20231213,1673,3387],[20231214,1649,3236],[20231215,1658,3284],[20231218,1639,3256],[20231219,1597,3231],[20231220,1526,3204],[20231221,1560,3224],[20231222,1621,3215],[20231225,1618,3209],[20231226,1630,3182],[20231227,1600,3157],[20231228,1632,3100],[20231229,1664,3080],[20240104,1674,3178],[20240105,1642,3214],[20240109,1631,3186],[20240110,1624,3208],[20240111,1617,3196],[20240112,1610,3219],[20240115,1586,3195],[20240116,1599,3213],[20240117,1628,3240],[20240118,1702,3230],[20240119,1750,3261],[20240122,1746,3238],[20240123,1717,3259],[20240124,1779,3276],[20240125,1799,3315],[20240126,1789,3295],[20240129,1800,3369],[20240130,1777,3297],[20240131,1791,3282],[20240201,1763,3289],[20240202,1729,3207],[20240205,1765,3271],[20240206,1758,3288],[20240207,1747,3301],[20240208,1742,3324],[20240209,1763,3327],[20240213,1765,3361],[20240214,1777,3377],[20240215,1774,3338],[20240216,1762,3368],[20240219,1751,3347],[20240220,1727,3390],[20240221,1713,3384],[20240222,1704,3353],[20240226,1670,3307],[20240227,1679,3319],[20240228,1709,3348],[20240229,1734,3380],[20240301,1722,3390],[20240304,1744,3366],[20240305,1737,3319],[20240306,1730,3307],[20240307,1739,3332],[20240308,1758,3265],[20240311,1784,3268],[20240312,1788,3250],[20240313,1777,3240],[20240314,1800,3265],[20240315,1812,3307],[20240318,1781,3325],[20240319,1771,3334],[20240321,1775,3285],[20240322,1778,3264],[20240325,1782,3276],[20240326,1783,3294],[20240327,1759,3268],[20240328,1744,3276],[20240329,1779,3315],[20240401,1795,3279],[20240402,1814,3304],[20240403,1804,3309],[20240404,1807,3309],[20240405,1810,3303],[20240408,1826,3335],[20240409,1838,3336],[20240411,1909,3388],[20240412,1899,3358],[20240415,1896,3390],[20240416,1908,3421],[20240417,1922,3429],[20240418,1896,3374],[20240419,1873,3388],[20240422,1910,3434],[20240423,1928,3449],[20240424,1930,3469],[20240425,1928,3526],[20240426,1939,3535],[20240430,1914,3487],[20240502,1954,3467],[20240507,1944,3377],[20240508,1938,3371],[20240509,1946,3419],[20240510,1966,3395],[20240513,1991,3402],[20240514,2010,3390],[20240516,1991,3314],[20240517,2015,3323],[20240520,2032,3363],[20240521,2039,3338],[20240522,2082,3318],[20240523,2097,3323],[20240524,2105,3366],[20240527,2108,3365],[20240528,2121,3355],[20240529,2147,3395],[20240530,2132,3413],[20240531,2153,3430],[20240603,2166,3386],[20240604,2145,3319],[20240605,2112,3295],[20240607,2047,3260],[20240610,2115,3293],[20240611,2110,3282],[20240612,2087,3245],[20240613,2063,3217],[20240614,2041,3203],[20240617,2068,3190],[20240618,2092,3152],[20240619,2066,3166],[20240620,2069,3156],[20240621,2088,3160],[20240624,2108,3170],[20240625,2120,3183],[20240626,2156,3196],[20240627,2188,3220],[20240628,2156,3200],[20240701,2161,3210],[20240702,2175,3183],[20240703,2188,3210],[20240704,2187,3150],[20240705,2201,3129],[20240708,2205,3112],[20240709,2209,3100],[20240710,2226,3104],[20240711,2223,3119],[20240712,2185,3063],[20240716,2171,3028],[20240717,2172,3011],[20240718,2162,3013],[20240719,2144,3029],[20240722,2178,3015],[20240723,2180,3035],[20240724,2197,3005],[20240725,2171,3005],[20240726,2155,2993],[20240729,2133,2943],[20240730,2133,2942],[20240731,2173,2945],[20240801,2155,2922],[20240802,2099,2899],[20240805,1955,2830],[20240806,2117,2912],[20240807,2190,2902],[20240808,2109,2905],[20240809,2094,2912],[20240813,2084,2876],[20240814,2055,2837],[20240816,2071,2853],[20240819,2097,2865],[20240820,2118,2900],[20240821,2105,2905],[20240822,2087,2905],[20240823,2093,2923],[20240826,2094,2902],[20240827,2079,2975],[20240828,2077,2968],[20240829,2100,2990],[20240830,2110,2962],[20240902,2126,3000],[20240903,2118,3015],[20240904,2094,2982],[20240905,2072,2970],[20240906,2046,2925],[20240909,2078,2965],[20240910,2089,2917],[20240911,2080,2853],[20240912,2076,2865],[20240913,2046,2838],[20240919,2083,2877],[20240920,2099,2866],[20240924,2083,2920],[20240925,2063,2901],[20240926,2076,2894],[20240927,2112,2885],[20240930,2098,2875],[20241002,2086,2811],[20241004,2099,2863],[20241007,2131,2940],[20241008,2123,2938],[20241010,2175,2908],[20241011,2157,2915],[20241015,2161,2929],[20241016,2145,2884],[20241017,2138,2898],[20241018,2143,2931],[20241021,2157,2923],[20241022,2191,2958],[20241023,2190,2960],[20241024,2188,2929],[20241025,2164,2913],[20241028,2194,2970],[20241029,2193,2975],[20241030,2201,2956],[20241031,2190,2951],[20241101,2193,2917],[20241105,2193,2914],[20241106,2207,2940],[20241107,2228,2924],[20241108,2221,2895],[20241111,2225,2891],[20241112,2232,2865],[20241113,2249,2890],[20241114,2268,2916],[20241115,2264,2925],[20241118,2265,2917],[20241119,2254,2907],[20241120,2254,2888],[20241121,2252,2874],[20241122,2255,2859],[20241125,2257,2815],[20241126,2250,2805],[20241127,2272,2775],[20241128,2260,2690],[20241129,2246,2624],[20241202,2258,2549],[20241203,2256,2578],[20241204,2248,2595],[20241205,2255,2570],[20241206,2235,2565],[20241209,2225,2510],[20241210,2229,2498],[20241211,2224,2524],[20241212,2212,2543],[20241213,2218,2507],[20241216,2248,2577],[20241217,2260,2654],[20241218,2239,2659],[20241219,2242,2683],[20241220,2228,2724],[20241223,2232,2690],[20241224,2228,2763],[20241226,2231,2780],[20241227,2256,2820],[20241230,2252,2792],[20250106,2272,2710],[20250107,2271,2696],[20250108,2292,2706],[20250109,2287,2675],[20250110,2304,2705],[20250114,2332,2685],[20250115,2348,2700],[20250116,2313,2680],[20250117,2292,2666],[20250120,2275,2682],[20250121,2267,2677],[20250122,2259,2690],[20250123,2267,2689],[20250124,2275,2735],[20250131,2290,2747],[20250203,2307,2720],[20250204,2321,2729],[20250205,2325,2706],[20250206,2267,2670],[20250207,2291,2675],[20250210,2295,2682],[20250212,2302,2700],[20250213,2317,2713],[20250214,2309,2693],[20250217,2308,2700],[20250218,2337,2694],[20250219,2327,2688],[20250220,2323,2694],[20250221,2334,2677],[20250225,2321,2645],[20250226,2321,2597],[20250227,2335,2580],[20250228,2344,2540],[20250304,2358,2557],[20250305,2386,2605],[20250306,2462,2622],[20250307,2492,2585],[20250310,2545,2592],[20250311,2529,2563],[20250312,2530,2565],[20250313,2531,2575],[20250314,2535,2590],[20250317,2546,2580],[20250318,2534,2579],[20250319,2541,2558],[20250321,2533,2546],[20250324,2537,2568],[20250325,2542,2581],[20250326,2546,2625],[20250327,2527,2610],[20250328,2488,2615],[20250331,2479,2581],[20250401,2494,2604],[20250402,2439,2574],[20250403,2373,2560],[20250404,2293,2605],[20250407,2279,2473],[20250408,2471,2515],[20250409,2653,2550],[20250410,2611,2548],[20250411,2650,2570],[20250414,2738,2550],[20250415,2731,2501],[20250416,2645,2464],[20250417,2615,2487],[20250418,2651,2475],[20250421,2679,2453],[20250422,2674,2489],[20250423,2627,2487],[20250424,2629,2504],[20250425,2643,2471],[20250428,2639,2462],[20250429,2707,2577],[20250430,2636,2470],[20250502,2691,2474],[20250507,2780,2485],[20250508,2779,2526],[20250509,2804,2551],[20250512,2838,2580],[20250513,2780,2590],[20250514,2971,2577],[20250515,2965,2585],[20250519,3093,2591],[20250520,3146,2610],[20250521,3182,2635],[20250522,3056,2627],[20250526,2850,2635],[20250527,2909,2590],[20250528,2990,2579],[20250529,2974,2600],[20250602,2925,2655],[20250604,2891,2785],[20250605,2871,2755],[20250609,2909,2745],[20250610,2912,2755],[20250611,2898,2755],[20250612,2884,2744],[20250616,2945,2750],[20250617,2930,2737],[20250618,2916,2727],[20250619,2885,2745],[20250623,2923,2765],[20250624,2895,2738],[20250625,2904,2728],[20250626,2912,2716],[20250630,2873,2753],[20250701,2890,2695],[20250702,2949,2725],[20250703,2883,2712],[20250707,3060,2747],[20250708,3063,2747],[20250709,3068,2744],[20250710,3047,2723],[20250714,3150,2755],[20250715,3032,2760],[20250716,3082,2755],[20250717,3082,2780],[20250721,3087,2755],[20250722,3129,2754],[20250723,3086,2739],[20250724,3060,2760],[20250728,3060,2741],[20250729,3075,2737],[20250730,3091,2715],[20250731,3109,2717],[20250804,3074,2710],[20250805,3076,2697],[20250806,3056,2715],[20250807,3072,2716],[20250811,3092,2702],[20250812,3079,2718],[20250813,3092,2735],[20250814,3099,2723],[20250818,3147,2757],[20250819,3183,2775],[20250820,3186,2751],[20250821,3220,2750],[20250825,3203,2770],[20250826,3235,2785],[20250827,3211,2760],[20250828,3190,2770],[20250901,3234,2751],[20250902,3291,2797],[20250903,3261,2820],[20250904,3232,2800],[20250908,3258,2780],[20250909,3234,2753],[20250910,3217,2748],[20250911,3206,2733],[20250915,3249,2729],[20250916,3204,2700],[20250917,3193,2703],[20250918,3158,2668],[20250922,3174,2702],[20250923,3159,2703],[20250924,3129,2702],[20250925,3161,2744],[20250929,3152,2818],[20250930,3152,2859],[20251001,3175,2837],[20251002,3157,2820],[20251013,3229,2766],[20251014,3163,2747],[20251015,3130,2747],[20251016,3129,2746],[20251020,3131,2773],[20251021,3117,2774],[20251022,3089,2763],[20251023,3054,2757],[20251027,3054,2855],[20251028,3047,2835],[20251029,3045,2880],[20251030,3043,2950],[20251103,3086,3015],[20251104,3071,3033],[20251105,3090,3053],[20251106,3104,3095],[20251110,3175,3139],[20251111,3176,3129],[20251112,3192,3185],[20251113,3208,3176],[20251117,3310,3252],[20251118,3339,3216],[20251119,3364,3240],[20251120,3309,3265],[20251124,3333,3222],[20251125,3315,3169],[20251126,3330,3164],[20251127,3345,3232],[20251201,3397,3244],[20251202,3426,3257],[20251203,3399,3266],[20251204,3360,3260],[20251208,3384,3215],[20251209,3394,3238],[20251210,3380,3248],[20251211,3357,3258],[20251215,3340,3236],[20251216,3350,3180],[20251217,3379,3173],[20251218,3416,3232],[20251222,3433,3254],[20251223,3428,3265],[20251224,3406,3225],[20251229,3405,3230],[20251230,3413,3260],[20251231,3405,3251],[20260105,3497,3275],[20260106,3507,3250],[20260107,3473,3220],[20260108,3403,3249],[20260112,3501,3240],[20260113,3515,3245],[20260114,3472,3281],[20260115,3478,3339],[20260116,3488,3322],[20260119,3614,3387],[20260120,3850,3490],[20260121,3724,3470],[20260122,3672,3435],[20260123,3648,3470],[20260126,3627,3450],[20260127,3666,3441],[20260128,3638,3443],[20260129,3628,3490],[20260130,3635,3523],[20260202,3645,3525],[20260203,3644,3589],[20260204,3640,3616],[20260205,3568,3610],[20260206,3555,3620],[20260209,3565,3625],[20260210,3499,3610],[20260211,3502,3580],[20260212,3421,3565],[20260213,3441,3525],[20260219,3336,3529],[20260220,3320,3480],[20260223,3312,3508],[20260224,3291,3490],[20260225,3364,3513],[20260226,3368,3449],[20260227,3336,3422],[20260303,3349,3580],[20260304,3366,3553],[20260305,3377,3495],[20260306,3389,3521],[20260309,3462,3600],[20260310,3431,3528],[20260311,3435,3501],[20260312,3478,3559],[20260313,3519,3579],[20260316,3558,3585],[20260317,3555,3571],[20260318,3488,3491],[20260319,3528,3566],[20260320,3526,3584],[20260323,3566,3706],[20260324,3544,3726],[20260325,3517,3717],[20260326,3519,3726],[20260327,3711,3820],[20260330,3790,3795],[20260331,3721,3773],[20260401,3624,3644],[20260402,3684,3705],[20260403,3677,3625],[20260406,3759,3613],[20260407,3756,3635],[20260408,3599,3524],[20260409,3609,3572],[20260410,3627,3579],[20260413,3704,3603],[20260414,3619,3550],[20260415,3593,3522],[20260416,3607,3540],[20260417,3614,3580],[20260420,3569,3575],[20260421,3554,3567],[20260422,3579,3570],[20260423,3625,3645],[20260424,3658,3674],[20260427,3677,3680],[20260428,3648,3715],[20260429,3644,3694],[20260430,3726,3735],[20260504,3719,3820],[20260506,3719,3835],[20260507,3723,3846],[20260508,3719,3827],[20260511,3763,3850],[20260512,3822,3950],[20260513,3823,3975],[20260514,3902,4001],[20260515,4011,4168],[20260518,4093,4194],[20260519,4155,4225],[20260520,4107,4181],[20260521,4029,4175],[20260522,4003,4149],[20260526,3939,4110],[20260527,3916,4082],[20260528,3967,4125],[20260529,3921,4010],[20260601,3928,4135],[20260602,3851,4137],[20260604,3889,4180],[20260605,3897,4274],[20260608,3944,4356],[20260609,3864,4261],[20260610,3856,4321],[20260611,3871,4339],[20260612,3804,4255],[20260615,3748,4183],[20260616,3780,4199],[20260617,3742,4170],[20260618,3774,4175],[20260619,3833,4261],[20260622,3858,4276],[20260623,3848,4323],[20260624,3863,4341],[20260625,3825,4314],[20260626,3807,4321],[20260629,3842,4380],[20260630,3934,4350],[20260701,3962,4440],[20260702,4026,4399],[20260703,4027,4357],[20260706,4078,4401],[20260707,4067,4425],[20260708,4007,4467],[20260709,4024,4462],[20260710,3930,4437],[20260713,3913,4443],[20260714,3742,4490],[20260715,3763,4483],[20260716,3839,4459],[20260720,3880,4511],[20260721,3895,4554],[20260722,3899,4634],[20260723,3924,4627],[20260724,3992,4645],[20260727,3972,4563],[20260728,3989,4551],[20260729,3929,4515],[20260730,3977,4535],[20260731,3981,4516],[20260803,3987,4537],[20260804,3995,4520],[20260805,3969,4509],[20260806,3903,4520],[20260807,3923,4521],[20260810,3958,4585],[20260811,3958,4640],[20260812,4001,4686],[20260813,4023,4670],[20260814,4018,4660],[20260818,4138,4755],[20260819,4091,4710],[20260820,4016,4675],[20260821,4070,4702],[20260824,4063,4678],[20260825,4069,4637],[20260826,4070,4597],[20260827,4070,4514],[20260828,4127,4523],[20260831,4136,4526],[20260901,4184,4627],[20260902,4171,4651],[20260903,4081,4635],[20260904,3978,4641],[20260907,4023,4635],[20260908,3965,4640],[20260909,3962,4642],[20260910,4004,4663],[20260911,4051,4735],[20260914,4071,4700],[20260915,4146,4729],[20260916,4115,4724],[20260917,4089,4610],[20260918,4073,4575],[20260921,4068,4595],[20260922,4078,4633],[20260923,4078,4567],[20260928,4174,4684],[20260929,4177,4633],[20260930,4154,4545],[20261001,4182,4539],[20261002,4206,4495],[20261006,4244,4500],[20261007,4220,4490],[20261008,4190,4460],[20261012,4055,4427],[20261013,4038,4320],[20261014,4050,4337],[20261015,3987,4292],[20261016,4009,4283],[20261019,3987,4274],[20261020,3948,4260],[20261021,3932,4240],[20261022,3899,4231],[20261023,3839,4188],[20261026,3814,4165],[20261027,3827,4145],[20261028,3882,4218],[20261029,3903,4215],[20261030,3842,4115],[20261102,3876,4111],[20261103,3874,4090],[20261104,3929,4054],[20261105,3863,4003],[20261106,3826,3975],[20261109,3838,3980],[20261110,3875,3961],[20261111,3946,4017],[20261112,3930,4017],[20261113,4006,4075],[20261116,4036,4050],[20261117,4047,4050],[20261118,4060,4062],[20261119,4000,4034],[20261120,3978,3997],[20261123,3972,3982],[20261124,3947,3974],[20261125,3947,3935],[20261126,3898,3927],[20261127,3880,3903],[20261130,3888,3887],[20261201,3889,3890],[20261202,3957,4012],[20261203,4011,4070],[20261204,4007,4010],[20261207,3990,3995],[20261208,3913,3969],[20261209,3897,3890],[20261210,3898,3897],[20261211,3832,3814],[20261214,3812,3795],[20261215,3815,3785],[20261216,3799,3801],[20261217,3882,3865],[20261218,3907,3892],[20261221,3937,3866],[20261222,3961,3825]];/* YC_Y_END */
+  var NS = 'http://www.w3.org/2000/svg';
+  var WK = ['일','월','화','수','목','금','토'];
+  var ALL = YC_Y.map(function (r) {
+    var s = String(r[0]);
+    return { key: s.slice(0,4) + '.' + s.slice(4,6) + '.' + s.slice(6,8),
+             ym: s.slice(2,4) + '.' + s.slice(4,6),
+             t: Date.UTC(+s.slice(0,4), +s.slice(4,6) - 1, +s.slice(6,8)),
+             jp: r[1] / 1000, kr: r[2] / 1000 };
+  });
+  if (ALL.length < 2) return;
+
+  function el(name, attrs) {
+    var e = document.createElementNS(NS, name);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function periodRows(yr) {
+    if (!yr) return ALL;
+    var s = String(YC_Y[YC_Y.length - 1][0]);
+    var y = +s.slice(0,4), m = +s.slice(4,6) - yr, d = +s.slice(6,8);
+    while (m <= 0) { m += 12; y -= 1; }
+    var cut = Date.UTC(y, m - 1, d), i = 0;
+    while (i < ALL.length && ALL[i].t < cut) i++;
+    return ALL.slice(i);
+  }
+  function chooseStep(lo, hi) {
+    var cands = [0.1, 0.2, 0.25, 0.5, 1];
+    for (var i = 0; i < cands.length; i++) {
+      var s = cands[i];
+      if (Math.ceil(hi / s) - Math.floor(lo / s) <= 6) return s;
+    }
+    return 2;
+  }
+  function invRuns(rows) {
+    var out = [], i = 0, n = rows.length;
+    while (i < n) {
+      if (rows[i].jp > rows[i].kr) {
+        var j = i; while (j + 1 < n && rows[j + 1].jp > rows[j + 1].kr) j++;
+        out.push({ a: i, b: j, cur: j === n - 1 });
+        i = j + 1;
+      } else i++;
+    }
+    return out;
+  }
+  function sgn(v, d) { return (v > 0 ? '+' : (v < 0 ? '−' : '')) + Math.abs(v).toFixed(d); }
+
+  var G = null, curYr = 6, pinned = false, hover = null;
+
+  function draw(yr) {
+    curYr = yr;
+    var rows = periodRows(yr), n = rows.length;
+    if (n < 2) return;
+    var W = Math.max(250, Math.round(host.clientWidth || 300));
+    var small = W < 560;
+    var H = small ? 300 : 400;
+    var m = small ? { l: 42, r: 10, t: 32, b: 26 } : { l: 56, r: 14, t: 36, b: 30 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var i, lo = Infinity, hi = -Infinity;
+    for (i = 0; i < n; i++) { lo = Math.min(lo, rows[i].jp, rows[i].kr); hi = Math.max(hi, rows[i].jp, rows[i].kr); }
+    lo = Math.min(lo, 4); hi = Math.max(hi, 4);
+    var step = chooseStep(lo, hi);
+    var y0 = Math.floor(lo / step) * step;
+    var y1 = Math.ceil(hi / step) * step;
+    if (y1 - y0 < step * 2.5) y1 += step;
+    function X(idx) { return m.l + (idx / (n - 1)) * pw; }
+    function Y(v) { return m.t + (y1 - v) / (y1 - y0) * ph; }
+    var stp = pw / (n - 1);
+    var runs = invRuns(rows);
+    var curRun = (runs.length && runs[runs.length - 1].cur) ? runs[runs.length - 1] : null;
+    var fs = small ? 10.5 : 12.5;
+
+    /* 1) 역전 구간(JP30Y > KR30Y) 경고 사각형 — 옅은 레드 + 깜빡임(.yc-inv) */
+    runs.forEach(function (r) {
+      var x1 = Math.max(m.l, X(r.a) - stp / 2), x2 = Math.min(m.l + pw, X(r.b) + stp / 2);
+      if (x2 - x1 < 4) x2 = Math.min(m.l + pw, x1 + 4);
+      svg.appendChild(el('rect', { x: x1.toFixed(1), y: m.t.toFixed(1), width: (x2 - x1).toFixed(1), height: ph.toFixed(1),
+        rx: 2, 'class': 'yc-inv' + (r.cur ? ' cur' : ''), 'data-from': rows[r.a].key, 'data-to': rows[r.b].key }));
+    });
+
+    /* 2) 가로 격자·Y축 눈금 */
+    var k, steps = Math.round((y1 - y0) / step);
+    for (k = 0; k <= steps; k++) {
+      var v = y0 + k * step, yy = Y(v);
+      svg.appendChild(el('line', { x1: m.l, y1: yy.toFixed(1), x2: m.l + pw, y2: yy.toFixed(1), stroke: '#EAE5DC', 'stroke-width': 1 }));
+      var yt = el('text', { x: m.l - 5, y: (yy + fs * 0.36).toFixed(1), 'text-anchor': 'end', 'font-size': fs, 'font-weight': 700, fill: '#7D7462' });
+      yt.textContent = v.toFixed(2) + '%';
+      svg.appendChild(yt);
+    }
+    svg.appendChild(el('line', { x1: m.l, y1: m.t + ph, x2: m.l + pw, y2: m.t + ph, stroke: '#D8D2C4', 'stroke-width': 1 }));
+
+    /* 3) 4.00% 위험 기준선 */
+    var y4 = Y(4);
+    svg.appendChild(el('line', { x1: m.l, y1: y4.toFixed(1), x2: m.l + pw, y2: y4.toFixed(1), stroke: '#DE8E8B', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }));
+
+    /* 4) 두 금리 라인 — 일본 #B91C1C · 한국 #1B365D */
+    ['jp', 'kr'].forEach(function (key) {
+      var d = '';
+      for (var q = 0; q < n; q++) d += (q ? 'L' : 'M') + X(q).toFixed(1) + ' ' + Y(rows[q][key]).toFixed(1) + ' ';
+      svg.appendChild(el('path', { d: d, fill: 'none', stroke: key === 'jp' ? '#B91C1C' : '#1B365D', 'stroke-width': 2.5,
+        'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'data-line': key }));
+    });
+    svg.appendChild(el('circle', { cx: X(n - 1).toFixed(1), cy: Y(rows[n - 1].jp).toFixed(1), r: 4, fill: '#B91C1C', stroke: '#FFFFFF', 'stroke-width': 1.5 }));
+    svg.appendChild(el('circle', { cx: X(n - 1).toFixed(1), cy: Y(rows[n - 1].kr).toFixed(1), r: 4, fill: '#1B365D', stroke: '#FFFFFF', 'stroke-width': 1.5 }));
+    /* 4.00% 위험선 라벨 — 라인·점 위에 올려 또렷하게(크림색 배경 띠) */
+    var l4 = el('text', { x: m.l + pw - 4, y: (y4 - 5).toFixed(1), 'text-anchor': 'end', 'font-size': fs, 'font-weight': 900, fill: '#B5534F' });
+    l4.textContent = '4.00% 위험선';
+    svg.appendChild(l4);
+    try {
+      var l4w = l4.getComputedTextLength();
+      svg.insertBefore(el('rect', { x: (m.l + pw - 4 - l4w - 4).toFixed(1), y: (y4 - 5 - fs * 0.85).toFixed(1),
+        width: (l4w + 8).toFixed(1), height: (fs + 4).toFixed(1), rx: 3, fill: '#FBF9F4', 'fill-opacity': .9 }), l4);
+    } catch (err) {}
+
+    /* 5) ⚠ 역전 구간 배지 — 최근 연속 역전 사각형 위(그래프 오른쪽 위) */
+    if (curRun) {
+      var btxt = '⚠ 역전 구간 (' + rows[curRun.a].key + '~)';
+      var bfs = small ? 10.5 : 12.5;
+      var bg = el('g', { 'class': 'yc-invbadge' });
+      var bt = el('text', { 'font-size': bfs, 'font-weight': 900, fill: '#B91C1C' });
+      bt.textContent = btxt;
+      bg.appendChild(bt);
+      svg.appendChild(bg);
+      var tw = 0;
+      try { tw = bt.getComputedTextLength(); } catch (err) { tw = btxt.length * bfs * 0.9; }
+      var bh = bfs + (small ? 10 : 13), bw = tw + (small ? 14 : 18);
+      var bx = m.l + pw - bw, by = m.t - bh - 2;
+      bg.insertBefore(el('rect', { x: bx.toFixed(1), y: by.toFixed(1), width: bw.toFixed(1), height: bh, rx: bh / 2,
+        fill: '#FDECEC', stroke: '#F2B8B8', 'stroke-width': 1 }), bt);
+      bt.setAttribute('x', (bx + (small ? 7 : 9)).toFixed(1));
+      bt.setAttribute('y', (by + bh / 2 + bfs * 0.36).toFixed(1));
+      svg.insertBefore(el('line', { x1: (m.l + pw - Math.min(bw / 2, 30)).toFixed(1), y1: (by + bh).toFixed(1),
+        x2: Math.min(m.l + pw - 2, X(curRun.a)).toFixed(1), y2: m.t.toFixed(1),
+        stroke: 'rgba(220,38,38,.55)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }), bg);
+    }
+
+    /* 6) X축 날짜 눈금 */
+    var picks = [0, Math.round((n - 1) / 3), Math.round((n - 1) * 2 / 3), n - 1], seen = {};
+    picks.forEach(function (p, k2) {
+      if (seen[p]) return;
+      seen[p] = 1;
+      var anc = k2 === 0 ? 'start' : (k2 === picks.length - 1 ? 'end' : 'middle');
+      var tx = X(p);
+      var xt = el('text', { x: tx.toFixed(1), y: (H - 7), 'text-anchor': anc, 'font-size': small ? 10.5 : 12, 'font-weight': 800, fill: '#7D7462' });
+      xt.textContent = yr === 0 ? rows[p].ym : rows[p].key.slice(5);
+      svg.appendChild(xt);
+    });
+
+    /* 7) 호버 안내선·점 */
+    var hg = el('g', { 'pointer-events': 'none', display: 'none' });
+    var hl = el('line', { y1: m.t, y2: m.t + ph, stroke: '#1B365D', 'stroke-width': 1, 'stroke-opacity': .35, 'stroke-dasharray': '3 3' });
+    var hc1 = el('circle', { r: 4.5, fill: '#B91C1C', stroke: '#FFFFFF', 'stroke-width': 1.5 });
+    var hc2 = el('circle', { r: 4.5, fill: '#1B365D', stroke: '#FFFFFF', 'stroke-width': 1.5 });
+    hg.appendChild(hl); hg.appendChild(hc1); hg.appendChild(hc2);
+    svg.appendChild(hg);
+    hover = { g: hg, line: hl, c1: hc1, c2: hc2 };
+
+    /* 8) 툴팁용 좌표 저장 + 하단 요약 */
+    G = { rows: rows, X: X, Y: Y, m: m, pw: pw, ph: ph, W: W, H: H };
+    var invDays = 0;
+    for (i = 0; i < n; i++) if (rows[i].jp > rows[i].kr) invDays++;
+    foot.innerHTML = '<span>표시 <b>' + rows[0].key + ' ~ ' + rows[n - 1].key + '</b> · <b>' + n + '거래일</b></span>' +
+      '<span>역전 <b class="inv">' + invDays + '일</b>' +
+      (curRun ? ' · 최근 연속 <b class="inv">' + rows[curRun.a].key + '~' + rows[curRun.b].key + '</b> (' + (curRun.b - curRun.a + 1) + '거래일)' : ' · 최근 연속 역전 없음') + '</span>';
+    svg.setAttribute('aria-label', '일본·한국 30년물 국채금리 일별 추세. ' + rows[0].key + '~' + rows[n - 1].key + ' ' + n + '거래일, 역전 ' + invDays + '일' +
+      (curRun ? ', 최근 연속 역전 ' + rows[curRun.a].key + '부터' : '') + '.');
+    tip.hidden = true;
+  }
+
+  function idxAt(e) {
+    if (!G) return null;
+    var rc = host.getBoundingClientRect();
+    var rel = (e.clientX - rc.left - G.m.l) / G.pw;
+    if (rel < -0.06 || rel > 1.06) return null;
+    return Math.round(Math.max(0, Math.min(1, rel)) * (G.rows.length - 1));
+  }
+  function setHover(i) {
+    if (!G || !hover) return;
+    if (i == null) { hover.g.setAttribute('display', 'none'); tip.hidden = true; return; }
+    var r = G.rows[i], x = G.X(i), sp = r.jp - r.kr, bp = sp * 100, inv = sp > 0;
+    hover.line.setAttribute('x1', x.toFixed(1)); hover.line.setAttribute('x2', x.toFixed(1));
+    hover.c1.setAttribute('cx', x.toFixed(1)); hover.c1.setAttribute('cy', G.Y(r.jp).toFixed(1));
+    hover.c2.setAttribute('cx', x.toFixed(1)); hover.c2.setAttribute('cy', G.Y(r.kr).toFixed(1));
+    hover.g.setAttribute('display', 'inline');
+    var dow = WK[new Date(r.t).getUTCDay()];
+    tip.innerHTML = '<div class="td">' + r.key + ' (' + dow + ')</div>' +
+      '<div class="tr jp"><i class="jp"></i>🇯🇵 일본 30년물 <b>' + r.jp.toFixed(3) + '%</b></div>' +
+      '<div class="tr kr"><i class="kr"></i>🇰🇷 한국 30년물 <b>' + r.kr.toFixed(3) + '%</b></div>' +
+      '<div class="ts ' + (inv ? 'inv' : 'ok') + '">' + (inv ? '🔴 역전' : '🟢 정상') + ' · 스프레드 <b>' + sgn(bp, 1) + 'bp</b></div>';
+    tip.hidden = false;
+    var tw = tip.offsetWidth || 180;
+    var left = (x > G.W / 2) ? x - tw - 12 : x + 12;
+    left = Math.max(6, Math.min(G.W - tw - 6, left));
+    tip.style.left = left.toFixed(0) + 'px';
+    tip.style.top = '4px';
+  }
+
+  host.addEventListener('pointerdown', function (e) { pinned = false; var i = idxAt(e); if (i != null) setHover(i); });
+  host.addEventListener('pointermove', function (e) { var i = idxAt(e); if (i != null) setHover(i); });
+  host.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') pinned = true; });
+  host.addEventListener('pointercancel', function () { if (!pinned) setHover(null); });
+  host.addEventListener('pointerleave', function (e) { if (e.pointerType === 'touch' && pinned) return; setHover(null); });
+  document.addEventListener('pointerdown', function (e) { if (pinned && !host.contains(e.target)) { pinned = false; setHover(null); } });
+
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var yr = +b.getAttribute('data-yr');
+      tabs.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      draw(yr);
+    });
+  });
+
+  draw(6);
+  var rw = Math.round(host.clientWidth);
+  if (window.ResizeObserver) {
+    var raf = 0;
+    new ResizeObserver(function () {
+      var w = Math.round(host.clientWidth);
+      if (!w || Math.abs(w - rw) < 2) return;
+      rw = w;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () { draw(curYr); });
+    }).observe(host);
+  } else {
+    window.addEventListener('resize', function () {
+      var w = Math.round(host.clientWidth);
+      if (Math.abs(w - rw) >= 2) { rw = w; draw(curYr); }
+    });
+  }
 })();
 </script>
 </body>
