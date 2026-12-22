@@ -1401,6 +1401,46 @@
   html[data-theme="day"] .cvsp .pb .pbr span{color:#4A4238}
   html[data-theme="day"] .cvsp .pb .pbr span b{color:#24201A}
   html[data-theme="day"] .cvsp .pbook .pbfoot{color:#7D7462}
+  /* 🌏 아시아 외국인 수급 비교 (골드만삭스 FII Flows) — 엔 캐리 해법 카드 바로 아래 접이 카드 (2026-12-23 사용자 요청)
+     JP vs KR 30Y · 달러/엔 두 큰 차트에서만 보인다(#cvFii). 기본 접힘 — 요약 한 줄은 日 vs 韓 vs 臺. */
+  .cvsp details.pbk.fbk > summary{flex-wrap:wrap;row-gap:.1em}
+  .cvsp details.pbk.fbk > summary .fbt{flex:1 1 auto;min-width:0}
+  .cvsp details.pbk.fbk > summary .pbsub{flex:1 1 100%;order:3;font-size:.82em}
+  .cvsp .fbars{display:flex;flex-direction:column;gap:.42em;margin:.34em 0 .1em}
+  .cvsp .fbr .fbrh{display:flex;align-items:baseline;gap:.36em;margin-bottom:.16em;min-width:0}
+  .cvsp .fbr .fbrn{flex:none;font-size:.9em;font-weight:900;color:#E3E9F1;letter-spacing:-.01em;line-height:1.3}
+  .cvsp .fbr .fbrc{flex:0 1 auto;min-width:0;font-size:.72em;font-weight:800;color:#9EACBC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cvsp .fbr .fbrv{margin-left:auto;flex:none;font-size:.96em;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+  .cvsp .fbr .fbrt{height:.5em;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .cvsp .fbr .fbrt i{display:block;height:100%;border-radius:99px}
+  .cvsp .fbr.pos .fbrv{color:#7FD3CE}
+  .cvsp .fbr.pos .fbrt i{background:linear-gradient(90deg,#67A6A4 0%,#3E8F8A 100%)}
+  .cvsp .fbr.neg1 .fbrv{color:#F0B0AD}
+  .cvsp .fbr.neg1 .fbrt i{background:#DE8E8B}
+  .cvsp .fbr.neg2 .fbrv{color:#FF9A96}
+  .cvsp .fbr.neg2 .fbrt i{background:#D4716D}
+  .cvsp .fbr.neg3 .fbrv{color:#FF7B7B}
+  .cvsp .fbr.neg3 .fbrt i{background:linear-gradient(90deg,#C24743 0%,#9E2321 100%)}
+  html[data-theme="day"] .cvsp .fbr .fbrn{color:#24201A}
+  html[data-theme="day"] .cvsp .fbr .fbrc{color:#7D7462}
+  html[data-theme="day"] .cvsp .fbr.pos .fbrv{color:#1F726E}
+  html[data-theme="day"] .cvsp .fbr.neg1 .fbrv{color:#A24E4B}
+  html[data-theme="day"] .cvsp .fbr.neg2 .fbrv{color:#B33A36}
+  html[data-theme="day"] .cvsp .fbr.neg3 .fbrv{color:#A11C1C}
+  html[data-theme="day"] .cvsp .fbr .fbrt{background:rgba(120,100,70,.12)}
+  .cvsp .fbnote{margin:.34em 0 0;padding:.34em .46em;border-radius:.42em;font-size:.8em;font-weight:800;line-height:1.5;
+    color:#DFC58A;background:rgba(230,194,122,.09);border:1px solid rgba(230,194,122,.3);word-break:keep-all}
+  .cvsp .fbnote b{font-weight:900;color:#F6DC9C}
+  html[data-theme="day"] .cvsp .fbnote{color:#7A5A14;background:rgba(230,194,122,.16);border-color:rgba(180,140,50,.32)}
+  html[data-theme="day"] .cvsp .fbnote b{color:#5E4309}
+  .cvsp .pb.pb4{border-left-color:#DE8E8B}
+  .cvsp .fblink{display:flex;align-items:center;justify-content:center;gap:.36em;margin-top:.38em;padding:.56em .5em;border-radius:.52em;
+    border:1px solid rgba(230,194,122,.46);background:rgba(230,194,122,.12);text-decoration:none;
+    font-size:.94em;font-weight:900;letter-spacing:-.01em;color:#F3D48A;line-height:1.35;text-align:center}
+  .cvsp .fblink:active{filter:brightness(1.16)}
+  html[data-theme="day"] .cvsp .fblink{color:#7A5A14;background:rgba(230,194,122,.22);border-color:rgba(180,140,50,.4)}
+  .cvsp .fbfoot{margin-top:.34em;font-size:.78em;font-weight:700;color:#8E99A8;line-height:1.46;word-break:keep-all}
+  html[data-theme="day"] .cvsp .fbfoot{color:#7D7462}
 </style>
 <script src="./share-codec.js?v=23"></script>
 <!-- share-codec.js 를 고치면 위 ?v= 값과 sw.js 의 CACHE(asset-monitor-v23)·PRECACHE 주소를 같이 올린다.
@@ -1734,6 +1774,34 @@
               </div>
             </div>
             <div class="pbfoot">ℹ️ 공개 시세·보도를 정리한 정보 제공용이며 투자 권유·자문이 아닙니다.</div>
+          </details>
+        </div>
+      </div>
+      <!-- 🌏 아시아 외국인 수급 비교 (골드만삭스 FII Flows) — JP vs KR 30Y · 달러/엔 큰 차트에서만 보인다 (2026-12-23)
+           엔 캐리 해법 3가지 카드 바로 아래 접이 카드. 기본 접힘 — 한 줄 요약은 日 vs 韓 vs 臺. -->
+      <div class="cvsp" id="cvFii" role="region" aria-label="아시아 외국인 수급 — 왜 일본만 순매수일까">
+        <div class="jn pbook">
+          <details class="pbk fbk">
+            <summary>
+              <span class="fbt">🌏 아시아 외국인 수급 · 왜 일본만 순매수일까?</span>
+              <span class="pbchev" aria-hidden="true">▾</span>
+              <span class="pbsub">日 +$667억 vs 韓 −$1,579억 · 臺 −$1,050억</span>
+            </summary>
+            <div class="pblist">
+              <div class="fbars" role="group" aria-label="아시아 주요 시장 외국인 순매수·순매도 2026 YTD (US$bn)">
+                <div class="fbr pos"><div class="fbrh"><span class="fbrn">🇯🇵 일본</span><span class="fbrc">유일한 순매수</span><span class="fbrv">+$667억</span></div><div class="fbrt"><i style="width:42.2%"></i></div></div>
+                <div class="fbr neg1"><div class="fbrh"><span class="fbrn">🇮🇳 인도</span><span class="fbrc">4Q +$170억 반등</span><span class="fbrv">−$112억</span></div><div class="fbrt"><i style="width:7.1%"></i></div></div>
+                <div class="fbr neg2"><div class="fbrh"><span class="fbrn">🇹🇼 대만</span><span class="fbrc">4Q −$664억</span><span class="fbrv">−$1,050억</span></div><div class="fbrt"><i style="width:66.5%"></i></div></div>
+                <div class="fbr neg3"><div class="fbrh"><span class="fbrn">🇰🇷 한국</span><span class="fbrc">4Q −$315억</span><span class="fbrv">−$1,579억</span></div><div class="fbrt"><i style="width:100%"></i></div></div>
+              </div>
+              <div class="fbnote">EM Asia(중국 제외) 순유출 <b>−$2,838억</b> 중 <b>한국+대만 = −$2,629억 (92.6%)</b> · 2026 YTD US$bn</div>
+              <div class="pb pb1"><span class="pbt">🔄 엔캐리 자금 회귀 &amp; 금리 역전</span><p class="pbd">일본 30년 <b>3.96%</b>가 한국 30년 <b>3.83%</b>보다 높아졌어요. 금리 상승의 수혜는 일본 메가뱅크·보험주(<b>NIM↑</b>)로 쏠립니다.</p></div>
+              <div class="pb pb2"><span class="pbt">🏢 일본 밸류업(지배구조 개혁) &amp; 디플레 탈출</span><p class="pbd">자사주·배당·PBR 개선이 실제 숫자로 찍히며 글로벌 자금이 아시아 안전자산처럼 유입됩니다.</p></div>
+              <div class="pb pb3"><span class="pbt">💻 한국·대만 AI 반도체 집중 타격</span><p class="pbd">EM Asia(중국 제외) 순유출의 <b>92.6%</b>가 한국+대만. 미 AI 칩 수출통제·엔비디아 변동성·달러 강세 때 <b>가장 먼저 현금화</b>되는 시장(인도는 4Q +$170억 반등).</p></div>
+              <div class="pb pb4"><span class="pbt">💱 환율의 비대칭 효과</span><p class="pbd">엔저(162엔대)는 일본 수출 대기업 호재, 원화 약세는 한국 외국인 <b>환차손 공포</b> → 매도 악순환.</p></div>
+              <a class="fblink" href="./yen-carry-risk.html#sec-fii">📄 엔캐리 페이지 06번에서 자세히 보기 ↗</a>
+              <div class="fbfoot">출처: Bloomberg, FactSet, HKEX, Goldman Sachs Global Investment Research<br>⚠️ 제공 차트는 제목 ‘2025 YTD’ / 표 헤더 ‘2026 YTD’로 연도 표기가 엇갈려 표 헤더 기준으로 정리 · 정보 제공용, 투자 권유 아님</div>
+            </div>
           </details>
         </div>
       </div>
@@ -8095,6 +8163,8 @@
     try{ cvJpyUI(a); }catch(e){}                      // 달러/엔 엔 캐리 위험 칸(다른 종목에선 숨김)
     var playBox = document.getElementById("cvPlay");
     if(playBox) playBox.classList.toggle("on", !!(a && (a.id === "jpkr30y" || a.id === "jpy")));   // 🧭 엔 캐리 해법 3가지 — JP vs KR 30Y · 달러/엔 두 큰 차트에서만
+    var fiiBox = document.getElementById("cvFii");
+    if(fiiBox) fiiBox.classList.toggle("on", !!(a && (a.id === "jpkr30y" || a.id === "jpy")));     // 🌏 아시아 외국인 수급 — 같은 두 큰 차트에서만
     var per0 = document.getElementById("cvPer");
     if(per0) per0.textContent = tfMeta(CV.tf).hint + " · " + tfMeta(CV.tf).label;   // 봉 개수는 그린 뒤에
     var s = priceOf(a);

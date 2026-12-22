@@ -386,6 +386,78 @@ body.lb-open{overflow:hidden}
 .yc-pstep.kill i{color:#B91C1C}
 .yc-pstep.kill p b{color:#8E1F1F}
 .yc-pnote{margin:8px 2px 0;font-size:10.5px;font-weight:700;line-height:1.5;color:#7D7462;word-break:keep-all}
+/* 06 · 아시아 외국인 수급 비교 (골드만삭스 FII Flows) — UI 16번 파스텔 (2026-12-23) */
+#sec-fii{scroll-margin-top:10px}
+.fii-lead{margin:0 0 9px;font-size:12.5px;font-weight:600;line-height:1.6;letter-spacing:-.25px;color:#3E4756;word-break:keep-all}
+.fii-lead b{font-weight:800;color:#1B365D}
+.fii-lead a{color:#1B365D;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.fii-bars{display:flex;flex-direction:column;gap:7px;margin:0 0 9px}
+.fii-b{background:#FFFFFF;border:1px solid #EAE5DC;border-radius:11px;padding:7px 10px 9px;box-shadow:0 3px 9px rgba(27,54,93,.04)}
+.fii-h{display:flex;align-items:baseline;gap:6px;margin-bottom:5px;min-width:0}
+.fii-nm{flex:none;font-size:12.5px;font-weight:900;color:#1B365D;letter-spacing:-.03em;line-height:1.3}
+.fii-tag{flex:0 1 auto;min-width:0;font-size:9.5px;font-weight:900;letter-spacing:-.01em;border-radius:999px;
+  padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.fii-v{flex:none;margin-left:auto;font-size:14.5px;font-weight:900;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.fii-tr{height:10px;border-radius:999px;background:#F1EDE3;overflow:hidden}
+.fii-tr i{display:block;height:100%;border-radius:999px}
+.fii-b.pos .fii-v{color:#1F726E}
+.fii-b.pos .fii-tag{background:#ECF8F2;border:1px solid #BFE3D1;color:#0F7E52}
+.fii-b.pos .fii-tr i{background:linear-gradient(90deg,#67A6A4 0%,#3E8F8A 100%)}
+.fii-b.neg1 .fii-v{color:#A24E4B}
+.fii-b.neg1 .fii-tag{background:#FCF4F4;border:1px solid #F2D9D8;color:#A24E4B}
+.fii-b.neg1 .fii-tr i{background:linear-gradient(90deg,#E7B6B3 0%,#DE8E8B 100%)}
+.fii-b.neg2 .fii-v{color:#B33A36}
+.fii-b.neg2 .fii-tag{background:#FCF4F4;border:1px solid #F0CFCE;color:#B33A36}
+.fii-b.neg2 .fii-tr i{background:linear-gradient(90deg,#DE8E8B 0%,#C9605C 100%)}
+.fii-b.neg3 .fii-v{color:#A11C1C}
+.fii-b.neg3 .fii-tag{background:#FDECEC;border:1px solid #F2B8B8;color:#B91C1C}
+.fii-b.neg3 .fii-tr i{background:linear-gradient(90deg,#C24743 0%,#9E2321 100%)}
+.fii-mix{margin:0 0 10px;padding:9px 10px 8px;border-radius:11px;background:#FFFFFF;border:1px solid #EAE5DC}
+.fii-mixh{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:6px;
+  font-size:11.5px;font-weight:800;color:#5B6472;line-height:1.35;word-break:keep-all}
+.fii-mixh b{color:#B32427;font-weight:900;font-variant-numeric:tabular-nums}
+.fii-mixh em{flex:none;font-style:normal;font-size:10px;font-weight:900;color:#B91C1C;background:#FDECEC;
+  border:1px solid #F2B8B8;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.fii-mixbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#F1EDE3;gap:2px}
+.fii-mixbar i{display:block;height:100%}
+.fii-mixbar i.k,.fii-mixl i.k{background:#B93B38}
+.fii-mixbar i.t,.fii-mixl i.t{background:#DE8E8B}
+.fii-mixbar i.o,.fii-mixl i.o{background:#D9CFC0}
+.fii-mixl{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:10px;font-weight:800;color:#6B655B;line-height:1.3}
+.fii-mixl span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.fii-mixl i{display:inline-block;width:8px;height:8px;border-radius:2px}
+.fii-tbltitle{margin-top:13px}
+.fii-tbl{border:1px solid #EAE5DC;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 4px 12px rgba(27,54,93,.04)}
+.fii-thead,.fii-rw{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(5,minmax(0,1fr));column-gap:2px;align-items:center}
+.fii-thead{padding:7px 5px;background:#EEF3F8;border-bottom:1px solid #EAE5DC;font-size:9px;font-weight:800;
+  color:#1B365D;letter-spacing:-.02em;white-space:nowrap}
+.fii-thead span{text-align:right;padding:0 2px}
+.fii-thead span:first-child{text-align:left;padding-left:4px}
+.fii-rw{padding:6px 5px;border-top:1px solid #EAE5DC;background:#FFFFFF}
+.fii-thead+.fii-rw{border-top:0}
+.fii-rw:nth-child(odd){background:#FAF8F3}
+.fii-rw .nm{text-align:left;padding-left:4px;font-size:10.5px;font-weight:900;color:#1B365D;letter-spacing:-.03em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.fii-rw .nm small{display:block;font-size:8.5px;font-weight:800;color:#7D7462;letter-spacing:-.01em;line-height:1.2}
+.fii-rw .v{text-align:right;padding:2px 2px;font-size:11px;font-weight:900;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;white-space:nowrap;border-radius:5px;line-height:1.45}
+.fii-rw .v.p{color:#1F726E}
+.fii-rw .v.n{color:#C24743}
+.fii-rw .v.nn{color:#A11C1C}
+.fii-rw .v.hp{background:#E8F5F1}
+.fii-rw .v.hn{background:#FDECEC}
+.fii-rw.em{background:#FCF8EE}
+.fii-rw.em .nm{color:#8A6A22}
+.fii-cap{margin:6px 2px 0;font-size:10px;font-weight:700;line-height:1.5;color:#7D7462;word-break:keep-all}
+.fii-reasons{margin-top:12px}
+.fii-note{margin-top:11px;padding:10px 11px;border-radius:11px;background:#FCF8EE;border:1px solid #EFE1C0}
+.fii-note p{display:flex;align-items:flex-start;gap:5px;margin:0;font-size:10.5px;font-weight:600;
+  line-height:1.55;letter-spacing:-.2px;color:#5B5348;word-break:keep-all}
+.fii-note p + p{margin-top:6px}
+.fii-note p>.ic{flex:none;width:15px;text-align:center;font-size:11px;line-height:1.5}
+.fii-note p>.tx{flex:1;min-width:0}
+.fii-note b{font-weight:800;color:#1B365D}
 @media (min-width:640px){
   .backlink{font-size:12.5px}
   .yc-th,.yc-rw{grid-template-columns:26px minmax(0,1fr) 82px 120px;column-gap:8px}
@@ -411,6 +483,29 @@ body.lb-open{overflow:hidden}
   .yc-pstep i{font-size:11.5px}
   .yc-pstep p{font-size:14px}
   .yc-pnote{font-size:11.5px}
+  .fii-lead{font-size:14px}
+  .fii-bars{gap:9px}
+  .fii-b{padding:10px 14px 11px;border-radius:13px}
+  .fii-nm{font-size:14.5px}
+  .fii-tag{font-size:11px;padding:2px 8px}
+  .fii-v{font-size:17px}
+  .fii-tr{height:12px}
+  .fii-mix{padding:12px 14px 11px;border-radius:13px}
+  .fii-mixh{font-size:13.5px}
+  .fii-mixh em{font-size:11.5px;padding:2px 9px}
+  .fii-mixbar{height:14px}
+  .fii-mixl{font-size:12px;gap:6px 14px}
+  .fii-mixl i{width:10px;height:10px}
+  .fii-thead,.fii-rw{column-gap:4px}
+  .fii-thead{padding:9px 10px;font-size:11px}
+  .fii-rw{padding:9px 10px}
+  .fii-rw .nm{font-size:13px}
+  .fii-rw .nm small{font-size:10px}
+  .fii-rw .v{font-size:13.5px;padding:3px 4px}
+  .fii-cap{font-size:11px}
+  .fii-note{padding:13px 14px;border-radius:13px}
+  .fii-note p{font-size:12px;gap:6px}
+  .fii-note p>.ic{width:17px;font-size:13px}
 }
 </style>
 </head>
@@ -580,6 +675,106 @@ body.lb-open{overflow:hidden}
         </article>
       </div>
       <p class="yc-pnote">ℹ️ 정리한 정보 제공용이며 투자 권유·자문이 아닙니다.</p>
+    </section>
+
+    <section class="fk-sec" id="sec-fii" aria-label="아시아 외국인 수급 비교 — 왜 일본만 순매수일까">
+      <div class="fk-sh"><span class="fk-num">06</span><h4>🌏 왜 일본만 순매수(+$667억), 한국·대만은 폭탄 순매도일까?</h4></div>
+      <p class="fii-lead">한국은 <a href="kospi-foreign-2026.html">12월 18일 기준 외국인 코스피 순매도 −230조 4,861억 원</a>으로 역대 최대급인데, 같은 아시아에서 <b>일본만 외국인 순매수(+$667억)</b>이에요. 골드만삭스 <b>FII Flows</b> 표를 보면 이유가 4가지로 깔끔하게 갈립니다.</p>
+      <div class="fk-hero"><b>한국 + 대만 = −$2,629억</b><span>EM Asia(중국 제외) 외국인 순유출 −$2,838억의 92.6% · 2026 YTD · 단위 US$bn</span></div>
+
+      <div class="fii-bars" role="group" aria-label="주요 아시아 시장 외국인 순매수·순매도 2026 YTD (US$bn)">
+        <div class="fii-b pos">
+          <div class="fii-h"><span class="fii-nm">🇯🇵 일본</span><span class="fii-tag">아시아 유일 순매수</span><span class="fii-v">+$667억</span></div>
+          <div class="fii-tr"><i style="width:42.2%"></i></div>
+        </div>
+        <div class="fii-b neg1">
+          <div class="fii-h"><span class="fii-nm">🇮🇳 인도</span><span class="fii-tag">4분기 +$170억 반등</span><span class="fii-v">−$112억</span></div>
+          <div class="fii-tr"><i style="width:7.1%"></i></div>
+        </div>
+        <div class="fii-b neg2">
+          <div class="fii-h"><span class="fii-nm">🇹🇼 대만</span><span class="fii-tag">4분기 −$664억 급가속</span><span class="fii-v">−$1,050억</span></div>
+          <div class="fii-tr"><i style="width:66.5%"></i></div>
+        </div>
+        <div class="fii-b neg3">
+          <div class="fii-h"><span class="fii-nm">🇰🇷 한국</span><span class="fii-tag">4분기 −$315억 지속</span><span class="fii-v">−$1,579억</span></div>
+          <div class="fii-tr"><i style="width:100%"></i></div>
+        </div>
+      </div>
+
+      <div class="fii-mix">
+        <div class="fii-mixh"><span>EM Asia(중국 제외) 외국인 순유출 <b>−$2,838억</b> — 누가 팔았나</span><em>한국+대만 92.6%</em></div>
+        <div class="fii-mixbar" role="img" aria-label="EM Asia 중국 제외 순유출 중 한국 55.6%, 대만 37.0%, 기타 7.4%">
+          <i class="k" style="width:55.6%"></i><i class="t" style="width:37.0%"></i><i class="o" style="width:7.4%"></i>
+        </div>
+        <div class="fii-mixl"><span><i class="k" aria-hidden="true"></i>🇰🇷 한국 55.6%</span><span><i class="t" aria-hidden="true"></i>🇹🇼 대만 37.0%</span><span><i class="o" aria-hidden="true"></i>기타 7.4%</span></div>
+      </div>
+
+      <div class="fk-sectitle fii-tbltitle"><h4>분기별 외국인 순매수·순매도</h4><span class="fk-badge-src">US$bn · + 순매수 / − 순매도</span></div>
+      <div class="fii-tbl" role="table" aria-label="아시아 주요 시장 분기별 외국인 순매수·순매도 (US$bn, 2026 YTD)">
+        <div class="fii-thead" role="row">
+          <span role="columnheader">시장</span>
+          <span role="columnheader">YTD</span>
+          <span role="columnheader">1Q</span>
+          <span role="columnheader">2Q</span>
+          <span role="columnheader">3Q</span>
+          <span role="columnheader">4QTD</span>
+        </div>
+        <div class="fii-rw" role="row">
+          <span role="cell" class="nm">🇯🇵 일본</span>
+          <span role="cell" class="v p hp">+66.7</span>
+          <span role="cell" class="v p">+18.9</span>
+          <span role="cell" class="v p">+42.9</span>
+          <span role="cell" class="v n">−4.3</span>
+          <span role="cell" class="v p">+9.2</span>
+        </div>
+        <div class="fii-rw" role="row">
+          <span role="cell" class="nm">🇮🇳 인도</span>
+          <span role="cell" class="v n">−11.2</span>
+          <span role="cell" class="v n">−15.8</span>
+          <span role="cell" class="v n">−13.2</span>
+          <span role="cell" class="v p">+0.7</span>
+          <span role="cell" class="v p hp">+17.0</span>
+        </div>
+        <div class="fii-rw" role="row">
+          <span role="cell" class="nm">🇹🇼 대만</span>
+          <span role="cell" class="v nn hn">−105.0</span>
+          <span role="cell" class="v n">−20.7</span>
+          <span role="cell" class="v n">−1.4</span>
+          <span role="cell" class="v n">−16.5</span>
+          <span role="cell" class="v nn hn">−66.4</span>
+        </div>
+        <div class="fii-rw" role="row">
+          <span role="cell" class="nm">🇰🇷 한국</span>
+          <span role="cell" class="v nn hn">−157.9</span>
+          <span role="cell" class="v n">−37.0</span>
+          <span role="cell" class="v nn">−57.7</span>
+          <span role="cell" class="v n">−31.7</span>
+          <span role="cell" class="v n">−31.5</span>
+        </div>
+        <div class="fii-rw em" role="row">
+          <span role="cell" class="nm">EM Asia<small>ex China</small></span>
+          <span role="cell" class="v nn hn">−283.8</span>
+          <span role="cell" class="v n">−74.3</span>
+          <span role="cell" class="v nn">−76.2</span>
+          <span role="cell" class="v n">−49.1</span>
+          <span role="cell" class="v nn">−84.2</span>
+        </div>
+      </div>
+      <p class="fii-cap">단위 US$bn(10억 달러) · + 외국인 순매수 / − 순매도 · 출처: Bloomberg, FactSet, HKEX, Goldman Sachs Global Investment Research</p>
+
+      <div class="fk-sectitle fii-reasons"><h4>왜 일본만 순매수일까 — 핵심 이유 4가지</h4></div>
+      <ul class="fk-list">
+        <li><span class="fk-ic" aria-hidden="true">🔄</span><p><b>엔캐리 자금 회귀 &amp; 금리 역전</b> — 일본 30년 <b>3.96%</b>가 한국 30년 <b>3.83%</b>보다 높아졌어요(위 01·02번). 금리 상승의 수혜는 일본 메가뱅크·보험주(<b>NIM↑</b>)로 갑니다.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">🏢</span><p><b>일본 밸류업(지배구조 개혁) &amp; 디플레 탈출</b> — 자사주 매입·배당·PBR 개선이 실제 숫자로 찍히면서 글로벌 자금이 일본을 아시아의 안전자산처럼 사들이고 있어요.</p></li>
+        <li><span class="fk-ic" aria-hidden="true">💻</span><p><b>한국·대만 AI 반도체 집중 타격</b> — EM Asia(중국 제외) 순유출 −$2,838억의 <b>92.6%</b>가 한국+대만. 미 AI 칩 수출통제·엔비디아 변동성·달러 강세 때 <b>가장 먼저 현금화되는 시장</b>이에요. (인도는 4분기 +$170억으로 반등)</p></li>
+        <li><span class="fk-ic" aria-hidden="true">💱</span><p><b>환율의 비대칭 효과</b> — 엔저(162엔대)는 일본 수출 대기업 실적에 호재인데, 원화 약세는 한국 외국인에게 <b>환차손 공포</b>로 다가와 매도가 매도를 부릅니다.</p></li>
+      </ul>
+
+      <div class="fii-note">
+        <p><span class="ic" aria-hidden="true">⚠️</span><span class="tx"><b>연도 표기 혼기</b> — 제공 차트는 상단 제목이 <b>“2025 YTD”</b>, 표 헤더가 <b>“2026 YTD”</b>로 서로 엇갈려 있어요. 한국 −230조 원(12/18 기준) 순매도 규모와 맞는 <b>표 헤더(2026 YTD)</b>를 기준으로 정리했어요.</span></p>
+        <p><span class="ic" aria-hidden="true">ℹ️</span><span class="tx">표에 함께 나온 <b>H-shares +$58.0bn</b>은 본토 투자자가 홍콩 상장주를 사는 남향자금(Southbound Connect)이라 외국인(FII)이 아니어서 비교에서 뺐어요.</span></p>
+        <p><span class="ic" aria-hidden="true">📌</span><span class="tx">출처: <b>Bloomberg, FactSet, HKEX, Goldman Sachs Global Investment Research</b> · 2026.12.23 정리 · 공개 자료를 알기 쉽게 요약한 정보 제공용, 투자 권유·자문이 아닙니다.</span></p>
+      </div>
     </section>
   </div>
 
