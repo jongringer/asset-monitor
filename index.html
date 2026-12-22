@@ -3106,7 +3106,7 @@
     var nlb, nx = null, ndt, ncol;
     if(px == null){ nlb = "청산 위험선 162엔까지"; ndt = "162~161.9엔 주의"; ncol = spColor("risk"); }
     else if(px < JPY_WARN){ nlb = "주의선 158엔까지"; nx = JPY_WARN - px; ndt = "넘으면 주의 158~161.9엔"; ncol = spColor("warn"); }
-    else if(px < JPY_RISK){ nlb = "청산 위험선 162엔까지"; nx = JPY_RISK - px; ndt = "넘으면 위험 · 청산 가능성↑"; ncol = spColor("risk"); }
+    else if(px < JPY_RISK){ nlb = "청산 위험선 162엔까지"; nx = JPY_RISK - px; ndt = "넘으면 청산 위험"; ncol = spColor("risk"); }
     else { nlb = "162엔 돌파"; nx = px - JPY_RISK; ndt = "청산 가능성 높음 · 강한 레드"; ncol = spColor("risk"); }
     var ntxt = (nx == null) ? "—"
       : ((nx > 0.0001 ? "+" : (nx < -0.0001 ? "−" : "")) + nf(Math.abs(nx), 2) + "엔");
