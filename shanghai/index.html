@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>상하이 3박 4일 — 고등학생과 함께하는 1월의 네온 | 여행 플래너</title>
+<meta name="description" content="2027년 1월 서울 출발, 고등학생과 함께하는 상하이 3박 4일 여행 플래너. 오전·낮 출발 최저가 항공권 실측 비교, 하루별 일정, 3인 총경비 계산기, 중국어 주소 택시 카드, 맛집 필터, 학생증 할인표, 준비물 체크리스트.">
+<meta property="og:title" content="상하이 3박 4일 · 고등학생과 함께하는 1월의 네온">
+<meta property="og:description" content="오전·낮 출발 최저가 항공 3종 실측 · 일차별 일정 · 3인 총경비 계산기 · 택시 카드 · 맛집 · 학생증 할인 · 준비물 체크">
+<meta name="theme-color" content="#1B365D">
+<style>
+:root{
+  --paper:#FAF9F5; --paper-2:#F3EFE3; --card:#FFFFFF;
+  --navy:#1B365D; --navy-2:#28466F; --ink:#22303F; --muted:#5F6B78;
+  --gold:#B8832A; --gold-2:#E7C877; --coral:#E05A45; --coral-soft:#FBEDE8;
+  --line:#E7E1D2; --line-2:#EFEADC; --ok:#2E7D5B;
+  --shadow:0 1px 2px rgba(27,54,93,.06), 0 6px 22px rgba(27,54,93,.07);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.62; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:anywhere;}
+img{max-width:100%; display:block}
+button,input,select{font:inherit; color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.serif{font-family:"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,"Times New Roman",serif}
+.wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky; top:0; z-index:40; background:rgba(250,249,245,.92); backdrop-filter:saturate(1.2) blur(10px); border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1040px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:10px}
+.brand{display:flex; align-items:center; gap:8px; font-weight:800; letter-spacing:.02em; color:var(--navy); font-size:15px; white-space:nowrap}
+.brand .dot{width:9px; height:9px; border-radius:50%; background:var(--coral)}
+.spacer{flex:1}
+.tbtn{border:1px solid var(--navy); background:var(--navy); color:#fff; border-radius:999px; padding:7px 13px; font-size:13.5px; font-weight:700; white-space:nowrap}
+.tbtn.ghost{background:transparent; color:var(--navy)}
+
+/* ---------- hero ---------- */
+.hero{padding:26px 0 8px}
+.kicker{display:inline-flex; gap:8px; align-items:center; font-size:13px; letter-spacing:.08em; font-weight:700; color:var(--gold); text-transform:uppercase}
+.hero h1{font-size:clamp(30px,6.4vw,52px); line-height:1.14; margin:10px 0 10px; color:var(--navy); letter-spacing:-.035em; font-weight:700}
+.hero h1 em{font-style:normal; color:var(--coral)}
+.hero .lede{color:var(--ink); font-size:17px; max-width:760px; margin:0 0 18px}
+.hero-fig{position:relative; border-radius:22px; overflow:hidden; box-shadow:var(--shadow); background:#0d1b30}
+.hero-fig img{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+.hero-fig figcaption{position:absolute; left:14px; right:14px; bottom:12px; display:flex; justify-content:space-between; gap:10px; align-items:end; color:#fff; font-size:12.5px; text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.hero-fig .cap-t{font-weight:700; font-size:13px}
+.hero-fig:after{content:""; position:absolute; inset:auto 0 0 0; height:46%; background:linear-gradient(to top, rgba(8,18,34,.72), rgba(8,18,34,0))}
+.hero-fig figcaption{position:absolute; z-index:2}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0 6px}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 12px 11px}
+.stat b{display:block; font-size:19px; color:var(--navy); line-height:1.2; letter-spacing:-.02em}
+.stat span{display:block; font-size:12px; color:var(--muted); margin-top:4px; line-height:1.35}
+
+/* ---------- quick nav ---------- */
+.qnav{position:sticky; top:50px; z-index:30; background:rgba(250,249,245,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line-2); margin-top:12px}
+.qnav .in{max-width:1040px; margin:0 auto; display:flex; gap:8px; overflow-x:auto; padding:9px 16px; scrollbar-width:none}
+.qnav .in::-webkit-scrollbar{display:none}
+.qnav a{flex:0 0 auto; text-decoration:none; font-size:13.5px; font-weight:700; color:var(--navy); border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; white-space:nowrap}
+
+/* ---------- sections ---------- */
+section{padding:34px 0 6px; scroll-margin-top:104px}
+.sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:6px; flex-wrap:wrap}
+.sec-no{font-size:13px; font-weight:800; color:var(--gold); letter-spacing:.12em}
+h2{font-size:clamp(22px,3.6vw,30px); line-height:1.25; color:var(--navy); margin:0; letter-spacing:-.03em}
+.sub{color:var(--muted); font-size:14.5px; margin:6px 0 16px; max-width:820px}
+.note{font-size:12.8px; color:var(--muted); background:var(--paper-2); border:1px solid var(--line-2); border-radius:12px; padding:10px 12px; line-height:1.55}
+.note b{color:var(--navy)}
+
+/* ---------- flight cards ---------- */
+.flights{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.fcard{position:relative; background:var(--card); border:1.5px solid var(--line); border-radius:var(--r); padding:16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; text-align:left}
+.fcard .tag{display:inline-block; font-size:12px; font-weight:800; letter-spacing:.04em; padding:3px 9px; border-radius:999px; background:var(--paper-2); color:var(--navy); align-self:flex-start}
+.fcard h3{margin:2px 0 0; font-size:18px; color:var(--navy); letter-spacing:-.02em; line-height:1.3}
+.fcard .route{font-size:13.5px; color:var(--muted)}
+.fcard .price{font-size:27px; font-weight:800; color:var(--navy); letter-spacing:-.03em; line-height:1.2}
+.fcard .price small{font-size:12.5px; font-weight:600; color:var(--muted); letter-spacing:0}
+.fcard ul{margin:2px 0 0; padding:0; list-style:none; font-size:13.6px; color:var(--ink)}
+.fcard li{padding:5px 0 5px 16px; position:relative; border-top:1px dashed var(--line-2)}
+.fcard li:before{content:""; position:absolute; left:2px; top:12px; width:6px; height:6px; border-radius:50%; background:var(--gold-2)}
+.fcard .pick{margin-top:auto; border:1.5px solid var(--navy); background:#fff; color:var(--navy); border-radius:12px; padding:9px 12px; font-weight:800; font-size:14.5px}
+.fcard.selected{border-color:var(--navy); box-shadow:0 0 0 3px rgba(27,54,93,.12), var(--shadow)}
+.fcard.selected .pick{background:var(--navy); color:#fff}
+.fcard.selected:after{content:"선택됨"; position:absolute; right:14px; top:14px; font-size:11.5px; font-weight:800; background:var(--coral); color:#fff; padding:2px 8px; border-radius:999px}
+.kq{font-size:12.5px; color:var(--muted); margin-top:4px}
+
+/* ---------- tabs (days) ---------- */
+.tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:4px 0 14px}
+.tab{border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:9px 6px; text-align:center; font-weight:800; color:var(--navy); font-size:14.5px; line-height:1.25; white-space:nowrap}
+.tab small{display:block; font-size:11.5px; color:var(--muted); font-weight:600; margin-top:2px; white-space:normal}
+.tab[aria-selected="true"]{background:var(--navy); color:#fff; border-color:var(--navy)}
+.tab[aria-selected="true"] small{color:rgba(255,255,255,.78)}
+.panel{display:none}
+.panel.active{display:block}
+.dayhead{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:baseline; margin:4px 0 12px}
+.dayhead h3{margin:0; font-size:22px; color:var(--navy); letter-spacing:-.02em}
+.dayhead span{font-size:13.5px; color:var(--muted)}
+.tl{list-style:none; margin:0; padding:0; border-left:2px solid var(--line); margin-left:8px}
+.tl li{position:relative; padding:0 0 16px 18px}
+.tl li:before{content:""; position:absolute; left:-7px; top:5px; width:12px; height:12px; border-radius:50%; background:#fff; border:2.5px solid var(--gold)}
+.tl .when{font-size:12.5px; font-weight:800; color:var(--gold); letter-spacing:.01em}
+.tl .what{font-weight:800; color:var(--navy); font-size:16.5px; line-height:1.4; margin-top:1px}
+.tl .desc{font-size:14.5px; color:var(--ink); margin-top:3px}
+.tl .meta{font-size:12.8px; color:var(--muted); margin-top:4px; line-height:1.5}
+.pill{display:inline-block; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; margin-right:4px; background:var(--coral-soft); color:#B43D2B}
+.pill.n{background:#E8EEF6; color:var(--navy)}
+
+/* day3 switch */
+.switch3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:6px 0 14px}
+.sw3{border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:10px 8px; font-weight:800; color:var(--navy); font-size:14px; line-height:1.3}
+.sw3 small{display:block; font-size:11.5px; font-weight:600; color:var(--muted)}
+.sw3[aria-pressed="true"]{border-color:var(--coral); background:var(--coral-soft); color:#8F2E1F}
+.sw3[aria-pressed="true"] small{color:#8F2F1F}
+.course{display:none}
+.course.active{display:block}
+
+/* photo cards */
+.photos{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:14px 0 4px}
+.ph{margin:0; border-radius:16px; overflow:hidden; background:#0d1b30; box-shadow:var(--shadow)}
+.ph img{width:100%; aspect-ratio:16/9; object-fit:cover}
+.ph figcaption{padding:8px 12px; font-size:12.5px; color:var(--muted); background:#fff; border:1px solid var(--line); border-top:0}
+.ph figcaption b{color:var(--navy)}
+
+/* ---------- calculator ---------- */
+.calc{display:grid; grid-template-columns:1.15fr .85fr; gap:16px; align-items:start}
+.cbox{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px; box-shadow:var(--shadow)}
+.cbox h3{margin:0 0 10px; font-size:16.5px; color:var(--navy)}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px}
+.seg button{border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:9px 8px; font-size:13.8px; font-weight:700; color:var(--navy); line-height:1.3}
+.seg button small{display:block; font-weight:600; font-size:11.5px; color:var(--muted)}
+.seg button.on{border-color:var(--navy); background:var(--navy); color:#fff}
+.seg button.on small{color:rgba(255,255,255,.8)}
+.row{margin:12px 0 0}
+.row label{display:flex; justify-content:space-between; gap:10px; font-size:14px; font-weight:700; color:var(--navy); margin-bottom:4px}
+.row label output{font-weight:800; color:var(--coral)}
+input[type=range]{width:100%; accent-color:var(--navy); height:28px}
+.total{background:var(--navy); color:#fff; border-radius:var(--r); padding:18px; box-shadow:var(--shadow)}
+.total .lbl{font-size:13px; opacity:.8; letter-spacing:.04em}
+.total .big{font-size:clamp(30px,5.6vw,42px); font-weight:800; letter-spacing:-.03em; line-height:1.15; margin:2px 0}
+.total .per{font-size:15px; opacity:.9}
+.total .hint{font-size:12px; opacity:.72; margin-top:10px; line-height:1.5}
+.bars{margin-top:14px; display:flex; flex-direction:column; gap:9px}
+.barrow{display:grid; grid-template-columns:86px 1fr 92px; gap:8px; align-items:center; font-size:13px}
+.barrow .nm{color:var(--navy); font-weight:700; white-space:nowrap}
+.barrow .tr{height:12px; background:#EEF0F3; border-radius:999px; overflow:hidden; display:flex}
+.barrow .tr i{display:block; height:100%; border-radius:999px}
+.barrow .amt{text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:700; white-space:nowrap}
+.legend{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:12px; font-size:12px; color:var(--muted)}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px}
+
+/* ---------- taxi cards ---------- */
+.taxi-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.tcard{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; text-align:left; min-width:0; overflow:hidden}
+.tcard b{display:block; color:var(--navy); font-size:15.5px; line-height:1.3}
+.tcard span{display:block; font-size:13px; color:var(--muted); margin-top:3px; line-height:1.45}
+.tcard .acts{display:flex; gap:6px; margin-top:8px}
+.mini{border:1px solid var(--line); background:var(--paper); border-radius:10px; padding:6px 10px; font-size:12.8px; font-weight:700; color:var(--navy); flex:1; white-space:nowrap}
+
+/* modal */
+.modal{position:fixed; inset:0; z-index:80; display:none; align-items:flex-end; justify-content:center; background:rgba(13,25,44,.55); padding:0}
+.modal.open{display:flex}
+.sheet{background:var(--paper); width:100%; max-width:560px; border-radius:22px 22px 0 0; padding:18px 18px 22px; box-shadow:0 -10px 40px rgba(0,0,0,.25); max-height:88vh; overflow:auto}
+.sheet .close{float:right; border:1px solid var(--line); background:#fff; border-radius:999px; width:34px; height:34px; font-size:18px; line-height:1}
+.sheet h3{margin:2px 0 2px; font-size:20px; color:var(--navy); padding-right:44px}
+.sheet .zh{font-size:clamp(24px,7vw,34px); line-height:1.35; font-weight:800; color:var(--navy); letter-spacing:.01em; margin:12px 0 4px; word-break:normal; overflow-wrap:anywhere}
+.sheet .py{font-size:14px; color:var(--muted); margin-bottom:12px; word-break:normal}
+.sheet .big-btn{width:100%; border:0; border-radius:14px; padding:15px; font-size:18px; font-weight:800; background:var(--coral); color:#fff}
+.sheet .big-btn.alt{background:var(--navy); margin-top:8px}
+.sheet .tip{font-size:13.5px; color:var(--muted); margin-top:12px; line-height:1.55}
+
+/* ---------- food ---------- */
+.chips{display:flex; gap:8px; overflow-x:auto; padding:2px 0 6px; margin-bottom:10px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:7px 13px; font-size:13.5px; font-weight:700; color:var(--navy); white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--navy); color:#fff; border-color:var(--navy)}
+.food-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.fcard2{background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px}
+.fcard2 .cat{font-size:11.5px; font-weight:800; color:var(--gold)}
+.fcard2 b{display:block; font-size:16px; color:var(--navy); margin:2px 0 2px; line-height:1.3}
+.fcard2 .zh2{font-size:12.5px; color:var(--muted); word-break:normal}
+.fcard2 p{margin:6px 0 0; font-size:13.6px}
+.fcard2 .pr{font-size:12.5px; color:var(--coral); font-weight:800; margin-top:6px}
+.fcard2.hide{display:none}
+
+/* ---------- tables ---------- */
+.tblwrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:#fff}
+table{border-collapse:collapse; width:100%; min-width:560px; font-size:14px}
+th,td{padding:11px 12px; text-align:left; border-bottom:1px solid var(--line-2); vertical-align:top}
+th{background:var(--paper-2); color:var(--navy); font-size:13px; white-space:nowrap}
+td b{color:var(--navy)}
+td .ox{font-weight:800; white-space:nowrap}
+.ox.y{color:var(--ok)} .ox.n{color:var(--muted)} .ox.p{color:var(--coral)}
+tr:last-child td{border-bottom:0}
+
+/* ---------- checklist ---------- */
+.chk-groups{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+.chkg{background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px}
+.chkg h4{margin:0 0 8px; font-size:15px; color:var(--navy)}
+.chkg label{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-top:1px dashed var(--line-2); font-size:14.6px; cursor:pointer}
+.chkg label:first-of-type{border-top:0}
+.chkg input{width:20px; height:20px; margin:2px 0 0; accent-color:var(--navy); flex:0 0 auto}
+.chkg input:checked + span{text-decoration:line-through; color:var(--muted)}
+.prog{display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--muted); margin:0 0 10px; font-weight:700}
+.prog .bar{flex:1; height:9px; border-radius:999px; background:#E8E6DE; overflow:hidden}
+.prog .bar i{display:block; height:100%; width:0%; background:var(--navy); transition:width .25s}
+.clr{margin-top:10px; font-size:13px; color:var(--muted); text-decoration:underline; background:none; border:0; padding:0}
+
+/* ---------- actions & footer ---------- */
+.actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.actions button{border:1.5px solid var(--navy); background:#fff; color:var(--navy); border-radius:12px; padding:10px 14px; font-weight:800; font-size:14px}
+.actions button.pri{background:var(--navy); color:#fff}
+footer{margin-top:44px; border-top:1px solid var(--line); padding:22px 0 44px; color:var(--muted); font-size:12.8px; line-height:1.65}
+footer b{color:var(--navy)}
+.toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px); background:var(--navy); color:#fff; padding:11px 16px; border-radius:999px; font-size:14px; font-weight:700; opacity:0; pointer-events:none; transition:all .22s; z-index:99; box-shadow:0 8px 30px rgba(0,0,0,.25); max-width:90vw; text-align:center}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .flights{grid-template-columns:minmax(0,1fr)}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .taxi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chk-groups{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  body{font-size:15.5px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .photos{grid-template-columns:1fr}
+  .taxi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab{font-size:13.5px; padding:8px 4px}
+  .sw3{font-size:13px; padding:9px 5px}
+  .seg button{font-size:12.8px; padding:8px 4px}
+  .barrow{grid-template-columns:72px 1fr 84px; font-size:12.5px}
+}
+@media (max-width:430px){
+  .brand{font-size:13px}
+  .topbar .in{gap:6px; padding:9px 12px}
+  .tbtn{padding:6px 10px; font-size:12.5px}
+  #btnTop{display:none}
+  .tcard{padding:10px}
+  .mini{padding:6px 6px; font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto!important; transition:none!important} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="in">
+    <div class="brand"><span class="dot"></span>SHANGHAI&nbsp;3박&nbsp;4일 플래너</div>
+    <div class="spacer"></div>
+    <button class="tbtn ghost" id="btnTop" aria-label="일정표 섹션으로 이동">일정</button>
+    <button class="tbtn" id="btnShare">링크 복사</button>
+  </div>
+</div>
+
+<main>
+<div class="wrap hero">
+  <div class="kicker">2027. 01 · 서울 출발 기준 · 성인 3인 (고등학생 포함)</div>
+  <h1>상하이 3박 4일,<br><em>고등학생</em>과 함께하는 1월의 <em>네온</em></h1>
+  <p class="lede">오전·낮 출발 최저가 항공을 실측으로 비교하고, 덕질 성지부터 실내 미래 체험까지 — 고등학생이 실제로 좋아할 스팟으로 하루하루를 짰습니다. 아래에서 항공·숙소·3일차 코스를 고르면 3인 총경비가 바로 계산됩니다.</p>
+
+  <figure class="hero-fig">
+    <img src="img/hero-bund.jpg" alt="상하이 와이탄 야경과 푸둥 스카이라인" width="1200" height="675" fetchpriority="high">
+    <figcaption><span class="cap-t">와이탄 야경 · 저녁 6시 점등</span><span>사진: Wikimedia Commons</span></figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat"><b>₩333,863~</b><span>1인 왕복 항공 실측 최저 (오전·낮 출발)</span></div>
+    <div class="stat"><b id="statTotal">—</b><span>3인 총경비 예상 (아래 계산기 기본값)</span></div>
+    <div class="stat"><b>0–9°C</b><span>1월 상하이, 습한 추위 — 패딩 필수</span></div>
+    <div class="stat"><b>30일 무비자</b><span>한국 여권 체류 (출발 전 공지 확인)</span></div>
+  </div>
+</div>
+
+<nav class="qnav" aria-label="빠른 이동">
+  <div class="in">
+    <a href="#flights">항공 3종</a>
+    <a href="#days">일차별 일정</a>
+    <a href="#calc">3인 경비 계산기</a>
+    <a href="#taxi">택시 카드</a>
+    <a href="#food">맛집 필터</a>
+    <a href="#student">학생증 할인</a>
+    <a href="#check">준비물 체크</a>
+    <a href="#actions">저장·공유</a>
+  </div>
+</nav>
+
+<!-- ============================ 1. FLIGHTS ============================ -->
+<section id="flights" class="wrap">
+  <div class="sec-head"><span class="sec-no">01</span><h2>2027년 1월, 오전·낮 출발 최저가 항공 3가지</h2></div>
+  <p class="sub">조건: 서울(인천·김포) → 상하이(푸둥·홍차오), <b>2027년 1월 중 3박 4일</b>, 가는 편 오전·낮 출발(07:00~14:59), 직항 우선. 아래 금액은 <b>2026-12-24 20시경(KST) 구글 항공편에서 조회한 성인 1인 왕복 표시가</b>이며 세금·유류할증료가 포함된 값입니다.</p>
+
+  <div class="flights" id="flightCards">
+    <button class="fcard selected" data-flight="A" aria-pressed="true">
+      <span class="tag">① 최저가 · 오전/낮 출발</span>
+      <h3>중국동방항공, 1월 6일(수)→9일(토)</h3>
+      <div class="route">인천(ICN) → 상하이 푸둥(PVG) · 직항</div>
+      <div class="price">₩333,863<small> / 1인 왕복 · 3인 약 ₩1,001,589</small></div>
+      <ul>
+        <li>가는 편 <b>1/6(수) 14:30 인천 → 16:00 푸둥</b> (2시간 30분)</li>
+        <li>같은 날 오전 편: 08:55→10:00 ₩418,333 / 12:55→14:15 ₩394,870</li>
+        <li>1/5(화)~8일(금)엔 12:55→14:15 편이 <b>₩400,800</b></li>
+        <li>귀국 편 시각은 결제 화면에서 선택(오후 귀국 편도 다수)</li>
+      </ul>
+      <div class="pick">이 항공권으로 계산 →</div>
+    </button>
+
+    <button class="fcard" data-flight="B" aria-pressed="false">
+      <span class="tag">② 가성비 · 접근성 (김포–홍차오)</span>
+      <h3>동방항공, 1월 6일(수)→9일(토)</h3>
+      <div class="route">김포(GMP) → 상하이 홍차오(SHA) · 직항 1시간 55분</div>
+      <div class="price">₩449,844<small> / 1인 왕복 · 3인 약 ₩1,349,532</small></div>
+      <ul>
+        <li>가는 편 <b>1/6(수) 12:00 김포 → 12:55 홍차오</b> (MU512 대표 편명)</li>
+        <li>1/5~8일 ₩483,200 · 1/12~15일 ₩517,100 (최신 조회값)</li>
+        <li>홍차오는 시내 공항 — 지하철로 35~50분이면 도심</li>
+        <li>대한항공 김포 08:25→09:45 편은 같은 날 ₩519,693</li>
+      </ul>
+      <div class="pick">이 항공권으로 계산 →</div>
+    </button>
+
+    <button class="fcard" data-flight="C" aria-pressed="false">
+      <span class="tag">③ 시간대 여유 · 풀데이</span>
+      <h3>대한항공, 1월 6일(수)→9일(토)</h3>
+      <div class="route">인천(ICN) ↔ 상하이 푸둥(PVG) · 직항</div>
+      <div class="price">₩696,000<small> / 1인 왕복 · 3인 약 ₩2,088,000</small></div>
+      <ul>
+        <li>가는 편 <b>1/6(수) 08:25 인천 → 09:45 푸둥</b> (KE881)</li>
+        <li>귀국 편 <b>1/9(토) 13:10 푸둥 → 16:00 인천</b> (오후 출발)</li>
+        <li>첫날 오전부터·마지막 날 오후까지 온전히 쓰는 일정</li>
+        <li>같은 날 11:20·11:35·14:00 귀국 편도 동일 운임대</li>
+      </ul>
+      <div class="pick">이 항공권으로 계산 →</div>
+    </button>
+  </div>
+
+  <p class="note" style="margin-top:12px">
+    <b>조회 조건과 주의</b> · 구글 항공편(2027-01-06~09, 01-05~08, 01-12~15 왕복 검색) · 성인 1인 · 이코노미 · 표시가에 세금·수수료 포함 · 3인 합계는 1인가 ×3 단순 계산(좌석·결제 조건에 따라 달라질 수 있음) · <b>수하물은 운임에 따라 별도</b>(LCC·최저운임은 기내 1개만 또는 별도 구매인 경우가 있으니 결제 화면에서 확인) · 고등학생은 만 12세 이상이라 성인 운임이 적용됩니다 · 항공 운임은 실시간 변동하므로 결제 직전 가격을 다시 확인하세요.
+  </p>
+  <p class="note" style="margin-top:8px">
+    <b>경유 최저가 참고(1줄)</b> · 1/6(수) 동방항공 08:30 인천 → 12:35 홍차오(칭다오 1회 경유, 5시간 5분) <b>1인 왕복 ₩290,233</b> · 같은 날 1/5(화)엔 ₩295,287.
+  </p>
+</section>
+
+<!-- ============================ 2. DAYS ============================ -->
+<section id="days" class="wrap">
+  <div class="sec-head"><span class="sec-no">02</span><h2>고등학생 취향 저격, 3박 4일 일정</h2></div>
+  <p class="sub">1일차는 도착하자마자 네온·덕질, 2일차는 역사와 힙플레이스 감성 스냅, 3일차는 취향대로 고르는 3택(디즈니 / 실내 미래 체험 / 덕질·쇼핑), 4일차는 항공편에 맞춘 귀국 타임라인입니다.</p>
+
+  <div class="tabs" role="tablist" aria-label="일차 선택">
+    <button class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="day1">1일차<small>네온 &amp; 덕질 시작</small></button>
+    <button class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="day2">2일차<small>역사 · 힙플레이스</small></button>
+    <button class="tab" role="tab" id="tab3" aria-selected="false" aria-controls="day3">3일차<small>취향별 3택</small></button>
+    <button class="tab" role="tab" id="tab4" aria-selected="false" aria-controls="day4">4일차<small>귀국</small></button>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="panel active" id="day1" role="tabpanel" aria-labelledby="tab1">
+    <div class="dayhead"><h3>1일차 · 네온 &amp; 덕질 시작</h3><span>도착 시간대별 출발 · 난징동루 한 줄 정복</span></div>
+    <ul class="tl">
+      <li>
+        <div class="when">도착 · 입국 · 체크인</div>
+        <div class="what">옵션별 도착 시각 확인</div>
+        <div class="desc">② 김포–홍차오 12:55 도착 · ③ 대한항공 09:45 도착 · ① 동방항공 16:00 도착.</div>
+        <div class="meta">짐을 호텔(인민광장·난징동루 인근 권장)에 두고 가볍게 나섭니다. ①은 도착이 늦으니 난징동루 야경과 저녁만! ②·③은 오후 시간이 남아 굿즈 쇼핑을 먼저 시작합니다.</div>
+      </li>
+      <li>
+        <div class="when">16:00–18:00</div>
+        <div class="what">백련ZX 창취창 <span class="pill">애니·피규어 성지</span></div>
+        <div class="desc">百联ZX创趣场 · 南京东路 340–372호. 애니메이션·게임·피규어·가챠·콜라보 굿즈가 층마다 가득한 2차원 성지. 지하 1층 아케이드도 놓치지 마세요.</div>
+        <div class="meta">난징동루 지하철역 2/10호선 · 10:00~22:00(매장별 상이) · 입장 무료</div>
+      </li>
+      <li>
+        <div class="when">18:00–18:40</div>
+        <div class="what">미니소랜드 글로벌 1호점 &amp; 팝마트 글로벌 플래그십 <span class="pill">라부부·몰리·스컬판다</span></div>
+        <div class="desc">名创优品 MINISO LAND 글로벌 1호점(南京东路 479호 U479 1–3층)은 150여 개 IP가 모인 3층 플래그십. 바로 옆 南京东路 299호(宏伊国际广场 1–2층)의 팝마트 글로벌 플래그십에서 라부부·몰리·스컬판다를 만납니다.</div>
+        <div class="meta">지하철 2/10호선 난징동루역 1·4번 출구 도보 3분 · 10:00~22:00 · 입장 무료</div>
+      </li>
+      <li>
+        <div class="when">18:40–19:10</div>
+        <div class="what">M&amp;M's 월드 상하이 <span class="pill">컬러 폭격</span></div>
+        <div class="desc">南京东路 829호. 4층까지 이어지는 초콜릿 벽과 기념품 — 사진 한 장 남기기 좋은 스팟.</div>
+        <div class="meta">입장 무료 · 기념품 가격은 shop에서 확인</div>
+      </li>
+      <li>
+        <div class="when">19:10–20:30</div>
+        <div class="what">난징동루 → 와이탄 야경 <span class="pill n">점등 18:00</span></div>
+        <div class="desc">네온 가득한 난징동루를 지나 중산동1로(외탄)로. 강 건너 푸둥의 상하이타워·진마오·오리엔탈펄이 불을 켭니다. 겨울 바람이 세니 목도리 필수.</div>
+        <div class="meta">도보 약 15분 · 야경 무료 · 와이탄 조명은 보통 18:00~22:00</div>
+      </li>
+      <li>
+        <div class="when">20:30–</div>
+        <div class="what">저녁 · 헌지우이치엔 양꼬치 또는 하이디라오</div>
+        <div class="desc">고기 좋아하면 양꼬치(很久以前羊肉串), 서비스·리액션 좋으면 하이디라오. 난징동루·인민광장 일대 점포가 많습니다.</div>
+        <div class="meta">1인 80~150위안 · 홍산갓(산초) 양념이 강할 수 있어 아이 입맛이면 담백 선택</div>
+      </li>
+    </ul>
+    <div class="photos">
+      <figure class="ph"><img src="img/nanjing.jpg" alt="난징동루의 네온 간판" width="1200" height="675"><figcaption><b>난징동루</b> · 고층 빌딩 사이로 이어지는 네온 간판</figcaption></figure>
+      <figure class="ph"><img src="img/hero-bund.jpg" alt="와이탄 야경" width="1200" height="675"><figcaption><b>와이탄</b> · 18:00 점등, 강 너머 푸둥 스카이라인</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="panel" id="day2" role="tabpanel" aria-labelledby="tab2">
+    <div class="dayhead"><h3>2일차 · 역사 · 힙플레이스 · 감성 스냅</h3><span>임시정부 유적지 → 신천지 → 우캉루 → HAUS NOWHERE → 예원</span></div>
+    <ul class="tl">
+      <li>
+        <div class="when">09:30–11:30</div>
+        <div class="what">대한민국 임시정부 유적지 <span class="pill n">여권 필수</span></div>
+        <div class="desc">上海 黄浦区马当路306弄4号. 독립운동의 현장을 고등학생과 함께 둘러보는 오전 코스. 평일 오전 09:00–11:30 운영 후 점심 휴관(11:30–13:30)에 들어가니 <b>오전에 먼저</b> 가야 합니다.</div>
+        <div class="meta">입장료 20위안 · 여권 지참 · 평일 오전 09:00~11:30 / 오후 13:30~17:00 · 휴관일은 방문 전 확인</div>
+      </li>
+      <li>
+        <div class="when">12:00–13:30</div>
+        <div class="what">점심 · 신천지 근처 샤오룽바오/면</div>
+        <div class="desc">임시정부에서 도보권인 신천지(新天地)로 이동하며 점심. 아래 '맛집 필터'에서 골라 보세요.</div>
+        <div class="meta">1인 40~80위안</div>
+      </li>
+      <li>
+        <div class="when">13:30–15:00</div>
+        <div class="what">신천지 <span class="pill">옛 골목 × 카페</span></div>
+        <div class="desc">석고문 골목에 카페·편집숍이 어우러진 산책 구역. 사진 찍고 커피 한 잔.</div>
+        <div class="meta">黄浦区太仓路181弄 · 무료 · 지하철 10/13호선 新天地역</div>
+      </li>
+      <li>
+        <div class="when">15:00–17:30</div>
+        <div class="what">안푸루 · 우캉루 · 우캉맨션 <span class="pill">인스타 감성 힙플레이스</span></div>
+        <div class="desc">武康大楼(淮海中路 1850호)은 상하이에서 가장 많이 찍히는 플랫아이언 건물. 우캉루·안푸루 편집숍과 <b>13DE MARZO 곰돌이 카페</b>, '하모니(Harmony)' 거리를 걷습니다.</div>
+        <div class="meta">徐汇区淮海中路1850号 · 무료 · 지하철 10/11호선 交通大学역 도보 5분</div>
+      </li>
+      <li>
+        <div class="when">17:30–19:00</div>
+        <div class="what">HAUS NOWHERE <span class="pill">젠틀몬스터 거인 전시</span></div>
+        <div class="desc">黄浦区淮海中路 798–812호. 젠틀몬스터·탬버린즈·누다케가 들어선 4층 아트 플래그십. 거인 조형과 실내 전시는 <b>무료·예약 불필요</b>.</div>
+        <div class="meta">10:00~22:00 · 무료 · 지하철 10/13호선 淮海中路역 도보 5분</div>
+      </li>
+      <li>
+        <div class="when">19:30–21:30</div>
+        <div class="what">예원 야경 &amp; 남상만두 / 소양생전 저녁</div>
+        <div class="desc">豫园(福佑路 168호)의 등불이 켜진 야경이 압권. 예원 안팎의 남상만두(南翔馒头店)와 소양생전(小杨生煎)으로 저녁.</div>
+        <div class="meta">예원 입장은 낮 운영(시즌 요금), 야외 상점가·야경은 저녁에도 무료 · 지하철 10/14호선 豫园역</div>
+      </li>
+    </ul>
+    <div class="photos">
+      <figure class="ph"><img src="img/linshi.jpg" alt="대한민국 임시정부 유적지 건물" width="1200" height="675"><figcaption><b>임시정부 유적지</b> · 마당로 306농 4호</figcaption></figure>
+      <figure class="ph"><img src="img/wukang.jpg" alt="우캉맨션 건물" width="1200" height="675"><figcaption><b>우캉맨션</b> · 배처럼 생긴 각진 건물</figcaption></figure>
+      <figure class="ph"><img src="img/yuyuan.jpg" alt="예원 야경" width="1200" height="675"><figcaption><b>예원 야경</b> · 등불 켜진 누각</figcaption></figure>
+      <figure class="ph"><img src="img/northbund.jpg" alt="북와이탄 야경" width="1200" height="675"><figcaption><b>북와이탄</b> · 와이탄 너머 스카이라인을 보는 산책로</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="panel" id="day3" role="tabpanel" aria-labelledby="tab3">
+    <div class="dayhead"><h3>3일차 · 취향대로 고르는 3택</h3><span>버튼을 누르면 일정·입장료·총경비가 바로 바뀝니다</span></div>
+
+    <div class="switch3" role="group" aria-label="3일차 코스 선택">
+      <button class="sw3" data-course="A" aria-pressed="true">A. 디즈니랜드 풀데이<small>주토피아 · 트론 · 불꽃</small></button>
+      <button class="sw3" data-course="B" aria-pressed="false">B. 실내·미래 체험<small>스릴 없이 도시·공룡·전망</small></button>
+      <button class="sw3" data-course="C" aria-pressed="false">C. 덕질·쇼핑 풀코스<small>애니 거리 · 지하상가</small></button>
+    </div>
+
+    <!-- A -->
+    <div class="course active" id="courseA">
+      <ul class="tl">
+        <li><div class="when">08:00–09:00</div><div class="what">호텔 출발 → 상하이 디즈니랜드</div><div class="desc">지하철 11호선 迪士尼역 하차, 도보·셔틀. 공식 앱에서 입장권·대기시간 확인.</div><div class="meta">입장권은 날짜별 변동요금제 <b>1일권 475~799위안</b>(2026-12 기준 6단계) — 공식 앱/홈페이지 가격 캘린더에서 해당 날짜 확인. 실명제라 여권 정보로 예약.</div></li>
+        <li><div class="when">09:00–12:00</div><div class="what">주토피아 구역 · 핫 퍼슈트 <span class="pill">세계 최초</span></div><div class="desc">상하이 디즈니랜드에만 있는 주토피아 테마존의 대표 어트랙션. 오전에 먼저 달려가야 대기가 짧습니다.</div><div class="meta">공식 앱 대기시간 확인 · 생수·간식 지참 가능(반입 규정 확인)</div></li>
+        <li><div class="when">12:00–14:00</div><div class="what">점심 &amp; 퍼레이드</div><div class="desc">공원 안 식당에서 점심 후 퍼레이드 시간에 맞춰 길을 잡습니다.</div><div class="meta">1인 식비 약 80~150위안</div></li>
+        <li><div class="when">14:00–18:00</div><div class="what">트론 라이트사이클 · 캐리비안의 해적</div><div class="desc">트론은 오토바이 형태의 야간 라이딩(키 제한 확인), 캐리비안은 배를 타고 지나가는 대형 다크 라이드. 어두워질 무렵 다시 주토피아 야경.</div><div class="meta">키·신장 제한은 탑승구 안내 확인</div></li>
+        <li><div class="when">20:00–21:30</div><div class="what">야간 불꽃놀이 &amp; 귀가</div><div class="desc">성 앞 불꽃은 날씨·운영에 따라 변동 — 공식 앱의 당일 시간표 확인 후 자리 잡기.</div><div class="meta">지하철 11호선 막차 시간 확인</div></li>
+      </ul>
+      <div class="photos">
+        <figure class="ph"><img src="img/disney.jpg" alt="상하이 디즈니랜드 성 야경" width="1200" height="675"><figcaption><b>상하이 디즈니랜드</b> · 엔첸티드 스토리북 캐슬</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="course" id="courseB">
+      <ul class="tl">
+        <li><div class="when">09:30–11:00</div><div class="what">상하이 도시계획전시관 <span class="pill n">무료 · 사전 예약</span></div><div class="desc">上海城市规划展示馆 · 黄浦区人民大道 100호. 거대한 상하이 3D 도시 모형과 5D 디지털 샌드박스, 인터랙티브 미디어 전시가 있는 <b>실내 전시관</b>. 인민광장 바로 옆이라 동선이 좋습니다.</div><div class="meta">무료 · 위챗 미니프로그램 '上海城市规划展示馆'에서 여권으로 실명 예약 · 09:00~17:00(16:00 입장 마감) · <b>수요일 휴관</b></div></li>
+        <li><div class="when">11:30–13:30</div><div class="what">인민광장 점심 &amp; 이동</div><div class="desc">인민광장·난징서루 일대에서 점심 후 지하철로 자연사박물관(13호선 自然博物馆역)으로.</div><div class="meta">1인 40~80위안</div></li>
+        <li><div class="when">13:30–15:30</div><div class="what">상하이 자연사박물관 <span class="pill">공룡 화석 · 생태관</span></div><div class="desc">上海自然博物馆 · 静安区北京西路 510호(정안조각공원 내). 초대형 공룡 화석과 생태 전시, '逃出白垩纪' 극장. 실내라 추위 없이 반나절.</div><div class="meta">성인 30위안 · 학생 12위안(학생증) · 09:00~17:00(16:00 입장 마감) · <b>화요일 휴관</b> · 온라인 실명 예약(방문 7일 전 09:00 오픈, 여권)</div></li>
+        <li><div class="when">16:00–17:30</div><div class="what">상하이타워 118층 실내 전망대 <span class="pill n">통창 · 실내</span></div><div class="desc">上海中心大厦 '上海之巅' 118층(546m). 야외 유리 바닥 같은 스릴 요소 없이, 통창 너머 360° 파노라마를 편안하게 봅니다. 해 질 녘에 맞추면 노을과 야경을 한 번에.</div><div class="meta">성인 180위안 · 어린이 90위안 · 浦东新区银城中路 501호 · 지하철 2호선 陆家嘴역</div></li>
+        <li><div class="when">대안 16:00–17:30</div><div class="what">루자쭈이 상하이 아쿠아리움 <span class="pill n">실내 대안</span></div><div class="desc">상하이타워 대신 고르고 싶다면 上海海洋水族馆(陆家嘴环路 1388호) — 긴 해저 터널과 수조 전시를 걷는 실내 아쿠아리움.</div><div class="meta">성인 160위안 · 어린이 110위안(1.0~1.4m) · 하루 전 온라인 예매 시 5위안 할인</div></li>
+        <li><div class="when">18:00–18:40</div><div class="what">자기부상열차 왕복 체험 <span class="pill">시속 300km · 8분</span></div><div class="desc">龙阳路 ↔ 浦东机场. 차내 속도 전광판을 보며 '지면 위 비행'을 체험하는 왕복 스탑오버. 09:02~10:47·15:02~16:47 시간대는 430km/h 운행 편이 있으나 당일 운행은 공지 확인.</div><div class="meta">편도 50위안 · <b>왕복 80위안</b>(7일 유효) · 당일 항공권 제시 시 편도 20% 할인(40위안) · 룽양루역 06:45~21:40 / 푸둥공항역 07:02~21:42</div></li>
+        <li><div class="when">19:30–21:00</div><div class="what">북와이탄 야경 산책</div><div class="desc">虹口区东大名路 일대 북와이탄. 와이탄·푸둥 스카이라인을 한 화면에 담는 야경 산책로. 저녁은 주변 훠궈·양꼬치.</div><div class="meta">무료 · 지하철 12호선 国际客运中心역</div></li>
+      </ul>
+      <div class="photos">
+        <figure class="ph"><img src="img/skyline.jpg" alt="루자쭈이 야경 스카이라인" width="1200" height="675"><figcaption><b>루자쭈이</b> · 상하이타워 118층 전망대에서 볼 야경</figcaption></figure>
+        <figure class="ph"><img src="img/maglev.jpg" alt="상하이 자기부상열차" width="1200" height="675"><figcaption><b>자기부상열차</b> · 룽양루~푸둥공항 8분</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="course" id="courseC">
+      <ul class="tl">
+        <li><div class="when">10:30–13:00</div><div class="what">정안대열성 · 2차원 애니 거리 <span class="pill">정안구</span></div><div class="desc">静安大悦城 안팎의 애니·굿즈 숍과 포토 스팟. 낮에 개장하니 느긋하게 시작합니다.</div><div class="meta">지하철 8/12호선 曲阜路역 · 입장 무료</div></li>
+        <li><div class="when">13:00–14:30</div><div class="what">점심 · 인민광장 지하상가 조이시티</div><div class="desc">人民广场地下 상가(迪美·조이시티 일대)와 고등학생 수요에 맞는 소품샵·문구·스니커즈 숍 구경.</div><div class="meta">1인 40~80위안</div></li>
+        <li><div class="when">15:00–18:00</div><div class="what">난징동루 2회차 굿즈 정산</div><div class="desc">1일차에 사고 싶던 것 다시 확인 — 팝마트·백련ZX·미니소랜드 재방문 및 한정판 리스톡 체크.</div><div class="meta">예산은 위 계산기의 '쇼핑·굿즈' 슬라이더로 조절</div></li>
+        <li><div class="when">18:00–20:00</div><div class="what">상하이 서예·소품 · 스니커즈 숍</div><div class="desc">서예·문구, 빈티지 소품, 스니커즈 발매처를 골라 방문. 무거워지기 전에 호텔에 한 번 들러 짐을 놓습니다.</div><div class="meta"> 입장 무료 · 테마별 점포 영업시간 확인</div></li>
+      </ul>
+      <div class="photos">
+        <figure class="ph"><img src="img/xiaolongbao.jpg" alt="샤오룽바오" width="1200" height="675"><figcaption><b>샤오룽바오</b> · 덕질 사이 점심으로 한 바구니</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="panel" id="day4" role="tabpanel" aria-labelledby="tab4">
+    <div class="dayhead"><h3>4일차 · 귀국</h3><span>항공편 출발 시각에 맞춘 공항 이동 타임라인</span></div>
+    <ul class="tl">
+      <li><div class="when">출발 3시간 전</div><div class="what">공항 도착 (국제선 기준)</div><div class="desc">푸둥(PVG)은 지하철 2호선·자기부상열차(룽양루~공항 8분), 홍차오(SHA)는 2/10호선으로 35~50분. 짐 많으면 택시(디디추싱)도 편합니다.</div><div class="meta">예시 ③ 13:10 푸둥 출발 → 10:10 공항 도착 → 09:20 룽양루 자기부상 탑승. 예시 ② 12:55 홍차오 출발 → 09:55 도착 → 09:00 호텔 출발.</div></li>
+      <li><div class="when">출발 1시간 전까지</div><div class="what">탑승 수속 · 면세점 · 남은 위안화 정리</div><div class="desc">알리페이/위챗페이 잔액은 그대로 두고, 현금은 공항 카페·편의점에서 소진. 면세점에서 화이트래빗·패왕차희 굿즈 등 마지막 쇼핑.</div><div class="meta">여권 · 탑승권 · 위탁 수하물(운임 조건 확인)</div></li>
+      <li><div class="when">기내</div><div class="what">기념품 체크 — 패왕차희 CHAGEE · 오레오 말차 · 화이트래빗</div><div class="desc">패왕차희 밀크티·티백, 오레오 말차 디저트, 화이트래빗 사탕은 공항·시내에서 손쉽게. 액체류는 위탁 수하물로.</div><div class="meta">1인 50~150위안 예상</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ 3. CALCULATOR ============================ -->
+<section id="calc" class="wrap">
+  <div class="sec-head"><span class="sec-no">03</span><h2>실시간 연동 · 3인 총경비 계산기</h2></div>
+  <p class="sub">항공·숙소·3일차 코스를 고르면 합계와 항목별 비율이 바로 다시 계산됩니다. 숙박·식비·교통·쇼핑은 예상치이고, 항공·입장료는 위에서 확인한 실측·공식 요금을 기초로 했습니다.</p>
+
+  <div class="calc">
+    <div class="cbox">
+      <h3>① 항공권 (성인 3인)</h3>
+      <div class="seg" id="segFlight">
+        <button data-f="A" class="on">A 최저가<small>₩333,863/인</small></button>
+        <button data-f="B">B 김포–홍차오<small>₩449,844/인</small></button>
+        <button data-f="C">C 풀데이<small>₩696,000/인</small></button>
+      </div>
+
+      <h3>② 숙소 (3인 · 3박 합계 예상)</h3>
+      <div class="seg" id="segStay">
+        <button data-s="budget" class="on">가성비 3성<small>약 ₩36만</small></button>
+        <button data-s="mid">4성급·위치<small>약 ₩69만</small></button>
+        <button data-s="view">와이탄 뷰<small>약 ₩126만</small></button>
+      </div>
+
+      <h3>③ 3일차 코스 (입장·체험)</h3>
+      <div class="seg" id="segCourse">
+        <button data-c="A" class="on">A 디즈니<small>475위안/인</small></button>
+        <button data-c="B">B 실내·미래<small>290위안/인</small></button>
+        <button data-c="C">C 덕질·쇼핑<small>0위안</small></button>
+      </div>
+
+      <div class="row"><label for="rFx">환율 <output id="oFx"></output></label><input id="rFx" type="range" min="180" max="230" step="1" value="200"></div>
+      <div class="row"><label for="rFood">식비 · 1인 1일 <output id="oFood"></output></label><input id="rFood" type="range" min="8000" max="40000" step="1000" value="15000"></div>
+      <div class="row"><label for="rTrans">교통 (3인 합계) <output id="oTrans"></output></label><input id="rTrans" type="range" min="30000" max="200000" step="5000" value="70000"></div>
+      <div class="row"><label for="rShop">쇼핑 · 굿즈 (3인 합계) <output id="oShop"></output></label><input id="rShop" type="range" min="0" max="1500000" step="10000" value="300000"></div>
+    </div>
+
+    <div>
+      <div class="total" aria-live="polite">
+        <div class="lbl">3인 총경비 예상</div>
+        <div class="big" id="tTotal">—</div>
+        <div class="per" id="tPer">1인 약 —</div>
+        <div class="bars" id="bars"></div>
+        <div class="hint">3일차 코스 선택과 슬라이더가 연동됩니다. 항공·입장료 외 금액은 예상치이며, 환율·요금은 떠나기 전 다시 확인하세요.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 4. TAXI CARDS ============================ -->
+<section id="taxi" class="wrap">
+  <div class="sec-head"><span class="sec-no">04</span><h2>택시 기사님께 보여주기 · 중국어 주소 카드</h2></div>
+  <p class="sub">주소를 누르면 <b>큰 글씨 카드</b>가 뜹니다. 카드를 그대로 기사님께 보여주거나, '주소 복사'로 디디추싱·지도 앱에 붙여넣으세요.</p>
+  <div class="taxi-grid" id="taxiGrid"></div>
+</section>
+
+<!-- ============================ 5. FOOD ============================ -->
+<section id="food" class="wrap">
+  <div class="sec-head"><span class="sec-no">05</span><h2>고등학생 입맛 &amp; 현지 맛집 필터</h2></div>
+  <p class="sub">카테고리를 누르면 아래 목록이 바로 걸러집니다. 가격은 1인 예상 금액(위안)입니다.</p>
+  <div class="chips" role="group" aria-label="맛집 카테고리">
+    <button class="chip" data-cat="all" aria-pressed="true">전체</button>
+    <button class="chip" data-cat="deok" aria-pressed="false">덕질·카페</button>
+    <button class="chip" data-cat="meat" aria-pressed="false">훠궈·양꼬치</button>
+    <button class="chip" data-cat="bao" aria-pressed="false">샤오룽바오·면</button>
+  </div>
+  <div class="food-grid" id="foodGrid"></div>
+</section>
+
+<!-- ============================ 6. STUDENT ============================ -->
+<section id="student" class="wrap">
+  <div class="sec-head"><span class="sec-no">06</span><h2>한국 학생증 할인 O / X 표</h2></div>
+  <p class="sub">여권 + 학생증을 들고 가면 실제로 할인되거나 확인할 만한 곳. 환율·요금 확인일: 2026-12-24. '△'는 외국 학생증 인정 여부를 현장에서 확인해야 하는 곳입니다.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>장소</th><th>성인 요금</th><th>학생 할인</th><th>조건 · 사전 예약</th></tr></thead>
+      <tbody>
+        <tr><td><b>상하이 자연사박물관</b></td><td>30위안</td><td><span class="ox y">○ 가능</span> 학생 12위안</td><td>학생증 제시(중국 学生证 기준 · 외국 고교 학생증은 현장 확인). 방문 7일 전 09:00부터 온라인 실명 예약, 화요일 휴관.</td></tr>
+        <tr><td><b>상하이 도시계획전시관</b></td><td>무료</td><td><span class="ox y">무료</span> (전원)</td><td>위챗 미니프로그램 예약(여권 번호), 수요일 휴관, 16:00 입장 마감.</td></tr>
+        <tr><td><b>상하이타워 118층 전망대</b></td><td>180위안</td><td><span class="ox n">X</span></td><td>어린이 90위안(연령·신장 기준)만 별도. 학생 할인 없음.</td></tr>
+        <tr><td><b>루자쭈이 상하이 아쿠아리움</b></td><td>160위안</td><td><span class="ox n">X</span></td><td>어린이 110위안(1.0~1.4m). 하루 전 온라인 예매 5위안 할인.</td></tr>
+        <tr><td><b>상하이 디즈니랜드</b></td><td>475~799위안</td><td><span class="ox n">X</span></td><td>3~11세 아동만 약 75%. 실명제 1일권, 날짜별 변동요금.</td></tr>
+        <tr><td><b>자기부상열차</b></td><td>편도 50 / 왕복 80위안</td><td><span class="ox n">X</span></td><td>당일 항공권 제시 시 편도 20% 할인(40위안). 1.3m 이하 무료.</td></tr>
+        <tr><td><b>대한민국 임시정부 유적지</b></td><td>20위안</td><td><span class="ox p">△ 현장 확인</span></td><td>여권 필수, 평일 09:00~11:30 / 13:30~17:00(점심 휴관).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:10px"><b>사전 예약 오픈일 메모</b> · 자연사박물관: 방문일 7일 전 09:00(온라인 전용, 여권 구매) · 도시계획전시관: 방문 1~7일 전 위챗 미니프로그램 · 디즈니랜드: 공식 앱/공식 채널에서 날짜 지정 구매(성수기는 조기 매진).</p>
+</section>
+
+<!-- ============================ 7. CHECKLIST ============================ -->
+<section id="check" class="wrap">
+  <div class="sec-head"><span class="sec-no">07</span><h2>결제·준비물 인터랙티브 체크리스트</h2></div>
+  <p class="sub">체크하면 이 브라우저에 자동 저장됩니다(localStorage). 같은 기기에서 다시 열면 체크 상태가 그대로 남습니다.</p>
+  <div class="prog"><span id="progTxt">0 / 0</span><div class="bar"><i id="progBar"></i></div></div>
+  <div class="chk-groups" id="chkGroups"></div>
+  <button class="clr" id="chkReset" type="button">체크 전체 해제</button>
+</section>
+
+<!-- ============================ 8. ACTIONS ============================ -->
+<section id="actions" class="wrap">
+  <div class="sec-head"><span class="sec-no">08</span><h2>일정표 복사 · 캘린더(.ics) · 링크 공유</h2></div>
+  <p class="sub">지금 고른 항공·3일차 코스 기준으로 텍스트 요약과 캘린더 파일을 만듭니다.</p>
+  <div class="actions">
+    <button class="pri" id="btnCopyPlan" type="button">일정표 복사</button>
+    <button id="btnIcs" type="button">.ics 캘린더 다운로드</button>
+    <button id="btnShare2" type="button">공유 링크 복사</button>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><b>상하이 3박 4일 플래너</b> · 서울 출발 기준 · 성인 3인(고등학생 포함) · 2027년 1월.</p>
+  <p>항공 운임: 구글 항공편 2026-12-24 20시경(KST) 조회, 성인 1인 왕복·세금/유류할증료 포함 표시가. 입장료·운영시간: 2026-12-24 확인(상하이 자연사박물관, 상하이 도시계획전시관, 상하이타워, 상하이 아쿠아리움, 상하이 자기부상 공식 정보, 상하이 디즈니랜드 가격 캘린더). 요금·운영시간·환율·무비자 정책은 변동될 수 있으니 출발 전 공식 채널에서 다시 확인하세요.</p>
+  <p>사진: Wikimedia Commons (와이탄, 난징동루, 우캉맨션, 예원, 북와이탄, 디즈니랜드 성, 루자쭈이, 자기부상열차, 샤오룽바오, 임시정부 유적지).</p>
+</footer>
+
+<!-- modal -->
+<div class="modal" id="taxiModal" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+  <div class="sheet">
+    <button class="close" id="tmClose" aria-label="닫기">×</button>
+    <h3 id="tmTitle">—</h3>
+    <div class="zh" id="tmZh">—</div>
+    <div class="py" id="tmPy"></div>
+    <button class="big-btn" id="tmCopyZh">중국어 주소 복사</button>
+    <button class="big-btn alt" id="tmCopyAll">이름 + 주소 함께 복사</button>
+    <p class="tip">이 화면을 기사님께 그대로 보여주세요. "去这里，谢谢"(이곳으로 가 주세요, 감사합니다)라고 말하면 됩니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var toastT;
+  function toast(msg){
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("show"); }, 1900);
+  }
+  function copyText(txt, okMsg){
+    var done = function(){ toast(okMsg || "복사했습니다"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(txt, done); });
+    } else { fallback(txt, done); }
+  }
+  function fallback(txt, done){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("복사가 안 되면 길게 눌러 복사하세요"); }
+    document.body.removeChild(ta);
+  }
+  var won = function(n){ return "₩" + Math.round(n).toLocaleString("ko-KR"); };
+
+  /* ---------- flight cards ---------- */
+  var FLIGHT = {
+    A: {label:"A 최저가 오전·낮 출발 · 동방항공 1/6→1/9 · 14:30 인천→16:00 푸둥", per:333863},
+    B: {label:"B 김포–홍차오 · 동방항공 1/6→1/9 · 12:00 김포→12:55 홍차오", per:449844},
+    C: {label:"C 풀데이 · 대한항공 1/6→1/9 · 08:25 인천→09:45 / 귀국 13:10→16:00", per:696000}
+  };
+  var STAY = {budget:360000, mid:690000, view:1260000};
+  var COURSE = {
+    A:{name:"A 디즈니랜드 풀데이", cny:475, desc:"1일권 475위안(평일 기준가·날짜별 475~799위안)"},
+    B:{name:"B 실내·미래 체험", cny:290, desc:"도시계획전시관 0 + 자연사 30 + 상하이타워 180 + 자기부상 왕복 80"},
+    C:{name:"C 덕질·쇼핑 풀코스", cny:0, desc:"입장료 없음(쇼핑은 슬라이더로)"}
+  };
+  var BASE_CNY = 20; /* 임시정부 유적지 20위안 (1인) */
+  var state = {flight:"A", stay:"budget", course:"A", fx:200, food:15000, trans:70000, shop:300000};
+
+  function calc(){
+    var air = FLIGHT[state.flight].per * 3;
+    var stay = STAY[state.stay];
+    var entry = (COURSE[state.course].cny + BASE_CNY) * 3 * state.fx;
+    var food = state.food * 3 * 4;
+    var trans = state.trans;
+    var shop = state.shop;
+    var total = air + stay + entry + food + trans + shop;
+    return {air:air, stay:stay, entry:entry, food:food, trans:trans, shop:shop, total:total};
+  }
+  var BARCOL = {air:"#1B365D", stay:"#28466F", entry:"#E05A45", food:"#B8832A", trans:"#6E8FB8", shop:"#E7C877"};
+  var BARNAME = {air:"항공권", stay:"숙소", entry:"입장·체험", food:"식비", trans:"교통", shop:"쇼핑·굿즈"};
+
+  function render(){
+    var c = calc();
+    $("#tTotal").textContent = won(c.total);
+    $("#tPer").textContent = "1인 약 " + won(c.total/3);
+    var st = $("#statTotal"); if(st) st.textContent = won(c.total);
+    var keys = ["air","stay","entry","food","trans","shop"];
+    var html = "";
+    keys.forEach(function(k){
+      var pct = Math.round(c[k]/c.total*100);
+      html += '<div class="barrow"><span class="nm">'+BARNAME[k]+'</span><div class="tr"><i style="width:'+pct+'%;background:'+BARCOL[k]+'"></i></div><span class="amt">'+won(c[k])+'</span></div>';
+    });
+    $("#bars").innerHTML = html;
+    $("#oFx").textContent = state.fx + "원/위안";
+    $("#oFood").textContent = won(state.food);
+    $("#oTrans").textContent = won(state.trans);
+    $("#oShop").textContent = won(state.shop);
+  }
+
+  /* flight cards */
+  $$("#flightCards .fcard").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.flight = b.getAttribute("data-flight");
+      $$("#flightCards .fcard").forEach(function(x){ x.classList.toggle("selected", x===b); x.setAttribute("aria-pressed", x===b); });
+      syncSeg("#segFlight", "f", state.flight);
+      render();
+      toast(FLIGHT[state.flight].label.split(" · ")[0] + " 선택 → 경비 재계산");
+    });
+  });
+  function syncSeg(sel, attr, val){
+    $$(sel+" button").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-"+attr)===val); });
+  }
+  $$("#segFlight button").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.flight = b.getAttribute("data-f"); syncSeg("#segFlight","f",state.flight);
+      $$("#flightCards .fcard").forEach(function(x){ var on = x.getAttribute("data-flight")===state.flight; x.classList.toggle("selected",on); x.setAttribute("aria-pressed",on); });
+      render();
+    });
+  });
+  $$("#segStay button").forEach(function(b){
+    b.addEventListener("click", function(){ state.stay = b.getAttribute("data-s"); syncSeg("#segStay","s",state.stay); render(); });
+  });
+  $$("#segCourse button").forEach(function(b){
+    b.addEventListener("click", function(){ setCourse(b.getAttribute("data-c")); });
+  });
+  $$(".sw3").forEach(function(b){
+    b.addEventListener("click", function(){ setCourse(b.getAttribute("data-course")); });
+  });
+  function setCourse(c, silent){
+    state.course = c;
+    $$(".sw3").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-course")===c); });
+    syncSeg("#segCourse","c",c);
+    $$(".course").forEach(function(p){ p.classList.toggle("active", p.id === "course"+c); });
+    render();
+    if(!silent) toast(COURSE[c].name + " · 입장·체험 " + won((COURSE[c].cny+BASE_CNY)*3*state.fx));
+  }
+  [["rFx","fx","oFx"],["rFood","food","oFood"],["rTrans","trans","oTrans"],["rShop","shop","oShop"]].forEach(function(a){
+    var el = $("#"+a[0]);
+    el.addEventListener("input", function(){ state[a[1]] = +el.value; render(); });
+  });
+
+  /* ---------- day tabs ---------- */
+  var tabs = $$(".tab");
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      tabs.forEach(function(x){ x.setAttribute("aria-selected", x===t); });
+      $$(".panel").forEach(function(p){ p.classList.toggle("active", p.id === t.getAttribute("aria-controls")); });
+    });
+  });
+  $("#btnTop").addEventListener("click", function(){ $("#days").scrollIntoView({behavior:"smooth"}); });
+
+  /* ---------- taxi cards ---------- */
+  var PLACES = [
+    {n:"백련ZX 창취창", zh:"上海市黄浦区南京东路340-372号 百联ZX创趣场", py:"난징둥루 340-372호", tip:"난징동루 지하철역 2/10호선, 1번 출구 방향"},
+    {n:"미니소랜드 글로벌 1호점", zh:"上海市黄浦区南京东路479号 U479商场1-3层", py:"난징둥루 479호 U479 1~3층", tip:"백련ZX 바로 맞은편"},
+    {n:"팝마트 글로벌 플래그십", zh:"上海市黄浦区南京东路299号 宏伊国际广场1-2层", py:"난징둥루 299호 훙이국제광장 1~2층", tip:"허난중로 교차로 모퉁이"},
+    {n:"M&M's 월드 상하이", zh:"上海市黄浦区南京东路829号 M&M's World", py:"난징둥루 829호", tip:"난징동루 서쪽 끝, 인민광장 방향"},
+    {n:"와이탄 (외탄)", zh:"上海市黄浦区中山东一路 外滩观景平台", py:"중산둥1루 와이탄 관경 플랫폼", tip:"난징동루 끝에서 도보 15분"},
+    {n:"대한민국 임시정부 유적지", zh:"上海市黄浦区马当路306弄4号", py:"마당루 306농 4호", tip:"여권 지참 · 평일 오전 09:00~11:30"},
+    {n:"신천지", zh:"上海市黄浦区太仓路181弄 新天地", py:"타이창루 181농 신톈디", tip:"지하철 10/13호선 新天地역"},
+    {n:"우캉맨션", zh:"上海市徐汇区淮海中路1850号 武康大楼", py:"화이하이중루 1850호", tip:"지하철 10/11호선 交通大学역 도보 5분"},
+    {n:"HAUS NOWHERE", zh:"上海市黄浦区淮海中路798-812号 HAUS NOWHERE", py:"화이하이중루 798-812호", tip:"젠틀몬스터 플래그십 · 10:00~22:00"},
+    {n:"예원", zh:"上海市黄浦区福佑路168号 豫园", py:"푸유루 168호 위위안", tip:"지하철 10/14호선 豫园역"},
+    {n:"상하이 도시계획전시관", zh:"上海市黄浦区人民大道100号 上海城市规划展示馆", py:"런민다다오 100호", tip:"인민광장역 2/3번 출구 · 무료 예약제 · 수요일 휴관"},
+    {n:"상하이 자연사박물관", zh:"上海市静安区北京西路510号 上海自然博物馆", py:"베이징시루 510호", tip:"13호선 自然博物馆역 · 화요일 휴관"},
+    {n:"상하이타워 118층 전망대", zh:"上海市浦东新区银城中路501号 上海中心大厦 上海之巅观光厅", py:"인청중루 501호 상하이중신빌딩", tip:"지하철 2호선 陆家嘴역"},
+    {n:"상하이 아쿠아리움", zh:"上海市浦东新区陆家嘴环路1388号 上海海洋水族馆", py:"루자쭈이환루 1388호", tip:"상하이타워 대안 코스"},
+    {n:"자기부상열차 룽양루역", zh:"上海市浦东新区龙阳路站 磁浮龙阳路站", py:"룽양루역 츠푸 승차장", tip:"2/7/16/18호선 龙阳路역 환승"},
+    {n:"상하이 디즈니랜드", zh:"上海市浦东新区 上海迪士尼度假区 (地铁11号线迪士尼站)", py:"상하이 디즈니리조트", tip:"지하철 11호선 迪士尼역 하차"},
+    {n:"북와이탄", zh:"上海市虹口区东大名路 北外滩滨江", py:"둥다밍루 베이와이탄", tip:"지하철 12호선 国际客运中心역"}
+  ];
+  var grid = $("#taxiGrid");
+  grid.innerHTML = PLACES.map(function(p,i){
+    return '<div class="tcard"><b>'+p.n+'</b><span>'+p.zh+'</span><div class="acts"><button class="mini" data-tz="'+i+'">큰 글씨 카드</button><button class="mini" data-cp="'+i+'">주소 복사</button></div></div>';
+  }).join("");
+  var modal = $("#taxiModal"), curPlace = null;
+  function openModal(i){
+    curPlace = PLACES[i];
+    $("#tmTitle").textContent = curPlace.n;
+    $("#tmZh").textContent = curPlace.zh;
+    $("#tmPy").textContent = curPlace.py + " · " + curPlace.tip;
+    modal.classList.add("open");
+    $("#tmClose").focus();
+  }
+  function closeModal(){ modal.classList.remove("open"); }
+  grid.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    if(b.hasAttribute("data-tz")) openModal(+b.getAttribute("data-tz"));
+    if(b.hasAttribute("data-cp")){ var p = PLACES[+b.getAttribute("data-cp")]; copyText(p.zh, p.n + " 중국어 주소 복사됨"); }
+  });
+  $("#tmClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+  $("#tmCopyZh").addEventListener("click", function(){ if(curPlace) copyText(curPlace.zh, "중국어 주소 복사됨"); });
+  $("#tmCopyAll").addEventListener("click", function(){ if(curPlace) copyText(curPlace.n + " — " + curPlace.zh, "이름 + 주소 복사됨"); });
+
+  /* ---------- food ---------- */
+  var FOODS = [
+    {n:"南翔馒头店 · 남상만두", zh:"南翔馒头店", cat:"bao", catN:"샤오룽바오", d:"예원 안의 대표 샤오룽바오 집. 줄이 길면 포장 줄로.", pr:"1인 30~60위안 · 예원"},
+    {n:"小杨生煎 · 소양생전", zh:"小杨生煎", cat:"bao", catN:"샤오룽바오·면", d:"바닥이 바삭한 군만두(생전) 4개 한 접시. 도심 다점포.", pr:"1인 20~40위안"},
+    {n:"很久以前羊肉串 · 헌지우이치엔", zh:"很久以前羊肉串", cat:"meat", catN:"양꼬치", d:"양꼬치를 직접 굽는 인기 체인. 고등학생이 좋아하는 메뉴.", pr:"1인 80~120위안"},
+    {n:"海底捞 · 하이디라오", zh:"海底捞火锅", cat:"meat", catN:"훠궈", d:"생일·응원 리액션으로 유명한 훠궈. 익숙한 맛과 서비스.", pr:"1인 110~150위안"},
+    {n:"13DE MARZO 곰돌이 카페", zh:"13DE MARZO Cafe", cat:"deok", catN:"덕질·카페", d:"곰돌이 인형이 옆자리에 앉는 감성 카페. 우캉루 일대.", pr:"1인 60~90위안 · 우캉루"},
+    {n:"霸王茶姬 CHAGEE · 패왕차희", zh:"霸王茶姬", cat:"deok", catN:"덕질·카페", d:"밀크티·차오위즈오 체인의 대표 주자. 사진도 예쁘게 나옵니다.", pr:"1인 18~22위안"},
+    {n:"Harmony · 하모니 (안푸루)", zh:"Harmony / 安福路", cat:"deok", catN:"덕질·카페", d:"편집숍과 카페가 이어진 안푸루 산책의 중심.", pr:"1인 40~80위안"},
+    {n:"M&M's 월드 초콜릿 바", zh:"M&M's World", cat:"deok", catN:"덕질·카페", d:"컬러별 초콜릿을 무게로 담는 매장. 기념품·간식.", pr:"1인 30~80위안"}
+  ];
+  var fg = $("#foodGrid");
+  fg.innerHTML = FOODS.map(function(f){
+    return '<article class="fcard2" data-cat="'+f.cat+'"><div class="cat">'+f.catN+'</div><b>'+f.n+'</b><div class="zh2">'+f.zh+'</div><p>'+f.d+'</p><div class="pr">'+f.pr+'</div></article>';
+  }).join("");
+  $$(".chip").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var cat = ch.getAttribute("data-cat");
+      $$(".chip").forEach(function(x){ x.setAttribute("aria-pressed", x===ch); });
+      $$("#foodGrid .fcard2").forEach(function(c){ c.classList.toggle("hide", cat !== "all" && c.getAttribute("data-cat") !== cat); });
+    });
+  });
+
+  /* ---------- checklist ---------- */
+  var CHK = [
+    {t:"결제·돈", items:[
+      "알리페이·위챗페이 실명인증 + 해외카드 연결 (소액 약 200위안 이하 수수료 면제 규칙, 앱 공지 확인)",
+      "현금 500~1,000위안 준비 (현금 안 받는 가게 대비)",
+      "여권 사본·여권 사진 휴대폰 저장",
+      "eSIM 또는 로밍 데이터 준비",
+      "무비자 30일 체류 가능 여부 출발 전 최신 공지 확인"
+    ]},
+    {t:"겨울 준비 (1월 0~9°C · 습한 추위)", items:[
+      "방수 패딩 · 장갑 · 목도리",
+      "핫팩 (대량) · 보온병",
+      "우산 또는 우비 (겨울 비·진눈깨비)",
+      "미끄럼 방지 신발 (눈·얼음 대비)"
+    ]},
+    {t:"입장·예약", items:[
+      "상하이 자연사박물관 온라인 예약 (방문 7일 전 09:00 오픈, 여권)",
+      "상하이 도시계획전시관 위챗 예약 (여권)",
+      "디즈니랜드 1일권 날짜 지정 구매 (선택 시)",
+      "학생증 (할인 확인용)"
+    ]},
+    {t:"기기·앱", items:[
+      "지도 앱 (가오더·애플지도) · 디디추싱(알리페이 연동)",
+      "번역 앱 캐시 다운로드",
+      "보조배터리 · 충전기(중국식 콘센트 어댑터)",
+      "콘센트 변환 플러그"
+    ]}
+  ];
+  var KEY = "shanghai_plan_2027_chk_v1";
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ saved = {}; }
+  var cg = $("#chkGroups"); var idx = 0; var html = "";
+  CHK.forEach(function(g){
+    html += '<div class="chkg"><h4>'+g.t+'</h4>';
+    g.items.forEach(function(it){ html += '<label><input type="checkbox" data-k="'+(idx++)+'"><span>'+it+'</span></label>'; });
+    html += '</div>';
+  });
+  cg.innerHTML = html;
+  var boxes = $$("#chkGroups input[type=checkbox]");
+  function updProg(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    $("#progTxt").textContent = n + " / " + boxes.length;
+    $("#progBar").style.width = Math.round(n / boxes.length * 100) + "%";
+  }
+  boxes.forEach(function(b){
+    var k = b.getAttribute("data-k");
+    if(saved[k]) b.checked = true;
+    b.addEventListener("change", function(){
+      saved[k] = b.checked; try{ localStorage.setItem(KEY, JSON.stringify(saved)); }catch(e){}
+      updProg();
+    });
+  });
+  updProg();
+  $("#chkReset").addEventListener("click", function(){
+    boxes.forEach(function(b){ b.checked = false; }); saved = {};
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    updProg(); toast("체크를 모두 해제했습니다");
+  });
+
+  /* ---------- copy plan / ICS / share ---------- */
+  function planText(){
+    var c = calc();
+    var f = FLIGHT[state.flight];
+    var stName = {budget:"가성비 3성", mid:"4성급·위치", view:"와이탄 뷰"}[state.stay];
+    var lines = [];
+    lines.push("상하이 3박 4일 여행 일정표 (2027년 1월 · 서울 출발 · 성인 3인)");
+    lines.push("항공: " + f.label + " / 1인 왕복 " + won(f.per) + " (3인 " + won(f.per*3) + ")");
+    lines.push("숙소: " + stName + " (" + won(STAY[state.stay]) + ")");
+    lines.push("3일차 코스: " + COURSE[state.course].name + " — " + COURSE[state.course].desc);
+    lines.push("총경비 예상: " + won(c.total) + " (1인 약 " + won(c.total/3) + ")");
+    lines.push("");
+    lines.push("[1일차] 네온 & 덕질 시작");
+    lines.push("- 도착·체크인 (② 12:55 홍차오 / ③ 09:45 푸둥 / ① 16:00 푸둥)");
+    lines.push("- 백련ZX 창취창(南京东路340-372호) → 미니소랜드 글로벌 1호점(南京东路479호) → 팝마트 글로벌 플래그십(南京东路299호) → M&M's 월드(南京东路829호)");
+    lines.push("- 난징동루~와이탄 야경(점등 18:00) → 저녁 헌지우이치엔 양꼬치 또는 하이디라오");
+    lines.push("");
+    lines.push("[2일차] 역사 · 힙플레이스 · 감성 스냅");
+    lines.push("- 오전 대한민국 임시정부 유적지(马当路306弄4号, 20위안, 여권, 평일 09:00~11:30)");
+    lines.push("- 신천지 → 안푸루·우캉루·우캉맨션(淮海中路1850호) → HAUS NOWHERE(淮海中路798-812호)");
+    lines.push("- 저녁 예원 야경 & 남상만두/소양생전");
+    lines.push("");
+    lines.push("[3일차] " + COURSE[state.course].name);
+    if(state.course==="A") lines.push("- 디즈니랜드 풀데이: 주토피아(핫 퍼슈트) · 트론 라이트사이클 · 캐리비안의 해적 · 야간 불꽃놀이 (1일권 475~799위안 변동)");
+    if(state.course==="B") lines.push("- 상하이 도시계획전시관(무료·예약) → 상하이 자연사박물관(30위안/학생 12위안) → 상하이타워 118층 전망대(180위안) 또는 아쿠아리움(160위안) → 자기부상열차 왕복(80위안) → 북와이탄 야경");
+    if(state.course==="C") lines.push("- 정안대열성 2차원 애니 거리 → 조이시티/인민광장 지하상가 → 난징동루 2회차 굿즈 정산 → 상하이 서예·소품·스니커즈");
+    lines.push("");
+    lines.push("[4일차] 귀국");
+    lines.push("- 출발 3시간 전 공항 도착(푸둥: 2호선·자기부상 / 홍차오: 2·10호선 35~50분)");
+    lines.push("- 남은 위안화 정리 · 기념품(패왕차희 CHAGEE, 오레오 말차, 화이트래빗)");
+    return lines.join("\n");
+  }
+  function shareLink(){ copyText(location.href, "공유 링크를 복사했습니다"); }
+  $("#btnCopyPlan").addEventListener("click", function(){ copyText(planText(), "일정표를 복사했습니다"); });
+  $("#btnShare").addEventListener("click", shareLink);
+  $("#btnShare2").addEventListener("click", shareLink);
+
+  function icsEscape(s){ return String(s).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;"); }
+  $("#btnIcs").addEventListener("click", function(){
+    var ev = [
+      {d:"20270106", t:"상하이 Day1 · 도착 · 백련ZX·미니소랜드·팝마트·M&M's·와이탄 야경", loc:"난징동루 · 와이탄"},
+      {d:"20270107", t:"상하이 Day2 · 임시정부 유적지·신천지·우캉루·HAUS NOWHERE·예원", loc:"마당로 · 우캉루 · 예원"},
+      {d:"20270108", t:"상하이 Day3 · " + COURSE[state.course].name, loc:"상하이"},
+      {d:"20270109", t:"상하이 Day4 · 귀국 (출발 3시간 전 공항 도착)", loc:"푸둥 · 홍차오"}
+    ];
+    var out = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Shanghai Planner//KO","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+    ev.forEach(function(e,i){
+      out.push("BEGIN:VEVENT");
+      out.push("UID:shanghai-2027-"+i+"@planner.local");
+      out.push("DTSTAMP:20261224T110000Z");
+      out.push("DTSTART;VALUE=DATE:" + e.d);
+      out.push("DTEND;VALUE=DATE:" + dEnd(e.d));
+      out.push("SUMMARY:" + icsEscape(e.t));
+      out.push("LOCATION:" + icsEscape(e.loc));
+      out.push("DESCRIPTION:" + icsEscape(planText().split("\n").slice(0,4).join("\n")));
+      out.push("END:VEVENT");
+    });
+    out.push("END:VCALENDAR");
+    var blob = new Blob([out.join("\r\n")], {type:"text/calendar;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "shanghai-2027-0106-0109.ics";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast(".ics 캘린더 파일을 내려받았습니다");
+  });
+  function dEnd(d){
+    var y = +d.slice(0,4), m = +d.slice(4,6), dd = +d.slice(6,8);
+    var dt = new Date(Date.UTC(y, m-1, dd+1));
+    return dt.getUTCFullYear() + String(dt.getUTCMonth()+1).padStart(2,"0") + String(dt.getUTCDate()).padStart(2,"0");
+  }
+
+  /* init */
+  render();
+  setCourse("A", true);
+})();
+</script>
+</body>
+</html>
