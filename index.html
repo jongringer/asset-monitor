@@ -826,11 +826,11 @@
   .krbadge.ghit{color:#052E16;background:#4ADE80;border:1px solid #A7F3D0;box-shadow:0 0 10px rgba(34,197,94,.55)}
   .krnote{margin-top:.18em;font-size:.79em;font-weight:700;color:#8B939D;line-height:1.38;word-break:keep-all}
   .krmeta{display:flex;flex-direction:column;gap:.08em;margin-top:.26em}
-  .krm{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.34em;row-gap:0;font-size:.86em;line-height:1.4}
+  .krm{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.28em;row-gap:0;font-size:.86em;line-height:1.4}
   .krm .kl{flex:0 0 auto;font-weight:800;color:#9AA4B0}
   .krm .kv{font-weight:900;color:#FFFFFF;font-variant-numeric:tabular-nums}
-  .krm .kbase{font-weight:700;color:#8B939D;font-variant-numeric:tabular-nums}
-  .krm .kmg{font-weight:900;font-variant-numeric:tabular-nums}
+  .krm .kbase{font-weight:700;font-size:.95em;color:#8B939D;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .krm .kmg{font-weight:900;font-size:.95em;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
   .krm .kmg.over{color:#FF9595}
   .krm .kmg.ok{color:#7FE0AA}
   .krm .kmg.na{color:#8B939D}
@@ -10793,7 +10793,7 @@
         note:"방어 모드 전환 · 고점 174.6bp 접근",
         act:"글로벌 위험자산 및 장기채 비중 20% 이상 축소",
         rows:[
-          ksMetric("FR vs DE 10Y", v.frde == null ? null : nf(v.frde, 1) + "bp", "≥ 160bp",
+          ksMetric("FR-DE 10Y", v.frde == null ? null : nf(v.frde, 1) + "bp", "≥ 160bp",
             v.frde == null ? "" : ((v.frde >= 160 ? "초과 +" : "여유 ") + nf(Math.abs(v.frde - 160), 1) + "bp"), tone(k2))
         ] },
       { id:"jp", name:"일본발 환율·자본 역류 경보", hit:hit3,
@@ -10809,7 +10809,7 @@
         rows:[
           ksMetric("원/달러", v.krw == null ? null : nf(v.krw, 2) + "원", "≥ 1,380원",
             v.krw == null ? "" : ((v.krw >= 1380 ? "초과 +" : "여유 ") + nf(Math.abs(v.krw - 1380), 2) + "원"), tone(k4a)),
-          ksMetric("JP vs KR 30Y", ksJpkrTxt(v.jpkrPx), "≥ +25bp",
+          ksMetric("JP vs KR 30Y", v.jpkrBp == null ? null : ((v.jpkrBp > 0 ? "+" : (v.jpkrBp < 0 ? "−" : "")) + nf(Math.abs(v.jpkrBp), 1) + "bp"), "≥ +25bp",
             v.jpkrBp == null ? "" : ((v.jpkrBp >= 25 ? "초과 +" : "여유 ") + nf(Math.abs(v.jpkrBp - 25), 1) + "bp"), tone(k4b))
         ] }
     ];
@@ -10818,7 +10818,7 @@
         v.us10 == null ? "" : ((v.us10 < 4.85 ? "여유 +" : "여유 −") + nf(Math.abs(4.85 - v.us10), 2) + "%p"), gtone(g1)),
       ksMetric("DXY 달러 지수", v.dxy == null ? null : nf(v.dxy, 3), "&lt; 104",
         v.dxy == null ? "" : ((v.dxy < 104 ? "여유 +" : "여유 −") + nf(Math.abs(104 - v.dxy), 2)), gtone(g2)),
-      ksMetric("FR vs DE 10Y", v.frde == null ? null : nf(v.frde, 1) + "bp", "&lt; 125bp",
+      ksMetric("FR-DE 10Y", v.frde == null ? null : nf(v.frde, 1) + "bp", "&lt; 125bp",
         v.frde == null ? "" : ((v.frde < 125 ? "여유 +" : "여유 −") + nf(Math.abs(125 - v.frde), 1) + "bp"), gtone(g3))
     ];
     var ksIds = kill.filter(function(r){ return r.hit; }).map(function(r){ return r.id; });
