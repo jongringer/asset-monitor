@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🛡️ 포트폴리오 킬 스위치 &amp; 매수 타점 (2026.12.24 실측 기준)</title>
+<meta name="description" content="킬 스위치 0/4 · 매수 그린라이트 0/3 — 미국채 10Y 5.03% · DXY 106.352 · FR vs DE 10Y 144.2bp · 달러/엔 161.78엔 · 원/달러 1,334.64원 · JP vs KR 30Y +13.0bp. 4종 경보와 그린라이트(3중 2)를 게이지·표·대응 플로우로 한 장에 정리했습니다.">
+<meta name="theme-color" content="#FBF9F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛡️%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://jongringer.github.io/asset-monitor/kill-switch.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="🛡️ 포트폴리오 킬 스위치 &amp; 매수 타점 (2026.12.24 실측 기준)">
+<meta property="og:description" content="킬 스위치 0/4 · 그린라이트 0/3 — 미국채 10Y 5.03% · DXY 106.352 · FR vs DE 10Y 144.2bp · 달러/엔 161.78엔 · 원/달러 1,334.64원 · JP vs KR 30Y +13.0bp. 4종 경보와 매수 전환 그린라이트(3중 2)를 한 장에.">
+<meta property="og:url" content="https://jongringer.github.io/asset-monitor/kill-switch.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🛡️ 포트폴리오 킬 스위치 &amp; 매수 타점 (2026.12.24 실측 기준)">
+<meta name="twitter:description" content="킬 스위치 0/4 · 그린라이트 0/3 — 4종 경보(미국채 10Y·DXY·FR-DE·달러/엔·원/달러·JP-KR 30Y)와 매수 전환 그린라이트(3중 2)를 게이지·표·대응 플로우로 한 장에.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ── 포트폴리오 킬 스위치 & 매수 타점 — 공개 공유용 단일 페이지 (2026-12-24)
+   UI 16번(크림·딥네이비 파스텔 데이터보드): 바탕 #FBF9F4 · 화이트 프레임 #FFFFFF/#E6E0D4
+   딥네이비 #1B365D · 골드 #E6C27A · 2×2 파스텔 4색 KPI(스틸 블루·더스티 로즈·틸 세이지·소프트 골드).
+   모바일 390px 한 벌 기준 — 넓은 화면에서는 760px 가운데 정렬로 키워 읽는다. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F6F1E6;color:#3E3A33;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Samsung One UI',system-ui,sans-serif;
+  font-size:15px;line-height:1.5;letter-spacing:-0.2px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;letter-spacing:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.wrap{max-width:760px;margin:0 auto;padding:10px 16px calc(30px + env(safe-area-inset-bottom))}
+
+/* 상단 공유 바 — 돌아가기 링크 + 링크 복사 버튼 */
+.sharebar{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:38px;margin:0 2px 10px}
+.backlink{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#6B655B;
+  text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.copybtn{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:999px;
+  border:1px solid #D8CAA8;background:#FFFDF8;color:#1B365D;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;
+  cursor:pointer;box-shadow:0 2px 8px rgba(27,54,93,.08);transition:transform .12s ease,background .15s ease,color .15s ease,border-color .15s ease}
+.copybtn:active{transform:scale(.96)}
+.copybtn.done{background:#1B365D;border-color:#1B365D;color:#F7E7BC}
+.copybtn .ic{font-size:13px;line-height:1}
+
+/* ── 인사이트 카드(in-note fk) 기본 골격 ─────────────────────────────── */
+.in-note{margin:0;padding:16px 15px 15px;border-radius:18px;background:#FBF9F4;border:1px solid #E6E0D4;
+  box-shadow:0 10px 24px rgba(27,54,93,.08);position:relative;overflow:hidden}
+.in-note::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#1B365D 0%,#7FA1C3 52%,#E6C27A 100%)}
+.in-note-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.in-note-ttl{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.in-note-ic{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  font-size:16px;background:#FFFFFF;border:1px solid #E6E0D4;color:#1B365D;
+  box-shadow:0 2px 6px rgba(27,54,93,.10)}
+.in-note-ttl h3{margin:0;font-size:17px;font-weight:900;letter-spacing:-0.6px;color:#1B365D;line-height:1.3;word-break:keep-all}
+.in-note-ttl p{margin:3px 0 0;font-size:12px;font-weight:700;color:#6B655B;letter-spacing:-0.25px;line-height:1.4;word-break:keep-all}
+.in-note-date{flex:none;font-size:11px;font-weight:800;color:#8A6A22;background:#FCF8EE;border:1px solid #E6C27A;
+  border-radius:999px;padding:4px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fk-rule{position:relative;height:4px;border-radius:2px;margin:0 1px 12px;
+  background:linear-gradient(#EAE5DC,#EAE5DC) center/100% 1.5px no-repeat}
+.fk-rule::before{content:'';position:absolute;left:0;top:0;width:72px;height:4px;border-radius:2px;background:#E6C27A}
+.fk-sectitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 3px 7px}
+.fk-sectitle h4{margin:0;font-size:14px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.35}
+.fk-sectitle>span{flex:none;font-size:10.5px;font-weight:800;color:#6B655B;white-space:nowrap}
+
+/* 2×2 파스텔 4색 KPI */
+.fk-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fk-qcard{position:relative;min-width:0;background:#FFFFFF;border:1px solid #E6E0D4;border-radius:13px;
+  overflow:hidden;box-shadow:0 5px 14px rgba(27,54,93,.06)}
+.fk-qcard::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:#1B365D}
+.fk-qcard.b::before{background:#7FA1C3}
+.fk-qcard.o::before{background:#DE8E8B}
+.fk-qcard.g::before{background:#67A6A4}
+.fk-qcard.p::before{background:#DFBE7A}
+.fk-qcard.r::before{background:#DC2626}
+.fk-qcard.gn::before{background:#2F8B62}
+.fk-qhead{height:36px;display:flex;align-items:center;gap:6px;padding:0 9px;color:#1B365D}
+.fk-qhead.b{background:#F2F6FA}
+.fk-qhead.o{background:#FCF4F4}
+.fk-qhead.g{background:#F1F8F7}
+.fk-qhead.p{background:#FCF8EE}
+.fk-qhead.r{background:#FDECEC}
+.fk-qhead.gn{background:#F1F8F4}
+.fk-qhead .ic{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;line-height:1;
+  background:#FFFFFF;border:1px solid #D8E0EA}
+.fk-qcard.b .fk-qhead .ic{border-color:#C9D9E8}
+.fk-qcard.o .fk-qhead .ic{border-color:#F0D2D1}
+.fk-qcard.g .fk-qhead .ic{border-color:#C5E0DE}
+.fk-qcard.p .fk-qhead .ic{border-color:#EBD9B4}
+.fk-qcard.r .fk-qhead .ic{border-color:#F5C2C2}
+.fk-qcard.gn .fk-qhead .ic{border-color:#BFE0CE}
+.fk-qhead b{font-size:11.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fk-qbody{padding:8px 9px 9px}
+.fk-qbody .ival{font-size:20px;font-weight:900;line-height:1.14;letter-spacing:-.045em;color:#1B365D;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.fk-qcard.b .fk-qbody .ival{color:#1E40AF}
+.fk-qcard.r .fk-qbody .ival{color:#B91C1C}
+.fk-qcard.gn .fk-qbody .ival{color:#1F6B4B}
+.fk-qcard.p .fk-qbody .ival{font-size:17px;letter-spacing:-.05em}
+.fk-qbody .ival.sm{font-size:16.5px;letter-spacing:-.045em}
+.fk-qbody .ival.warnc{color:#8A5A00}
+.fk-qbody .idesc{font-size:10.5px;color:#6B655B;line-height:1.42;margin-top:3px;font-weight:700;word-break:keep-all}
+.fk-src{margin:6px 2px 0;font-size:10.5px;line-height:1.5;font-weight:700;color:#7D7462;word-break:keep-all}
+.fk-src b{color:#1B365D;font-weight:800}
+.fk-src a{color:#1B365D;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+/* 요약 포인트(→ · ✓ · ✕ · ⚠️ · 📌 · 💡) */
+.fk-body{gap:9px;margin-top:11px}
+.fk-sec{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:13px;padding:12px 12px 11px}
+.fk-sh{display:flex;align-items:center;gap:7px;margin:0 0 8px}
+.fk-num{flex:none;display:grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:999px;
+  background:#EEF3F8;border:1px solid #D8E0EA;color:#1B365D;font-size:10.5px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.fk-sh h4{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.04em;color:#1B365D;line-height:1.35;word-break:keep-all}
+.fk-sh .fk-subl{margin-left:auto;flex:none;font-size:10px;font-weight:800;color:#7D7462;white-space:nowrap}
+.fk-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.fk-list li{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.fk-list .fk-ic{flex:none;width:18px;text-align:center;font-size:12.5px;font-weight:900;line-height:1.55;color:#3D8482}
+.fk-list .ic-arrow{color:#24507F}
+.fk-list .ic-ok{color:#1F7A55}
+.fk-list .ic-no{color:#B33A36}
+.fk-list .ic-warn{color:#A57E2E}
+.fk-list .ic-pin{color:#8A6A22}
+.fk-list .ic-tip{color:#3D8482}
+.fk-list p{margin:0;flex:1;min-width:0;font-size:12.8px;font-weight:500;line-height:1.6;letter-spacing:-.25px;color:#3E4756;word-break:keep-all}
+.fk-list p b{font-weight:800;color:#1B365D}
+
+/* ── 02 · 6지표 구간 게이지 ─────────────────────────────────────────── */
+.kg-legend{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0 0 9px}
+.kg-lc{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;
+  font-size:10.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.kg-lc i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.kg-lc.g{background:#ECF8F2;border:1px solid #BFE3D1;color:#0F7E52}
+.kg-lc.g i{background:#5DB893}
+.kg-lc.m{background:#FCF8EE;border:1px solid #EEDFB8;color:#8A6A22}
+.kg-lc.m i{background:#E3D3AE}
+.kg-lc.r{background:#FDECEC;border:1px solid #F2B8B8;color:#B91C1C}
+.kg-lc.r i{background:#D26A66}
+.kg-list{display:flex;flex-direction:column;gap:9px}
+.kg{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:13px;padding:10px 12px 10px;
+  box-shadow:0 4px 12px rgba(27,54,93,.05)}
+.kg-top{display:flex;align-items:center;gap:6px;min-width:0}
+.kg-name{font-size:14px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.3;white-space:nowrap}
+.kg-tag{flex:none;font-size:9.5px;font-weight:900;letter-spacing:-.01em;line-height:1.5;white-space:nowrap;
+  color:#1B365D;background:#EEF3F8;border:1px solid #D8E0EA;border-radius:999px;padding:1px 7px}
+.kg-state{margin-left:auto;flex:none;font-size:10px;font-weight:900;letter-spacing:.01em;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.kg-state.mid{color:#8A6A22;background:#FCF8EE;border:1px solid #EFE1C0}
+.kg-state.red{color:#FFFFFF;background:#DC2626;border:1px solid #F08A8A}
+.kg-state.grn{color:#FFFFFF;background:#1F7A55;border:1px solid #7CC3A6}
+.kg-bar{position:relative;height:14px;border-radius:999px;display:flex;margin:26px 0 24px;background:#F3EEE2}
+.kg-z{display:block;height:100%}
+.kg-z.g{background:linear-gradient(180deg,#9ADBC0 0%,#5DB893 100%);border-radius:999px 0 0 999px}
+.kg-z.m{background:linear-gradient(180deg,#F2E9D6 0%,#E7D9BC 100%)}
+.kg-z.r{background:linear-gradient(180deg,#E79A9A 0%,#C9605C 100%);border-radius:0 999px 999px 0}
+.kg-z.m:first-child{border-radius:999px 0 0 999px}
+.kg-tk{position:absolute;top:7px;width:2px;height:20px;border-radius:2px;background:rgba(27,54,93,.34)}
+.kg-tk.g{background:#2F8B62}
+.kg-tk.r{background:#B3261E}
+.kg-tk.z{background:rgba(27,54,93,.28)}
+.kg-tkl{position:absolute;top:27px;transform:translateX(-50%);font-size:10px;font-weight:900;line-height:1.2;white-space:nowrap;
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kg-tkl.g{color:#0F7E52}
+.kg-tkl.r{color:#B91C1C}
+.kg-tkl.z{color:#7D7462}
+.kg-hi{position:absolute;top:-6px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid #DFBE7A;transform:translateX(-50%)}
+.kg-hil{position:absolute;bottom:calc(100% + 8px);transform:translateX(-100%);margin-left:-3px;font-size:9.5px;font-weight:900;color:#8A6A22;white-space:nowrap;letter-spacing:-.01em;
+  background:#FCF8EE;border:1px solid #EBD9B4;border-radius:6px;padding:1px 5px;line-height:1.45}
+.kg-pin{position:absolute;bottom:calc(100% + 9px);transform:translateX(-50%);display:inline-flex;align-items:center;
+  height:22px;padding:0 7px;border-radius:8px;background:#1B365D;color:#FBEFD4;font-size:11.5px;font-weight:900;
+  letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 3px 8px rgba(27,54,93,.28)}
+.kg-pin::after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  border:5px solid transparent;border-top-color:#1B365D}
+.kg-pin.dot::before{content:'';position:absolute;left:50%;top:100%;margin-top:5px;width:7px;height:7px;border-radius:50%;
+  background:#1B365D;transform:translateX(-50%);box-shadow:0 0 0 2px #FFFFFF}
+.kg.is-red .kg-pin{background:#B91C1C;color:#FFFFFF}
+.kg.is-red .kg-pin::after{border-top-color:#B91C1C}
+.kg.is-grn .kg-pin{background:#1F7A55;color:#FFFFFF}
+.kg.is-grn .kg-pin::after{border-top-color:#1F7A55}
+.kg-meta{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:1px;font-size:10.8px;font-weight:800;line-height:1.45;color:#5B5348}
+.kg-meta span{white-space:nowrap}
+.kg-meta b{font-weight:900;font-variant-numeric:tabular-nums}
+.kg-meta .g{color:#0F7E52}
+.kg-meta .r{color:#B91C1C}
+.kg-meta .n{color:#6B655B}
+.kg-why{display:flex;align-items:flex-start;gap:5px;margin:6px 0 0;font-size:11px;font-weight:600;line-height:1.5;
+  letter-spacing:-.2px;color:#5B6472;word-break:keep-all}
+.kg-why i{flex:none;font-style:normal;font-size:11px;line-height:1.5}
+
+/* ── 03/04 · 상세 표(카드형 행) ──────────────────────────────────────── */
+.ktbl{display:flex;flex-direction:column;gap:8px}
+.krow{position:relative;border:1px solid #EAE5DC;border-radius:12px;background:#FFFFFF;padding:10px 11px 10px;
+  box-shadow:0 4px 12px rgba(27,54,93,.04);overflow:hidden}
+.krow::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#E6E0D4}
+.krow.k1::before{background:#DC2626}
+.krow.k2::before{background:#D97706}
+.krow.k3::before{background:#7FA1C3}
+.krow.k4::before{background:#1B365D}
+.krow.g1::before{background:#67A6A4}
+.krow.g2::before{background:#7FA1C3}
+.krow.g3::before{background:#DFBE7A}
+.krow-h{display:flex;align-items:center;gap:6px;min-width:0}
+.kcode{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:999px;background:#EEF3F8;
+  border:1px solid #D8E0EA;color:#1B365D;font-size:10.5px;font-weight:900;line-height:1}
+.kname{flex:0 1 auto;min-width:0;font-size:14px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.3;word-break:keep-all}
+.kst{flex:none;margin-left:auto;font-size:10px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.kst.ok{color:#8A6A22;background:#FCF8EE;border:1px solid #EFE1C0}
+.kst.hit{color:#FFFFFF;background:#DC2626;border:1px solid #F08A8A}
+.kst.grn{color:#0F7E52;background:#ECF8F2;border:1px solid #BFE3D1}
+.krow-sub{margin:2px 0 0 26px;font-size:10.8px;font-weight:800;color:#7D7462;line-height:1.4}
+.krow-grid{display:grid;grid-template-columns:1fr;gap:5px 12px;margin:8px 0 0 26px}
+.krow-grid>div{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.krow-grid dt{flex:none;width:52px;font-size:10px;font-weight:900;color:#8A6A22;line-height:1.62;letter-spacing:-.01em}
+.krow-grid dd{margin:0;flex:1;min-width:0;font-size:12.2px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#3E4756;word-break:keep-all}
+.krow-grid dd b{font-weight:900;color:#1B365D;font-variant-numeric:tabular-nums}
+.krow-grid dd .now{font-weight:900;color:#1B365D;font-variant-numeric:tabular-nums}
+.krow-grid dd .gap{font-weight:900;color:#0F7E52;font-variant-numeric:tabular-nums}
+.krow-grid dd .neg{font-weight:900;color:#B91C1C;font-variant-numeric:tabular-nums}
+.krow-grid .wide{grid-column:1/-1}
+.krow-grid .act dd{font-weight:800;color:#1E2E4E}
+.krow-grid .act dt{color:#B8635F}
+.knote{margin:7px 2px 0;font-size:10.5px;font-weight:700;line-height:1.5;color:#7D7462;word-break:keep-all}
+.knote b{color:#1B365D;font-weight:800}
+
+/* ── 05 · 3단계 대응 플로우 카드 ─────────────────────────────────────── */
+.kflows{display:flex;flex-direction:column;gap:8px}
+.kflow{position:relative;border:1px solid #E6E0D4;border-radius:13px;background:#FFFFFF;padding:10px 12px 11px;
+  box-shadow:0 5px 14px rgba(27,54,93,.06);overflow:hidden}
+.kflow::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:#7FA1C3}
+.kflow.gn::before{background:#2F8B62}
+.kflow.rd::before{background:#DC2626}
+.kflow.yl::before{background:#DFBE7A}
+.kflow.on{border-color:#DFBE7A;background:#FFFDF6;box-shadow:0 6px 18px rgba(140,110,40,.16),0 0 0 1px rgba(223,190,122,.45)}
+.kflow-h{display:flex;align-items:center;gap:7px;min-width:0}
+.kflow-ic{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;line-height:1;
+  background:#F7FAFD;border:1px solid #D6E2EE}
+.kflow.gn .kflow-ic{background:#F1F8F4;border-color:#BFE0CE}
+.kflow.rd .kflow-ic{background:#FDECEC;border-color:#F5C2C2}
+.kflow.yl .kflow-ic{background:#FCF8EE;border-color:#EBD9B4}
+.kflow-h b{font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.3}
+.kflow-badge{flex:none;margin-left:auto;font-size:10px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap;
+  color:#6B655B;background:#F5F2EA;border:1px solid #E6E0D4}
+.kflow.on .kflow-badge{color:#FFFFFF;background:#1B365D;border-color:#1B365D}
+.kflow-badge.now{color:#3A2A05;background:#E6C27A;border-color:#D9B463}
+.kflow-dl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 6px;margin:8px 0 0}
+.kflow-dl dt{font-size:10px;font-weight:900;color:#8A6A22;line-height:1.62}
+.kflow-dl dd{margin:0;font-size:12.2px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#3E4756;word-break:keep-all}
+.kflow-dl dd b{font-weight:900;color:#1B365D}
+.kflow-dl .act{font-weight:800;color:#1E2E4E}
+.kflow-now{margin:7px 0 0;padding-top:6px;border-top:1px dashed #EAE5DC;font-size:10.8px;font-weight:800;color:#8A6A22;line-height:1.4}
+.kflow.gn .kflow-now{color:#1F7A55}
+.kflow.rd .kflow-now{color:#B33A36}
+
+/* 안내 문구 */
+.pg-foot{margin:14px 4px 0;font-size:11px;line-height:1.6;font-weight:600;color:#8A8374;text-align:center;word-break:keep-all}
+.pg-foot b{color:#6B655B;font-weight:800}
+.pg-foot a{color:#1B365D;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+/* 공유 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:200;
+  padding:10px 17px;border-radius:999px;background:#1B365D;color:#FBEFD4;font-size:13px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 8px 24px rgba(27,54,93,.35);opacity:0;pointer-events:none;white-space:nowrap;
+  transition:opacity .2s ease,transform .2s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── PC: 760px 가운데 정렬 + 글씨·간격을 키워 읽기 편하게 ─────────────── */
+@media (min-width:640px){
+  .wrap{padding:22px 20px 48px}
+  .sharebar{min-height:42px;margin-bottom:12px}
+  .backlink{font-size:12.5px}
+  .copybtn{height:36px;padding:0 15px;font-size:13px}
+  .in-note{padding:22px 22px 20px;border-radius:20px}
+  .in-note-hd{gap:14px}
+  .in-note-ttl{gap:11px}
+  .in-note-ic{width:36px;height:36px;border-radius:12px;font-size:19px}
+  .in-note-ttl h3{font-size:21px;letter-spacing:-.7px}
+  .in-note-ttl p{font-size:13px}
+  .in-note-date{font-size:12px;padding:5px 11px}
+  .fk-rule{margin-bottom:14px}
+  .fk-sectitle{margin:15px 4px 9px}
+  .fk-sectitle h4{font-size:16.5px}
+  .fk-sectitle>span{font-size:11.5px}
+  .fk-quad{gap:10px}
+  .fk-qcard{border-radius:15px}
+  .fk-qhead{height:42px;gap:8px;padding:0 12px}
+  .fk-qhead .ic{width:26px;height:26px;border-radius:8px;font-size:14px}
+  .fk-qhead b{font-size:13px}
+  .fk-qbody{padding:11px 13px 12px}
+  .fk-qbody .ival{font-size:26px}
+  .fk-qcard.p .fk-qbody .ival{font-size:22px}
+  .fk-qbody .ival.sm{font-size:21px}
+  .fk-qbody .idesc{font-size:12px;margin-top:4px}
+  .fk-src{font-size:11.5px;margin-top:7px}
+  .fk-body{gap:11px;margin-top:13px}
+  .fk-sec{padding:16px 17px 15px;border-radius:15px}
+  .fk-sh{gap:8px;margin-bottom:10px}
+  .fk-num{min-width:30px;height:25px;font-size:12px}
+  .fk-sh h4{font-size:17px}
+  .fk-sh .fk-subl{font-size:11.5px}
+  .fk-list{gap:8px}
+  .fk-list .fk-ic{width:20px;font-size:14px}
+  .fk-list p{font-size:14px;letter-spacing:-.2px}
+  .kg-legend{gap:6px 8px;margin-bottom:11px}
+  .kg-lc{height:27px;padding:0 11px;font-size:12px}
+  .kg-list{gap:10px}
+  .kg{border-radius:15px;padding:13px 15px 12px}
+  .kg-name{font-size:15.5px}
+  .kg-state{font-size:11px;padding:3px 9px}
+  .kg-bar{height:15px;margin:28px 0 25px}
+  .kg-tkl{font-size:11px}
+  .kg-hil{font-size:10.5px}
+  .kg-pin{height:24px;font-size:12.5px;padding:0 9px}
+  .kg-meta{font-size:12px}
+  .kg-why{font-size:12.5px}
+  .ktbl{gap:10px}
+  .krow{border-radius:14px;padding:13px 15px 13px}
+  .kname{font-size:15.5px}
+  .kst{font-size:11px;padding:3px 9px}
+  .krow-sub{margin:3px 0 0 28px;font-size:12px}
+  .krow-grid{grid-template-columns:1fr 1fr;gap:7px 16px;margin:10px 0 0 28px}
+  .krow-grid dt{width:56px;font-size:11px}
+  .krow-grid dd{font-size:13.5px}
+  .knote{font-size:11.5px;margin-top:9px}
+  .kflows{gap:10px}
+  .kflow{border-radius:15px;padding:13px 15px 13px}
+  .kflow-ic{width:30px;height:30px;font-size:16px;border-radius:9px}
+  .kflow-h b{font-size:16.5px}
+  .kflow-badge{font-size:11px;padding:3px 9px}
+  .kflow-dl{grid-template-columns:52px minmax(0,1fr);margin-top:9px}
+  .kflow-dl dt{font-size:11px}
+  .kflow-dl dd{font-size:13.5px}
+  .kflow-now{font-size:11.5px}
+  .pg-foot{font-size:12px;margin-top:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="sharebar">
+    <a class="backlink" href="./" aria-label="자산 모니터로 돌아가기">← 자산 모니터</a>
+    <button class="copybtn" id="copyBtn" type="button" aria-label="이 페이지 링크를 복사하기"><span class="ic" aria-hidden="true">🔗</span> 링크 복사</button>
+  </header>
+
+  <main>
+<article class="in-note" id="inKillSwitch" aria-label="포트폴리오 킬 스위치와 매수 타점">
+  <div class="in-note-hd">
+    <div class="in-note-ttl">
+      <span class="in-note-ic" aria-hidden="true">🛡️</span>
+      <div>
+        <h3>🛡️ 포트폴리오 킬 스위치 &amp; 매수 타점</h3>
+        <p>2026.12.24 실측 기준 · 4종 경보 &amp; 그린라이트(3중 2)</p>
+      </div>
+    </div>
+    <span class="in-note-date">09:26 KST</span>
+  </div>
+  <div class="fk-rule" aria-hidden="true"></div>
+
+  <!-- 01 · 현재 종합 판정 (2×2 KPI) -->
+  <div class="fk-sectitle"><h4>01 · 현재 종합 판정</h4><span>2026.12.24 09:26:06 KST 실측</span></div>
+  <div class="fk-quad" role="group" aria-label="현재 종합 판정 KPI 4개">
+    <article class="fk-qcard r">
+      <div class="fk-qhead r"><span class="ic" aria-hidden="true">🚨</span><b>킬 스위치</b></div>
+      <div class="fk-qbody"><div class="ival">0 / 4건</div><div class="idesc">4종 경보 모두 <b>대기</b> · 레드 1개라도 켜지면 즉시 방어</div></div>
+    </article>
+    <article class="fk-qcard gn">
+      <div class="fk-qhead gn"><span class="ic" aria-hidden="true">🟢</span><b>매수 그린라이트</b></div>
+      <div class="fk-qbody"><div class="ival">0 / 3건</div><div class="idesc"><b>3중 2</b> 필요 · 2개 이상 내려와야 매수 전환 신호</div></div>
+    </article>
+    <article class="fk-qcard o">
+      <div class="fk-qhead o"><span class="ic" aria-hidden="true">⚠️</span><b>최접근 경보</b></div>
+      <div class="fk-qbody"><div class="ival sm">달러/엔 161.78</div><div class="idesc">164엔까지 <b>2.22엔</b> 남음 · 4종 중 가장 근접</div></div>
+    </article>
+    <article class="fk-qcard b">
+      <div class="fk-qhead b"><span class="ic" aria-hidden="true">📌</span><b>최접근 매수 타점</b></div>
+      <div class="fk-qbody"><div class="ival sm">미국채 10Y 5.03%</div><div class="idesc">4.85%까지 <b>0.18%p</b> 남음 · 그린 1/3</div></div>
+    </article>
+  </div>
+  <p class="fk-src">기준 시각 <b>2026.12.24 09:26:06 KST</b> 실측 캡처 · 실시간 값은 <a href="./">자산 모니터</a>의 <b>킬 스위치</b> 배지와 <b>⚙️ 설정</b>에서 볼 수 있어요.</p>
+
+  <!-- 쉬운 요약 포인트 -->
+  <div class="fk-body">
+    <section class="fk-sec" aria-label="쉬운 요약 포인트">
+      <div class="fk-sh"><span class="fk-num">요약</span><h4>한눈에 읽는 오늘의 포인트</h4></div>
+      <ul class="fk-list">
+        <li><span class="fk-ic ic-arrow" aria-hidden="true">→</span><p><b>지금은 🟡 중립·분할 관찰 구간</b> — 킬 스위치 4종 모두 대기, 그린라이트도 0/3(2개 필요)이라 매수 전환 신호는 아직 아니에요.</p></li>
+        <li><span class="fk-ic ic-warn" aria-hidden="true">⚠️</span><p><b>가장 가까운 경보는 달러/엔 161.78엔</b> — 164엔까지 <b>2.22엔</b>만 남아 4종 경보 중 가장 가까워요.</p></li>
+        <li><span class="fk-ic ic-pin" aria-hidden="true">📌</span><p><b>가장 가까운 매수 타점은 미국채 10년물 5.03%</b> — 4.85% 아래로 내려오면 그린 1개 확보(<b>0.18%p</b> 남음).</p></li>
+        <li><span class="fk-ic ic-ok" aria-hidden="true">✓</span><p><b>다음 후보는 DXY 106.352</b> — 104 아래로 가면 +1(<b>2.35</b> 남음). FR vs DE는 125bp까지 <b>19.2bp</b> 남았어요.</p></li>
+        <li><span class="fk-ic ic-no" aria-hidden="true">✕</span><p><b>FR vs DE 10Y 144.2bp</b>는 3년 고점 <b>174.6bp</b>와 160bp 경보 사이 — 160bp까지 <b>15.8bp</b> 남았어요.</p></li>
+        <li><span class="fk-ic ic-tip" aria-hidden="true">💡</span><p><b>쓰는 법</b> — 레드가 1개라도 켜지면 <b>03의 즉시 액션</b>을 실행하고, 레드 0에서 그린이 2개 이상 되면 <b>04의 매수 전환</b>을 검토해요.</p></li>
+      </ul>
+    </section>
+
+    <!-- 02 · 지표별 위치 게이지 -->
+    <section class="fk-sec" id="sec-gauge" aria-label="지표별 위치 게이지 6개">
+      <div class="fk-sh"><span class="fk-num">02</span><h4>지표별 위치 게이지</h4><span class="fk-subl">6개 지표 · 한눈에</span></div>
+      <div class="kg-legend" role="group" aria-label="게이지 색 구간">
+        <span class="kg-lc g"><i aria-hidden="true"></i>그린라이트 구간</span>
+        <span class="kg-lc m"><i aria-hidden="true"></i>중립 · 대기</span>
+        <span class="kg-lc r"><i aria-hidden="true"></i>킬 스위치 발동</span>
+      </div>
+      <div class="kg-list">
+
+        <!-- 1. 미국채 10년물 : 그린 <4.85 · 레드 >5.20 · 현재 5.03 (4.50~5.50) -->
+        <article class="kg" aria-label="미국채 10년물 5.03% — 그린 4.85% 아래, 레드 5.20% 위">
+          <div class="kg-top"><span class="kg-name">미국채 10년물</span><span class="kg-tag">미국</span><span class="kg-state mid">대기</span></div>
+          <div class="kg-bar">
+            <i class="kg-z g" style="width:35%"></i><i class="kg-z m" style="width:35%"></i><i class="kg-z r" style="width:30%"></i>
+            <span class="kg-pin" style="left:53%">5.03%</span>
+            <span class="kg-tk g" style="left:35%"></span><span class="kg-tkl g" style="left:35%">그린 &lt;4.85%</span>
+            <span class="kg-tk r" style="left:70%"></span><span class="kg-tkl r" style="left:70%">레드 &gt;5.20%</span>
+          </div>
+          <div class="kg-meta"><span class="g">✓ 그린까지 <b>0.18%p</b></span><span class="r">✕ 레드까지 <b>0.17%p</b></span></div>
+          <p class="kg-why"><i aria-hidden="true">💡</i><span>세계 자산 가격의 기준금리 — 5.20%를 넘으면 주식·코인에서 돈이 빠져나가요.</span></p>
+        </article>
+
+        <!-- 2. DXY : 그린 <104 · 레드 >108.5 · 현재 106.352 (100~112) -->
+        <article class="kg" aria-label="DXY 달러 지수 106.352 — 그린 104 아래, 레드 108.5 위">
+          <div class="kg-top"><span class="kg-name">DXY 달러 지수</span><span class="kg-tag">달러</span><span class="kg-state mid">대기</span></div>
+          <div class="kg-bar">
+            <i class="kg-z g" style="width:33.33%"></i><i class="kg-z m" style="width:37.5%"></i><i class="kg-z r" style="width:29.17%"></i>
+            <span class="kg-pin" style="left:52.93%">106.352</span>
+            <span class="kg-tk g" style="left:33.33%"></span><span class="kg-tkl g" style="left:33.33%">그린 &lt;104</span>
+            <span class="kg-tk r" style="left:70.83%"></span><span class="kg-tkl r" style="left:70.83%">레드 &gt;108.5</span>
+          </div>
+          <div class="kg-meta"><span class="g">✓ 그린까지 <b>2.35</b></span><span class="r">✕ 레드까지 <b>2.15</b></span></div>
+          <p class="kg-why"><i aria-hidden="true">💡</i><span>달러가 너무 세지면 신흥국·코인·원자재에서 돈이 빠집니다 — 108.5 위는 강달러 경보예요.</span></p>
+        </article>
+
+        <!-- 3. FR vs DE 10Y : 그린 <125bp · 레드 ≥160bp · 고점 174.6bp · 현재 144.2bp (100~180) -->
+        <article class="kg" aria-label="FR vs DE 10Y 144.2bp — 그린 125bp 아래, 레드 160bp 이상, 3년 고점 174.6bp">
+          <div class="kg-top"><span class="kg-name">FR vs DE 10Y</span><span class="kg-tag">유럽</span><span class="kg-state mid">대기</span></div>
+          <div class="kg-bar">
+            <i class="kg-z g" style="width:31.25%"></i><i class="kg-z m" style="width:43.75%"></i><i class="kg-z r" style="width:25%"></i>
+            <span class="kg-pin" style="left:55.25%">144.2bp</span>
+            <span class="kg-hi" style="left:93.25%"></span>
+            <span class="kg-tk g" style="left:31.25%"></span><span class="kg-tkl g" style="left:31.25%">그린 &lt;125bp</span>
+            <span class="kg-tk r" style="left:75%"></span><span class="kg-tkl r" style="left:75%">레드 ≥160bp</span>
+          </div>
+          <div class="kg-meta"><span class="g">✓ 그린까지 <b>19.2bp</b></span><span class="r">✕ 레드까지 <b>15.8bp</b></span><span class="n">고점 174.6bp · 26.10.22</span></div>
+          <p class="kg-why"><i aria-hidden="true">💡</i><span>프랑스 국채가 독일보다 훨씬 높은 이자를 줘야 돈을 빌리는 상태 — 유럽 재정 불안의 온도계예요.</span></p>
+        </article>
+
+        <!-- 4. 달러/엔 : 레드 ≥164엔 · 현재 161.78엔 (150~170) -->
+        <article class="kg" aria-label="달러/엔 161.78엔 — 164엔 이상이면 레드">
+          <div class="kg-top"><span class="kg-name">달러/엔</span><span class="kg-tag">일본</span><span class="kg-state mid">대기</span></div>
+          <div class="kg-bar">
+            <i class="kg-z m" style="width:70%"></i><i class="kg-z r" style="width:30%"></i>
+            <span class="kg-pin" style="left:58.9%">161.78엔</span>
+            <span class="kg-tk r" style="left:70%"></span><span class="kg-tkl r" style="left:70%">레드 ≥164엔</span>
+          </div>
+          <div class="kg-meta"><span class="r">✕ 레드까지 <b>2.22엔</b></span><span class="n">3년 고점 163.98 ≈ 164 문턱</span></div>
+          <p class="kg-why"><i aria-hidden="true">💡</i><span>164엔을 넘으면 일본이 재정 불안을 느껴 돈을 본국으로 돌릴 수 있어요 — 엔캐리 청산 방아쇠.</span></p>
+        </article>
+
+        <!-- 5. 원/달러 : 레드 ≥1,380원 · 현재 1,334.64원 (1,250~1,450) -->
+        <article class="kg" aria-label="원/달러 1,334.64원 — 1,380원 이상이면 레드">
+          <div class="kg-top"><span class="kg-name">원/달러 환율</span><span class="kg-tag">한국</span><span class="kg-state mid">대기</span></div>
+          <div class="kg-bar">
+            <i class="kg-z m" style="width:65%"></i><i class="kg-z r" style="width:35%"></i>
+            <span class="kg-pin" style="left:42.32%">1,334.64원</span>
+            <span class="kg-tk r" style="left:65%"></span><span class="kg-tkl r" style="left:65%">레드 ≥1,380원</span>
+          </div>
+          <div class="kg-meta"><span class="r">✕ 레드까지 <b>45.36원</b></span><span class="n">JP vs KR 30Y와 동시 충족해야 발동</span></div>
+          <p class="kg-why"><i aria-hidden="true">💡</i><span>1,380원을 넘으면 외국인이 환차손을 걱정해 한국 주식을 팔기 시작해요.</span></p>
+        </article>
+
+        <!-- 6. JP vs KR 30Y : 레드 ≥+25bp · 현재 +13.0bp (-20~+40) -->
+        <article class="kg" aria-label="JP vs KR 30Y +13.0bp — +25bp 이상이면 레드">
+          <div class="kg-top"><span class="kg-name">JP vs KR 30Y</span><span class="kg-tag">일·한</span><span class="kg-state mid">대기</span></div>
+          <div class="kg-bar">
+            <i class="kg-z m" style="width:75%"></i><i class="kg-z r" style="width:25%"></i>
+            <span class="kg-pin" style="left:55%">+13.0bp</span>
+            <span class="kg-tk z" style="left:33.33%"></span><span class="kg-tkl z" style="left:33.33%">0 = 역전 시작</span>
+            <span class="kg-tk r" style="left:75%"></span><span class="kg-tkl r" style="left:75%">레드 ≥+25bp</span>
+          </div>
+          <div class="kg-meta"><span class="r">✕ 레드까지 <b>12.0bp</b></span><span class="n">+0.130%p (일본 3.976% − 한국 3.846%)</span></div>
+          <p class="kg-why"><i aria-hidden="true">💡</i><span>일본 장기금리가 한국보다 25bp 이상 높아지면 글로벌 장기자금이 일본으로 역류해요.</span></p>
+        </article>
+
+      </div>
+      <p class="knote">게이지 가로축은 지표별로 보기 좋게 잡은 표시 범위예요(세로 길이가 아니라 가로 위치가 기준까지의 거리를 뜻해요). 핀 위 숫자가 현재 실측값, 핀 아래 초록·빨강 눈금이 그린라이트·킬 스위치 문턱입니다.</p>
+    </section>
+
+    <!-- 03 · 킬 스위치 4종 상세 표 -->
+    <section class="fk-sec" id="sec-kill" aria-label="킬 스위치 4종 상세 표와 행동 지침">
+      <div class="fk-sh"><span class="fk-num">03</span><h4>🔴 킬 스위치 4종 — 하나라도 충족되면 즉시 실행</h4></div>
+      <div class="ktbl">
+
+        <article class="krow k1">
+          <div class="krow-h"><span class="kcode" aria-hidden="true">①</span><span class="kname">글로벌 유동성 경보</span><span class="kst ok">대기</span></div>
+          <div class="krow-sub">위험자산 신규 진입 중단</div>
+          <dl class="krow-grid">
+            <div><dt>발동 조건</dt><dd><b>미국채 10Y &gt; 5.20%</b> 또는 <b>DXY &gt; 108.5</b></dd></div>
+            <div><dt>현재값</dt><dd>미국채 10Y <span class="now">5.03%</span> · DXY <span class="now">106.352</span></dd></div>
+            <div><dt>여유폭</dt><dd><span class="gap">10Y 0.17%p · DXY 2.15</span></dd></div>
+            <div class="wide act"><dt>즉시 액션</dt><dd>주식·코인 신규 매수 중단, 단기 현금 비중 상향</dd></div>
+          </dl>
+        </article>
+
+        <article class="krow k2">
+          <div class="krow-h"><span class="kcode" aria-hidden="true">②</span><span class="kname">유럽 재정 위기 전이 경보</span><span class="kst ok">대기</span></div>
+          <div class="krow-sub">방어 모드 전환</div>
+          <dl class="krow-grid">
+            <div><dt>발동 조건</dt><dd><b>FR vs DE 10Y ≥ 160bp</b> (3년 고점 174.6bp 접근)</dd></div>
+            <div><dt>현재값</dt><dd>FR vs DE 10Y <span class="now">144.2bp</span></dd></div>
+            <div><dt>여유폭</dt><dd><span class="gap">15.8bp</span></dd></div>
+            <div class="wide act"><dt>즉시 액션</dt><dd>글로벌 위험자산 및 장기채 비중 20% 이상 축소</dd></div>
+          </dl>
+        </article>
+
+        <article class="krow k3">
+          <div class="krow-h"><span class="kcode" aria-hidden="true">③</span><span class="kname">일본발 환율·자본 역류 경보</span><span class="kst ok">대기</span></div>
+          <div class="krow-sub">엔화·일본 장기채 진입 차단</div>
+          <dl class="krow-grid">
+            <div><dt>발동 조건</dt><dd><b>달러/엔 ≥ 164엔</b></dd></div>
+            <div><dt>현재값</dt><dd>달러/엔 <span class="now">161.78엔</span></dd></div>
+            <div><dt>여유폭</dt><dd><span class="gap">2.22엔</span></dd></div>
+            <div class="wide act"><dt>즉시 액션</dt><dd>엔화 투자성 매수 및 일본 장기채 접근 전면 보류</dd></div>
+          </dl>
+        </article>
+
+        <article class="krow k4">
+          <div class="krow-h"><span class="kcode" aria-hidden="true">④</span><span class="kname">한국 수급 이탈 경보</span><span class="kst ok">대기</span></div>
+          <div class="krow-sub">국내 레버리지 동결</div>
+          <dl class="krow-grid">
+            <div><dt>발동 조건</dt><dd><b>원/달러 ≥ 1,380원</b> 동시에 <b>JP vs KR 30Y ≥ +25bp</b></dd></div>
+            <div><dt>현재값</dt><dd>원/달러 <span class="now">1,334.64원</span> · JP vs KR 30Y <span class="now">+13.0bp</span></dd></div>
+            <div><dt>여유폭</dt><dd><span class="gap">45.36원 · 12.0bp</span></dd></div>
+            <div class="wide act"><dt>즉시 액션</dt><dd>국내 주식·부동산 레버리지 확대 중단 및 현금흐름 점검 전환</dd></div>
+          </dl>
+        </article>
+
+      </div>
+      <p class="knote">4종 모두 <b>대기(0/4)</b>예요. ④는 두 조건이 <b>동시에</b> 충족돼야 발동합니다. 자산 모니터 앱은 이 판정을 실시간 5개 지표로 2초마다 다시 하고, 하나라도 켜지면 <b>빨간 경고 팝업</b>을 띄워요.</p>
+    </section>
+
+    <!-- 04 · 매수 전환 그린라이트 상세 표 -->
+    <section class="fk-sec" id="sec-green" aria-label="매수 전환 그린라이트 3종 상세 표">
+      <div class="fk-sh"><span class="fk-num">04</span><h4>🟢 매수 전환 그린라이트 (매수 타점)</h4><span class="fk-subl">3개 중 2개 이상 동시 확인</span></div>
+      <div class="ktbl">
+
+        <article class="krow g1">
+          <div class="krow-h"><span class="kcode" aria-hidden="true">①</span><span class="kname">미국채 10년물</span><span class="kst ok">⏳ 대기</span></div>
+          <dl class="krow-grid">
+            <div><dt>매수 조건</dt><dd><b>US10Y &lt; 4.85%</b></dd></div>
+            <div><dt>현재값</dt><dd><span class="now">5.03%</span></dd></div>
+            <div><dt>필요폭</dt><dd><span class="neg">0.18%p 하회 필요</span></dd></div>
+            <div class="wide"><dt>상태</dt><dd>아직 4.85% 위 — 0.18%p 더 내려와야 충족</dd></div>
+          </dl>
+        </article>
+
+        <article class="krow g2">
+          <div class="krow-h"><span class="kcode" aria-hidden="true">②</span><span class="kname">DXY 달러 지수</span><span class="kst ok">⏳ 대기</span></div>
+          <dl class="krow-grid">
+            <div><dt>매수 조건</dt><dd><b>DXY &lt; 104</b></dd></div>
+            <div><dt>현재값</dt><dd><span class="now">106.352</span></dd></div>
+            <div><dt>필요폭</dt><dd><span class="neg">2.35 하회 필요</span></dd></div>
+            <div class="wide"><dt>상태</dt><dd>아직 104 위 — 2.35 더 내려와야 충족</dd></div>
+          </dl>
+        </article>
+
+        <article class="krow g3">
+          <div class="krow-h"><span class="kcode" aria-hidden="true">③</span><span class="kname">FR vs DE 10Y</span><span class="kst ok">⏳ 대기</span></div>
+          <dl class="krow-grid">
+            <div><dt>매수 조건</dt><dd><b>FR vs DE 10Y &lt; 125bp</b></dd></div>
+            <div><dt>현재값</dt><dd><span class="now">144.2bp</span></dd></div>
+            <div><dt>필요폭</dt><dd><span class="neg">19.2bp 하회 필요</span></dd></div>
+            <div class="wide"><dt>상태</dt><dd>아직 125bp 위 — 19.2bp 더 좁혀져야 충족</dd></div>
+          </dl>
+        </article>
+
+      </div>
+      <p class="knote">지금은 <b>0/3</b> — <b>2개 이상</b>이 동시에 충족돼야 매수 전환 신호예요. 2개가 와도 킬 스위치(레드)가 1개라도 켜져 있으면 매수 전환이 아니라 방어가 우선입니다.</p>
+    </section>
+
+    <!-- 05 · 3단계 대응 플로우 -->
+    <section class="fk-sec" id="sec-flow" aria-label="3단계 대응 플로우">
+      <div class="fk-sh"><span class="fk-num">05</span><h4>한눈에 보는 대응 플로우</h4><span class="fk-subl">지금 위치 = 🟡</span></div>
+      <div class="kflows">
+
+        <article class="kflow gn">
+          <div class="kflow-h"><span class="kflow-ic" aria-hidden="true">🟢</span><b>매수 전환</b><span class="kflow-badge">대기</span></div>
+          <dl class="kflow-dl">
+            <dt>조건</dt><dd>그린라이트 <b>2/3 이상</b> + 킬 스위치 <b>0/4</b></dd>
+            <dt>할 일</dt><dd class="act">분할 매수 시작 · 현금 비중 줄이기</dd>
+          </dl>
+          <p class="kflow-now">지금 0/3 · 아직 아님 — 2개가 내려오면 초록 안내 팝업</p>
+        </article>
+
+        <article class="kflow yl on">
+          <div class="kflow-h"><span class="kflow-ic" aria-hidden="true">🟡</span><b>중립 · 분할 관찰</b><span class="kflow-badge now">📍 현재</span></div>
+          <dl class="kflow-dl">
+            <dt>조건</dt><dd>킬 스위치 <b>0/4</b> 이고 그린라이트 <b>2개 미만</b></dd>
+            <dt>할 일</dt><dd class="act">현금·단기채 유지, 현금흐름 점검하며 관찰</dd>
+          </dl>
+          <p class="kflow-now">지금 0/4 · 0/3 — 레드도 그린도 아직 켜지지 않은 중립 구간</p>
+        </article>
+
+        <article class="kflow rd">
+          <div class="kflow-h"><span class="kflow-ic" aria-hidden="true">🔴</span><b>방어 · 킬 스위치</b><span class="kflow-badge">대기</span></div>
+          <dl class="kflow-dl">
+            <dt>조건</dt><dd>킬 스위치 <b>1/4 이상</b> (하나라도 발동)</dd>
+            <dt>할 일</dt><dd class="act">신규 매수 중단 · 위험자산·장기채 비중 축소</dd>
+          </dl>
+          <p class="kflow-now">지금 0/4 · 아직 아님 — 하나라도 켜지면 빨간 경고 팝업</p>
+        </article>
+
+      </div>
+      <p class="knote">이 페이지의 기준값·판정은 자산 모니터 앱의 <b>킬 스위치·그린라이트</b> 기능과 같아요. 앱에서는 2초마다 실측값으로 다시 판정하고, 조건이 추가로 발동하거나 해제 뒤 재발동하면 팝업을 다시 띄웁니다.</p>
+    </section>
+  </div>
+</article>
+  </main>
+
+  <p class="pg-foot"><b>공개 공유용 정리</b> · 2026.12.24 09:26:06 KST 실측 기준(자산 모니터 라이브 값과 같은 출처) ·
+  실시간 값은 <a href="./">자산 모니터</a>에서 확인하세요. 정보 제공용이며 투자 권유·자문이 아닙니다.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var toast = document.getElementById('toast');
+  var tT = 0, bT = 0;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(tT);
+    tT = setTimeout(function () { toast.classList.remove('on'); }, 2200);
+  }
+  function markDone() {
+    btn.classList.add('done');
+    btn.innerHTML = '<span class="ic" aria-hidden="true">✓</span> 링크 복사됨';
+    clearTimeout(bT);
+    bT = setTimeout(function () {
+      btn.classList.remove('done');
+      btn.innerHTML = '<span class="ic" aria-hidden="true">🔗</span> 링크 복사';
+    }, 2200);
+    say('링크를 복사했어요');
+  }
+  function legacyCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = location.href;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  btn.addEventListener('click', function () {
+    var fallback = function () {
+      if (legacyCopy()) markDone();
+      else say('주소창의 링크를 길게 눌러 복사해 주세요');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(markDone, fallback);
+    } else fallback();
+  });
+})();
+</script>
+</body>
+</html>

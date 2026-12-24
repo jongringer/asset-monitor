@@ -115,9 +115,30 @@
   .bar{position:relative;height:2px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:.4em}
   .bar > i{position:absolute;inset:0;width:100%;border-radius:99px;
     background:linear-gradient(90deg,#39424D,#A7B0BB);transform-origin:left center;will-change:transform}
-  .barmeta{display:flex;justify-content:space-between;align-items:center;margin-top:.26em;
+  .barmeta{display:flex;justify-content:space-between;align-items:center;gap:.4em;margin-top:.26em;
     font-size:.6em;color:var(--dim2);font-weight:700;letter-spacing:.03em}
-  .barmeta .src{font-variant-numeric:tabular-nums;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}
+  .barmeta #cd{flex:0 0 auto;white-space:nowrap}
+  .barmeta .src{flex:1 1 auto;min-width:0;text-align:right;font-variant-numeric:tabular-nums;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}
+  /* ── 🛡️ 킬 스위치(4종) · 🟢 매수 전환 그린라이트(3중 2) 상시 상태 배지 — 누르면 지금 지표 팝업 (2026-12-24) ── */
+  .kschip{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;gap:.22em;
+    font-size:1.5em;font-weight:900;letter-spacing:-.02em;line-height:1.15;color:#C9D4DF;white-space:nowrap;
+    padding:.26em .62em;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);
+    font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+  .kschip .ksi{font-size:1.02em;line-height:1}
+  .kschip .kst{font-weight:800}
+  .kschip .ksn{font-weight:900;color:#FFFFFF}
+  .kschip .kssep{opacity:.55;font-weight:900}
+  .kschip:active{background:rgba(255,255,255,.18)}
+  .kschip.alert{color:#FFFFFF;border-color:#FF8080;background:#DC2626;
+    box-shadow:0 0 0 2px rgba(220,38,38,.28),0 0 14px rgba(220,38,38,.6);
+    animation:ksBlink 1s steps(1,end) infinite}
+  .kschip.alert .ksn{color:#FFFFFF}
+  .kschip.alert:active{background:#B91C1C}
+  .kschip.green{color:#EAFBF1;border-color:#34D399;background:#15803D;
+    box-shadow:0 0 0 2px rgba(22,163,74,.24),0 0 12px rgba(22,163,74,.5)}
+  .kschip.green .ksn{color:#FFFFFF}
+  @keyframes ksBlink{0%,49%{opacity:1}50%,100%{opacity:.55}}
+  @media (prefers-reduced-motion: reduce){ .kschip.alert{animation:none} }
 
   /* ── 자산 리스트 (56개 · 스크롤) ── */
   main{flex:1 1 auto;display:block;min-height:0;margin-top:.5em;padding-bottom:.85em;
@@ -770,6 +791,78 @@
     transition:opacity .18s ease,transform .18s ease}
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+  /* ═════════ 🛡️ 킬 스위치(4종) · 🟢 매수 전환 그린라이트(3중 2) 경고·점검 팝업 (2026-12-24 사용자 요청) ═════════ */
+  .ksov{position:absolute;inset:0;z-index:66;display:none;align-items:center;justify-content:center;
+    background:rgba(4,6,9,.8);padding:.72em}
+  .ksov.on{display:flex;animation:cvIn .16s ease}
+  .ksbox{width:100%;max-width:100%;max-height:96%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    background:#0F141B;border:1px solid rgba(255,255,255,.14);border-radius:1.05em;font-size:.95em;
+    padding:.74em .72em calc(.68em + env(safe-area-inset-bottom,0px));
+    box-shadow:0 26px 64px rgba(0,0,0,.74),inset 0 1px 0 rgba(255,255,255,.05)}
+  .ksov.alert .ksbox{border-color:rgba(220,38,38,.78);box-shadow:0 0 0 2px rgba(220,38,38,.30),0 26px 64px rgba(0,0,0,.78)}
+  .ksov.green .ksbox{border-color:rgba(34,197,94,.78);box-shadow:0 0 0 2px rgba(34,197,94,.28),0 26px 64px rgba(0,0,0,.78)}
+  .kshd{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+  .kstitle{margin:0;font-size:1.12em;font-weight:900;letter-spacing:-.025em;color:#FFFFFF;line-height:1.25}
+  .ksov.alert .kstitle{color:#FF9B9B}
+  .ksov.green .kstitle{color:#6EE7A0}
+  .ksx{all:unset;cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:2.2em;height:2.2em;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:#171D24;
+    color:#D7DEE7;font-size:.86em;font-weight:800;line-height:1}
+  .ksx:active{background:#252E38}
+  .kssub{margin-top:.2em;font-size:.78em;font-weight:700;color:#8B939D;line-height:1.38}
+  .kssect{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;margin:.5em .1em .06em}
+  .kssect span{font-size:.94em;font-weight:900;color:#FFB4B4;letter-spacing:-.01em}
+  .kssect em{font-style:normal;font-size:.78em;font-weight:700;color:#8B939D;white-space:nowrap}
+  .kscards .krule{margin-top:.34em}
+  .krule{border:1px solid rgba(255,255,255,.12);border-radius:.74em;background:#151B23;padding:.44em .62em .46em}
+  .krule.hit{border:2px solid #DC2626;background:rgba(220,38,38,.14);
+    box-shadow:0 0 0 1px rgba(220,38,38,.25),inset 0 0 18px rgba(220,38,38,.10)}
+  .krh{display:flex;align-items:center;gap:.42em}
+  .krname{flex:1 1 auto;min-width:0;font-size:.98em;font-weight:900;color:#EAF0F6;letter-spacing:-.018em;line-height:1.25}
+  .krule.hit .krname{color:#FFD6D6}
+  .krbadge{flex:0 0 auto;font-size:.72em;font-weight:900;letter-spacing:.04em;padding:.28em .62em;border-radius:99px;line-height:1.15;white-space:nowrap}
+  .krbadge.ok{color:#A7F3C8;background:rgba(47,191,113,.16);border:1px solid rgba(94,240,168,.5)}
+  .krbadge.hit{color:#FFFFFF;background:#DC2626;border:1px solid #FF8080;box-shadow:0 0 10px rgba(220,38,38,.6)}
+  .krbadge.ghit{color:#052E16;background:#4ADE80;border:1px solid #A7F3D0;box-shadow:0 0 10px rgba(34,197,94,.55)}
+  .krnote{margin-top:.18em;font-size:.79em;font-weight:700;color:#8B939D;line-height:1.38;word-break:keep-all}
+  .krmeta{display:flex;flex-direction:column;gap:.08em;margin-top:.26em}
+  .krm{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.34em;row-gap:0;font-size:.86em;line-height:1.4}
+  .krm .kl{flex:0 0 auto;font-weight:800;color:#9AA4B0}
+  .krm .kv{font-weight:900;color:#FFFFFF;font-variant-numeric:tabular-nums}
+  .krm .kbase{font-weight:700;color:#8B939D;font-variant-numeric:tabular-nums}
+  .krm .kmg{font-weight:900;font-variant-numeric:tabular-nums}
+  .krm .kmg.over{color:#FF9595}
+  .krm .kmg.ok{color:#7FE0AA}
+  .krm .kmg.na{color:#8B939D}
+  .krm .kv.over{color:#FFC7C7}
+  .krm.miss .kv{color:#8B939D;font-weight:700}
+  .krm.miss .kmg{display:none}
+  .kract{margin-top:.3em;padding-top:.28em;border-top:1px dashed rgba(255,255,255,.13);font-size:.84em;font-weight:800;color:#C7D1DC;line-height:1.38;word-break:keep-all}
+  .kract i{font-style:normal;font-weight:900;color:#FF8E8E;margin-right:.26em}
+  .krule.hit .kract{color:#FFE3E3;border-top-color:rgba(220,38,38,.5)}
+  .krule.hit .kract i{color:#FF6B6B}
+  .ksgreen{margin-top:.46em;border:1px solid rgba(52,211,153,.28);border-radius:.74em;background:rgba(22,163,74,.09);padding:.44em .62em .46em}
+  .ksgreen.hit{border:2px solid #22C55E;background:rgba(22,163,74,.16);box-shadow:0 0 0 1px rgba(34,197,94,.22),inset 0 0 18px rgba(34,197,94,.10)}
+  .ksghd{display:flex;align-items:center;gap:.42em}
+  .ksgname{flex:1 1 auto;min-width:0;font-size:.98em;font-weight:900;color:#D9F7E5;letter-spacing:-.018em;line-height:1.25}
+  .ksgreen.hit .ksgname{color:#C9FFDD}
+  .ksgreen .krnote{color:#8FB8A0}
+  .ksgreen .krm .kv.ok{color:#8CF0B8}
+  .ksft{position:sticky;bottom:0;z-index:2;display:flex;gap:.44em;margin-top:.5em;padding:.5em 0 .12em;
+    background:linear-gradient(180deg,rgba(15,20,27,0) 0%,#0F141B 46%)}
+  .ksft button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;text-align:center;
+    font-size:.94em;font-weight:900;padding:.8em .4em;border-radius:.66em;line-height:1.2;white-space:nowrap}
+  .kshide{color:#C7D1DC;border:1px solid rgba(255,255,255,.18);background:#1A222C}
+  .kshide:active{background:#242E3A}
+  .kshide[disabled]{opacity:.38;cursor:default}
+  .ksok{color:#FFFFFF;background:linear-gradient(180deg,#4C86DA 0%,#2C5FAE 100%);border:1px solid rgba(160,196,246,.62);
+    box-shadow:0 2px 10px rgba(38,88,170,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+  .ksok:active{background:linear-gradient(180deg,#3E74C4 0%,#24509A 100%)}
+  .ksov.alert .ksok{background:#DC2626;border-color:#FF8080;box-shadow:0 2px 12px rgba(220,38,38,.45)}
+  .ksov.alert .ksok:active{background:#B91C1C}
+  .ksov.green .ksok{background:#15803D;border-color:#4ADE80;box-shadow:0 2px 12px rgba(22,163,74,.45)}
+  .ksov.green .ksok:active{background:#166534}
+
   /* ═════════ ☀️ 낮 모드 (Day) — 크림 아이보리 바탕 · 화이트 카드 · 딥 브라운 글씨 ═════════ */
   html[data-theme="day"]{color-scheme:light;--ext:#1565C0}
   html[data-theme="day"],html[data-theme="day"] body{background:#EDE6D8;color:#24201A}
@@ -854,6 +947,48 @@
   html[data-theme="day"] .sbtn:active{background:rgba(37,99,235,.16)}
   html[data-theme="day"] .surl{color:#5B5348;background:#F5EFE4;border-color:rgba(120,100,70,.16)}
   html[data-theme="day"] .toast{background:rgba(36,32,26,.96);color:#FCF9F3;border-color:rgba(120,100,70,.42)}
+  html[data-theme="day"] .kschip{color:#5B5348;border-color:rgba(120,100,70,.24);background:#FFFDF8}
+  html[data-theme="day"] .kschip .ksn{color:#24201A}
+  html[data-theme="day"] .kschip.alert{color:#FFFFFF;border-color:#B91C1C;background:#DC2626}
+  html[data-theme="day"] .kschip.alert .ksn{color:#FFFFFF}
+  html[data-theme="day"] .kschip.green{color:#FFFFFF;border-color:#15803D;background:#15803D}
+  html[data-theme="day"] .kschip.green .ksn{color:#FFFFFF}
+  html[data-theme="day"] .ksov{background:rgba(62,50,34,.34)}
+  html[data-theme="day"] .ksbox{background:#FFFDF9;border-color:rgba(120,100,70,.16);
+    box-shadow:0 24px 60px rgba(90,70,45,.22),inset 0 1px 0 #fff}
+  html[data-theme="day"] .ksov.alert .ksbox{border-color:#DC2626}
+  html[data-theme="day"] .ksov.green .ksbox{border-color:#16A34A}
+  html[data-theme="day"] .kstitle{color:#24201A}
+  html[data-theme="day"] .ksov.alert .kstitle{color:#B91C1C}
+  html[data-theme="day"] .ksov.green .kstitle{color:#15803D}
+  html[data-theme="day"] .ksx{color:#5B5348;border-color:rgba(120,100,70,.20);background:#F5EFE4}
+  html[data-theme="day"] .kssub{color:#8A7F70}
+  html[data-theme="day"] .kssect span{color:#B91C1C}
+  html[data-theme="day"] .kssect em{color:#8A7F70}
+  html[data-theme="day"] .krule{background:#FFFFFF;border-color:rgba(120,100,70,.16)}
+  html[data-theme="day"] .krule.hit{background:#FEF2F2;border-color:#DC2626}
+  html[data-theme="day"] .krname{color:#24201A}
+  html[data-theme="day"] .krule.hit .krname{color:#991B1B}
+  html[data-theme="day"] .krbadge.ok{color:#0B6B3A;background:rgba(31,164,99,.14);border-color:rgba(15,122,70,.4)}
+  html[data-theme="day"] .krnote{color:#8A7F70}
+  html[data-theme="day"] .krm .kl{color:#6E655A}
+  html[data-theme="day"] .krm .kv{color:#24201A}
+  html[data-theme="day"] .krm .kbase{color:#8A7F70}
+  html[data-theme="day"] .krm .kmg.over{color:#B91C1C}
+  html[data-theme="day"] .krm .kmg.ok{color:#0B6B3A}
+  html[data-theme="day"] .krm .kmg.na{color:#8A7F70}
+  html[data-theme="day"] .krm .kv.over{color:#B91C1C}
+  html[data-theme="day"] .kract{color:#5B5348;border-top-color:rgba(120,100,70,.18)}
+  html[data-theme="day"] .kract i{color:#B91C1C}
+  html[data-theme="day"] .krule.hit .kract{color:#7F1D1D;border-top-color:rgba(220,38,38,.35)}
+  html[data-theme="day"] .krule.hit .kract i{color:#DC2626}
+  html[data-theme="day"] .ksgreen{background:rgba(22,163,74,.08);border-color:rgba(22,163,74,.35)}
+  html[data-theme="day"] .ksgreen.hit{background:#F0FDF4;border-color:#16A34A}
+  html[data-theme="day"] .ksgname{color:#14532D}
+  html[data-theme="day"] .ksgreen .krnote{color:#4D7C5F}
+  html[data-theme="day"] .ksgreen .krm .kv.ok{color:#15803D}
+  html[data-theme="day"] .kshide{color:#5B5348;border-color:rgba(120,100,70,.2);background:#F5EFE4}
+  html[data-theme="day"] .ksft{background:linear-gradient(180deg,rgba(255,253,249,0) 0%,#FFFDF9 46%)}
 
   /* 자산 목록 — 화이트 카드 + 은은한 베이지 테두리 */
   html[data-theme="day"] main{background:#FFFFFF;border-color:rgba(120,100,70,.14);
@@ -1586,6 +1721,9 @@
     <div class="bar"><i id="prog"></i></div>
     <div class="barmeta">
       <span id="cd">2초마다 자동 갱신</span>
+      <!-- 🛡️ 킬 스위치(4종) · 🟢 매수 전환 그린라이트(3중 2) 상시 상태 배지 — 누르면 지금 지표 팝업 -->
+      <button class="kschip" id="ksChip" type="button" aria-haspopup="dialog" aria-expanded="false"
+              aria-label="킬 스위치 상태 — 눌러서 지금 지표 보기"><span class="ksi" aria-hidden="true">🛡️</span><span class="kst">킬 스위치</span> <b class="ksn">—/4</b></button>
       <span class="src" id="src">—</span>
     </div>
   </header>
@@ -1992,6 +2130,14 @@
 
         <div class="scard">
           <div class="srow">
+            <div class="srl"><b>킬 스위치 · 그린라이트 팝업</b><span>킬 스위치 4종 중 하나라도 닿거나 그린라이트 3개 중 2개가 충족되면 화면 가운데 팝업으로 알립니다 · 새 조건이 추가되거나 해제 뒤 재발동하면 다시 알림</span></div>
+            <button class="sw" id="swKs" type="button" role="switch" aria-checked="true" aria-label="킬 스위치 그린라이트 팝업"><i aria-hidden="true"></i></button>
+          </div>
+          <button class="sbtn" id="ksView" type="button" style="margin-top:.62em">🛡️ 킬 스위치 · 그린라이트 현재 상태 보기</button>
+        </div>
+
+        <div class="scard">
+          <div class="srow">
             <div class="srl"><b>실시간 자동 갱신</b><span id="vAutoNote">2초마다 시세를 새로 받습니다</span></div>
             <button class="sw" id="swAuto" type="button" role="switch" aria-checked="true" aria-label="실시간 자동 갱신"><i aria-hidden="true"></i></button>
           </div>
@@ -2049,6 +2195,22 @@
           <div class="snote" id="copyNote">지금 화면 그대로 — 종목 순서·추가/삭제 종목·테마·봉 단위·점멸·갱신 설정이 링크에 담겨 복사됩니다. 받은 사람이 열면 같은 화면으로 시작해요. 카톡·문자에 붙여 넣으세요.</div>
         </div>
 
+      </div>
+    </div>
+  </div>
+  <!-- 🛡️ 킬 스위치(4종) · 🟢 매수 전환 그린라이트(3중 2) 경고·점검 팝업 (2026-12-24 사용자 요청) -->
+  <div class="ksov" id="ksModal" role="dialog" aria-modal="true" aria-labelledby="ksTitle" aria-hidden="true">
+    <div class="ksbox" role="document">
+      <div class="kshd">
+        <h2 class="kstitle" id="ksTitle">🛡️ 킬 스위치 점검 · 0/4건 정상</h2>
+        <button class="ksx" id="ksX" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="kssub" id="ksSub">판정 대기 중…</div>
+      <div class="kscards" id="ksCards"></div>
+      <div class="ksgreen" id="ksGreen"></div>
+      <div class="ksft">
+        <button class="kshide" id="ksHide" type="button">오늘 숨기기</button>
+        <button class="ksok" id="ksOk" type="button">확인 (닫기)</button>
       </div>
     </div>
   </div>
@@ -5316,7 +5478,7 @@
   var renderT = 0;
   function renderSoon(){
     if(renderT) return;
-    renderT = setTimeout(function(){ renderT = 0; try{ renderAll(); }catch(e){} }, 80);
+    renderT = setTimeout(function(){ renderT = 0; try{ renderAll(); }catch(e){} try{ ksTick(); }catch(e){} }, 80);
   }
 
   function setStatus(kind, txt){
@@ -7705,6 +7867,7 @@
 
     Promise.all(waiting).then(function(){
       renderAll();
+      try{ ksTick(); }catch(e){}                     // 🛡️ 킬 스위치(4종) · 🟢 그린라이트(3중 2) 판정
       var okI = srcOk("idx") > 0, okC = srcOk("coin") > 0, okR = srcOk("kr") > 0,
           okA = srcOk("asia") > 0, okX = srcOk("xyz") > 0, okS = srcOk("stk") > 0;
       var okO = !hasOkx || srcOk("okx") > 0;
@@ -7768,6 +7931,7 @@
       ORDER.forEach(function(id){ if(c.s[id] && BY[id]){ state[id] = c.s[id]; any = true; } });
       if(c.k) ORDER.forEach(function(id){ if(c.k[id] && BY[id]) STK[id] = c.k[id]; });
       if(any){ renderAll(); setStatus("warn", "저장된 값 표시 · 갱신 중"); }
+      try{ ksTick(true); }catch(e){}              // 저장된 값으로는 배지만 맞춘다(팝업 판정은 신선한 시세가 온 뒤)
     }catch(e){}
   }
 
@@ -10493,6 +10657,337 @@
     return rows.map(function(r){ return {nm:r.nm, code:r.code, q:fxlQuote(r), state:(r.id && state[r.id]) || null}; });
   }
 
+  /* ═════════ 🛡️ 킬 스위치(4종) · 🟢 매수 전환 그린라이트(3중 2) — 2026-12-24 사용자 요청 ═════════
+     화면에 이미 로드된 실측값(state)만으로 판정한다. 값이 없거나 10분 넘게 오래된 값은 '미수신'으로 두고
+     임의로 추정하지 않는다.
+       · 킬 스위치 4종 — 하나라도 충족되면 빨간 경고 팝업
+           ① 글로벌 유동성 경보        us10y > 5.20  OR  dxy > 108.5     → 주식·코인 신규 매수 중단, 단기 현금 비중 상향
+           ② 유럽 재정 위기 전이 경보   frDeBp >= 160                     → 글로벌 위험자산 및 장기채 비중 20% 이상 축소
+           ③ 일본발 환율·자본 역류 경보 usdJpy >= 164                     → 엔화 투자성 매수 및 일본 장기채 접근 전면 보류
+           ④ 한국 수급 이탈 경보        usdKrw >= 1380 AND jpKr30yBp >= 25  → 국내 주식·부동산 레버리지 확대 중단 및 현금흐름 점검 전환
+       · 매수 전환 그린라이트 — us10y < 4.85 · dxy < 104 · frDeBp < 125 중 2개 이상 충족 → 초록 팝업
+     localStorage('apm.killswitch.v1'): 알림 on/off · 닫은 시각 · 킬/그린 서명(발동 조건)과 오늘 숨기기 날짜.
+     닫기·숨기기 뒤에도 조건 서명이 바뀌면(새 조건 추가 · 모두 해제 뒤 재발동) 즉시 다시 팝업한다. */
+  var KS_KEY = "apm.killswitch.v1";
+  var KS_FRESH_MS = 10 * 60 * 1000;      // 10분 넘은 값은 판정에서 제외(미수신)
+  var KS = {
+    on: true, closedAt: 0,
+    ks: { sig: "", hide: "" },
+    gl: { sig: "", hide: "" },
+    session: { ks: null, gl: null },
+    last: null
+  };
+  (function ksLoad(){
+    try{
+      var c = JSON.parse(localStorage.getItem(KS_KEY) || "null");
+      if(c && typeof c === "object"){
+        KS.on = c.on !== false;
+        KS.closedAt = Number(c.closedAt) || 0;
+        KS.ks.sig  = typeof c.ksSig === "string" ? c.ksSig : "";
+        KS.ks.hide = typeof c.ksHide === "string" ? c.ksHide : "";
+        KS.gl.sig  = typeof c.glSig === "string" ? c.glSig : "";
+        KS.gl.hide = typeof c.glHide === "string" ? c.glHide : "";
+      }
+    }catch(e){}
+  })();
+  function ksSave(){
+    try{
+      localStorage.setItem(KS_KEY, JSON.stringify({
+        on: KS.on, closedAt: KS.closedAt,
+        ksSig: KS.ks.sig, ksHide: KS.ks.hide,
+        glSig: KS.gl.sig, glHide: KS.gl.hide
+      }));
+    }catch(e){}
+  }
+  function ksToday(){
+    try{ return tzNow("Asia/Seoul").ymd; }catch(e){ return "0000-00-00"; }
+  }
+  /* 지표 실측값 — state[id]의 값이 없거나 오래됐으면 null(미수신). mul: jpkr30y 는 %p → bp(×100) */
+  function ksVal(id, mul){
+    var s = state[id];
+    if(!s || s.px == null) return null;
+    var v = Number(s.px);
+    if(!isFinite(v)) return null;
+    if(!s.t || (Date.now() - Number(s.t)) > KS_FRESH_MS) return null;
+    return mul ? v * mul : v;
+  }
+  function ksJpkrTxt(px){
+    if(px == null) return null;
+    var bp = px * 100;
+    var s1 = px > 0 ? "+" : (px < 0 ? "−" : "");
+    var s2 = bp > 0 ? "+" : (bp < 0 ? "−" : "");
+    return s1 + nf(Math.abs(px), 3) + "%p (" + s2 + nf(Math.abs(bp), 1) + "bp)";
+  }
+  function ksSigned(n, d){
+    return (n > 0 ? "+" : (n < 0 ? "−" : "")) + nf(Math.abs(n), d);
+  }
+  function ksMetric(label, val, base, margin, tone){
+    var miss = (val == null);
+    return '<div class="krm' + (miss ? ' miss' : '') + '">' +
+      '<span class="kl">' + label + '</span>' +
+      '<span class="kv ' + (miss ? '' : tone) + '">' + (miss ? '미수신' : val) + '</span>' +
+      '<span class="kbase">기준 ' + base + '</span>' +
+      (miss ? '' : '<span class="kmg ' + tone + '">' + margin + '</span>') +
+    '</div>';
+  }
+  function ksKillHTML(r){
+    return '<div class="krule' + (r.hit ? ' hit' : '') + '">' +
+      '<div class="krh"><span class="krname">' + r.name + '</span>' +
+        '<span class="krbadge ' + (r.hit ? 'hit' : 'ok') + '">' + (r.hit ? '발동' : '대기') + '</span></div>' +
+      '<div class="krnote">' + r.note + '</div>' +
+      '<div class="krmeta">' + r.rows.join("") + '</div>' +
+      '<div class="kract"><i aria-hidden="true">▶</i>' + r.act + '</div>' +
+    '</div>';
+  }
+  function ksGreenHTML(c){
+    var hit = c.greenN >= 2;
+    return '<div class="ksghd"><span class="ksgname">🟢 매수 전환 그린라이트</span>' +
+      '<span class="krbadge ' + (hit ? 'ghit' : 'ok') + '">' + c.greenN + '/3 충족</span></div>' +
+      '<div class="krnote">3개 중 2개 이상 동시 충족이면 매수 전환 검토</div>' +
+      '<div class="krmeta">' + c.green.join("") + '</div>';
+  }
+  function ksCalc(){
+    var v = {
+      frde: ksVal("frde"),
+      us10: ksVal("tnx"),
+      dxy:  ksVal("dxy"),
+      jpy:  ksVal("jpy"),
+      krw:  ksVal("krw"),
+      jpkrPx: ksVal("jpkr30y"),
+      jpkrBp: ksVal("jpkr30y", 100)
+    };
+    /* ── 킬 스위치 4종: 넘으면 발동 ── */
+    var k1a = v.us10 == null ? null : (v.us10 > 5.20);
+    var k1b = v.dxy  == null ? null : (v.dxy > 108.5);
+    var hit1 = (k1a === true) || (k1b === true);
+    var k2 = v.frde == null ? null : (v.frde >= 160);
+    var hit2 = k2 === true;
+    var k3 = v.jpy == null ? null : (v.jpy >= 164);
+    var hit3 = k3 === true;
+    var k4a = v.krw == null ? null : (v.krw >= 1380);
+    var k4b = v.jpkrBp == null ? null : (v.jpkrBp >= 25);
+    var hit4 = (k4a === true) && (k4b === true);
+    /* ── 매수 전환 그린라이트 3종: 아래로 내려가면 충족 ── */
+    var g1 = v.us10 == null ? null : (v.us10 < 4.85);
+    var g2 = v.dxy  == null ? null : (v.dxy < 104);
+    var g3 = v.frde == null ? null : (v.frde < 125);
+    var gIds = [], gN = 0;
+    if(g1 === true){ gIds.push("us10"); gN++; }
+    if(g2 === true){ gIds.push("dxy"); gN++; }
+    if(g3 === true){ gIds.push("frde"); gN++; }
+
+    function tone(met){ return met === true ? "over" : (met === false ? "ok" : "na"); }
+    function gtone(met){ return met === true ? "ok" : "na"; }
+
+    var kill = [
+      { id:"liq", name:"글로벌 유동성 경보", hit:hit1,
+        note:"위험자산 신규 진입 중단 · 하나라도 넘으면",
+        act:"주식·코인 신규 매수 중단, 단기 현금 비중 상향",
+        rows:[
+          ksMetric("미국채 10Y", v.us10 == null ? null : nf(v.us10, 2) + "%", "&gt; 5.20%",
+            v.us10 == null ? "" : ((v.us10 > 5.20 ? "초과 +" : "여유 ") + nf(Math.abs(v.us10 - 5.20), 2) + "%p"), tone(k1a)),
+          ksMetric("DXY 달러 지수", v.dxy == null ? null : nf(v.dxy, 3), "&gt; 108.5",
+            v.dxy == null ? "" : ((v.dxy > 108.5 ? "초과 +" : "여유 ") + nf(Math.abs(v.dxy - 108.5), 2)), tone(k1b))
+        ] },
+      { id:"eu", name:"유럽 재정 위기 전이 경보", hit:hit2,
+        note:"방어 모드 전환 · 고점 174.6bp 접근",
+        act:"글로벌 위험자산 및 장기채 비중 20% 이상 축소",
+        rows:[
+          ksMetric("FR vs DE 10Y", v.frde == null ? null : nf(v.frde, 1) + "bp", "≥ 160bp",
+            v.frde == null ? "" : ((v.frde >= 160 ? "초과 +" : "여유 ") + nf(Math.abs(v.frde - 160), 1) + "bp"), tone(k2))
+        ] },
+      { id:"jp", name:"일본발 환율·자본 역류 경보", hit:hit3,
+        note:"엔화·일본 장기채 진입 차단",
+        act:"엔화 투자성 매수 및 일본 장기채 접근 전면 보류",
+        rows:[
+          ksMetric("달러/엔", v.jpy == null ? null : nf(v.jpy, 2) + "엔", "≥ 164엔",
+            v.jpy == null ? "" : ((v.jpy >= 164 ? "초과 +" : "여유 ") + nf(Math.abs(v.jpy - 164), 2) + "엔"), tone(k3))
+        ] },
+      { id:"kr", name:"한국 수급 이탈 경보", hit:hit4,
+        note:"국내 레버리지 동결 · 두 조건 동시 충족",
+        act:"국내 주식·부동산 레버리지 확대 중단 및 현금흐름 점검 전환",
+        rows:[
+          ksMetric("원/달러", v.krw == null ? null : nf(v.krw, 2) + "원", "≥ 1,380원",
+            v.krw == null ? "" : ((v.krw >= 1380 ? "초과 +" : "여유 ") + nf(Math.abs(v.krw - 1380), 2) + "원"), tone(k4a)),
+          ksMetric("JP vs KR 30Y", ksJpkrTxt(v.jpkrPx), "≥ +25bp",
+            v.jpkrBp == null ? "" : ((v.jpkrBp >= 25 ? "초과 +" : "여유 ") + nf(Math.abs(v.jpkrBp - 25), 1) + "bp"), tone(k4b))
+        ] }
+    ];
+    var green = [
+      ksMetric("미국채 10Y", v.us10 == null ? null : nf(v.us10, 2) + "%", "&lt; 4.85%",
+        v.us10 == null ? "" : ((v.us10 < 4.85 ? "여유 +" : "여유 −") + nf(Math.abs(4.85 - v.us10), 2) + "%p"), gtone(g1)),
+      ksMetric("DXY 달러 지수", v.dxy == null ? null : nf(v.dxy, 3), "&lt; 104",
+        v.dxy == null ? "" : ((v.dxy < 104 ? "여유 +" : "여유 −") + nf(Math.abs(104 - v.dxy), 2)), gtone(g2)),
+      ksMetric("FR vs DE 10Y", v.frde == null ? null : nf(v.frde, 1) + "bp", "&lt; 125bp",
+        v.frde == null ? "" : ((v.frde < 125 ? "여유 +" : "여유 −") + nf(Math.abs(125 - v.frde), 1) + "bp"), gtone(g3))
+    ];
+    var ksIds = kill.filter(function(r){ return r.hit; }).map(function(r){ return r.id; });
+    return {
+      v: v, kill: kill, green: green,
+      n: ksIds.length, ksSig: ksIds.join(","),
+      greenN: gN, glSig: gN >= 2 ? gIds.join(",") : ""
+    };
+  }
+  function ksRenderChip(c){
+    var chip = document.getElementById("ksChip");
+    if(!chip) return;
+    var n = c.n, g = c.greenN;
+    var mode = n > 0 ? "alert" : (g >= 2 ? "green" : "idle");
+    var key = mode + "|" + n + "|" + g;
+    if(chip.getAttribute("data-k") === key) return;
+    chip.setAttribute("data-k", key);
+    chip.classList.toggle("alert", mode === "alert");
+    chip.classList.toggle("green", mode === "green");
+    chip.innerHTML = mode === "alert"
+      ? '<span class="ksi" aria-hidden="true">🚨</span><span class="kst">킬 스위치</span> <b class="ksn">' + n + '/4 발동</b>'
+      : (mode === "green"
+        ? '<span class="ksi" aria-hidden="true">🟢</span><span class="kst">그린라이트</span> <b class="ksn">' + g + '/3</b>'
+        : '<span class="ksi" aria-hidden="true">🛡️</span><span class="kst">킬 스위치</span> <b class="ksn">0/4</b> <span class="kssep" aria-hidden="true">·</span> <span class="kst">그린</span> <b class="ksn">' + g + '/3</b>');
+    chip.setAttribute("aria-label", mode === "alert" ? ("킬 스위치 " + n + "/4건 발동 — 눌러서 지금 지표 보기")
+      : (mode === "green" ? ("매수 전환 그린라이트 " + g + "/3 충족 — 눌러서 지금 지표 보기")
+      : ("킬 스위치 0/4 · 그린라이트 " + g + "/3 — 눌러서 지금 지표 보기")));
+  }
+  /* 조건 서명의 변화를 감지해 팝업 여부를 정한다(킬·그린 공통).
+     · 새 조건이 추가됐거나 모두 해제됐다가 재발동(prevIds에 없던 id가 생김이면) → 숨김·닫힘 기억을 무시하고 즉시
+     · 조건이 줄어든 경우 → 콘텐츠만 바꾸고 새 팝업은 띄우지 않는다
+     · 같은 조건 → 오늘 숨기기·이 세션에서 닫기였으면 뜨지 않는다 */
+  function ksStep(kind, sig, allowOpen){
+    var slot = KS[kind];
+    var prev = slot.sig || "";
+    if(!sig){
+      if(prev !== ""){ slot.sig = ""; ksSave(); }
+      KS.session[kind] = null;
+      return false;
+    }
+    var prevIds = prev ? prev.split(",") : [];
+    var curIds = sig.split(","), i, added = false;
+    for(i = 0; i < curIds.length; i++) if(prevIds.indexOf(curIds[i]) < 0) added = true;
+    if(added){
+      slot.sig = sig; slot.hide = ""; KS.session[kind] = null; ksSave();
+      return !!allowOpen;
+    }
+    if(sig !== prev){
+      slot.sig = sig; KS.session[kind] = sig; ksSave();
+      return false;
+    }
+    if(KS.session[kind] === sig) return false;
+    if(slot.hide === ksToday()) return false;
+    return !!allowOpen;
+  }
+  function ksPaintModal(c){
+    c = c || KS.last || ksCalc();
+    var box = document.getElementById("ksModal");
+    if(!box) return;
+    var n = c.n, g = c.greenN;
+    var mode = n > 0 ? "alert" : (g >= 2 ? "green" : "idle");
+    box.classList.toggle("alert", mode === "alert");
+    box.classList.toggle("green", mode === "green");
+    var t = document.getElementById("ksTitle");
+    if(t) t.textContent = mode === "alert" ? ("🚨 킬 스위치 경고 · " + n + "/4건 발동")
+      : (mode === "green" ? ("🟢 매수 전환 그린라이트 · " + g + "/3 충족")
+      : "🛡️ 킬 스위치 점검 · 0/4건 정상");
+    var sub = document.getElementById("ksSub");
+    if(sub) sub.textContent = "판정 " + kstTime() + " KST · 10분 지난 값은 미수신 처리";
+    var cards = document.getElementById("ksCards");
+    if(cards){
+      var html = '<div class="kssect"><span>🔴 킬 스위치 4종</span><em>▶ 발동 시 행동 지침</em></div>' + c.kill.map(ksKillHTML).join("");
+      if(cards.innerHTML !== html) cards.innerHTML = html;
+    }
+    var gr = document.getElementById("ksGreen");
+    if(gr){
+      gr.classList.toggle("hit", g >= 2);
+      var gh = ksGreenHTML(c);
+      if(gr.innerHTML !== gh) gr.innerHTML = gh;
+    }
+    var hb = document.getElementById("ksHide");
+    if(hb) hb.disabled = !(n > 0 || g >= 2);
+    var ob = document.getElementById("ksOk");
+    if(ob) ob.textContent = (n > 0 || g >= 2) ? "확인 (닫기)" : "닫기";
+  }
+  function ksShow(c){
+    var box = document.getElementById("ksModal");
+    if(!box) return;
+    c = c || KS.last || ksCalc();
+    KS.last = c;
+    box.classList.add("on");
+    box.setAttribute("aria-hidden", "false");
+    ksPaintModal(c);
+    var chip = document.getElementById("ksChip");
+    if(chip) chip.setAttribute("aria-expanded", "true");
+    try{ if(navigator.vibrate) navigator.vibrate(c.n > 0 ? [70, 50, 70] : (c.greenN >= 2 ? [45] : 12)); }catch(e){}
+  }
+  function ksClose(how){
+    var c = KS.last || ksCalc();
+    var today = ksToday(), any = false;
+    if(c.n > 0){
+      any = true;
+      if(how === "hide") KS.ks.hide = today;
+      KS.session.ks = c.ksSig || null;
+      if(c.ksSig) KS.ks.sig = c.ksSig;
+    }
+    if(c.greenN >= 2){
+      any = true;
+      if(how === "hide") KS.gl.hide = today;
+      KS.session.gl = c.glSig || null;
+      if(c.glSig) KS.gl.sig = c.glSig;
+    }
+    if(how === "hide" && !any) KS.ks.hide = today;
+    KS.closedAt = Date.now();
+    ksSave();
+    var box = document.getElementById("ksModal");
+    if(box){ box.classList.remove("on"); box.setAttribute("aria-hidden", "true"); }
+    var chip = document.getElementById("ksChip");
+    if(chip) chip.setAttribute("aria-expanded", "false");
+  }
+  /* 매 시세 갱신마다 판정 — soft: 저장된 값 복원 직후처럼 팝업 없이 배지/내용만 갱신할 때 */
+  function ksTick(soft){
+    var c = ksCalc();
+    KS.last = c;
+    ksRenderChip(c);
+    var box = document.getElementById("ksModal");
+    var isOpen = !!(box && box.classList.contains("on"));
+    if(isOpen) ksPaintModal(c);
+    if(soft) return;
+    var wantKs = ksStep("ks", c.ksSig, KS.on && c.n > 0);
+    var wantGl = false;
+    if(c.n === 0) wantGl = ksStep("gl", c.glSig, KS.on && c.greenN >= 2);
+    if(isOpen) return;
+    if(wantKs && c.n > 0) ksShow(c);
+    else if(wantGl && c.greenN >= 2 && c.n === 0) ksShow(c);
+  }
+  function setKs(on){
+    KS.on = !!on;
+    KS.session.ks = null; KS.session.gl = null;
+    ksSave();
+    syncSettingsUI();
+    toast(KS.on ? "킬 스위치·그린라이트 팝업 켜짐" : "킬 스위치·그린라이트 팝업 꺼짐 · 상태 배지는 그대로 보여요");
+    if(KS.on){ try{ ksTick(); }catch(e){} }
+  }
+  (function wireKs(){
+    var box = document.getElementById("ksModal");
+    var chip = document.getElementById("ksChip");
+    if(box){
+      box.addEventListener("click", function(e){ if(e.target === box) ksClose("ok"); });
+      var x = document.getElementById("ksX"); if(x) x.addEventListener("click", function(){ ksClose("ok"); });
+      var ok = document.getElementById("ksOk"); if(ok) ok.addEventListener("click", function(){ ksClose("ok"); });
+      var hd = document.getElementById("ksHide"); if(hd) hd.addEventListener("click", function(){ if(!hd.disabled) ksClose("hide"); });
+    }
+    if(chip){
+      chip.addEventListener("click", function(){
+        var c = ksCalc(); KS.last = c;
+        ksRenderChip(c);
+        ksShow(c);
+      });
+    }
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){
+        var b = document.getElementById("ksModal");
+        if(b && b.classList.contains("on")){ e.preventDefault(); ksClose("ok"); }
+      }
+    });
+    try{ ksTick(true); }catch(e){}
+  })();
+
   /* ───────── 시작 ───────── */
   applyPendingShare();             // 공유 링크(?z=·?j=)로 열었으면 그 설정을 먼저 저장소에 넣는다
   loadPrefs();                     // 삭제한 종목 · 사용자가 추가한 종목
@@ -10787,6 +11282,8 @@
     if(swA){ swA.classList.toggle("on", AUTO_ON); swA.setAttribute("aria-checked", AUTO_ON ? "true" : "false"); }
     var swL = document.getElementById("swLiq");
     if(swL){ swL.classList.toggle("on", LIQ_ON); swL.setAttribute("aria-checked", LIQ_ON ? "true" : "false"); }
+    var swK = document.getElementById("swKs");
+    if(swK){ swK.classList.toggle("on", KS.on); swK.setAttribute("aria-checked", KS.on ? "true" : "false"); }
     var cyBox = document.getElementById("sgCycle");
     if(cyBox){
       setSegOn(cyBox, function(b){ return Number(b.getAttribute("data-cyc")) === CYCLE; });
@@ -10982,6 +11479,8 @@
         if(b.id === "setx"){ closeSettings(); return; }
         if(b.id === "swFlash"){ setFlash(!FLASH_ON); return; }
         if(b.id === "swLiq"){ setLiq(!LIQ_ON); return; }
+        if(b.id === "swKs"){ setKs(!KS.on); return; }
+        if(b.id === "ksView"){ closeSettings(); var kc = ksCalc(); KS.last = kc; ksRenderChip(kc); ksShow(kc); return; }
         if(b.id === "swAuto"){ setAuto(!AUTO_ON); return; }
         if(b.id === "setCopy"){ copyAppLink(); return; }
         if(b.id === "setRefresh"){ manualRefresh(); return; }
