@@ -1380,10 +1380,11 @@
     .spbadge.sp-risk{animation:none;box-shadow:0 0 0 2px rgba(239,90,92,.55)}
     html[data-theme="day"] .spbadge.sp-risk{box-shadow:0 0 0 2px rgba(198,47,47,.5)}
   }
-  /* 목록 행 이름 바로 옆 상태 배지(달러/엔 — 2026-12-11 사용자 요청).
+  /* 목록 행 이름 바로 옆 상태 배지(달러/엔 — 2026-12-11 사용자 요청, 2026-12-24 FR vs DE 10Y·JP vs KR 30Y까지 왼쪽 통일).
      이름 기둥은 390px 화면에서 내용 폭이 약 114px이라 '달러/엔'(56.6px) 뒤에 남는 57px 안에
      접히지 않고 들어가야 한다 → 글씨 0.78em(≈13px)·좌우 여백 축소·최소폭 2.6em로 줄였다.
-     (넘치면 inline-block 이 다음 줄로 접혀 이름 두 줄 + 행 높이 증가가 된다) */
+     'FR vs DE 10Y'·'JP vs KR 30Y'는 이름만으로 기둥을 꽉 채워 배지가 바로 아랫줄 왼쪽으로 내려간다
+     (이름 칼럼을 넓히면 미니그래프 기둥이 다른 행과 어긋나므로 기둥 폭은 그대로 둔다). */
   .nm .nmsb{font-size:.78em;min-width:2.6em;margin-left:.34em;padding:.12em .34em .16em;
     border-radius:.34em;vertical-align:.14em;letter-spacing:-.02em}
   .nm .nmsb[hidden]{display:none}
@@ -3249,6 +3250,18 @@
     el.classList.remove("open", "ext");                     // 장중 광택 대신 상태 색을 쓴다
     var legA = (s && s.la != null && isFinite(s.la)) ? Number(s.la) : null;
     var lv = (s && s.px != null) ? spLevelOf(a, Number(s.px), legA) : null;
+    /* 상태 배지(안정·경계·주의·위험·발작)는 달러/엔과 같은 자리 — 왼쪽 이름(.nm) 옆.
+       오른쪽 숫자 칸에는 값만 남긴다(2026-12-24 사용자 요청 "주의 위험 왼쪽으로 몰아줘"). */
+    var nmsbEl = el.querySelector(".nm .nmsb");
+    if(nmsbEl){
+      if(lv){
+        nmsbEl.hidden = false;
+        nmsbEl.className = "spbadge nmsb sp-" + lv;
+        nmsbEl.textContent = spTxt(a, lv);
+      }else{
+        nmsbEl.hidden = true; nmsbEl.textContent = "";
+      }
+    }
     var ind = el.querySelector(".ind");
     if(ind) ind.style.background = lv ? spColor(lv) : "";
     el.classList.toggle("stale", !s || (Date.now() - (s.t || 0)) > STALE_MS);
@@ -3281,11 +3294,11 @@
       var invCol = spColor(lv === "risk" ? "risk" : "warn");
       var bpCol = px > 0 ? invCol : (lv ? spColor(lv) : "");
       pEl.innerHTML = '<span class="spbp"' + (bpCol ? ' style="color:' + bpCol + '"' : '') + '>' +
-        spBpFmt(a, px) + '</span><span class="spbadge sp-' + lv + '">' + spTxt(a, lv) + '</span>';
+        spBpFmt(a, px) + '</span>';
       athEl.innerHTML = '일본 <b>' + nf(legA, 3) + '%</b> · 한국 <b>' + nf(Number(s.lb), 3) + '%</b>' +
         (px > 0 ? ' · <b style="color:' + invCol + '">역전</b>' : '');
     }else{
-      pEl.innerHTML = '<span class="spbadge sp-' + lv + '">' + spTxt(a, lv) + '</span>';
+      pEl.innerHTML = '';
     }
     if(a.id === "jpkr30y"){
       /* ath는 위에서 채웠다 */
@@ -5350,7 +5363,7 @@
         '<div class="rc">'+
         '<div class="top">'+
           '<div class="nm"><span class="nl">'+rowName(a)+'</span>'+(a.tag?'<span class="tag">'+a.tag+'</span>':'')+
-            (a.id==="jpy"?'<span class="spbadge nmsb" id="nmsb-'+a.id+'" hidden></span>':'')+'</div>'+
+            ((a.id==="jpy"||a.id==="jpkr30y"||a.id==="frde")?'<span class="spbadge nmsb" id="nmsb-'+a.id+'" hidden></span>':'')+'</div>'+
           '<span class="spk" id="spk-'+a.id+'" role="button" tabindex="0" aria-label="확대 차트 보기"></span>'+
           '<div class="px">—</div>'+
           '<div class="pct flat">—</div>'+
@@ -5393,7 +5406,7 @@
     var pxEl = el.querySelector(".px"), pEl = el.querySelector(".pct"),
         dcEl = el.querySelector(".dc"), athEl = el.querySelector(".ath"),
         nmEl = el.querySelector(".nm .nl") || el.querySelector(".nm");
-    /* 이름 옆 상태 배지(지금은 달러/엔만) — 값이 없으면 숨기고, 있으면 단계 색·글자를 맞춘다.
+    /* 이름 옆 상태 배지(달러/엔 · FR vs DE 10Y · JP vs KR 30Y — 2026-12-24 왼쪽으로 통일) — 값이 없으면 숨기고, 있으면 단계 색·글자를 맞춘다.
        진짜인 위험은 .sp-risk·발작은 .sp-panic 이 붙어 CSS가 깜박임을 준다(2026-12-11 사용자 요청). */
     var nmsbEl = el.querySelector(".nm .nmsb");
 
