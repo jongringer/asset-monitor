@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌐 한국 3자산 × 달러(DXY) 시차 지도 — 가상화폐·한국 주식·한국 부동산</title>
+<meta name="description" content="DXY vs BTC 3년 역상관 실측(r −0.310 ~ −0.957)과 원화 기준 3자산(가상화폐 → 한국 주식 → 한국 부동산) 전달 시차 지도. DXY 106.06 · BTC −60.6% · 원/달러 1,332.8원 · 코스피 5,246 · 수도권 경매 1,819건 (2026.12.27 기준).">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌐%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://jongringer.github.io/asset-monitor/kr-assets-dxy.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="🌐 한국 3자산 × 달러(DXY) 시차 지도 — 가상화폐·한국 주식·한국 부동산">
+<meta property="og:description" content="시소(역상관)는 정상인데 달러 쪽이 무거워져 비트코인이 바닥까지 꺾인 상태. DXY 106.06(3년 p89) · BTC −60.6% · 원/달러 1,332.8원 · 코스피 5,246 · 경매 1,819건.">
+<meta property="og:url" content="https://jongringer.github.io/asset-monitor/kr-assets-dxy.html">
+<meta property="og:image" content="https://jongringer.github.io/asset-monitor/img/kr-assets-dxy-analysis.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🌐 한국 3자산 × 달러(DXY) 시차 지도">
+<meta name="twitter:description" content="DXY 106.06 vs BTC −60.6% — 3년 역상관 실측과 원화 기준 3자산 전달 시차. 현재 단계: 위험.">
+<meta name="twitter:image" content="https://jongringer.github.io/asset-monitor/img/kr-assets-dxy-analysis.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ── 한국 3자산 × 달러(DXY) 시차 지도 — 공개 공유용 단일 페이지 (2026-12-27)
+   크림 배경 #FAF8F3 · 딥 네이비 #1B365D · 골드 #C9A04A · 노안 맞춤 큰 글씨·넓은 행간
+   모바일 390px 한 벌 기준 — 넓은 화면에서는 860px 가운데 정렬로 키워 읽는다. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FAF8F3;color:#1E2A3A;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Samsung One UI',system-ui,sans-serif;
+  font-size:16px;line-height:1.62;letter-spacing:-0.2px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;letter-spacing:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px calc(34px + env(safe-area-inset-bottom))}
+
+/* 상단 공유 바 */
+.sharebar{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;margin:0 2px 10px}
+.backlink{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:#6B655B;
+  text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.copybtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:999px;
+  border:1px solid #D8CAA8;background:#FFFDF8;color:#1B365D;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;
+  cursor:pointer;box-shadow:0 2px 8px rgba(27,54,93,.08);transition:transform .12s ease,background .15s ease,color .15s ease,border-color .15s ease}
+.copybtn:active{transform:scale(.96)}
+.copybtn.done{background:#1B365D;border-color:#1B365D;color:#F7E7BC}
+.copybtn .ic{font-size:14px;line-height:1}
+
+/* 히어로 — 딥 네이비 + 골드 */
+.hero{position:relative;margin:0 0 12px;padding:20px 17px 18px 20px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(560px 280px at 92% -20%,rgba(230,194,122,.30),rgba(230,194,122,0) 62%),linear-gradient(135deg,#24497E 0%,#1B365D 48%,#12263F 100%);
+  border:1px solid #16304F;box-shadow:0 12px 26px rgba(27,54,93,.22)}
+.hero::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:#C9A04A}
+.hero-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-kicker{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;
+  background:rgba(230,194,122,.18);border:1px solid rgba(230,194,122,.55);color:#F0D08C;
+  font-size:11px;font-weight:900;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.hero-state{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;
+  background:#C62F2F;border:1px solid #F0B3AE;color:#FFFFFF;font-size:11.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.hero-state i{font-style:normal;width:7px;height:7px;border-radius:50%;background:#FFE1DD;display:inline-block}
+.hero h1{margin:12px 0 0;font-size:clamp(24px,6.6vw,36px);font-weight:900;line-height:1.24;letter-spacing:-.045em;color:#FFFFFF;word-break:keep-all}
+.hero h1 em{font-style:normal;color:#F0D08C}
+.hero b.lead{display:block;margin:10px 0 0;font-size:17px;font-weight:800;line-height:1.5;letter-spacing:-.03em;color:#E8EEF7;word-break:keep-all}
+.hero b.lead em{font-style:normal;color:#F0D08C}
+.hero-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:13px}
+.hero-flow span{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:3px 10px;border-radius:10px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#EFE8D8;
+  font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.hero-flow span small{font-size:10.5px;font-weight:700;color:#B9C8DD}
+.hero-flow span.hot{background:#E6C27A;border-color:#E6C27A;color:#3A2A05;font-weight:900}
+.hero-flow span.hot small{color:#6B4E12}
+.hero-flow i{font-style:normal;font-size:13px;font-weight:900;color:#E6C27A;line-height:1}
+.hero p.note{margin:11px 0 0;font-size:12px;font-weight:700;line-height:1.55;letter-spacing:-.2px;color:#B9C8DD;word-break:keep-all}
+
+/* 2×2 KPI */
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.kcard{position:relative;min-width:0;background:#FFFFFF;border:1px solid #E4DDD0;border-radius:15px;
+  overflow:hidden;box-shadow:0 6px 16px rgba(27,54,93,.07)}
+.kcard::before{content:'';position:absolute;left:0;top:0;right:0;height:4px;background:#1B365D}
+.kcard.b::before{background:#7FA1C3}
+.kcard.o::before{background:#DE8E8B}
+.kcard.g::before{background:#67A6A4}
+.kcard.p::before{background:#DFBE7A}
+.khead{min-height:40px;display:flex;align-items:center;gap:7px;padding:6px 11px;color:#1B365D;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+.kcard.b .khead{background:#F2F6FA}
+.kcard.o .khead{background:#FCF4F4}
+.kcard.g .khead{background:#F1F8F7}
+.kcard.p .khead{background:#FCF8EE}
+.khead .ic{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;line-height:1;
+  background:#FFFFFF;border:1px solid #D8E0EA}
+.kbody{padding:9px 11px 12px}
+.kval{font-size:clamp(23px,5.8vw,31px);font-weight:900;line-height:1.12;letter-spacing:-.045em;color:#1B365D;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.kcard.o .kval{color:#B93A30}
+.kcard.b .kval{color:#1E40AF}
+.kcard.g .kval{color:#1F6B4B}
+.kdesc{margin-top:5px;font-size:12.5px;color:#5B6472;line-height:1.5;font-weight:700;word-break:keep-all}
+.kdesc b{color:#1B365D;font-weight:900}
+
+/* 공통 섹션 */
+.sec{margin:22px 0 0}
+.sectitle{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 3px 10px}
+.sectitle h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-.04em;color:#1B365D;line-height:1.3;word-break:keep-all}
+.sectitle .no{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 7px;margin-right:7px;border-radius:8px;
+  background:#1B365D;color:#F0D08C;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;vertical-align:2px}
+.sectitle>span{flex:none;font-size:12px;font-weight:800;color:#8A6A22;white-space:nowrap}
+.card{background:#FFFFFF;border:1px solid #E4DDD0;border-radius:16px;padding:15px 14px;box-shadow:0 8px 20px rgba(27,54,93,.06)}
+
+/* 쉬운 한 줄 요약 */
+.plain{background:linear-gradient(135deg,#FFFDF8 0%,#F7F3EB 100%);border:1px solid #E4DDD0;border-radius:16px;padding:16px 15px;
+  box-shadow:0 8px 20px rgba(27,54,93,.06)}
+.plain .q{margin:0;font-size:19px;font-weight:900;line-height:1.45;letter-spacing:-.04em;color:#1B365D;word-break:keep-all}
+.plain .q em{font-style:normal;color:#C9A04A}
+.plain .sub{margin:8px 0 0;font-size:14px;font-weight:600;line-height:1.7;color:#3E4A5B;word-break:keep-all}
+.plain .sub b{font-weight:900;color:#1B365D}
+.plain ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.plain li{display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;line-height:1.62;color:#3E4A5B;word-break:keep-all}
+.plain li i{font-style:normal;flex:none;color:#C9A04A;font-weight:900;line-height:1.5}
+
+/* 01 · 실측 차트 */
+.chartbox{background:#FFFFFF;border:1px solid #E4DDD0;border-radius:16px;padding:9px 9px 10px;box-shadow:0 8px 20px rgba(27,54,93,.07)}
+.chartbox img{width:100%;height:auto;border-radius:10px;border:1px solid #EEE8DC}
+.chartcap{margin:9px 2px 0;font-size:12px;font-weight:700;line-height:1.55;color:#6B655B;word-break:keep-all}
+.chartcap b{color:#1B365D;font-weight:900}
+
+/* 비교표 */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:10px 8px;text-align:right;border-top:1px solid #EFE9DD;font-size:14.5px;line-height:1.35}
+.tbl th{font-size:12px;font-weight:900;color:#6B655B;border-top:0;padding:2px 8px 8px;letter-spacing:-.02em;vertical-align:bottom}
+.tbl th:first-child,.tbl td:first-child{text-align:left;font-weight:900;color:#1B365D;white-space:nowrap}
+.tbl td b{font-weight:900;color:#1B365D;font-variant-numeric:tabular-nums}
+.tbl td.price b{color:#1E40AF}
+.tbl td.ret b{color:#8A5A00}
+.tbl tr.cur td{background:#FCF8EE}
+.tbl tr.cur td:first-child{border-radius:10px 0 0 10px}
+.tbl tr.cur td:last-child{border-radius:0 10px 10px 0}
+.tbl tr.cur td small{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#E6C27A;color:#3A2A05;font-size:10px;font-weight:900;vertical-align:1px}
+.tnote{margin:10px 2px 0;font-size:12px;line-height:1.65;font-weight:700;color:#5B6472;word-break:keep-all}
+.tnote b{color:#1B365D;font-weight:900}
+
+/* 5단계 스펙트럼 */
+.spec{display:grid;grid-template-columns:1fr;gap:7px}
+.sp{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1px solid #E8E1D4}
+.sp .dot{flex:none;width:11px;height:11px;border-radius:50%}
+.sp .nm{flex:none;width:40px;font-size:14px;font-weight:900;letter-spacing:-.02em;color:#1B365D}
+.sp .cond{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.45;color:#5B6472;word-break:keep-all}
+.sp .nowtag{flex:none;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap;background:#F1EDE3;color:#8B8374}
+.sp.calm .dot{background:#157F4A}
+.sp.warn .dot{background:#B4650A}
+.sp.caut .dot{background:#C2410C}
+.sp.risk .dot{background:#C62F2F}
+.sp.panic .dot{background:#6D28D9}
+.sp.risk{background:#FDF3F2;border-color:#E9B4AF;box-shadow:0 4px 12px rgba(198,47,47,.12)}
+.sp.risk .nowtag{background:#C62F2F;color:#FFFFFF}
+.sp.now .nm{color:#B93A30}
+.spectxt{margin:11px 2px 0;font-size:13.5px;line-height:1.68;font-weight:600;color:#3E4A5B;word-break:keep-all}
+.spectxt b{color:#B93A30;font-weight:900}
+.spectxt em{font-style:normal;color:#1B365D;font-weight:900}
+
+/* 02 · SVG 시차 지도 */
+.flowbox{background:#FFFFFF;border:1px solid #E4DDD0;border-radius:16px;padding:10px;box-shadow:0 8px 20px rgba(27,54,93,.07)}
+.flowbox svg{width:100%;height:auto;max-width:620px;margin:0 auto}
+.flowleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 4px 0;font-size:12px;font-weight:800;color:#5B6472}
+.flowleg span{display:inline-flex;align-items:center;gap:5px}
+.flowleg i{font-style:normal;width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* 03 · 자산별 체크포인트 3카드 */
+.assets{display:flex;flex-direction:column;gap:11px}
+.acard{background:#FFFFFF;border:1px solid #E4DDD0;border-radius:16px;padding:14px 13px 13px 17px;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(27,54,93,.06)}
+.acard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px}
+.acard.c1::before{background:#C0392B}
+.acard.c2::before{background:#1B365D}
+.acard.c3::before{background:#C9A04A}
+.ahd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.ahd h3{margin:0;font-size:17px;font-weight:900;letter-spacing:-.04em;color:#1B365D;line-height:1.3;word-break:keep-all}
+.aspeed{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.acard.c1 .aspeed{background:#FCF0EE;border:1px solid #EFC0BA;color:#B93A30}
+.acard.c2 .aspeed{background:#EEF2F6;border:1px solid #C9D9E8;color:#1B365D}
+.acard.c3 .aspeed{background:#FCF8EE;border:1px solid #E6C27A;color:#8A6A22}
+.ablock{margin-top:9px}
+.ablock:first-of-type{margin-top:0}
+.ablock h4{margin:0 0 5px;font-size:12px;font-weight:900;letter-spacing:-.01em;color:#8A6A22;display:flex;align-items:center;gap:5px}
+.ablock h4::before{content:'';width:12px;height:2px;border-radius:2px;background:#C9A04A}
+.astats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.astat{min-width:0;padding:7px 9px;border-radius:10px;background:#FAF8F3;border:1px solid #EDE6D8}
+.astat small{display:block;font-size:10.5px;font-weight:800;color:#7D7462;line-height:1.3}
+.astat b{display:block;margin-top:1px;font-size:15px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.3;font-variant-numeric:tabular-nums;word-break:keep-all}
+.astat b.rd{color:#B93A30}
+.alist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.alist li{display:flex;align-items:flex-start;gap:7px;font-size:13.5px;font-weight:600;line-height:1.58;color:#3E4A5B;word-break:keep-all}
+.alist li i{font-style:normal;flex:none;color:#C9A04A;font-weight:900}
+.alist li b{font-weight:900;color:#1B365D}
+.apoint{margin:0;font-size:13.5px;font-weight:600;line-height:1.66;color:#1E2A3A;word-break:keep-all;padding:9px 11px;border-radius:11px;background:#F6F1E6;border:1px solid #EAE2D2}
+.apoint b{font-weight:900;color:#1B365D}
+
+/* 04 · 킬 스위치 */
+.kslist{display:flex;flex-direction:column;gap:8px}
+.ksrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:11px 12px;border-radius:12px;background:#FFFFFF;border:1px solid #E8E1D4}
+.ksrow .kn{font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.35;word-break:keep-all}
+.ksrow .kn small{display:block;font-size:11px;font-weight:700;color:#7D7462;letter-spacing:-.01em}
+.ksrow .kst{justify-self:end;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap;background:#F1F8F7;border:1px solid #C5E0DE;color:#1F6B4B}
+.ksrow .kst.off{background:#F1EDE3;border-color:#E0D8C6;color:#7D7462}
+.ksrow .kvals{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.ksrow .kv{min-width:0;padding:5px 8px;border-radius:8px;background:#FAF8F3;border:1px solid #EDE6D8}
+.ksrow .kv small{display:block;font-size:10px;font-weight:800;color:#7D7462;line-height:1.3}
+.ksrow .kv b{display:block;font-size:13.5px;font-weight:900;color:#1B365D;letter-spacing:-.02em;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ksrow .kv b.rd{color:#B93A30}
+.kstnote{margin:10px 2px 0;font-size:12px;line-height:1.65;font-weight:700;color:#5B6472;word-break:keep-all}
+.kstnote b{color:#B93A30;font-weight:900}
+
+/* 출처·고지 */
+.foot{margin:24px 0 0;padding:15px 14px;border-radius:16px;background:#F4EFE6;border:1px solid #E4DDD0}
+.foot h4{margin:0 0 6px;font-size:13px;font-weight:900;color:#1B365D;letter-spacing:-.02em}
+.foot p{margin:0 0 7px;font-size:12.5px;font-weight:600;line-height:1.68;color:#5B6472;word-break:keep-all}
+.foot p:last-child{margin-bottom:0}
+.foot b{color:#1B365D;font-weight:900}
+.foot .disc{color:#8A5A00;font-weight:800}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);max-width:86vw;
+  padding:10px 16px;border-radius:999px;background:#1B365D;color:#FFF;font-size:13px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 10px 24px rgba(18,38,63,.32);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 넓은 화면(태블릿·PC) — 노안 맞춤으로 조금 더 키운다 */
+@media (min-width:700px){
+  body{font-size:17px}
+  .wrap{padding:18px 26px 44px}
+  .sharebar{min-height:44px;margin-bottom:14px}
+  .hero{padding:26px 26px 24px 30px}
+  .hero b.lead{font-size:20px}
+  .hero-flow span{font-size:14px;min-height:34px;padding:4px 12px}
+  .kpi{gap:12px}
+  .kval{font-size:32px}
+  .kdesc{font-size:13.5px}
+  .sectitle h2{font-size:22px}
+  .plain .q{font-size:22px}
+  .plain li,.plain .sub{font-size:15px}
+  .tbl th,.tbl td{font-size:16px;padding:11px 10px}
+  .tbl th{font-size:13px}
+  .spec{grid-template-columns:1fr}
+  .sp .nm{font-size:15px;width:46px}
+  .sp .cond{font-size:14.5px}
+  .assets{gap:13px}
+  .astat b{font-size:17px}
+  .alist li,.apoint{font-size:15px}
+  .ksrow{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:2px 12px}
+  .ksrow .kvals{grid-column:2/3;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+  .ksrow .kst{grid-column:3/4;grid-row:1}
+  .ksrow .kn{grid-row:1;grid-column:1}
+}
+@media (max-width:359px){
+  .kpi{gap:7px}
+  .khead{font-size:11.5px;padding:5px 8px}
+  .kbody{padding:8px 8px 10px}
+  .kdesc{font-size:11.5px}
+  .astats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="sharebar">
+    <a class="backlink" href="./" aria-label="자산 모니터로 돌아가기">← 자산 모니터</a>
+    <button class="copybtn" id="copyBtn" type="button" aria-label="이 페이지 링크를 복사하기"><span class="ic" aria-hidden="true">🔗</span> 링크 복사</button>
+  </header>
+
+  <main>
+    <!-- 히어로 -->
+    <section class="hero" aria-label="핵심 요약">
+      <div class="hero-top">
+        <span class="hero-kicker">KR 3 ASSETS × DXY · 2026.12.27</span>
+        <span class="hero-state"><i aria-hidden="true"></i>현재 단계 · 위험</span>
+      </div>
+      <h1>한국 3자산 × <em>달러(DXY)</em> 시차 지도</h1>
+      <b class="lead">시소(역상관)는 정상인데 <em>달러 쪽이 무거워져</em> — 비트코인이 바닥까지 꺾인 상태.</b>
+      <div class="hero-flow" aria-hidden="true">
+        <span class="hot">글로벌 달러 <small>DXY 106.06</small></span><i>→</i>
+        <span>① 가상화폐 <small>실시간~수일</small></span><i>→</i>
+        <span>② 원/달러·코스피 <small>수주~수개월</small></span><i>→</i>
+        <span>③ 금리·서울 아파트 <small>수개월~1년</small></span>
+      </div>
+      <p class="note">DXY vs BTC 3년 역상관 실측(Yahoo Finance 755거래일)과 원화 기준 3자산 전달 경로를 한 장에 정리했습니다. 투자 권유가 아닙니다.</p>
+    </section>
+
+    <!-- 현재 상태 2×2 KPI -->
+    <section class="kpi" aria-label="현재 상태 요약 4지표">
+      <article class="kcard b">
+        <div class="khead"><span class="ic" aria-hidden="true">💵</span>DXY (달러인덱스)</div>
+        <div class="kbody">
+          <div class="kval">106.06</div>
+          <div class="kdesc">3년 <b>p89</b> · 3년 고점 109.96(25.01.13) · 킬 스위치 108.5까지 <b>+2.44</b></div>
+        </div>
+      </article>
+      <article class="kcard o">
+        <div class="khead"><span class="ic" aria-hidden="true">🪙</span>비트코인 (BTC)</div>
+        <div class="kbody">
+          <div class="kval">−60.6%</div>
+          <div class="kdesc">고점 $124,752.5 대비 · 현재 <b>$49,187</b> · 업비트 <b>6,663만 원</b> · 3년 p6</div>
+        </div>
+      </article>
+      <article class="kcard g">
+        <div class="khead"><span class="ic" aria-hidden="true">💱</span>원/달러 (USD/KRW)</div>
+        <div class="kbody">
+          <div class="kval">1,332.8원</div>
+          <div class="kdesc">12/24 서울 종가 1,335.40원 · 킬 스위치 1,380원까지 <b>+47.2원</b></div>
+        </div>
+      </article>
+      <article class="kcard p">
+        <div class="khead"><span class="ic" aria-hidden="true">🏚️</span>수도권 아파트 경매 (12/27)</div>
+        <div class="kbody">
+          <div class="kval">1,819건</div>
+          <div class="kdesc">AUCT · 서울 <b>586</b> · 경기 <b>872</b> · 인천 <b>361</b></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 쉬운 한 줄 요약 -->
+    <section class="sec" aria-label="쉬운 한 줄 요약">
+      <div class="plain">
+        <p class="q">“시소(역상관)는 정상인데 달러 쪽이 무거워져 비트코인이 바닥까지 꺾인 상태”</p>
+        <p class="sub">달러(DXY)와 비트코인은 3년 내내 <b>시소처럼 반대로</b> 움직여 왔어요. 최근에는 그 시소가 오히려 더 팽팽해졌는데(60일 가격 상관계수 <b>−0.957</b>, 30일 <b>−0.893</b>), 달러 쪽이 3년 <b>p89</b>까지 무거워지면서 비트코인이 <b>−60.6%($49,187)</b>까지 내려앉았어요.</p>
+        <ul>
+          <li><i>▸</i><span>가격 ‘레벨’은 최근 강하게 반대로 움직였지만, <b>하루하루 등락(일간 수익률)</b>은 3년 <b>−0.079</b>로 약한 역상관 — <b>31.5%</b>의 날은 오히려 같이 움직였어요.</span></li>
+          <li><i>▸</i><span>한국 자산은 이 달러 충격을 <b>가상화폐(실시간) → 주식·환율(수주~수개월) → 부동산(수개월~1년)</b> 순서로 늦게 받아요.</span></li>
+          <li><i>▸</i><span>지금은 5단계 중 <b>위험</b> 단계 — BTC 낙폭(−60.6%)이 −48%를 넘어선 상태이고, DXY가 <b>106.2</b>만 넘으면 ‘발작’ 조건도 함께 켜집니다.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 01 · DXY vs BTC 3년 역상관 실측 -->
+    <section class="sec" id="corr" aria-label="DXY vs BTC 3년 역상관 실측">
+      <div class="sectitle"><h2><span class="no">01</span>DXY vs BTC 3년 역상관 실측</h2><span>2023.12.26 ~ 2026.12.24 · 755거래일</span></div>
+
+      <div class="chartbox">
+        <img src="img/kr-assets-dxy-analysis.png" alt="DXY vs BTC 3년 역상관 실측 차트 — 2023-12-26~2026-12-24 Yahoo Finance 일별 종가 755거래일. 위: DXY(좌·빨강) 106.06(3년 p89) vs BTC(우·파랑) 49,187달러(고점 대비 -60.6%), DXY 108.5 킬 스위치 ①(3년 p98), BTC 3년 고점 124,753. 아래: 60일 롤링 상관계수 r(일간 로그수익률) 현재 -0.156(3년 p43, 안정 구간). 3년 가격 레벨 r -0.31, 1년 -0.55, 6개월 -0.60, 90일 -0.81, 30일 -0.89. 일간 수익률 r 3년 -0.08, 1년 -0.20, 6개월 -0.24, 90일 -0.18, 30일 -0.19." width="1600" height="900" decoding="async">
+        <p class="chartcap"><b>위</b> DXY(좌·빨강) vs BTC(우·파랑) · <b>아래</b> 60일 롤링 상관계수 r(일간 로그수익률, 60거래일 피어슨) — Yahoo Finance 일별 종가 DX-Y.NYB · BTC-USD</p>
+      </div>
+
+      <div class="sectitle" style="margin-top:16px"><h2 style="font-size:16px"><span class="no" style="background:#C9A04A;color:#3A2A05">표</span>가격 레벨 r vs 일간 수익률 r</h2><span>음수 = 역상관</span></div>
+      <div class="card" style="padding:8px 6px 10px">
+        <table class="tbl" aria-label="기간별 가격 레벨 피어슨 r과 일간 로그수익률 r 비교표">
+          <thead>
+            <tr><th scope="col">구간</th><th scope="col">가격 레벨 r</th><th scope="col">일간 수익률 r</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>3년</td><td class="price"><b>−0.310</b></td><td class="ret"><b>−0.079</b></td></tr>
+            <tr><td>1년</td><td class="price"><b>−0.550</b></td><td class="ret"><b>−0.199</b></td></tr>
+            <tr><td>6개월</td><td class="price"><b>−0.601</b></td><td class="ret"><b>−0.245</b></td></tr>
+            <tr><td>90일</td><td class="price"><b>−0.806</b></td><td class="ret"><b>−0.183</b></td></tr>
+            <tr><td>30일</td><td class="price"><b>−0.893</b></td><td class="ret"><b>−0.190</b></td></tr>
+            <tr class="cur"><td>60일 롤링<small>현재</small></td><td class="price"><b>−0.957</b></td><td class="ret"><b>−0.156</b></td></tr>
+          </tbody>
+        </table>
+        <p class="tnote" style="margin:8px 8px 0">· <b>가격 레벨 r</b> = 두 지수·가격의 ‘높낮이’가 반대로 가는지 — 최근 30일 <b>−0.893</b>, 60일 롤링 <b>−0.957</b>(3년 최저 −0.958 부근).<br>
+        · <b>일간 수익률 r</b> = 하루 등락이 반대로 움직였는지 — 3년 <b>−0.079</b>로 약함, 6개월 <b>−0.245</b>가 가장 강함.<br>
+        · 60일 롤링 <b>수익률</b> r 분위(3년): p25 −0.265 · p50 −0.106 · p75 +0.053 · p90 +0.132 · 최저 −0.479(26.08.19) · 최고 +0.251(24.11.26). 현재 −0.156(3년 <b>p43</b>, ‘안정’ 구간).<br>
+        · 3년 중 <b>31.5%</b>는 60일 수익률 r이 0보다 커서 ‘동조’했어요.</p>
+      </div>
+
+      <div class="sectitle" style="margin-top:16px"><h2 style="font-size:16px"><span class="no" style="background:#C9A04A;color:#3A2A05">현</span>지금 숫자 한눈에</h2><span>2026-12-24 종가</span></div>
+      <div class="card">
+        <table class="tbl" aria-label="최근 20·30·60·90일 DXY와 BTC 등락">
+          <thead><tr><th scope="col">최근</th><th scope="col">DXY 등락</th><th scope="col">BTC 등락</th></tr></thead>
+          <tbody>
+            <tr><td>20일</td><td class="price"><b>+2.31%</b></td><td class="ret"><b>−18.53%</b></td></tr>
+            <tr><td>30일</td><td class="price"><b>+3.06%</b></td><td class="ret"><b>−33.50%</b></td></tr>
+            <tr><td>60일</td><td class="price"><b>+4.54%</b></td><td class="ret"><b>−41.13%</b></td></tr>
+            <tr><td>90일</td><td class="price"><b>+6.43%</b></td><td class="ret"><b>−23.95%</b></td></tr>
+          </tbody>
+        </table>
+        <p class="tnote" style="margin:8px 8px 0">· <b>DXY 106.06</b> — 3년 p89 · 고점 109.96(25.01.13) · 저점 96.22(26.01.27) · p98 108.32 · 105 이상 139일 · 108.5 이상 12일.<br>
+        · <b>BTC $49,187</b>(장중 $49,249) — 고점 <b>$124,752.5</b>(25.10.06) 대비 <b>−60.6%</b> · 3년 p6 · 최대 낙폭 −64.7%(26.12.16).<br>
+        · 낙폭 분위(3년): p10 −48.0% · p25 −35.9% · p50 −15.6% · p75 −6.4% · p90 −1.8%.</p>
+      </div>
+
+      <div class="sectitle" style="margin-top:16px"><h2 style="font-size:16px"><span class="no" style="background:#C9A04A;color:#3A2A05">5</span>5단계 스펙트럼 — 안정 → 발작</h2><span>현재 <b style="color:#B93A30">위험</b></span></div>
+      <div class="card">
+        <div class="spec" role="list" aria-label="DXY와 BTC 낙폭 기준 5단계 스펙트럼">
+          <div class="sp calm" role="listitem"><span class="dot" aria-hidden="true"></span><span class="nm">안정</span><span class="cond">DXY &lt; 104.3</span><span class="nowtag">—</span></div>
+          <div class="sp warn" role="listitem"><span class="dot" aria-hidden="true"></span><span class="nm">경계</span><span class="cond">DXY 104.3 ~ 105.0</span><span class="nowtag">—</span></div>
+          <div class="sp caut" role="listitem"><span class="dot" aria-hidden="true"></span><span class="nm">주의</span><span class="cond">DXY 105.0 ~ 106.2</span><span class="nowtag">—</span></div>
+          <div class="sp risk now" role="listitem"><span class="dot" aria-hidden="true"></span><span class="nm">위험</span><span class="cond">DXY 106.2 ~ 108.5 <b>또는</b> BTC ≤ −48%</span><span class="nowtag">● 현재</span></div>
+          <div class="sp panic" role="listitem"><span class="dot" aria-hidden="true"></span><span class="nm">발작</span><span class="cond">DXY ≥ 108.5 <b>또는</b> DXY ≥ 106.2 &amp; BTC ≤ −60%</span><span class="nowtag">—</span></div>
+        </div>
+        <p class="spectxt">현재는 <b>위험</b> — DXY 106.06(3년 p89)에 BTC가 <b>−60.6%</b>로 −48%를 넘어섰기 때문입니다. 순수 DXY 기준으로는 발작(108.5)까지 <em>+2.44</em>가 남았지만, BTC가 이미 −60.6%라 <em>DXY가 106.2를 넘는 순간(+0.10)</em> ‘DXY ≥ 106.2 &amp; BTC ≤ −60%’ 발작 조건도 함께 충족됩니다.</p>
+      </div>
+    </section>
+
+    <!-- 02 · 한국(원화) 기준 3자산 전달 시차 지도 (SVG) -->
+    <section class="sec" id="flow" aria-label="한국 원화 기준 3자산 전달 시차 지도">
+      <div class="sectitle"><h2><span class="no">02</span>한국(원화) 기준 3자산 전달 시차 지도</h2><span>빠름 ← → 느림</span></div>
+      <div class="flowbox">
+        <svg viewBox="0 0 420 600" role="img" aria-label="글로벌 달러 유동성(DXY 106.06, 미 10년물 5.028%)에서 시작해 ① 가상화폐(BTC -60.6%, 실시간~수일), ② 한국 주식·원/달러(원/달러 1,332.78원 → 킬 스위치 1,380원, 코스피 5,246.43, 수주~수개월), ③ 한국 부동산(경매 1,819건, 서울 매물 130,302건, 수개월~1년) 순으로 전달되는 시차 지도">
+          <defs>
+            <linearGradient id="k3grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#C0392B"/><stop offset="0.5" stop-color="#1B365D"/><stop offset="1" stop-color="#C9A04A"/>
+            </linearGradient>
+            <marker id="k3arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#1B365D"/>
+            </marker>
+          </defs>
+
+          <!-- 출발점: 글로벌 달러 -->
+          <rect x="4" y="4" width="412" height="84" rx="14" fill="#F6F9FC" stroke="#D8E0EA"/>
+          <rect x="4" y="4" width="5" height="84" rx="2.5" fill="#1B365D"/>
+          <rect x="296" y="13" width="110" height="22" rx="11" fill="#EEF2F6" stroke="#C9D9E8"/>
+          <text x="351" y="28" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1B365D">DXY 106.06 · 3년 p89</text>
+          <text x="22" y="31" font-size="15.5" font-weight="900" fill="#1B365D">글로벌 달러 유동성</text>
+          <text x="22" y="52" font-size="11.5" font-weight="700" fill="#5B6472">미 10년물 5.028% · 달러가 3년 p89까지 무거워짐</text>
+          <text x="22" y="72" font-size="12" font-weight="800" fill="#1E2A3A">달러가 강해지면 → 글로벌 유동성이 먼저 조입니다</text>
+
+          <!-- 화살표 1 -->
+          <line x1="210" y1="90" x2="210" y2="118" stroke="#1B365D" stroke-width="2.4" marker-end="url(#k3arr)"/>
+          <rect x="100" y="96" width="220" height="18" rx="9" fill="#FAF8F3"/>
+          <text x="210" y="109" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8A6A22">달러 강세 → 위험자산·유동성 직격</text>
+
+          <!-- ① 가상화폐 -->
+          <rect x="4" y="126" width="412" height="116" rx="14" fill="#FFFFFF" stroke="#E4DDD0"/>
+          <rect x="4" y="126" width="5" height="116" rx="2.5" fill="#C0392B"/>
+          <rect x="296" y="136" width="110" height="22" rx="11" fill="#FCF0EE" stroke="#EFC0BA"/>
+          <text x="351" y="151" text-anchor="middle" font-size="10.5" font-weight="900" fill="#B93A30">실시간 ~ 수일</text>
+          <text x="22" y="152" font-size="16" font-weight="900" fill="#1B365D">① 가상화폐 (BTC)</text>
+          <text x="22" y="181" font-size="23" font-weight="900" fill="#C0392B">BTC −60.6%</text>
+          <text x="22" y="201" font-size="12" font-weight="800" fill="#1E2A3A">현재 $49,187 · 업비트 6,663만 원 · 3년 p6</text>
+          <text x="22" y="220" font-size="11.5" font-weight="700" fill="#5B6472">고점 $124,752.5(25.10.06) 대비 · 60일 가격 r −0.957</text>
+          <text x="22" y="236" font-size="11.5" font-weight="800" fill="#1B365D">가장 빠른 반영 — 달러·유동성 추세를 하루 단위로 직격</text>
+
+          <!-- 화살표 2 -->
+          <line x1="210" y1="244" x2="210" y2="272" stroke="#1B365D" stroke-width="2.4" marker-end="url(#k3arr)"/>
+          <rect x="84" y="250" width="252" height="18" rx="9" fill="#FAF8F3"/>
+          <text x="210" y="263" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8A6A22">원화 약세 → 외국인 수급 이탈 가속</text>
+
+          <!-- ② 한국 주식 · 원/달러 -->
+          <rect x="4" y="280" width="412" height="124" rx="14" fill="#FFFFFF" stroke="#E4DDD0"/>
+          <rect x="4" y="280" width="5" height="124" rx="2.5" fill="#1B365D"/>
+          <rect x="296" y="290" width="110" height="22" rx="11" fill="#EEF2F6" stroke="#C9D9E8"/>
+          <text x="351" y="305" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1B365D">수주 ~ 수개월</text>
+          <text x="22" y="306" font-size="16" font-weight="900" fill="#1B365D">② 한국 주식 · 원/달러</text>
+          <text x="22" y="335" font-size="21" font-weight="900" fill="#1B365D">원/달러 1,332.78원</text>
+          <text x="22" y="355" font-size="12" font-weight="800" fill="#B93A30">→ 킬 스위치 1,380원 (+47.22원 남음)</text>
+          <text x="22" y="375" font-size="11.5" font-weight="700" fill="#5B6472">코스피 5,246.43 · 코스닥 737.23 · 외국인 비중 37.27%(8개월래 최저)</text>
+          <text x="22" y="393" font-size="11.5" font-weight="700" fill="#5B6472">미 10년물 5.028% · 12/24 마감 · 다음 거래일 12/28(월)</text>
+
+          <!-- 화살표 3 -->
+          <line x1="210" y1="406" x2="210" y2="434" stroke="#1B365D" stroke-width="2.4" marker-end="url(#k3arr)"/>
+          <rect x="42" y="412" width="336" height="18" rx="9" fill="#FAF8F3"/>
+          <text x="210" y="425" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8A6A22">고환율 → 한은 금리 인하 지연 → 대출·매수심리 압박</text>
+
+          <!-- ③ 한국 부동산 -->
+          <rect x="4" y="442" width="412" height="128" rx="14" fill="#FFFFFF" stroke="#E4DDD0"/>
+          <rect x="4" y="442" width="5" height="128" rx="2.5" fill="#C9A04A"/>
+          <rect x="296" y="452" width="110" height="22" rx="11" fill="#FCF8EE" stroke="#E6C27A"/>
+          <text x="351" y="467" text-anchor="middle" font-size="10.5" font-weight="900" fill="#8A6A22">수개월 ~ 1년</text>
+          <text x="22" y="468" font-size="16" font-weight="900" fill="#1B365D">③ 한국 부동산 (서울 아파트)</text>
+          <text x="22" y="497" font-size="21" font-weight="900" fill="#1B365D">경매 1,819건</text>
+          <text x="22" y="517" font-size="12" font-weight="800" fill="#1E2A3A">서울 일별 매물 130,302건 (매매 86,502 · 전세 22,803 · 월세 20,997)</text>
+          <text x="22" y="536" font-size="11.5" font-weight="700" fill="#5B6472">대장 77곳 호가 −3.9% · 주간 매매 서울 −0.11% · 수도권 +0.01%</text>
+          <text x="22" y="555" font-size="11.5" font-weight="700" fill="#5B6472">토허제 11월 실거래 5,680건 · 신고가 33% · 하락 2%</text>
+
+          <!-- 속도 눈금 -->
+          <rect x="4" y="578" width="412" height="16" rx="8" fill="url(#k3grad)"/>
+          <text x="14" y="590" font-size="9.5" font-weight="900" fill="#FFFFFF">빠름 · 실시간</text>
+          <text x="406" y="590" text-anchor="end" font-size="9.5" font-weight="900" fill="#FFFFFF">느림 · 수개월~1년</text>
+        </svg>
+        <div class="flowleg" aria-hidden="true">
+          <span><i style="background:#C0392B"></i>① 가상화폐 (실시간~수일)</span>
+          <span><i style="background:#1B365D"></i>② 한국 주식·환율 (수주~수개월)</span>
+          <span><i style="background:#C9A04A"></i>③ 금리 경로·서울 아파트 (수개월~1년)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · 자산별 핵심 관찰 체크포인트 3카드 -->
+    <section class="sec" id="check" aria-label="자산별 핵심 관찰 체크포인트">
+      <div class="sectitle"><h2><span class="no">03</span>자산별 핵심 관찰 체크포인트</h2><span>3자산</span></div>
+      <div class="assets">
+
+        <!-- ① 가상화폐 -->
+        <article class="acard c1">
+          <div class="ahd"><h3>① 가상화폐 (BTC)</h3><span class="aspeed">반응 실시간 ~ 수일</span></div>
+          <div class="ablock">
+            <h4>지금 수치</h4>
+            <div class="astats">
+              <div class="astat"><small>BTC 고점 대비</small><b class="rd">−60.6%</b></div>
+              <div class="astat"><small>현재 BTC</small><b>$49,187</b></div>
+              <div class="astat"><small>업비트 원화</small><b>6,663만 원</b></div>
+              <div class="astat"><small>3년 백분위</small><b>p6</b></div>
+              <div class="astat"><small>DXY (달러)</small><b>106.06 · p89</b></div>
+              <div class="astat"><small>60일 가격 r</small><b class="rd">−0.957</b></div>
+            </div>
+          </div>
+          <div class="ablock">
+            <h4>볼 기준선</h4>
+            <ul class="alist">
+              <li><i>•</i><span><b>DXY 108.5</b> — 5단계 중 ‘발작’ 문턱(3년 p98·기준일 현재까지 +2.44)</span></li>
+              <li><i>•</i><span><b>DXY 106.2 &amp; BTC −60% 이하</b> — 동시 충족 시 ‘발작’ (DXY +0.10 남음)</span></li>
+              <li><i>•</i><span><b>BTC 고점 대비 −48%</b> — ‘위험’ 진입선 (이미 −60.6%로 통과)</span></li>
+            </ul>
+          </div>
+          <div class="ablock">
+            <h4>대응 포인트</h4>
+            <p class="apoint">비트코인은 3자산 중 <b>가장 빠른 선행 지표</b> — 달러와 유동성 충격을 실시간으로 먼저 맞습니다. 최근 30일 DXY <b>+3.06%</b> vs BTC <b>−33.50%</b>처럼 반대로 크게 벌어질 때는 방향 전환의 신호로 먼저 읽어요.</p>
+          </div>
+        </article>
+
+        <!-- ② 한국 주식 -->
+        <article class="acard c2">
+          <div class="ahd"><h3>② 한국 주식 (코스피)</h3><span class="aspeed">반응 수주 ~ 수개월</span></div>
+          <div class="ablock">
+            <h4>지금 수치</h4>
+            <div class="astats">
+              <div class="astat"><small>원/달러</small><b>1,332.78원</b></div>
+              <div class="astat"><small>12/24 서울 종가</small><b>1,335.40원</b></div>
+              <div class="astat"><small>코스피 (12/24 +0.44%)</small><b>5,246.43</b></div>
+              <div class="astat"><small>코스닥 (12/24 −0.45%)</small><b>737.23</b></div>
+              <div class="astat"><small>외국인 비중</small><b class="rd">37.27%</b></div>
+              <div class="astat"><small>미 10년물</small><b>5.028%</b></div>
+            </div>
+          </div>
+          <div class="ablock">
+            <h4>볼 기준선</h4>
+            <ul class="alist">
+              <li><i>•</i><span><b>USD/KRW 1,380원</b> — 킬 스위치 ④, 돌파 시 외국인 수급 이탈 가속 (+47.22원 남음)</span></li>
+              <li><i>•</i><span><b>US10Y 5.20%</b> — 글로벌 유동성 킬 스위치 (+0.17%p 남음, 현재 5.028%)</span></li>
+              <li><i>•</i><span><b>외국인 비중 37.27%</b> — 8개월래 최저 · 수급 취약 구간</span></li>
+            </ul>
+          </div>
+          <div class="ablock">
+            <h4>대응 포인트</h4>
+            <p class="apoint">환율은 한국 주식의 <b>수급 밸브</b> — 원/달러가 1,380원을 넘으면 외국인이 환차손을 피해 빠지며 하락이 빨라질 수 있어요. 지금은 1,332.78원으로 <b>47.2원 여유</b>가 있지만, 외국인 비중이 8개월래 최저인 점이 약점입니다. 12/25 성탄절·주말 휴장, 다음 거래일은 <b>12/28(월)</b>.</p>
+          </div>
+        </article>
+
+        <!-- ③ 한국 부동산 -->
+        <article class="acard c3">
+          <div class="ahd"><h3>③ 한국 부동산 (서울 아파트)</h3><span class="aspeed">반응 수개월 ~ 1년</span></div>
+          <div class="ablock">
+            <h4>지금 수치</h4>
+            <div class="astats">
+              <div class="astat"><small>AUCT 수도권 경매 (12/27)</small><b>1,819건</b></div>
+              <div class="astat"><small>서울 일별 매물 (12/27)</small><b>130,302건</b></div>
+              <div class="astat"><small>대장 77곳 호가 (12/23)</small><b class="rd">고점 대비 −3.9%</b></div>
+              <div class="astat"><small>주간 매매지수 (12/21 주)</small><b>서울 −0.11%</b></div>
+              <div class="astat"><small>토허제 11월 실거래</small><b>5,680건</b></div>
+              <div class="astat"><small>신고가 · 하락 거래</small><b>1,850(33%) · 124(2%)</b></div>
+            </div>
+          </div>
+          <div class="ablock">
+            <h4>볼 기준선</h4>
+            <ul class="alist">
+              <li><i>•</i><span><b>고환율 → 한은 금리 인하 지연 → 대출·매수심리 압박</b> — 환율 자체보다 이 ‘금리 경로’가 핵심</span></li>
+              <li><i>•</i><span><b>경매 1,819건</b>(서울 586 · 경기 872 · 인천 361) · <b>매물 130,302건</b>(매매 86,502 · 전세 22,803 · 월세 20,997) — 공급·매도 압력의 온도계</span></li>
+              <li><i>•</i><span><b>R-ONE 주간</b> 서울 −0.11% · 수도권 +0.01% · 경기 +0.08% · 인천 −0.01% — 하락 전환 여부</span></li>
+            </ul>
+          </div>
+          <div class="ablock">
+            <h4>대응 포인트</h4>
+            <p class="apoint">부동산은 가장 <b>느린 자산</b> — 달러·환율 충격이 금리를 거쳐 수개월~1년 늦게 옵니다. 지금은 주간 <b>−0.11%</b> 보합권에 신고가 비중 <b>33%</b>로 아직 강하지만, 경매·매물 증가와 주간 지수의 하락 전환을 함께 봐야 해요.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 · 킬 스위치 4종 요약 -->
+    <section class="sec" id="ks" aria-label="킬 스위치 4종 요약">
+      <div class="sectitle"><h2><span class="no">04</span>킬 스위치 4종 요약</h2><span>4종 + 원/달러</span></div>
+      <div class="kslist">
+        <div class="ksrow">
+          <div class="kn">미국채 10년물<small>글로벌 유동성 ①</small></div>
+          <span class="kst off">미달</span>
+          <div class="kvals">
+            <div class="kv"><small>현재</small><b>5.028%</b></div>
+            <div class="kv"><small>킬 스위치</small><b>&gt; 5.20%</b></div>
+            <div class="kv"><small>남은 거리</small><b class="rd">+0.17%p</b></div>
+          </div>
+        </div>
+        <div class="ksrow">
+          <div class="kn">달러인덱스 (DXY)<small>글로벌 유동성 ①</small></div>
+          <span class="kst off">미달</span>
+          <div class="kvals">
+            <div class="kv"><small>현재</small><b>106.06</b></div>
+            <div class="kv"><small>킬 스위치</small><b>&gt; 108.5</b></div>
+            <div class="kv"><small>남은 거리</small><b class="rd">+2.44</b></div>
+          </div>
+        </div>
+        <div class="ksrow">
+          <div class="kn">FR-DE 10Y 스프레드<small>유럽 재정 ② · 12/24 09:26 실측</small></div>
+          <span class="kst off">미달</span>
+          <div class="kvals">
+            <div class="kv"><small>현재</small><b>144.2bp</b></div>
+            <div class="kv"><small>킬 스위치</small><b>≥ 160bp</b></div>
+            <div class="kv"><small>남은 거리</small><b class="rd">+15.8bp</b></div>
+          </div>
+        </div>
+        <div class="ksrow">
+          <div class="kn">달러/엔 (USD/JPY)<small>일본발 역류 ③ · 12/24 09:26 실측</small></div>
+          <span class="kst off">미달</span>
+          <div class="kvals">
+            <div class="kv"><small>현재</small><b>161.78엔</b></div>
+            <div class="kv"><small>킬 스위치</small><b>≥ 164엔</b></div>
+            <div class="kv"><small>남은 거리</small><b class="rd">+2.22엔</b></div>
+          </div>
+        </div>
+        <div class="ksrow">
+          <div class="kn">원/달러 (USD/KRW)<small>한국 수급 이탈 ④</small></div>
+          <span class="kst off">미달</span>
+          <div class="kvals">
+            <div class="kv"><small>현재</small><b>1,332.78원</b></div>
+            <div class="kv"><small>킬 스위치</small><b>≥ 1,380원</b></div>
+            <div class="kv"><small>남은 거리</small><b class="rd">+47.22원</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="kstnote">현재 <b>킬 스위치 0종 발동</b>(4종 기준) — 다만 DXY가 <b>106.2</b>를 넘으면 BTC −60.6%와 겹쳐 DXY·BTC 스펙트럼상 ‘발작’ 조건이 함께 켜집니다. 가장 가까운 것은 달러/엔(+2.22엔)과 미국채 10년물(+0.17%p).</p>
+    </section>
+
+    <!-- 출처·고지 -->
+    <footer class="foot">
+      <h4>출처 · 기준일</h4>
+      <p><b>기준일 2026.12.27(일)</b> · 유럽·미국 시장은 직전 거래일(12/24) 종가 기준이며, FR-DE·달러/엔은 12/24 09:26 실측값입니다.</p>
+      <p>· DXY·BTC 3년 실측: Yahoo Finance 일별 종가 DX-Y.NYB · BTC-USD (2023-12-26 ~ 2026-12-24, 755거래일) · 60일 롤링 r(일간 로그수익률, 60거래일 피어슨).<br>
+      · 시세: 네이버 증권·업비트(코스피·코스닥·환율·BTC 원화) · Yahoo Finance(원/달러·DXY·미 10년물).<br>
+      · 부동산: AUCT(auct.kr) 수도권 아파트 경매 · 아실 서울 일별 매물 · 네이버 부동산 대장 단지 77곳 호가 · 국토교통부 토허제 11월 실거래(12/27 집계) · 한국부동산원 R-ONE 주간 매매가격지수(12/21 주).</p>
+      <p class="disc">이 페이지는 공개된 수치를 정리한 정보이며 <b>투자 권유·자문이 아닙니다</b>. 투자의 책임은 본인에게 있습니다.</p>
+    </footer>
+  </main>
+
+  <p style="margin:16px 4px 0;font-size:12px;font-weight:700;color:#8B8374;line-height:1.6">실시간 시세는 <a href="./" style="text-decoration:underline;text-underline-offset:2px;color:#1B365D">자산 모니터</a>에서 확인하세요 · 2026.12.27.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var toast = document.getElementById('toast');
+  var tT = 0, bT = 0;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(tT);
+    tT = setTimeout(function () { toast.classList.remove('on'); }, 2200);
+  }
+  function markDone() {
+    btn.classList.add('done');
+    btn.innerHTML = '<span class="ic" aria-hidden="true">✓</span> 링크 복사됨';
+    clearTimeout(bT);
+    bT = setTimeout(function () {
+      btn.classList.remove('done');
+      btn.innerHTML = '<span class="ic" aria-hidden="true">🔗</span> 링크 복사';
+    }, 2200);
+    say('링크를 복사했어요');
+  }
+  function legacyCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = location.href;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  btn.addEventListener('click', function () {
+    var fallback = function () {
+      if (legacyCopy()) markDone();
+      else say('주소창의 링크를 길게 눌러 복사해 주세요');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(markDone, fallback);
+    } else fallback();
+  });
+})();
+</script>
+</body>
+</html>
