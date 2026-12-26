@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🛡️ 아서 헤이즈 2027년 시장 시나리오 — 반등 → 동반 투매 → QE 이후 진바닥</title>
+<meta name="description" content="아서 헤이즈(Arthur Hayes)의 2027년 시장 시나리오 정리 — 1분기 비트코인 7만~9만 달러 단기 반등(데드캣 바운스) → AI 거품 붕괴발 2008년식 전 자산 동반 투매 → 대규모 양적완화(QE) 이후 진바닥. 단기 ZEC·HYPE·ENA·UNI, 장기 암호화폐 50% + 금 50%.">
+<meta name="theme-color" content="#FBF9F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛡️%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://jongringer.github.io/asset-monitor/arthur-hayes-2027.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="🛡️ 아서 헤이즈 2027년 시장 시나리오 — 반등 → 동반 투매 → QE 이후 진바닥">
+<meta property="og:description" content="1분기 비트코인 7만~9만 달러 단기 반등(데드캣 바운스) → AI 거품 붕괴발 2008년식 전 자산 동반 투매 → 대규모 양적완화(QE) 이후 진바닥. 단기 ZEC·HYPE·ENA·UNI, 장기 암호화폐 50% + 금 50%.">
+<meta property="og:url" content="https://jongringer.github.io/asset-monitor/arthur-hayes-2027.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🛡️ 아서 헤이즈 2027년 시장 시나리오">
+<meta name="twitter:description" content="1Q 반등(데드캣 바운스) → AI 거품 붕괴 동반 투매 → QE 이후 진바닥 · 단기 ZEC·HYPE·ENA·UNI · 장기 암호화폐 50% + 금 50%.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ── 아서 헤이즈 2027년 시장 시나리오 — 공개 공유용 단일 페이지 (2026-12-26)
+   UI 16번(크림·딥네이비 파스텔 데이터보드): 바탕 #F6F1E6 · 화이트 프레임 #FFFFFF/#E6E0D4
+   딥네이비 #1B365D · 골드 #C9A04A/#E6C27A · 2×2 파스텔 4색 KPI(스틸 블루·더스티 로즈·틸 세이지·소프트 골드).
+   모바일 390px 한 벌 기준 — 넓은 화면에서는 760px 가운데 정렬로 키워 읽는다. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F6F1E6;color:#3E3A33;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Samsung One UI',system-ui,sans-serif;
+  font-size:15px;line-height:1.5;letter-spacing:-0.2px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;letter-spacing:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:760px;margin:0 auto;padding:10px 16px calc(30px + env(safe-area-inset-bottom))}
+
+/* 상단 공유 바 — 돌아가기 링크 + 링크 복사 버튼 */
+.sharebar{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:38px;margin:0 2px 10px}
+.backlink{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#6B655B;
+  text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.copybtn{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:999px;
+  border:1px solid #D8CAA8;background:#FFFDF8;color:#1B365D;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;
+  cursor:pointer;box-shadow:0 2px 8px rgba(27,54,93,.08);transition:transform .12s ease,background .15s ease,color .15s ease,border-color .15s ease}
+.copybtn:active{transform:scale(.96)}
+.copybtn.done{background:#1B365D;border-color:#1B365D;color:#F7E7BC}
+.copybtn .ic{font-size:13px;line-height:1}
+
+/* ── 인사이트 카드(in-note fk) 기본 골격 ─────────────────────────────── */
+.in-note{margin:0;padding:16px 15px 15px;border-radius:18px;background:#FBF9F4;border:1px solid #E6E0D4;
+  box-shadow:0 10px 24px rgba(27,54,93,.08);position:relative;overflow:hidden}
+.in-note::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#1B365D 0%,#7FA1C3 52%,#E6C27A 100%)}
+.in-note-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.in-note-ttl{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.in-note-ic{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  font-size:16px;background:#FFFFFF;border:1px solid #E6E0D4;color:#1B365D;
+  box-shadow:0 2px 6px rgba(27,54,93,.10)}
+.in-note-ttl h1{margin:0;font-size:17px;font-weight:900;letter-spacing:-0.6px;color:#1B365D;line-height:1.3;word-break:keep-all}
+.in-note-ttl p{margin:3px 0 0;font-size:12px;font-weight:700;color:#6B655B;letter-spacing:-0.25px;line-height:1.4;word-break:keep-all}
+.in-note-date{flex:none;font-size:11px;font-weight:800;color:#8A6A22;background:#FCF8EE;border:1px solid #E6C27A;
+  border-radius:999px;padding:4px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fk-rule{position:relative;height:4px;border-radius:2px;margin:0 1px 12px;
+  background:linear-gradient(#EAE5DC,#EAE5DC) center/100% 1.5px no-repeat}
+.fk-rule::before{content:'';position:absolute;left:0;top:0;width:72px;height:4px;border-radius:2px;background:#E6C27A}
+.fk-sectitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 3px 7px}
+.fk-sectitle h2{margin:0;font-size:14px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.35;word-break:keep-all}
+.fk-sectitle>span{flex:none;font-size:10.5px;font-weight:800;color:#6B655B;white-space:nowrap}
+
+/* ── 히어로 — 딥 네이비 + 골드 한 줄 결론 ─────────────────────────── */
+.ah-hero{position:relative;margin:0 0 4px;padding:16px 15px 16px 18px;border-radius:15px;overflow:hidden;
+  background:radial-gradient(520px 260px at 92% -20%,rgba(230,194,122,.30),rgba(230,194,122,0) 62%),linear-gradient(135deg,#24497E 0%,#1B365D 48%,#12263F 100%);
+  border:1px solid #16304F;box-shadow:0 10px 22px rgba(27,54,93,.20)}
+.ah-hero::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#E6C27A}
+.ah-hero-kicker{display:inline-flex;align-items:center;gap:6px;height:21px;padding:0 9px;border-radius:999px;
+  background:rgba(230,194,122,.18);border:1px solid rgba(230,194,122,.55);color:#F0D08C;
+  font-size:9.5px;font-weight:900;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.ah-hero b.lead{display:block;margin:10px 0 0;font-size:17.5px;font-weight:900;line-height:1.46;letter-spacing:-.045em;color:#FFFFFF;word-break:keep-all}
+.ah-hero b.lead em{font-style:normal;color:#F0D08C}
+.ah-hero-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:11px}
+.ah-hero-flow span{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:9px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#EFE8D8;
+  font-size:11px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.ah-hero-flow span.hot{background:#E6C27A;border-color:#E6C27A;color:#3A2A05;font-weight:900}
+.ah-hero-flow span.cold{background:rgba(241,126,126,.20);border-color:rgba(241,126,126,.55);color:#FFD2CC}
+.ah-hero-flow i{font-style:normal;font-size:11px;font-weight:900;color:#E6C27A;line-height:1}
+.ah-hero p.note{margin:10px 0 0;font-size:11px;font-weight:700;line-height:1.55;letter-spacing:-.2px;color:#B9C8DD;word-break:keep-all}
+
+/* ── 2×2 파스텔 4색 KPI ─────────────────────────────────────────────── */
+.fk-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fk-qcard{position:relative;min-width:0;background:#FFFFFF;border:1px solid #E6E0D4;border-radius:13px;
+  overflow:hidden;box-shadow:0 5px 14px rgba(27,54,93,.06)}
+.fk-qcard::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:#1B365D}
+.fk-qcard.b::before{background:#7FA1C3}
+.fk-qcard.o::before{background:#DE8E8B}
+.fk-qcard.g::before{background:#67A6A4}
+.fk-qcard.p::before{background:#DFBE7A}
+.fk-qhead{height:36px;display:flex;align-items:center;gap:6px;padding:0 9px;color:#1B365D}
+.fk-qhead.b{background:#F2F6FA}
+.fk-qhead.o{background:#FCF4F4}
+.fk-qhead.g{background:#F1F8F7}
+.fk-qhead.p{background:#FCF8EE}
+.fk-qhead .ic{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;line-height:1;
+  background:#FFFFFF;border:1px solid #D8E0EA}
+.fk-qcard.b .fk-qhead .ic{border-color:#C9D9E8}
+.fk-qcard.o .fk-qhead .ic{border-color:#F0D2D1}
+.fk-qcard.g .fk-qhead .ic{border-color:#C5E0DE}
+.fk-qcard.p .fk-qhead .ic{border-color:#EBD9B4}
+.fk-qhead b{font-size:11.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fk-qbody{padding:8px 9px 9px}
+.fk-qbody .ival{font-size:20px;font-weight:900;line-height:1.14;letter-spacing:-.045em;color:#1B365D;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.fk-qcard.b .fk-qbody .ival{color:#1E40AF}
+.fk-qcard.o .fk-qbody .ival{color:#9E3A36}
+.fk-qcard.g .fk-qbody .ival{color:#1F6B4B}
+.fk-qbody .ival.sm{font-size:17px;letter-spacing:-.05em}
+.fk-qbody .idesc{font-size:10.5px;color:#6B655B;line-height:1.42;margin-top:3px;font-weight:700;word-break:keep-all}
+.fk-src{margin:6px 2px 0;font-size:10.5px;line-height:1.5;font-weight:700;color:#7D7462;word-break:keep-all}
+.fk-src b{color:#1B365D;font-weight:800}
+
+/* ── 02 · 시나리오 흐름 그래프 ───────────────────────────────────────── */
+.ah-chart{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:15px;padding:8px 6px 4px;
+  box-shadow:0 6px 16px rgba(27,54,93,.07)}
+.ah-chart svg{width:100%;height:auto;display:block}
+.ah-legend{display:grid;grid-template-columns:1fr;gap:6px;margin:9px 2px 0}
+.ah-lg{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;border-radius:11px;border:1px solid #E6E0D4;background:#FFFFFF;min-width:0}
+.ah-lg .no{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;
+  font-size:10.5px;font-weight:900;color:#FFFFFF;line-height:1}
+.ah-lg p{margin:0;flex:1;min-width:0;font-size:11.5px;font-weight:600;line-height:1.55;letter-spacing:-.22px;color:#3E4756;word-break:keep-all}
+.ah-lg p b{font-weight:900;color:#1B365D}
+.ah-lg.l1{background:#F1F8F7;border-color:#C9E2DE}
+.ah-lg.l1 .no{background:#2F7A78}
+.ah-lg.l2{background:#FCF4F4;border-color:#F0D2D1}
+.ah-lg.l2 .no{background:#B33A3A}
+.ah-lg.l2 p b{color:#9E3A36}
+.ah-lg.l3{background:#F2F6FA;border-color:#D6E2EE}
+.ah-lg.l3 .no{background:#1B365D}
+.ah-warnline{display:flex;align-items:flex-start;gap:6px;margin:8px 2px 0;padding:8px 10px;border-radius:11px;
+  background:#FCF8EE;border:1px solid #EFE1C0;font-size:11px;font-weight:700;line-height:1.5;color:#7A6535;word-break:keep-all}
+.ah-warnline b{color:#8A5A00;font-weight:900}
+.ah-warnline i{font-style:normal;flex:none;line-height:1.5}
+
+/* ── 03 · 한눈 비교표 ───────────────────────────────────────────────── */
+.ah-cmp{border:1px solid #EAE5DC;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 4px 12px rgba(27,54,93,.04)}
+.ah-cmp-h,.ah-cmp-r{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);column-gap:4px;align-items:center}
+.ah-cmp-h{padding:8px 7px;background:#EEF3F8;border-bottom:1px solid #EAE5DC;font-size:9px;font-weight:900;color:#1B365D;letter-spacing:-.02em;line-height:1.25;text-align:center}
+.ah-cmp-h span:first-child{text-align:left;color:#7D7462}
+.ah-cmp-r{padding:8px 7px;border-top:1px solid #EAE5DC;background:#FFFFFF;min-width:0}
+.ah-cmp-h+.ah-cmp-r{border-top:0}
+.ah-cmp-r.alt{background:#FAF8F3}
+.ah-cmp-r .k{font-size:9.5px;font-weight:900;color:#7D7462;letter-spacing:-.01em;line-height:1.3}
+.ah-cmp-r .v{font-size:10.5px;font-weight:800;color:#1B365D;letter-spacing:-.02em;line-height:1.4;text-align:center;word-break:keep-all}
+.ah-cmp-r .v small{display:block;font-size:9px;font-weight:700;color:#7D7462;letter-spacing:-.01em;line-height:1.35;margin-top:1px}
+.ah-cmp-r .v.hot{color:#1F6B4B}
+.ah-cmp-r .v.cold{color:#B33A3A}
+.ah-cmp-r .v.blue{color:#1B365D}
+.ah-cmp-note{margin:6px 2px 0;font-size:10px;font-weight:700;line-height:1.5;color:#7D7462;word-break:keep-all}
+
+/* ── 03 · 단계별 상세 카드 ─────────────────────────────────────────── */
+.ah-stage{position:relative;border:1px solid #E6E0D4;border-radius:13px;background:#FFFFFF;padding:11px 12px 11px 15px;
+  box-shadow:0 4px 12px rgba(27,54,93,.04);overflow:hidden;min-width:0}
+.ah-stage::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#67A6A4}
+.ah-stage.s2::before{background:#C9605C}
+.ah-stage.s3::before{background:#1B365D}
+.ah-stage-hd{display:flex;align-items:center;gap:7px;min-width:0}
+.ah-stepno{flex:none;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;
+  background:#F1F8F7;border:1px solid #C5E0DE;color:#1F6B4B;font-size:10px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;line-height:1}
+.ah-stage.s2 .ah-stepno{background:#FCF4F4;border-color:#F0D2D1;color:#B33A3A}
+.ah-stage.s3 .ah-stepno{background:#EEF3F8;border-color:#D8E0EA;color:#1B365D}
+.ah-stage-hd h3{margin:0;flex:1;min-width:0;font-size:14px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.32;word-break:keep-all}
+.ah-stage-sub{margin:2px 0 0 2px;font-size:10.5px;font-weight:800;color:#7D7462;letter-spacing:-.01em;line-height:1.4}
+.ah-stage ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.ah-stage li{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.ah-stage li .b{flex:none;width:16px;height:16px;margin-top:2px;border-radius:5px;display:grid;place-items:center;
+  background:#F1F8F7;border:1px solid #C5E0DE;color:#1F6B4B;font-size:9px;font-weight:900;line-height:1}
+.ah-stage.s2 li .b{background:#FCF4F4;border-color:#F0D2D1;color:#B33A3A}
+.ah-stage.s3 li .b{background:#EEF3F8;border-color:#D8E0EA;color:#1B365D}
+.ah-stage li p{margin:0;flex:1;min-width:0;font-size:11.8px;font-weight:600;line-height:1.58;letter-spacing:-.22px;color:#3E4756;word-break:keep-all}
+.ah-stage li p b{font-weight:900;color:#1B365D}
+.ah-stage.s2 li p b{color:#9E3A36}
+.ah-stage-pt{margin:9px 0 0;padding:7px 9px;border-radius:9px;background:#FCF8EE;border:1px dashed #E6C27A;
+  font-size:11px;font-weight:800;line-height:1.5;color:#7A6535;letter-spacing:-.2px;word-break:keep-all}
+.ah-stage-pt b{font-weight:900;color:#1B365D}
+.ah-stage.s2 .ah-stage-pt{background:#FCF4F4;border-color:#F0D2D1;color:#7E3B38}
+.ah-stage.s2 .ah-stage-pt b{color:#9E3A36}
+.ah-stage.s3 .ah-stage-pt{background:#F2F6FA;border-color:#D6E2EE;color:#3E5473}
+.ah-stage.s3 .ah-stage-pt b{color:#1B365D}
+
+/* ── 04 · 고점 경보 체크포인트 ──────────────────────────────────────── */
+.ah-check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ah-chk{position:relative;border:1px solid #E6E0D4;border-radius:12px;background:#FFFFFF;padding:10px 10px 10px 12px;
+  box-shadow:0 4px 12px rgba(27,54,93,.04);overflow:hidden;min-width:0}
+.ah-chk::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#DFBE7A}
+.ah-chk.red::before{background:#C9605C}
+.ah-chk .tag{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;
+  background:#FCF8EE;border:1px solid #EBD9B4;color:#8A6A22;font-size:9.5px;font-weight:900;line-height:1;white-space:nowrap}
+.ah-chk.red .tag{background:#FCF4F4;border-color:#F0D2D1;color:#B33A3A}
+.ah-chk b.nm{display:block;margin-top:6px;font-size:13px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.3;word-break:keep-all}
+.ah-chk p{margin:3px 0 0;font-size:10.8px;font-weight:600;line-height:1.52;letter-spacing:-.2px;color:#4A5361;word-break:keep-all}
+.ah-chk p b{font-weight:900;color:#1B365D}
+
+/* ── 05 · 포트폴리오 전략 ──────────────────────────────────────────── */
+.ah-strat{display:grid;grid-template-columns:1fr;gap:8px}
+.ah-scard{border:1px solid #E6E0D4;border-radius:13px;background:#FFFFFF;overflow:hidden;box-shadow:0 5px 14px rgba(27,54,93,.06);min-width:0}
+.ah-shd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid #E6E0D4}
+.ah-scard.short .ah-shd{background:#FCF8EE;border-bottom-color:#EFE1C0}
+.ah-scard.long .ah-shd{background:#F2F6FA;border-bottom-color:#D6E2EE}
+.ah-shd b{font-size:13.5px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.3}
+.ah-shd span{flex:none;font-size:10px;font-weight:900;letter-spacing:-.01em;padding:2px 8px;border-radius:999px;line-height:1.5;white-space:nowrap}
+.ah-scard.short .ah-shd span{background:#E6C27A;color:#3A2A05}
+.ah-scard.long .ah-shd span{background:#1B365D;color:#F7E7BC}
+.ah-sbd{padding:10px 11px 11px}
+.ah-tickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ah-tk{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:10px;background:#1B365D;border-bottom:3px solid #C9A04A;min-width:0}
+.ah-tk b{font-size:14px;font-weight:900;letter-spacing:.02em;color:#FAF9F5;line-height:1.2;white-space:nowrap}
+.ah-tk small{font-size:9.5px;font-weight:700;color:#C9D8EC;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ah-tk span{display:flex;flex-direction:column;min-width:0}
+.ah-hint{margin:8px 0 0;font-size:11px;font-weight:800;line-height:1.5;color:#1B365D;letter-spacing:-.2px;word-break:keep-all}
+.ah-hint i{font-style:normal;color:#C9A04A;margin-right:4px}
+.ah-excl{display:flex;align-items:center;gap:6px;margin:0 0 9px;padding:7px 9px;border-radius:10px;background:#FCF4F4;border:1px solid #F0D2D1;
+  font-size:11.5px;font-weight:900;letter-spacing:-.02em;color:#9E3A36;line-height:1.4;word-break:keep-all}
+.ah-excl i{font-style:normal;flex:none}
+.ah-alloc{display:flex;align-items:center;gap:10px;min-width:0}
+.ah-donut{flex:none;width:104px;height:104px}
+.ah-donut svg{width:100%;height:100%}
+.ah-alloclg{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ah-alloclg .row{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#1B365D;letter-spacing:-.02em;white-space:nowrap}
+.ah-alloclg .row i{flex:none;width:11px;height:11px;border-radius:3px}
+.ah-alloclg .row i.nv{background:#1B365D}
+.ah-alloclg .row i.gd{background:#C9A04A}
+.ah-alloclg .row small{margin-left:auto;font-size:10.5px;font-weight:800;color:#7D7462}
+.ah-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:6px;background:#F3EEE2}
+.ah-bar i{display:block;height:100%}
+.ah-bar i.nv{width:50%;background:#1B365D}
+.ah-bar i.gd{width:50%;background:#C9A04A}
+.ah-allocap{margin:6px 0 0;font-size:10px;font-weight:700;line-height:1.45;color:#7D7462;word-break:keep-all}
+
+/* 전략 비교표 */
+.ah-tbl{margin-top:10px;border:1px solid #EAE5DC;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 4px 12px rgba(27,54,93,.04)}
+.ah-trow{padding:9px 10px;border-top:1px solid #EAE5DC;min-width:0}
+.ah-trow:first-child{border-top:0}
+.ah-thd{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.ah-tno{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#EEF3F8;border:1px solid #D8E0EA;
+  font-size:10.5px;font-weight:900;color:#1B365D;line-height:1}
+.ah-thd b{font-size:12.5px;font-weight:900;letter-spacing:-.03em;color:#1B365D;line-height:1.3}
+.ah-pill{margin-left:auto;flex:none;display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;
+  font-size:9.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;line-height:1}
+.ah-pill.gold{background:#FCF8EE;border:1px solid #EBD9B4;color:#8A6A22}
+.ah-pill.navy{background:#EEF3F8;border:1px solid #D8E0EA;color:#1B365D}
+.ah-kv{display:flex;align-items:flex-start;gap:7px;padding:2px 0;min-width:0}
+.ah-kv>span{flex:none;width:44px;font-size:10px;font-weight:800;color:#7D7462;line-height:1.7;white-space:nowrap}
+.ah-kv p{margin:0;flex:1;min-width:0;font-size:11.5px;font-weight:600;color:#3E4756;line-height:1.58;letter-spacing:-.22px;word-break:keep-all}
+.ah-kv p b{font-weight:900;color:#1B365D}
+
+/* 면책 */
+.ah-disc{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#F6F1E6;border:1px dashed #D8CAA8;
+  font-size:10.8px;font-weight:700;line-height:1.6;color:#6B655B;letter-spacing:-.2px;word-break:keep-all}
+.ah-disc b{color:#1B365D;font-weight:900}
+.pg-foot{margin:14px 4px 0;font-size:11px;line-height:1.6;font-weight:600;color:#8A8374;text-align:center;word-break:keep-all}
+.pg-foot b{color:#6B655B;font-weight:800}
+.pg-foot a{color:#1B365D;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+/* 공유 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:200;
+  padding:10px 17px;border-radius:999px;background:#1B365D;color:#FBEFD4;font-size:13px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 8px 24px rgba(27,54,93,.35);opacity:0;pointer-events:none;white-space:nowrap;
+  transition:opacity .2s ease,transform .2s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── PC: 760px 가운데 정렬 + 글씨·간격을 키워 읽기 편하게 ─────────────── */
+@media (min-width:640px){
+  .wrap{padding:22px 20px 48px}
+  .sharebar{min-height:42px;margin-bottom:12px}
+  .backlink{font-size:12.5px}
+  .copybtn{height:36px;padding:0 15px;font-size:13px}
+  .in-note{padding:22px 22px 20px;border-radius:20px}
+  .in-note-hd{gap:14px}
+  .in-note-ttl{gap:11px}
+  .in-note-ic{width:36px;height:36px;border-radius:12px;font-size:19px}
+  .in-note-ttl h1{font-size:21px;letter-spacing:-.7px}
+  .in-note-ttl p{font-size:13px}
+  .in-note-date{font-size:12px;padding:5px 11px}
+  .fk-rule{margin-bottom:14px}
+  .fk-sectitle{margin:17px 4px 9px}
+  .fk-sectitle h2{font-size:16.5px}
+  .fk-sectitle>span{font-size:11.5px}
+  .ah-hero{padding:20px 20px 20px 23px;border-radius:18px}
+  .ah-hero-kicker{height:24px;font-size:11px;padding:0 11px}
+  .ah-hero b.lead{font-size:23px;line-height:1.44;margin-top:12px}
+  .ah-hero-flow{gap:6px;margin-top:13px}
+  .ah-hero-flow span{height:30px;padding:0 11px;font-size:12.5px}
+  .ah-hero-flow i{font-size:12.5px}
+  .ah-hero p.note{font-size:12px;margin-top:11px}
+  .fk-quad{gap:10px}
+  .fk-qcard{border-radius:15px}
+  .fk-qhead{height:42px;gap:8px;padding:0 12px}
+  .fk-qhead .ic{width:26px;height:26px;border-radius:8px;font-size:14px}
+  .fk-qhead b{font-size:13px}
+  .fk-qbody{padding:11px 13px 12px}
+  .fk-qbody .ival{font-size:26px}
+  .fk-qbody .ival.sm{font-size:22px}
+  .fk-qbody .idesc{font-size:12px;margin-top:4px}
+  .fk-src{font-size:11.5px;margin-top:7px}
+  .ah-chart{padding:12px 12px 6px;border-radius:17px}
+  .ah-legend{gap:8px;margin-top:11px}
+  .ah-lg{padding:10px 12px;border-radius:13px;gap:8px}
+  .ah-lg .no{width:24px;height:24px;font-size:12px}
+  .ah-lg p{font-size:13px}
+  .ah-warnline{font-size:12.5px;padding:10px 12px;border-radius:13px}
+  .ah-cmp-h,.ah-cmp-r{grid-template-columns:62px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);column-gap:8px}
+  .ah-cmp-h{padding:10px 12px;font-size:11px}
+  .ah-cmp-r{padding:10px 12px}
+  .ah-cmp-r .k{font-size:11.5px}
+  .ah-cmp-r .v{font-size:12.5px}
+  .ah-cmp-r .v small{font-size:10.5px}
+  .ah-cmp-note{font-size:11px}
+  .ah-stage{padding:14px 15px 14px 18px;border-radius:15px}
+  .ah-stepno{height:24px;font-size:11.5px;padding:0 10px}
+  .ah-stage-hd h3{font-size:16.5px}
+  .ah-stage-sub{font-size:12px}
+  .ah-stage ul{gap:8px;margin-top:10px}
+  .ah-stage li .b{width:20px;height:20px;font-size:11px;border-radius:6px}
+  .ah-stage li p{font-size:13.5px}
+  .ah-stage-pt{font-size:12.5px;padding:9px 11px;margin-top:11px;border-radius:11px}
+  .ah-check{gap:10px}
+  .ah-chk{padding:13px 14px 13px 16px;border-radius:14px}
+  .ah-chk .tag{height:22px;font-size:11px;padding:0 9px}
+  .ah-chk b.nm{font-size:15.5px;margin-top:7px}
+  .ah-chk p{font-size:12.5px}
+  .ah-strat{grid-template-columns:1fr 1fr;gap:10px}
+  .ah-scard{border-radius:15px}
+  .ah-shd{padding:11px 13px}
+  .ah-shd b{font-size:15.5px}
+  .ah-shd span{font-size:11px;padding:3px 9px}
+  .ah-sbd{padding:12px 13px 13px}
+  .ah-tk{padding:9px 11px}
+  .ah-tk b{font-size:16px}
+  .ah-tk small{font-size:10.5px}
+  .ah-hint{font-size:12.5px}
+  .ah-excl{font-size:13px;padding:9px 11px}
+  .ah-donut{width:116px;height:116px}
+  .ah-alloclg .row{font-size:12.5px}
+  .ah-trow{padding:11px 12px}
+  .ah-thd b{font-size:14px}
+  .ah-kv>span{width:52px;font-size:11px}
+  .ah-kv p{font-size:13px}
+  .ah-pill{font-size:11px;height:21px;padding:0 9px}
+  .ah-disc{font-size:12px;padding:12px 14px}
+  .pg-foot{font-size:12px;margin-top:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="sharebar">
+    <a class="backlink" href="./" aria-label="자산 모니터로 돌아가기">← 자산 모니터</a>
+    <button class="copybtn" id="copyBtn" type="button" aria-label="이 페이지 링크를 복사하기"><span class="ic" aria-hidden="true">🔗</span> 링크 복사</button>
+  </header>
+
+  <main>
+<article class="in-note" id="inArthurHayes2027" aria-label="아서 헤이즈 2027년 시장 시나리오 — 반등, 동반 투매, QE 이후 진바닥">
+  <div class="in-note-hd">
+    <div class="in-note-ttl">
+      <span class="in-note-ic" aria-hidden="true">🛡️</span>
+      <div>
+        <h1>아서 헤이즈 2027년 시장 시나리오</h1>
+        <p>1Q 단기 반등 → AI 거품 붕괴 동반 투매 → QE 이후 진바닥</p>
+      </div>
+    </div>
+    <span class="in-note-date">2027 OUTLOOK</span>
+  </div>
+  <div class="fk-rule" aria-hidden="true"></div>
+
+  <!-- 히어로: 한 줄 결론 -->
+  <section class="ah-hero" aria-label="핵심 결론">
+    <span class="ah-hero-kicker">ARTHUR HAYES · 비트멕스 공동 창업자</span>
+    <b class="lead">2027년은 <em>“1분기 비트코인 7만~9만 달러 단기 반등(데드캣 바운스)”</em> → <em>“AI 거품 붕괴발 2008년식 전 자산 동반 투매”</em> → <em>“대규모 양적완화(QE) 이후 진바닥”</em> 순서로 간다.</b>
+    <div class="ah-hero-flow" aria-hidden="true">
+      <span class="hot">1Q 반등 7~9만$</span><i>→</i><span class="cold">AI 거품 붕괴 · 동반 투매</span><i>→</i><span>QE 이후 진바닥</span>
+    </div>
+    <p class="note">아서 헤이즈가 제시한 2027년 시장 시나리오를 정리한 요약입니다. 투자 권유가 아닙니다.</p>
+  </section>
+
+  <!-- 01 · 핵심 지표 4개 -->
+  <div class="fk-sectitle"><h2>01 · 핵심 지표 4개</h2><span>한눈에</span></div>
+  <div class="fk-quad" role="group" aria-label="핵심 지표 4개 — 1Q 목표 7만~9만 달러, 위기 신호 AI 부채, 상관관계 1 수렴, 장기 배분 50:50">
+    <article class="fk-qcard g">
+      <div class="fk-qhead g"><span class="ic" aria-hidden="true">📈</span><b>1Q 목표</b></div>
+      <div class="fk-qbody"><div class="ival">$70K~$90K</div><div class="idesc">비트코인 단기 반등 · <b>데드캣 바운스</b> (2027년 1분기)</div></div>
+    </article>
+    <article class="fk-qcard o">
+      <div class="fk-qhead o"><span class="ic" aria-hidden="true">⚠️</span><b>위기 신호</b></div>
+      <div class="fk-qbody"><div class="ival sm">AI 부채</div><div class="idesc">데이터센터·전력망 건설 부채 부실화 · 빅테크 <b>‘재무 공학’</b> 한계</div></div>
+    </article>
+    <article class="fk-qcard p">
+      <div class="fk-qhead p"><span class="ic" aria-hidden="true">🔗</span><b>상관관계</b></div>
+      <div class="fk-qbody"><div class="ival sm">→ 1 수렴</div><div class="idesc">AI 주식이 꺾이면 <b>모든 위험자산 동반 급락</b> · 비트코인도 안전자산 못 됨</div></div>
+    </article>
+    <article class="fk-qcard b">
+      <div class="fk-qhead b"><span class="ic" aria-hidden="true">⚖️</span><b>장기 배분</b></div>
+      <div class="fk-qbody"><div class="ival">50 : 50</div><div class="idesc"><b>암호화폐 50% + 금 50%</b> · AI 관련 주식 전면 배제 (3년)</div></div>
+    </article>
+  </div>
+  <p class="fk-src">핵심 결론 <b>1분기 7만~9만 달러 단기 반등 → AI 거품 붕괴발 동반 투매 → QE 이후 진바닥</b> — 원문 요약 그대로 정리했어요.</p>
+
+  <!-- 02 · 시나리오 흐름 그래프 -->
+  <div class="fk-sectitle"><h2>02 · 시나리오 흐름 그래프</h2><span>반등 → 동반 투매 → 진바닥</span></div>
+  <div class="ah-chart">
+    <svg viewBox="0 0 360 300" role="img" aria-label="2027년 시나리오 흐름 개념도. 1단계 2027년 1분기 단기 호재로 비트코인이 7만~9만 달러까지 반등(데드캣 바운스), 2단계 AI 거품 붕괴로 2008년식 동반 투매, QE 이후 진바닥과 진짜 강세장 도래.">
+      <defs>
+        <linearGradient id="ahArea1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#C9A04A" stop-opacity=".30"/>
+          <stop offset="1" stop-color="#C9A04A" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="ahArea2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#C9605C" stop-opacity=".24"/>
+          <stop offset="1" stop-color="#C9605C" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="ahArea3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7FA1C3" stop-opacity=".30"/>
+          <stop offset="1" stop-color="#7FA1C3" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 단계 배경 -->
+      <rect x="4" y="4" width="102" height="256" rx="10" fill="#F1F8F7" stroke="#D6E8E6"/>
+      <rect x="108" y="4" width="132" height="256" rx="10" fill="#FCF4F4" stroke="#F3DDDC"/>
+      <rect x="242" y="4" width="114" height="256" rx="10" fill="#F2F6FA" stroke="#DCE7F2"/>
+
+      <!-- 단계 머리글 -->
+      <text x="55" y="19" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1F6B4B">1단계 · 2027년 1분기</text>
+      <text x="55" y="31" text-anchor="middle" font-size="8" font-weight="800" fill="#5B6472">단기 호재</text>
+      <text x="55" y="41" text-anchor="middle" font-size="8" font-weight="800" fill="#8A6A22">데드캣 바운스</text>
+
+      <text x="174" y="19" text-anchor="middle" font-size="9.5" font-weight="900" fill="#9E3A36">2단계 · 반등 이후</text>
+      <text x="174" y="31" text-anchor="middle" font-size="8" font-weight="800" fill="#5B6472">AI 거품 붕괴</text>
+      <text x="174" y="41" text-anchor="middle" font-size="8" font-weight="800" fill="#B33A3A">2008년식 동반 투매</text>
+
+      <text x="299" y="19" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1B365D">QE 이후</text>
+      <text x="299" y="31" text-anchor="middle" font-size="8" font-weight="800" fill="#5B6472">진바닥</text>
+      <text x="299" y="41" text-anchor="middle" font-size="8" font-weight="800" fill="#1B365D">진짜 강세장</text>
+
+      <!-- 보조선 -->
+      <line x1="8" y1="250" x2="352" y2="250" stroke="#D8D2C4" stroke-width="1"/>
+      <line x1="8" y1="70" x2="352" y2="70" stroke="#EAE5DC" stroke-width="1" stroke-dasharray="2 3"/>
+
+      <!-- 영역 -->
+      <path d="M 14 196 C 32 190, 46 146, 66 118 C 72 109, 80 104, 86 111 C 102 130, 110 196, 134 222 L 134 250 L 14 250 Z" fill="url(#ahArea1)"/>
+      <path d="M 86 111 C 102 130, 110 196, 134 222 C 148 236, 156 243, 172 243 C 192 243, 224 232, 250 224 L 250 250 L 86 250 Z" fill="url(#ahArea2)"/>
+      <path d="M 250 224 C 274 216, 292 170, 308 142 C 322 120, 336 100, 350 90 L 350 250 L 250 250 Z" fill="url(#ahArea3)"/>
+
+      <!-- 곡선: 반등(골드) → 투매(로즈) → QE 이후(네이비) -->
+      <path d="M 14 196 C 32 190, 46 146, 66 118 C 72 109, 80 104, 86 111" fill="none" stroke="#C9A04A" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M 86 111 C 102 130, 110 196, 134 222 C 148 236, 156 243, 172 243" fill="none" stroke="#C9605C" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M 172 243 C 192 243, 224 232, 250 224 C 274 216, 292 170, 308 142 C 322 120, 336 100, 350 90" fill="none" stroke="#1B365D" stroke-width="3.2" stroke-linecap="round"/>
+
+      <!-- ① 1Q 피크 -->
+      <circle cx="82" cy="108" r="6.5" fill="#C9A04A" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="82" y="111.5" text-anchor="middle" font-size="7.5" font-weight="900" fill="#FFFFFF">1</text>
+      <rect x="42" y="70" width="80" height="17" rx="8.5" fill="#1B365D"/>
+      <text x="82" y="82" text-anchor="middle" font-size="8.5" font-weight="900" fill="#FBEFD4">$70K~$90K</text>
+      <line x1="82" y1="87" x2="82" y2="101" stroke="#1B365D" stroke-width="1" stroke-dasharray="1.5 2"/>
+
+      <!-- ② 동반 투매 저점 -->
+      <circle cx="172" cy="243" r="6.5" fill="#B33A3A" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="172" y="246.5" text-anchor="middle" font-size="7.5" font-weight="900" fill="#FFFFFF">2</text>
+      <text x="172" y="80" text-anchor="middle" font-size="8" font-weight="800" fill="#B33A3A">모든 위험자산 상관관계 → 1</text>
+
+      <!-- ③ QE 이후 진바닥 -->
+      <circle cx="250" cy="224" r="6.5" fill="#1B365D" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="250" y="227.5" text-anchor="middle" font-size="7.5" font-weight="900" fill="#FFFFFF">3</text>
+      <text x="298" y="244" text-anchor="middle" font-size="8" font-weight="900" fill="#1B365D">QE → 진바닥</text>
+
+      <!-- 고점 신호 말풍선 -->
+      <rect x="112" y="50" width="124" height="17" rx="8.5" fill="#FFFFFF" stroke="#F0D2D1"/>
+      <text x="174" y="61.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#9E3A36">오라클·소프트뱅크 흔들림 = 고점 신호</text>
+
+      <!-- x축 눈금 -->
+      <text x="14" y="266" font-size="8" font-weight="800" fill="#7D7462">지금</text>
+      <text x="55" y="266" text-anchor="middle" font-size="8" font-weight="800" fill="#1F6B4B">2027 1Q</text>
+      <text x="174" y="266" text-anchor="middle" font-size="8" font-weight="800" fill="#B33A3A">반등 이후</text>
+      <text x="254" y="266" text-anchor="middle" font-size="8" font-weight="800" fill="#1B365D">QE 단행</text>
+      <text x="316" y="266" text-anchor="middle" font-size="8" font-weight="800" fill="#1B365D">진바닥 → 강세장</text>
+      <text x="180" y="286" text-anchor="middle" font-size="7.8" font-weight="700" fill="#8A8374">위험자산 가격 경로를 도식화한 개념도 (실제 시세 아님)</text>
+    </svg>
+  </div>
+  <div class="ah-legend">
+    <div class="ah-lg l1"><span class="no" aria-hidden="true">1</span><p><b>2027년 1분기 — 단기 호재</b> · 연준 단기 국채 재매입 재개, 재정 지출·은행 대출 증가, 레버리지 청산 완료로 비트코인 <b>7만~9만 달러</b> 단기 반등. 단, 약세장 속 <b>‘마지막 반등’(데드캣 바운스)</b>.</p></div>
+    <div class="ah-lg l2"><span class="no" aria-hidden="true">2</span><p><b>반등 이후 — AI 거품 붕괴</b> · ‘재무 공학’ 한계, 데이터센터·전력망 건설 부채 부실화 → AI 주식이 꺾이는 순간 <b>상관관계 ‘1’로 수렴</b>, 비트코인도 주식·부동산과 <b>동반 급락</b>.</p></div>
+    <div class="ah-lg l3"><span class="no" aria-hidden="true">3</span><p><b>QE 이후 — 진바닥</b> · 중앙은행의 대규모 돈 풀기(양적완화, QE) 이후에야 <b>진짜 강세장·진바닥</b> 도래.</p></div>
+  </div>
+  <p class="ah-warnline"><i aria-hidden="true">⚠️</i><span><b>고점/위기 신호</b> — 오라클, 소프트뱅크 등 주요 기업이 흔들릴 때를 지켜보세요.</span></p>
+
+  <!-- 03 · 한눈 비교표 -->
+  <div class="fk-sectitle"><h2>03 · 1단계 vs 2단계 vs QE 이후 — 한눈 비교표</h2></div>
+  <div class="ah-cmp" role="table" aria-label="1단계 단기 호재, 2단계 진짜 위기, QE 이후 진바닥 비교표">
+    <div class="ah-cmp-h" role="row">
+      <span role="columnheader">구분</span><span role="columnheader">1단계 · 단기 호재</span><span role="columnheader">2단계 · 진짜 위기</span><span role="columnheader">QE 이후 · 진바닥</span>
+    </div>
+    <div class="ah-cmp-r" role="row">
+      <span class="k" role="rowheader">시기</span>
+      <span class="v hot" role="cell">2027년 1분기</span>
+      <span class="v cold" role="cell">반등 이후</span>
+      <span class="v blue" role="cell">대규모 QE 후</span>
+    </div>
+    <div class="ah-cmp-r alt" role="row">
+      <span class="k" role="rowheader">방향</span>
+      <span class="v hot" role="cell">단기 반등 <small>7만~9만 달러</small></span>
+      <span class="v cold" role="cell">동반 급락 <small>상관관계 → 1</small></span>
+      <span class="v blue" role="cell">진바닥 <small>진짜 강세장</small></span>
+    </div>
+    <div class="ah-cmp-r" role="row">
+      <span class="k" role="rowheader">촉매</span>
+      <span class="v" role="cell">연준 국채 재매입·재정 지출·레버리지 청산</span>
+      <span class="v" role="cell">AI 재무 공학·데이터센터 부채 부실</span>
+      <span class="v" role="cell">중앙은행 양적완화(QE)</span>
+    </div>
+    <div class="ah-cmp-r alt" role="row">
+      <span class="k" role="rowheader">포인트</span>
+      <span class="v" role="cell">약세장 속 ‘마지막 반등’<small>데드캣 바운스</small></span>
+      <span class="v" role="cell">2008년 금융위기급<small>비트코인도 동반 급락</small></span>
+      <span class="v" role="cell">QE 이후에야<small>진짜 강세장 도래</small></span>
+    </div>
+  </div>
+  <p class="ah-cmp-note">표의 ‘방향’은 아서 헤이즈 시나리오의 흐름을 한눈에 보도록 줄인 표현이에요.</p>
+
+  <!-- 03 · 단계별 상세 -->
+  <div class="ah-stage s1" style="margin-top:10px">
+    <div class="ah-stage-hd"><span class="ah-stepno">1단계</span><h3>단기 호재 — 2027년 1분기</h3></div>
+    <p class="ah-stage-sub">유동성 확대 + 매물 부담 감소 → 단기 반등</p>
+    <ul>
+      <li><span class="b" aria-hidden="true">1</span><p><b>연준(Fed) 단기 국채 재매입 재개</b> → 달러 유동성 확대</p></li>
+      <li><span class="b" aria-hidden="true">2</span><p><b>미 재무부 재정 지출 확대</b> 및 <b>은행 대출 증가</b></p></li>
+      <li><span class="b" aria-hidden="true">3</span><p><b>과도한 레버리지 청산 완료</b> → 매물 부담 감소</p></li>
+    </ul>
+    <p class="ah-stage-pt">포인트 — 본격 상승장이 아닌 <b>약세장 속 ‘마지막 반등’(데드캣 바운스)</b>. 비트코인 <b>7만~9만 달러</b> 구간.</p>
+  </div>
+
+  <div style="height:8px"></div>
+
+  <div class="ah-stage s2">
+    <div class="ah-stage-hd"><span class="ah-stepno">2단계</span><h3>진짜 위기 — 반등 이후</h3></div>
+    <p class="ah-stage-sub">AI 거품 붕괴 → 2008년 금융위기급 동반 투매</p>
+    <ul>
+      <li><span class="b" aria-hidden="true">1</span><p>수익 모델이 불분명한 <b>AI 기업들과 빅테크의 ‘재무 공학’ 한계</b></p></li>
+      <li><span class="b" aria-hidden="true">2</span><p><b>데이터센터·전력망 건설</b>에 투입된 막대한 <b>부채 부실화 위험</b></p></li>
+      <li><span class="b" aria-hidden="true">3</span><p>고점/위기 신호 기업 — <b>오라클, 소프트뱅크</b> 등 주요 기업이 흔들릴 때</p></li>
+      <li><span class="b" aria-hidden="true">4</span><p>AI 주식이 꺾이는 순간 <b>모든 위험자산의 상관관계 → ‘1’로 수렴</b></p></li>
+      <li><span class="b" aria-hidden="true">5</span><p>비트코인도 <b>안전자산 역할 못 하고</b> 주식·부동산과 함께 <b>동반 급락</b></p></li>
+    </ul>
+    <p class="ah-stage-pt">시장 충격 — <b>2008년 금융위기급 동반 투매</b>. 중앙은행의 대규모 돈 풀기(QE) 이후에야 진짜 강세장/진바닥이 도래합니다.</p>
+  </div>
+
+  <div style="height:8px"></div>
+
+  <div class="ah-stage s3">
+    <div class="ah-stage-hd"><span class="ah-stepno">QE 이후</span><h3>진바닥 — 진짜 강세장의 시작</h3></div>
+    <p class="ah-stage-sub">중앙은행의 대규모 양적완화(QE)가 방아쇠</p>
+    <ul>
+      <li><span class="b" aria-hidden="true">1</span><p>위기 수습을 위한 <b>대규모 돈 풀기(양적완화, QE)</b></p></li>
+      <li><span class="b" aria-hidden="true">2</span><p>QE 이후에야 <b>진바닥</b>을 찍고 <b>진짜 강세장</b>이 시작</p></li>
+    </ul>
+  </div>
+
+  <!-- 04 · 고점 경보 체크포인트 -->
+  <div class="fk-sectitle"><h2>04 · 고점 경보 체크포인트</h2><span>흔들리면 위기 신호</span></div>
+  <div class="ah-check">
+    <div class="ah-chk red">
+      <span class="tag">고점/위기 신호</span>
+      <b class="nm">오라클 (ORACLE)</b>
+      <p>주요 기업이 <b>흔들리기 시작하면</b> 고점 신호로 봅니다.</p>
+    </div>
+    <div class="ah-chk red">
+      <span class="tag">고점/위기 신호</span>
+      <b class="nm">소프트뱅크 (SoftBank)</b>
+      <p>주요 기업이 <b>흔들리기 시작하면</b> 고점 신호로 봅니다.</p>
+    </div>
+    <div class="ah-chk">
+      <span class="tag">부채 부실 위험</span>
+      <b class="nm">데이터센터 · 전력망 건설 부채</b>
+      <p>AI 인프라에 투입된 <b>막대한 부채의 부실화 위험</b>.</p>
+    </div>
+    <div class="ah-chk">
+      <span class="tag">수익 모델 한계</span>
+      <b class="nm">AI 기업 · 빅테크 ‘재무 공학’</b>
+      <p>수익 모델이 불분명한 <b>AI 기업·빅테크의 재무 공학 한계</b>.</p>
+    </div>
+  </div>
+
+  <!-- 05 · 포트폴리오 전략 -->
+  <div class="fk-sectitle"><h2>05 · 아서 헤이즈의 포트폴리오 전략</h2><span>단기 3개월 vs 장기 3년</span></div>
+  <div class="ah-strat">
+    <section class="ah-scard short" aria-label="단기 3개월 전략">
+      <div class="ah-shd"><b>단기 전략</b><span>3개월</span></div>
+      <div class="ah-sbd">
+        <div class="ah-tickers">
+          <div class="ah-tk"><span><b>ZEC</b><small>지캐시</small></span></div>
+          <div class="ah-tk"><span><b>HYPE</b><small>하이퍼리퀴드</small></span></div>
+          <div class="ah-tk"><span><b>ENA</b><small>에테나</small></span></div>
+          <div class="ah-tk"><span><b>UNI</b><small>유니스왑</small></span></div>
+        </div>
+        <p class="ah-hint"><i aria-hidden="true">●</i>4개 종목 <b>선별적 단기 매매</b></p>
+      </div>
+    </section>
+    <section class="ah-scard long" aria-label="장기 3년 전략">
+      <div class="ah-shd"><b>장기 전략</b><span>3년</span></div>
+      <div class="ah-sbd">
+        <div class="ah-excl"><i aria-hidden="true">🚫</i>AI 관련 주식 전면 배제</div>
+        <div class="ah-alloc">
+          <div class="ah-donut" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#C9A04A" stroke-width="18"/>
+              <path d="M 60 16 A 44 44 0 0 0 60 104" fill="none" stroke="#1B365D" stroke-width="18"/>
+              <text x="60" y="58" text-anchor="middle" font-size="15" font-weight="900" fill="#1B365D">50:50</text>
+              <text x="60" y="73" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8A6A22">방어적 배분</text>
+            </svg>
+          </div>
+          <div class="ah-alloclg">
+            <div class="row"><i class="nv" aria-hidden="true"></i>암호화폐<small>50%</small></div>
+            <div class="row"><i class="gd" aria-hidden="true"></i>금<small>50%</small></div>
+            <div class="ah-bar" aria-hidden="true"><i class="nv"></i><i class="gd"></i></div>
+            <p class="ah-allocap">암호화폐 50% + 금 50% · 방어적 배분</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="ah-tbl" role="table" aria-label="단기 3개월과 장기 3년 전략 비교표">
+    <div class="ah-trow" role="row">
+      <div class="ah-thd" role="rowheader"><span class="ah-tno">1</span><b>단기 (3개월)</b><i class="ah-pill gold">선별 매매</i></div>
+      <div class="ah-kv" role="cell"><span>대상</span><p><b>ZEC</b>(지캐시) · <b>HYPE</b>(하이퍼리퀴드) · <b>ENA</b>(에테나) · <b>UNI</b>(유니스왑)</p></div>
+      <div class="ah-kv" role="cell"><span>방식</span><p><b>선별적 단기 매매</b></p></div>
+    </div>
+    <div class="ah-trow" role="row">
+      <div class="ah-thd" role="rowheader"><span class="ah-tno">2</span><b>장기 (3년)</b><i class="ah-pill navy">방어적 배분</i></div>
+      <div class="ah-kv" role="cell"><span>배제</span><p><b>AI 관련 주식 전면 배제</b></p></div>
+      <div class="ah-kv" role="cell"><span>배분</span><p><b>암호화폐 50% + 금 50%</b> 방어적 배분</p></div>
+    </div>
+  </div>
+
+  <p class="ah-disc"><b>면책</b> — 본 자료는 특정 시장 참여자의 개인적 전망을 정리한 요약이며 투자 권유가 아닙니다. 모든 투자의 책임은 본인에게 있습니다.</p>
+</article>
+  </main>
+
+  <p class="pg-foot"><b>공개 공유용 정리</b> · 아서 헤이즈(Arthur Hayes) 2027년 시장 시나리오 요약 · 2026.12.26 · <a href="./">자산 모니터</a>에서 실시간 시세를 확인하세요. 투자 권유·자문이 아닙니다.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var toast = document.getElementById('toast');
+  var tT = 0, bT = 0;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(tT);
+    tT = setTimeout(function () { toast.classList.remove('on'); }, 2200);
+  }
+  function markDone() {
+    btn.classList.add('done');
+    btn.innerHTML = '<span class="ic" aria-hidden="true">✓</span> 링크 복사됨';
+    clearTimeout(bT);
+    bT = setTimeout(function () {
+      btn.classList.remove('done');
+      btn.innerHTML = '<span class="ic" aria-hidden="true">🔗</span> 링크 복사';
+    }, 2200);
+    say('링크를 복사했어요');
+  }
+  function legacyCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = location.href;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  btn.addEventListener('click', function () {
+    var fallback = function () {
+      if (legacyCopy()) markDone();
+      else say('주소창의 링크를 길게 눌러 복사해 주세요');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(markDone, fallback);
+    } else fallback();
+  });
+})();
+</script>
+</body>
+</html>
