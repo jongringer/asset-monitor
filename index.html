@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="build" content="2026-12-06-liq">
 <title>주요 자산 현황 · 3년내 최고점 대비 변동률</title>
-<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·S&P 500 VIX·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·FR vs DE 10Y 스프레드(프랑스 − 독일 10년물)·JP vs KR 30Y 스프레드(일본 − 한국 30년물)·미국 달러 지수·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 62개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
+<meta name="description" content="S&amp;P500·US500 선물·나스닥100 선물·나스닥 100·나스닥 종합·다우·러셀2000·필라델피아 반도체·S&P 500 VIX·미국 빅테크 8종(테슬라·아마존·브로드컴·메타·애플·엔비디아·알파벳·마이크로소프트)과 마이크론·SOXL·닛케이 225·CSI 300·코스피·코스닥·코스피200 야간선물·삼성전자·SK하이닉스·NAVER·SK하이닉스 ADR·금·은·WTI·브렌트유·천연가스·미국채 10년물·FR vs DE 10Y 스프레드(프랑스 − 독일 10년물)·JP vs KR 30Y 스프레드(일본 − 한국 30년물)·미국 달러 지수·DXY vs BTC 역상관(미국 달러 지수 vs 비트코인 60일 롤링 상관)·사우디 타다울(TASI)·비트코인·이더리움·원달러·달러/엔·엔/원·유로/원 환율과 하이퍼리퀴드 Hyperliquid xyz 8종(S&amp;P500·엔비디아·SOXL·SK하이닉스·WTI유·마이크론·브렌트유·EWY), OKX 무기한 선물 8종(같은 기초자산)과 양자컴퓨팅 3종(퀀티넘·아이온큐·인플렉션)까지 64개 자산의 3년내 최고점 대비 변동률과 분봉(1·5·10·30분)·일봉·주봉·월봉 추이 그래프를 2초마다 실시간으로 보여줍니다. 삼성전자·SK하이닉스·NAVER는 한국장 장중에 현재가, 마감 후엔 예상가로 자동 전환됩니다.">
 <meta property="og:title" content="주요 자산 현황 · 3년내 최고점 대비 변동률">
 <meta property="og:description" content="61개 주요 자산(미국·한국·일본·중국·사우디 + 미국 빅테크 8종·마이크론·SOXL + 하이퍼리퀴드 xyz 8종 + OKX 선물 8종 + 양자컴퓨팅 3종)의 3년내 최고점 대비 변동률 실시간 모니터">
 <meta property="og:type" content="website">
@@ -1431,6 +1431,33 @@
   .pct .spbp{font-size:.76em;font-weight:900;margin-right:.3em;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
   .row.spc .ath{font-size:.78em}
 
+  /* ═════════ DXY vs BTC — 역상관 상태 (2026-12-27 사용자 요청) ═════════
+     안정=녹색 · 경계=주황 · 주의=주홍 · 위험=빨강(깜박·폭발) · 발작=보라(빠른 깜박·폭발).
+     기존 .spbadge 색에 '주의'(sp-caut) 한 단계만 더한다. */
+  .spbadge.sp-caut{color:#FFA96B;background:rgba(234,88,12,.26);box-shadow:0 0 0 1px rgba(234,88,12,.34)}
+  html[data-theme="day"] .spbadge.sp-caut{color:#A43F0B;background:rgba(214,88,20,.18);box-shadow:none}
+  /* 목록 행 DXY vs BTC 전용 — 우측 칸(폭 ~113px)에 r·DXY 두 줄, 아래 줄에 BTC 요약과 DXY 전일 */
+  .row.corr .pct{font-size:.92em;letter-spacing:-.01em}
+  .row.corr .ath b.btcv{color:#7FB4FF}
+  html[data-theme="day"] .row.corr .ath b.btcv{color:#1D4ED8}
+  /* 큰 차트 안 DXY vs BTC 정보칸 — 5단계 범례(안정·경계·주의·위험·발작) + 현재 위치 설명 */
+  .cvsp .stl.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .cvsp .stl.s5 .sc{padding:.3em .04em .34em}
+  .cvsp .stl.s5 .sc b{font-size:.8em}
+  .cvsp .stl.s5 .sc em{font-size:.6em;letter-spacing:-.03em}
+  .cvsp .jn.corrj b{color:#EDF0F5}
+  html[data-theme="day"] .cvsp .jn.corrj b{color:#24201A}
+  .cvsp .jn.corrj .row2{margin-top:.34em;padding-top:.34em;border-top:1px dashed rgba(150,185,225,.22)}
+  html[data-theme="day"] .cvsp .jn.corrj .row2{border-top-color:rgba(120,100,70,.22)}
+  .cvseg[hidden]{display:none}
+  .cvsp .jn.corrj details.cdet{margin-top:.34em}
+  .cvsp .jn.corrj details.cdet > summary{cursor:pointer;list-style:none;font-weight:900;color:#F3D58A;letter-spacing:-.01em}
+  .cvsp .jn.corrj details.cdet > summary::-webkit-details-marker{display:none}
+  .cvsp .jn.corrj details.cdet .dbody{margin-top:.3em;padding-top:.3em;border-top:1px dashed rgba(150,185,225,.22)}
+  html[data-theme="day"] .cvsp .jn.corrj details.cdet > summary{color:#7A5A14}
+  html[data-theme="day"] .cvsp .jn.corrj details.cdet .dbody{border-top-color:rgba(120,100,70,.22)}
+  .row.corr .dc{font-size:1em}
+
   /* 확대 차트의 스프레드 정보칸 — 고점·저점·현재를 한 줄 카드로 크게 */
   .cvsp{display:none;margin:.1em 0 .5em;padding:.5em .55em;border-radius:.55em;gap:.34em;
     background:#161C23;border:1px solid rgba(150,185,225,.22);flex-wrap:wrap}
@@ -1909,6 +1936,13 @@
         <button type="button" data-tf="1d">일봉</button>
         <button type="button" data-tf="1wk">주봉</button>
         <button type="button" data-tf="1mo">월봉</button>
+      </div>
+      <!-- DXY vs BTC 전용 — 기간 탭(3개월·6개월·1년·3년). 이 큰 차트에서만 보인다(2026-12-27) -->
+      <div class="cvseg" id="cvCorrSeg" role="group" aria-label="DXY vs BTC 비교 기간" hidden>
+        <button type="button" data-cp="3m">3개월</button>
+        <button type="button" data-cp="6m">6개월</button>
+        <button type="button" data-cp="1y">1년</button>
+        <button type="button" data-cp="3y">3년</button>
       </div>
       <div class="cvmiv" id="cvMiv" role="group" aria-label="분봉 간격" hidden>
         <button type="button" data-miv="1">1분</button>
@@ -2502,6 +2536,11 @@
        (사우디거래소 통계·아르감과 일치, 종가 기준 최고는 2024-03-21 12,835.65) */
     {id:"tasi",  name:"사우디 TASI",     yahoo:"^TASI.SR", mkt:"sa", ath:12883.29, athDate:"24.03.24 장중", dec:2, cur:"", chgLabel:"전일"},
     {id:"btc",   name:"비트코인",         yahoo:null,    mkt:"coin", histSym:"BTC-USD", ath:126198, athDate:"25.10.06 장중", dec:0, cur:"$", chgLabel:"24h"},
+    /* ── DXY vs BTC — 미국 달러 지수 × 비트코인 60일 롤링 역상관 (2026-12-27 사용자 요청) ──
+       Yahoo DX-Y.NYB(미국 달러 지수)와 BTC-USD 일별 종가 3년을 날짜로 짝지어 60일 롤링 상관계수(r)를 낸다.
+       상태 배지(안정·경계·주의·위험·발작)는 DXY 수준 · 60일 r · BTC 고점 대비 낙폭 세 축의 가장 높은 단계(CORR_TH).
+       2026-12-24 실측: DXY 106.06(3년 p89) · BTC $49,187(고점 대비 −60.6%) · 60일 r(수익률) −0.156 · 60일 r(가격) −0.957 */
+    {id:"dxybtc", name:"DXY vs BTC",      kind:"corr", mkt:"corr", dec:2, cur:"", suf:"", chgLabel:"전일", ath:0, athDate:""},
     {id:"eth",   name:"이더리움",         yahoo:null,    mkt:"coin", histSym:"ETH-USD", ath:4953.73, athDate:"25.08.24 장중", dec:2, cur:"$", chgLabel:"24h"},
     {id:"krw",   name:"원/달러 환율",     yahoo:"KRW=X", mkt:"fx",   ath:1587.70,  athDate:"26.07.09 장중", dec:2, cur:"",  chgLabel:"전일"},
     /* 달러/엔(JPY=X) · 엔/원(JPYKRW=X): 인베스팅 '달러/엔'·'엔/원' 행. 3년내 최고 달러/엔 163.979 (26.07.23)·엔/원 10.2554 (25.04.09) */
@@ -2569,7 +2608,9 @@
                     /* 2026-12-06 FR vs DE 10Y 스프레드: 기본 목록에는 미국채 10년물 옆에, 저장된 순서가 있는 폰에서는 맨 아래 */
                     "frde",
                     /* 2026-12-23 JP vs KR 30Y 스프레드: 저장된 순서가 있는 폰에서는 맨 아래에 붙는다 */
-                    "jpkr30y"];
+                    "jpkr30y",
+                    /* 2026-12-27 DXY vs BTC 역상관: 기본 목록에는 비트코인 옆에, 저장된 순서가 있는 폰에서는 맨 아래에 붙는다 */
+                    "dxybtc"];
 
   /* 화면에 실제로 올라가는 목록: 기본 60종 − 삭제한 종목 + 사용자가 추가한 종목 */
   var ASSETS = [], BY = {}, ORDER = [], BASE_ORDER = [], YSYMS = [];
@@ -2671,7 +2712,7 @@
     googl:"stock", msft:"stock", sec:"stock", hynix:"stock", naver:"stock", skhy:"stock",
     mu:"stock", soxl:"stock",
     gold:"cmdty", wti:"cmdty", brent:"cmdty", silver:"cmdty", ng:"cmdty",
-    tnx:"etc", krw:"etc", dxy:"etc", jpy:"etc", jpykrw:"etc", eurkrw:"etc", frde:"etc", jpkr30y:"etc",
+    tnx:"etc", krw:"etc", dxy:"etc", jpy:"etc", jpykrw:"etc", eurkrw:"etc", frde:"etc", jpkr30y:"etc", dxybtc:"etc",
     btc:"crypto", eth:"crypto",
     xsp500:"crypto", xnvda:"crypto", xsoxl:"crypto", xskhx:"crypto", xwti:"crypto",
     xmu:"crypto", xbrn:"crypto", xewy:"crypto",
@@ -2870,11 +2911,12 @@
     var c = (a && SP_CFG[a.id]) || SP_CFG.frde;
     return (c.txt && c.txt[lv]) || "";
   }
-  /* 상태 색 — 안정 녹색 · 주의/경계 주황 · 위험 빨강 · 발작 보라(배지가 빠르게 점멸) */
+  /* 상태 색 — 안정 녹색 · 경계 주황 · 주의 주홍 · 위험 빨강 · 발작 보라(배지가 빠르게 점멸) */
   function spColor(lv){
     var day = themeName() === "day";
     if(lv === "panic") return day ? "#6E1FC0" : "#B06BFF";
     if(lv === "risk")  return day ? "#C62F2F" : "#F0565A";
+    if(lv === "caut")  return day ? "#A43F0B" : "#FF9D5C";
     if(lv === "warn")  return day ? "#B4650A" : "#F5A623";
     if(lv === "calm")  return day ? "#0F7A46" : "#35C983";
     return day ? "#8A8175" : "#8B939D";
@@ -3359,6 +3401,7 @@
       var S = spStore(a), s = S ? S.hist[CV.tf] : null;
       return (s && s.sp) ? s.sp.length : 0;
     }
+    if(a && a.kind === "corr") return corrPeriod().count;              // DXY vs BTC: 고른 기간의 거래일 수
     var b = cvView(a, CV.tf);
     return (b && b.c) ? b.c.length : 0;
   }
@@ -3936,6 +3979,657 @@
     if(JP30_TH.warn === v.warn && JP30_TH.risk === v.risk) return;
     JP30_TH = { warn: v.warn, risk: v.risk };
     spApply();
+  }
+
+  /* ═════════ DXY vs BTC — 미국 달러 지수 × 비트코인 역상관 (2026-12-27 사용자 요청) ═════════
+     Yahoo DX-Y.NYB(미국 달러 지수)와 BTC-USD 일별 종가 3년을 날짜로 짝지어 60일 롤링 상관계수(r)를 낸다.
+     · 2023-12-26~2026-12-24 실측(755거래일, 일별 종가):
+         가격 레벨 r    3년 −0.310 · 1년 −0.550 · 6개월 −0.601 · 90일 −0.806 · 30일 −0.893
+         일간 수익률 r  3년 −0.079 · 1년 −0.199 · 6개월 −0.245 · 90일 −0.183 · 30일 −0.190
+         60일 롤링 r(수익률) 최신(2026-12-24) −0.156 · 3년 분위 p25 −0.265 · p50 −0.106 · p75 +0.053 · p90 +0.132 · 최저 −0.479 · 최고 +0.251
+         60일 롤링 r(가격레벨) 최신 −0.957 (3년 최저 −0.958 근처) · DXY 106.06(3년 p89) · BTC $49,187(3년 고점 대비 −60.6%)
+     · '달러 약세 → BTC 강세' 역상관은 가격 방향에서는 강하게 성립하지만 일간 수익률 동조는 약하다(−0.08).
+       지금은 달러 강세 + BTC 급락의 역상관 국면 → 위험 압력.
+     · 5단계 판정 = 세 축(DXY 수준 · 60일 r · BTC 고점 대비 낙폭) 중 가장 높은 단계:
+         DXY      경계 ≥104.27(p75) · 주의 ≥105.00(≈p82) · 위험 ≥106.16(p90) · 발작 ≥108.50(킬 스위치 ① ≈p98)
+         60일 r   경계 ≥−0.106(p50) · 주의 ≥+0.053(p75) · 위험 ≥+0.132(p90)      [동조일수록 위험]
+         BTC 낙폭 경계 ≤−15.6%(p50) · 주의 ≤−35.9%(p25) · 위험 ≤−48.0%(p10)     [3년 고점 대비 %]
+         동반 붕괴(발작) = DXY ≥106.16(p90) & BTC 낙폭 ≤−60%
+     3년 일별 계열은 하루 1봉이라 6시간 캐시(localStorage apm.dxybtc.daily.v1). DXY·BTC 현재 시세는
+     기존 행(미국 달러 지수·비트코인)의 2초 시세(state)를 표시에 함께 쓴다. */
+  var CORR_ID = "dxybtc";
+  var CORR_SYMS = ["DX-Y.NYB", "BTC-USD"];
+  var CORR_LS = "apm.dxybtc.daily.v1";
+  var CORR_TTL = 6*3600*1000;
+  var CORR_W = 60;
+  var CORR_TH = { dxyWarn: 104.27, dxyCaut: 105.00, dxyRisk: 106.16, dxyPanic: 108.50,
+                  rWarn: -0.106, rCaut: 0.053, rRisk: 0.132,
+                  ddWarn: -15.6, ddCaut: -35.9, ddRisk: -48.0, ddPanic: -60.0 };
+  var CORR_TXT = { calm: "안정", warn: "경계", caut: "주의", risk: "위험", panic: "발작" };
+  var CORR_CP = { "3m": { label: "최근 3개월", days: 64 }, "6m": { label: "최근 6개월", days: 126 },
+                  "1y": { label: "최근 12개월", days: 252 }, "3y": { label: "최근 3년", days: 760 } };
+  var CORR = { at: 0, busy: 0, d: [], x: [], y: [], r60: [], r30: [], pr60: [], dd: [] };
+  var CORR_TRY = 0;
+
+  function corrColor(i){                          // 0 = DXY(빨강/코랄) · 1 = BTC(파랑)
+    var day = themeName() === "day";
+    if(i === 0) return day ? "#C0392B" : "#FF9C8A";
+    return day ? "#1D4ED8" : "#69A9FF";
+  }
+  function corrPear(a, b, off, m){
+    var i, sa = 0, sb = 0, x, y, va = 0, vb = 0, cv = 0;
+    if(off < 0 || off + m > a.length || off + m > b.length) return null;
+    for(i = 0; i < m; i++){ sa += a[off + i]; sb += b[off + i]; }
+    var ma = sa / m, mb = sb / m;
+    for(i = 0; i < m; i++){ x = a[off + i] - ma; y = b[off + i] - mb; va += x * x; vb += y * y; cv += x * y; }
+    if(!(va > 0) || !(vb > 0)) return null;
+    return cv / Math.sqrt(va * vb);
+  }
+  function corrCompute(){
+    var n = CORR.d.length, i, k;
+    CORR.r60 = new Array(n); CORR.r30 = new Array(n); CORR.pr60 = new Array(n); CORR.dd = new Array(n);
+    if(n < CORR_W + 2) return 0;
+    var rx = new Array(n - 1), ry = new Array(n - 1);
+    for(i = 1; i < n; i++){
+      rx[i - 1] = Math.log(CORR.x[i] / CORR.x[i - 1]) * 100;
+      ry[i - 1] = Math.log(CORR.y[i] / CORR.y[i - 1]) * 100;
+    }
+    var hi = -Infinity;
+    for(k = 0; k < n; k++){
+      if(CORR.y[k] > hi) hi = CORR.y[k];
+      CORR.dd[k] = (CORR.y[k] / hi - 1) * 100;
+      CORR.r60[k] = (k >= CORR_W) ? corrPear(rx, ry, k - CORR_W, CORR_W) : null;
+      CORR.r30[k] = (k >= 30) ? corrPear(rx, ry, k - 30, 30) : null;
+      CORR.pr60[k] = (k >= CORR_W - 1) ? corrPear(CORR.x, CORR.y, k - CORR_W + 1, CORR_W) : null;
+    }
+    return n;
+  }
+  function corrJoin(a, b){
+    var at = (a && a.timestamp) || [], ac = (a && a.close) || [];
+    var bt = (b && b.timestamp) || [], bc = (b && b.close) || [];
+    if(at.length < CORR_W + 4) return null;
+    var mb = {}, i, v, key;
+    for(i = 0; i < bt.length; i++){
+      v = bc[i]; if(v == null || !isFinite(v) || v <= 0) continue;
+      mb[Math.floor(Number(bt[i]) / 86400)] = Number(v);
+    }
+    var D = [], X = [], Y = [];
+    for(i = 0; i < at.length; i++){
+      v = ac[i]; key = Math.floor(Number(at[i]) / 86400);
+      if(v == null || !isFinite(v) || v <= 0 || mb[key] == null) continue;
+      D.push(Math.floor(Number(at[i])));
+      X.push(Math.round(Number(v) * 1000) / 1000);
+      Y.push(Math.round(mb[key] * 100) / 100);
+    }
+    if(D.length < CORR_W + 4) return null;
+    return { d: D, x: X, y: Y };
+  }
+  function corrSave(){
+    try{ localStorage.setItem(CORR_LS, JSON.stringify({ at: CORR.at, d: CORR.d, x: CORR.x, y: CORR.y })); }catch(e){}
+  }
+  function corrRestore(){
+    try{
+      var c = JSON.parse(localStorage.getItem(CORR_LS) || "null");
+      if(c && c.d && c.d.length > CORR_W + 4 && c.x && c.y && c.x.length === c.d.length && c.y.length === c.d.length){
+        CORR.d = c.d; CORR.x = c.x; CORR.y = c.y; CORR.at = c.at || 0;
+        corrCompute();
+        return true;
+      }
+    }catch(e){}
+    return false;
+  }
+  function corrAssets(){
+    var out = [], i;
+    for(i = 0; i < ASSETS.length; i++) if(ASSETS[i] && ASSETS[i].kind === "corr") out.push(ASSETS[i]);
+    return out;
+  }
+  function corrLoad(force){
+    if(CORR.busy) return CORR.busy;
+    var fresh = CORR.d.length > CORR_W + 4 && CORR.at && (Date.now() - CORR.at) < CORR_TTL;
+    if(fresh) return Promise.resolve(1);
+    if(!force && CORR_TRY && (Date.now() - CORR_TRY) < 240000) return Promise.resolve(0);
+    CORR_TRY = Date.now();
+    var url = "https://query1.finance.yahoo.com/v8/finance/spark?symbols=" +
+      encodeURIComponent(CORR_SYMS.join(",")) + "&range=3y&interval=1d&_=" + Date.now();
+    CORR.busy = histGet(url, 1).then(function(d){
+      var j = corrJoin(d && d[CORR_SYMS[0]], d && d[CORR_SYMS[1]]);
+      if(!j) throw new Error("no corr data");
+      CORR.d = j.d; CORR.x = j.x; CORR.y = j.y; CORR.at = Date.now();
+      corrCompute(); corrSave();
+      CORR.busy = 0;
+      corrChanged();
+      return 1;
+    }, function(){ CORR.busy = 0; if(DBG) dg("corr x"); return 0; });
+    return CORR.busy;
+  }
+  function corrChanged(){
+    try{ renderCorrRow(BY[CORR_ID]); }catch(e){}
+    if(CV_OPEN && CV.id === CORR_ID){ try{ cvHead(); cvStrip(); cvDraw(); }catch(e){} }
+    if(bigEl && bigCur === CORR_ID){ try{ bigShow(CORR_ID); }catch(e){} }
+  }
+  function corrLevel(dxy, r60, dd){
+    if(dxy == null || !isFinite(dxy)) return null;
+    var T = CORR_TH;
+    if(dxy >= T.dxyPanic || (dxy >= T.dxyRisk && dd != null && dd <= T.ddPanic)) return "panic";
+    if(dxy >= T.dxyRisk || (r60 != null && r60 >= T.rRisk) || (dd != null && dd <= T.ddRisk)) return "risk";
+    if(dxy >= T.dxyCaut || (r60 != null && r60 >= T.rCaut) || (dd != null && dd <= T.ddCaut)) return "caut";
+    if(dxy >= T.dxyWarn || (r60 != null && r60 >= T.rWarn) || (dd != null && dd <= T.ddWarn)) return "warn";
+    return "calm";
+  }
+  function corrRLevel(r){                          // 60일 r 한 축의 단계(그래프 색 띠 · 좋고 나쁨 색)
+    if(r == null || !isFinite(r)) return null;
+    if(r >= CORR_TH.rRisk) return "risk";
+    if(r >= CORR_TH.rCaut) return "caut";
+    if(r >= CORR_TH.rWarn) return "warn";
+    return "calm";
+  }
+  function corrRSign(v, d){ return v == null || !isFinite(v) ? "—" : ((v < 0 ? "−" : "+") + Math.abs(v).toFixed(d == null ? 2 : d)); }
+  function corrSnap(k){
+    var n = CORR.d.length;
+    if(!n) return null;
+    if(k == null || k < 0 || k >= n) k = n - 1;
+    var r60 = CORR.r60[k], dd = CORR.dd[k];
+    return { k: k, t: CORR.d[k], dxy: CORR.x[k], btc: CORR.y[k],
+             r60: (r60 == null ? null : r60), r30: (CORR.r30[k] == null ? null : CORR.r30[k]),
+             pr60: (CORR.pr60[k] == null ? null : CORR.pr60[k]), dd: (dd == null ? null : dd),
+             lv: corrLevel(CORR.x[k], r60, dd) };
+  }
+  function corrLiveDxy(){ var s = state["dxy"]; return (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null; }
+  function corrLiveChg(){ var s = state["dxy"]; return (s && s.chg != null && isFinite(s.chg)) ? Number(s.chg) : null; }
+  function corrLiveBtc(){ var s = state["btc"]; return (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null; }
+  function corrPctile(v, arr){
+    var i, n = 0, c = 0, x;
+    for(i = 0; i < arr.length; i++){ x = arr[i]; if(x == null || !isFinite(x)) continue; n++; if(x <= v) c++; }
+    return n ? c / n * 100 : null;
+  }
+  function corrWinR(win, ret){
+    var n = CORR.d.length; if(win > n) win = n;
+    if(ret){
+      var rx = new Array(win - 1), ry = new Array(win - 1), i, a = n - win;
+      for(i = 0; i < win - 1; i++){
+        rx[i] = Math.log(CORR.x[a + i + 1] / CORR.x[a + i]) * 100;
+        ry[i] = Math.log(CORR.y[a + i + 1] / CORR.y[a + i]) * 100;
+      }
+      return corrPear(rx, ry, 0, rx.length);
+    }
+    return corrPear(CORR.x, CORR.y, n - win, win);
+  }
+  /* ── 목록 행 ── */
+  function renderCorrRow(a){
+    var el = document.getElementById("row-" + a.id);
+    if(!el) return;
+    var pxEl = el.querySelector(".px"), pEl = el.querySelector(".pct"),
+        dcEl = el.querySelector(".dc"), athEl = el.querySelector(".ath"),
+        nmEl = el.querySelector(".nm .nl") || el.querySelector(".nm"),
+        nmsbEl = el.querySelector(".nm .nmsb"), ind = el.querySelector(".ind");
+    var sn = corrSnap();
+    el.classList.remove("open", "ext");
+    if(nmEl && nmEl.textContent !== a.name) nmEl.textContent = a.name;
+    if(!sn || sn.r60 == null){
+      if(nmsbEl){ nmsbEl.hidden = true; nmsbEl.textContent = ""; }
+      el.classList.add("stale");
+      el.classList.remove("sp-warnrow", "sp-riskrow", "sp-panic");
+      if(ind) ind.style.background = "";
+      pxEl.textContent = "r —"; pxEl.style.color = "";
+      pEl.className = "pct spcell"; pEl.textContent = "";
+      dcEl.textContent = "대기"; dcEl.className = "dc";
+      athEl.textContent = "DXY·BTC 3년 일별 조회 중…";
+      try{ drawCorrSpark(a); }catch(e){}
+      return;
+    }
+    el.classList.remove("stale");
+    var lv = sn.lv;
+    if(nmsbEl){
+      nmsbEl.hidden = false;
+      nmsbEl.className = "spbadge nmsb sp-" + lv;
+      nmsbEl.textContent = CORR_TXT[lv] || "";
+    }
+    if(ind) ind.style.background = lv ? spColor(lv) : "";
+    el.classList.toggle("sp-panic", lv === "panic");
+    el.classList.toggle("sp-warnrow", lv === "caut");
+    el.classList.toggle("sp-riskrow", lv === "risk" || lv === "panic");
+    /* 우측 큰 글씨 — 60일 롤링 상관계수 r */
+    var rTxt = "r " + corrRSign(sn.r60, 2);
+    if(pxEl.textContent !== rTxt) pxEl.textContent = rTxt;
+    pxEl.style.color = spColor(lv);
+    /* 그 아래 — DXY (2초 시세가 있으면 그 값, 없으면 일별 종가) */
+    var dxy = corrLiveDxy(); if(dxy == null) dxy = sn.dxy;
+    var dxyTxt = "DXY " + nf(dxy, 2);
+    if(pEl.textContent !== dxyTxt){ pEl.textContent = dxyTxt; }
+    pEl.className = "pct spcell"; pEl.style.color = corrColor(0);
+    /* 아래 줄 왼쪽 — BTC 값 · 3년 고점 대비 낙폭 */
+    var btc = corrLiveBtc(); if(btc == null) btc = sn.btc;
+    athEl.innerHTML = 'BTC <b class="btcv">$' + nf(Math.round(btc), 0) + '</b> · 고점 대비 <b>' +
+      corrRSign(sn.dd, 1) + '%</b>';
+    /* 아래 줄 오른쪽 — DXY 전일 대비 % (다른 행의 .dc 와 같은 모양) */
+    var ch = corrLiveChg();
+    if(ch == null || !isFinite(ch)){
+      dcEl.textContent = a.chgLabel; dcEl.className = keepFlash(dcEl, "dc");
+    }else{
+      dcEl.innerHTML = '<small>' + a.chgLabel + '</small>' + (ch > 0 ? "+" : "") + ch.toFixed(2) + "%";
+      dcEl.className = keepFlash(dcEl, "dc " + (ch > 0.001 ? "up" : (ch < -0.001 ? "down" : "")));
+    }
+    try{ drawCorrSpark(a); }catch(e){}
+  }
+  /* ── 2선 미니 스파크라인: 최근 60거래일을 각자 첫 값 대비 %로 정규화 (DXY 코랄 · BTC 파랑) ── */
+  function corrNormSeries(k0, k1){
+    var i, a = [], b = [], x0 = CORR.x[k0], y0 = CORR.y[k0];
+    for(i = k0; i <= k1; i++){
+      a.push((CORR.x[i] / x0 - 1) * 100);
+      b.push((CORR.y[i] / y0 - 1) * 100);
+    }
+    return { a: a, b: b, n: k1 - k0 + 1 };
+  }
+  function drawCorrSpark(a){
+    var box = document.getElementById("spk-" + a.id);
+    if(!box) return;
+    var n = CORR.d.length;
+    if(n < CORR_W + 2){
+      if(!SPKC[a.id] || !SPKC[a.id].empty){ box.innerHTML = ""; SPKC[a.id] = { empty: 1 }; }
+      return;
+    }
+    SPKC[a.id] = null;
+    var ser = corrNormSeries(n - CORR_W, n - 1), i, mn = Infinity, mx = -Infinity, v;
+    for(i = 0; i < ser.n; i++){
+      v = ser.a[i]; if(v < mn) mn = v; if(v > mx) mx = v;
+      v = ser.b[i]; if(v < mn) mn = v; if(v > mx) mx = v;
+    }
+    if(!isFinite(mn) || !isFinite(mx)) return;
+    if(mx - mn < 4){ var mid = (mx + mn) / 2; mn = mid - 2; mx = mid + 2; }
+    var pad = (mx - mn) * 0.10, top = mx + pad, span = (mx + pad) - (mn - pad);
+    var inner = SPK_H - 2 * SPK_PAD;
+    var yf = function(val){ return Math.max(0.6, Math.min(SPK_H - 0.6, SPK_PAD + (top - val) / span * inner)); };
+    var step = (SPK_W - 3.4) / ser.n;
+    var xf = function(k){ return 1.2 + k * step; };
+    var cA = corrColor(0), cB = corrColor(1), pA = "", pB = "";
+    for(i = 0; i < ser.n; i++){
+      pA += (i ? "L" : "M") + xf(i).toFixed(2) + "," + yf(ser.a[i]).toFixed(2);
+      pB += (i ? "L" : "M") + xf(i).toFixed(2) + "," + yf(ser.b[i]).toFixed(2);
+    }
+    var fx = xf(ser.n).toFixed(2);
+    pA += "L" + fx + "," + yf(ser.a[ser.n - 1]).toFixed(2);
+    pB += "L" + fx + "," + yf(ser.b[ser.n - 1]).toFixed(2);
+    box.innerHTML =
+      '<svg viewBox="0 0 ' + SPK_W + ' ' + SPK_H + '" aria-hidden="true">' +
+        '<line x1="1.2" y1="' + yf(0).toFixed(2) + '" x2="' + (SPK_W - 1.4) + '" y2="' + yf(0).toFixed(2) +
+          '" stroke="' + pal().sparkBase + '" stroke-width="1" stroke-dasharray="3 3.4"/>' +
+        '<path d="' + pA + '" fill="none" stroke="' + cA + '" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<path d="' + pB + '" fill="none" stroke="' + cB + '" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+  /* 카드용(꾹 누르면 크게 보기) — 같은 정규화 2선, 선만 두껍게 */
+  function corrBigHTML(a, W, H, pad){
+    var n = CORR.d.length;
+    if(n < CORR_W + 2) return "";
+    var ser = corrNormSeries(n - CORR_W, n - 1), i, mn = Infinity, mx = -Infinity, v;
+    for(i = 0; i < ser.n; i++){
+      v = ser.a[i]; if(v < mn) mn = v; if(v > mx) mx = v;
+      v = ser.b[i]; if(v < mn) mn = v; if(v > mx) mx = v;
+    }
+    if(!isFinite(mn) || !isFinite(mx) || mx <= mn) return "";
+    var p0 = (mx - mn) * 0.12, top = mx + p0, span = (mx + p0) - (mn - p0);
+    var inner = H - 2 * pad;
+    var yf = function(val){ return Math.max(pad * 0.5, Math.min(H - pad * 0.5, pad + (top - val) / span * inner)); };
+    var step = (W - 4) / ser.n, xf = function(k){ return 1.6 + k * step; };
+    var cA = corrColor(0), cB = corrColor(1), pA = "", pB = "";
+    for(i = 0; i < ser.n; i++){
+      pA += (i ? "L" : "M") + xf(i).toFixed(2) + "," + yf(ser.a[i]).toFixed(2);
+      pB += (i ? "L" : "M") + xf(i).toFixed(2) + "," + yf(ser.b[i]).toFixed(2);
+    }
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+        '<line x1="1.6" y1="' + yf(0).toFixed(2) + '" x2="' + (W - 2) + '" y2="' + yf(0).toFixed(2) +
+          '" stroke="' + pal().sparkBase + '" stroke-width="1.2" stroke-dasharray="4 4"/>' +
+        '<path d="' + pA + '" fill="none" stroke="' + cA + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<path d="' + pB + '" fill="none" stroke="' + cB + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<circle cx="' + xf(ser.n - 1).toFixed(2) + '" cy="' + yf(ser.a[ser.n - 1]).toFixed(2) + '" r="2.4" fill="' + cA + '"/>' +
+        '<circle cx="' + xf(ser.n - 1).toFixed(2) + '" cy="' + yf(ser.b[ser.n - 1]).toFixed(2) + '" r="2.4" fill="' + cB + '"/>' +
+      '</svg>';
+  }
+  /* ── 큰 차트 기간 탭 (3개월·6개월·1년·3년) ── */
+  function corrPeriodKey(){ return CORR_CP[CV.cp] ? CV.cp : "1y"; }
+  function corrPeriod(){
+    var n = CORR.d.length, key = corrPeriodKey(), def = CORR_CP[key];
+    var count = Math.min(n, def.days);
+    return { key: key, label: def.label, count: count, i0: n - count };
+  }
+  function cvCorrSegUI(){
+    var box = document.getElementById("cvCorrSeg"); if(!box) return;
+    var a = BY[CV.id], on = !!(a && a.kind === "corr");
+    box.hidden = !on;
+    if(!on) return;
+    var bs = box.querySelectorAll("button[data-cp]"), i, k = corrPeriodKey();
+    for(i = 0; i < bs.length; i++){
+      var o = (bs[i].getAttribute("data-cp") === k);
+      bs[i].classList.toggle("on", o);
+      bs[i].setAttribute("aria-pressed", o ? "true" : "false");
+    }
+  }
+  /* ── 큰 차트 정보칸: 범례(5단계) + 현재 위치 설명 ── */
+  function corrLegend(lv){
+    var seg = [["calm", "&lt;104.3"], ["warn", "104.3~105"], ["caut", "105~106.2"],
+               ["risk", "106.2~108.5"], ["panic", "≥108.5"]];
+    var h = '<div class="stl s5" role="group" aria-label="DXY vs BTC 상태 기준 (DXY 3년 분위수)">', i, k, c, on;
+    for(i = 0; i < seg.length; i++){
+      k = seg[i][0]; c = spColor(k); on = (lv === k);
+      h += '<span class="sc" style="background:' + rgbaOf(c, on ? .18 : .07) +
+           ';border-color:' + rgbaOf(c, on ? .95 : .28) + '">' +
+           '<i style="background:' + c + '"></i>' +
+           '<b style="color:' + c + '">' + CORR_TXT[k] + '</b>' +
+           '<em>' + seg[i][1] + '</em></span>';
+    }
+    return h + '</div>';
+  }
+  function corrHeadline(lv){
+    if(lv === "panic") return "🚨 발작 — 달러 강세 + BTC 동반 붕괴";
+    if(lv === "risk")  return "⚠ 위험 — 달러 강세 · BTC 급락 압력 (역상관의 위험한 쪽)";
+    if(lv === "caut")  return "주의 — 달러 강세 진입 또는 동조 전환";
+    if(lv === "warn")  return "경계 — 달러 중립 상단 또는 역상관 약화";
+    if(lv === "calm")  return "안정 — 달러 약세 · 역상관 정상 (유동성 완화)";
+    return "DXY vs BTC — 60일 롤링 상관계수";
+  }
+  function corrWhy(sn){
+    var T = CORR_TH, lv = sn.lv, w = [];
+    if(lv === "panic"){
+      if(sn.dxy >= T.dxyPanic) w.push("DXY " + nf(sn.dxy, 2) + " ≥ 발작선 108.50 (킬 스위치 ①)");
+      if(sn.dxy >= T.dxyRisk && sn.dd != null && sn.dd <= T.ddPanic) w.push("DXY ≥106.16 & BTC 낙폭 ≤−60% (동반 붕괴)");
+    }else if(lv === "risk"){
+      if(sn.dxy >= T.dxyRisk) w.push("DXY " + nf(sn.dxy, 2) + " ≥ 위험선 106.16 (3년 p90)");
+      if(sn.r60 != null && sn.r60 >= T.rRisk) w.push("60일 r " + corrRSign(sn.r60, 2) + " ≥ +0.13 (3년 p90 · 뚜렷한 동조)");
+      if(sn.dd != null && sn.dd <= T.ddRisk) w.push("BTC 낙폭 " + corrRSign(sn.dd, 1) + "% ≤ −48.0% (3년 p10)");
+    }else if(lv === "caut"){
+      if(sn.dxy >= T.dxyCaut) w.push("DXY " + nf(sn.dxy, 2) + " ≥ 주의선 105.00 (3년 ≈p82)");
+      if(sn.r60 != null && sn.r60 >= T.rCaut) w.push("60일 r " + corrRSign(sn.r60, 2) + " ≥ +0.05 (3년 p75 · 동조 전환)");
+      if(sn.dd != null && sn.dd <= T.ddCaut) w.push("BTC 낙폭 " + corrRSign(sn.dd, 1) + "% ≤ −35.9% (3년 p25)");
+    }else if(lv === "warn"){
+      if(sn.dxy >= T.dxyWarn) w.push("DXY " + nf(sn.dxy, 2) + " ≥ 경계선 104.27 (3년 p75)");
+      if(sn.r60 != null && sn.r60 >= T.rWarn) w.push("60일 r " + corrRSign(sn.r60, 2) + " ≥ −0.11 (3년 p50 · 역상관 약화)");
+      if(sn.dd != null && sn.dd <= T.ddWarn) w.push("BTC 낙폭 " + corrRSign(sn.dd, 1) + "% ≤ −15.6% (3년 p50)");
+    }else if(lv === "calm"){
+      w.push("DXY · 60일 r · 낙폭 세 축 모두 경계선 아래");
+    }
+    return w.join(" · ");
+  }
+  function corrNext(sn){
+    var T = CORR_TH, lv = sn.lv, t = [];
+    if(lv === "panic") return "이미 최고 단계 — DXY 108.50(킬 스위치) 아래로 내려오면 해제";
+    if(lv === "risk"){
+      if(sn.dxy < T.dxyPanic) t.push("발작까지 DXY +" + nf(T.dxyPanic - sn.dxy, 2) + " (108.50)");
+      if(!(sn.dxy >= T.dxyRisk && sn.dd != null && sn.dd <= T.ddPanic)) t.push("또는 DXY ≥106.16에서 낙폭 −60% 동반 붕괴");
+      return t.join(" · ");
+    }
+    if(lv === "caut") return sn.dxy < T.dxyRisk ? ("위험까지 DXY +" + nf(T.dxyRisk - sn.dxy, 2) + " (106.16)") : "";
+    if(lv === "warn") return sn.dxy < T.dxyCaut ? ("주의까지 DXY +" + nf(T.dxyCaut - sn.dxy, 2) + " (105.00)") : "";
+    return "DXY 104.27(p75) · 60일 r −0.11(p50) · 낙폭 −15.6%(p50) 중 하나에 닿으면 경계";
+  }
+  function corrExplain(a, sn){
+    var T = CORR_TH, day = themeName() === "day";
+    if(!sn || sn.r60 == null){
+      return '<div class="jn corrj"><span class="hd">DXY vs BTC — 달러 약세 → BTC 강세 역상관 감시</span>데이터를 불러오는 중…</div>';
+    }
+    var lv = sn.lv, col = spColor(lv), hot = (lv === "risk" || lv === "panic");
+    var hdCol = hot ? (day ? "#B91C1C" : "#FF8A8C") : col;
+    var dp = corrPctile(sn.dxy, CORR.x), rp = sn.r60 == null ? null : corrPctile(sn.r60, CORR.r60);
+    var r3P = corrWinR(99999, false), r3R = corrWinR(99999, true), r1P = corrWinR(252, false), r1R = corrWinR(252, true);
+    var h = '<div class="jn corrj" style="border-color:' + rgbaOf(col, hot ? .85 : .34) +
+      ';background:' + rgbaOf(col, hot ? .20 : .11) + '">';
+    h += '<span class="hd" style="color:' + hdCol + '">' + corrHeadline(lv) + '</span>';
+    h += 'DXY <b>' + nf(sn.dxy, 2) + '</b> (3년 p' + (dp == null ? "—" : Math.round(dp)) + ') · 60일 r <b>' + corrRSign(sn.r60, 2) +
+         '</b> (p' + (rp == null ? "—" : Math.round(rp)) + ') · BTC 고점 대비 <b>' + corrRSign(sn.dd, 1) + '%</b>' +
+         (sn.pr60 != null ? ' · 60일 r(가격) <b>' + corrRSign(sn.pr60, 2) + '</b>' : '');
+    h += '<br><b>현재 위치</b> — ' + corrWhy(sn) + ' → <b style="color:' + hdCol + '">' + CORR_TXT[lv] + '</b>' +
+         (corrNext(sn) ? ' · ' + corrNext(sn) : '');
+    h += '<details class="cdet"><summary>기준값 근거 · 역상관 진단 보기 ▾</summary><div class="dbody">';
+    h += '<b>기준</b> — 경계: DXY ≥104.27(p75) · 60일 r ≥−0.11(p50·역상관 약화) · 낙폭 ≤−15.6%(p50)<br>' +
+         '<b>주의</b>: DXY ≥105.00(≈p82) · 60일 r ≥+0.05(p75·동조 전환) · 낙폭 ≤−35.9%(p25)<br>' +
+         '<b>위험</b>: DXY ≥106.16(p90) · 60일 r ≥+0.13(p90·뚜렷한 동조) · 낙폭 ≤−48.0%(p10)<br>' +
+         '<b>발작</b>: DXY ≥108.50(킬 스위치 ①) · DXY ≥106.16 &amp; 낙폭 ≤−60%(동반 붕괴)<br>' +
+         '<b>역상관 진단</b>: 3년 가격 r ' + corrRSign(r3P, 2) + ' · 수익률 r ' + corrRSign(r3R, 2) + ' / 1년 가격 r ' + corrRSign(r1P, 2) +
+         ' · 수익률 r ' + corrRSign(r1R, 2) + ' — "달러 약세 → BTC 강세"는 가격 방향으로는 성립, 일간 동조는 약함. 지금은 강한 역상관이 ‘달러↑·BTC↓’ 쪽으로 작동';
+    h += '</div></details>';
+    return h + '</div>';
+  }
+  function corrIdleCards(a){
+    var box = document.getElementById("cvSp");
+    if(box){
+      box.innerHTML =
+        '<div class="c hi"><span>60일 롤링 r (일간 수익률)</span><b>—</b><span class="dt">불러오는 중…</span></div>' +
+        '<div class="c lo"><span>60일 롤링 r (가격 레벨)</span><b>—</b><span class="dt"> </span></div>' +
+        '<div class="lg"><span><i style="background:' + corrColor(0) + '"></i>DXY (좌)</span>' +
+          '<span><i style="background:' + corrColor(1) + '"></i>BTC (우)</span>' +
+          '<span style="margin-left:auto">아래 = 60일 롤링 r</span></div>' +
+        corrLegend(null) + corrExplain(a, null);
+      box.classList.add("on");
+    }
+    var per = document.getElementById("cvPer");
+    if(per) per.textContent = "DXY vs BTC · 60일 롤링 상관계수";
+  }
+  var CORR_CARDS_SIG = "", CORR_DET_OPEN = false;
+  function corrFillCvCards(a, i0, i1){
+    var box = document.getElementById("cvSp"); if(!box) return;
+    var sn = corrSnap(i1);
+    if(!sn){ corrIdleCards(a); return; }
+    var lv = sn.lv, rLv = corrRLevel(sn.r60), hi = null, lo = null, hiI = -1, loI = -1, i, v;
+    for(i = i0; i <= i1; i++){
+      v = CORR.r60[i]; if(v == null || !isFinite(v)) continue;
+      if(hi == null || v > hi){ hi = v; hiI = i; }
+      if(lo == null || v < lo){ lo = v; loI = i; }
+    }
+    var sig = [sn.k, lv, rLv, hi, lo, hiI, loI, i0, i1, themeName()].join("|");
+    if(sig === CORR_CARDS_SIG && box.classList.contains("on")) return;   // 값이 그대로면 다시 그리지 않는다(열어 둔 접기 상태 유지)
+    CORR_CARDS_SIG = sig;
+    var loT = loI >= 0 ? cvDayFull(CORR.d[loI], "1d") : "";
+    box.innerHTML =
+      '<div class="c hi"><span>60일 r · 일간 수익률</span><b style="color:' + spColor(rLv) + '">' + corrRSign(sn.r60, 3) + '</b>' +
+        '<span class="dt">' + cvDayFull(sn.t, "1d") + ' · 구간 최고 ' + (hi == null ? "—" : corrRSign(hi, 3)) + '</span></div>' +
+      '<div class="c lo"><span>60일 r · 가격 레벨</span><b>' + corrRSign(sn.pr60, 3) + '</b>' +
+        '<span class="dt">구간 최저 ' + (lo == null ? "—" : corrRSign(lo, 3)) + ' ' + loT + '</span></div>' +
+      '<div class="lg"><span><i style="background:' + corrColor(0) + '"></i>DXY (좌)</span>' +
+        '<span><i style="background:' + corrColor(1) + '"></i>BTC (우)</span>' +
+        '<span style="margin-left:auto">아래 = 60일 롤링 r</span></div>' +
+      corrLegend(lv) + corrExplain(a, sn);
+    box.classList.add("on");
+    var dd = box.querySelector("details.cdet");
+    if(dd){
+      dd.open = !!CORR_DET_OPEN;
+      dd.addEventListener("toggle", function(){ CORR_DET_OPEN = !!dd.open; });
+    }
+  }
+  /* ── 큰 차트: ① 위 = DXY(좌축)·BTC(우축) 이중축 추이, ② 아래 = 60일 롤링 r + 단계 색 띠 ── */
+  function cvDrawCorr(a){
+    var boxEl = document.getElementById("cvBox"), svg = document.getElementById("cvSvg");
+    if(!boxEl || !svg) return;
+    var W = Math.round(boxEl.clientWidth), H = Math.round(boxEl.clientHeight);
+    if(!(W > 40)) W = 320;
+    if(!(H > 60)) H = 260;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    var n = CORR.d.length;
+    if(n < CORR_W + 2){
+      svg.innerHTML = ""; CV.g = null;
+      corrIdleCards(a);
+      try{ corrStrip(); }catch(e){}
+      return;
+    }
+    var P = corrPeriod(), C = P.count;
+    if(!CV.vs || CV.vs > C) CV.vs = C;
+    if(CV.vs < Math.min(C, CV_MINSPAN)) CV.vs = Math.min(C, CV_MINSPAN);
+    CV.ve = Math.max(P.i0 + CV.vs - 1, Math.min(n - 1, CV.ve || (n - 1)));
+    var i1 = CV.ve, i0 = Math.max(P.i0, i1 - CV.vs + 1);
+    var vs = i1 - i0 + 1; CV.vs = vs;
+
+    var padL = 40, padR = 48, padT = 8, padB = 22;
+    var pw = Math.max(40, W - padL - padR);
+    var fullH = Math.max(80, H - padT - padB);
+    var gap = 30;
+    var ph1 = Math.max(48, Math.round((fullH - gap) * 0.60));
+    var ph2 = Math.max(40, fullH - gap - ph1);
+    var y1T = padT, y1B = padT + ph1;
+    var y2T = y1B + gap, y2B = y2T + ph2;
+    var step = pw / vs;
+    var xOf = function(k){ return padL + (k - i0 + 0.5) * step; };
+
+    var i, v, mn1 = Infinity, mx1 = -Infinity, mn2 = Infinity, mx2 = -Infinity;
+    for(i = i0; i <= i1; i++){
+      v = CORR.x[i]; if(v < mn1) mn1 = v; if(v > mx1) mx1 = v;
+      v = CORR.y[i]; if(v < mn2) mn2 = v; if(v > mx2) mx2 = v;
+    }
+    if(!(mx1 > mn1)) mx1 = mn1 + 1;
+    if(!(mx2 > mn2)) mx2 = mn2 + 1;
+    var p1 = (mx1 - mn1) * 0.08, p2 = (mx2 - mn2) * 0.08;
+    var y1a = mn1 - p1, y1b = mx1 + p1, y2a = mn2 - p2, y2b = mx2 + p2;
+    var yOf1 = function(val){ return y1T + (y1b - val) / (y1b - y1a) * ph1; };
+    var yOf2 = function(val){ return y1T + (y2b - val) / (y2b - y2a) * ph1; };
+    var rTop = 0.30, rBot = -0.50;
+    var yOfR = function(val){ return y2T + (rTop - val) / (rTop - rBot) * ph2; };
+    CV.g = { n: C, i0: i0, i1: i1, vs: vs, padL: padL, pw: pw, padT: padT, phC: ph1, step: step,
+             top: y1b, bot: y1a, hasVol: false };
+
+    var P2 = pal(), cA = corrColor(0), cB = corrColor(1), out = "";
+    /* ① 아래 패널 단계 색 띠 — 60일 r: 안정(<p50 −0.106) 경계(p50~p75) 주의(p75~p90) 위험(≥p90 +0.132) */
+    var bands = [[rBot, CORR_TH.rWarn, "calm"], [CORR_TH.rWarn, CORR_TH.rCaut, "warn"],
+                 [CORR_TH.rCaut, CORR_TH.rRisk, "caut"], [CORR_TH.rRisk, rTop, "risk"]];
+    for(i = 0; i < bands.length; i++){
+      var b0 = yOfR(bands[i][0]), b1 = yOfR(bands[i][1]);
+      out += '<rect x="' + padL + '" y="' + Math.min(b0, b1).toFixed(1) + '" width="' + pw + '" height="' +
+             Math.abs(b1 - b0).toFixed(1) + '" fill="' + rgbaOf(spColor(bands[i][2]), 0.13) + '"/>';
+    }
+    /* 위 패널 눈금 */
+    for(i = 1; i < 3; i++){
+      var gy = y1T + ph1 * i / 3;
+      out += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + gy.toFixed(1) +
+             '" stroke="' + P2.cvGrid + '" stroke-width="1"/>';
+    }
+    /* 선택 밴드 */
+    if(CV.sel >= i0 && CV.sel <= i1){
+      out += '<rect x="' + (xOf(CV.sel) - step / 2).toFixed(1) + '" y="' + y1T + '" width="' + Math.max(1, step).toFixed(1) +
+             '" height="' + (y2B - y1T).toFixed(1) + '" fill="' + P2.cvSel + '"/>';
+    }
+    /* DXY 킬 스위치 109 → 108.5 가로 점선 (보이는 범위에 들 때만) */
+    if(CORR_TH.dxyPanic >= y1a && CORR_TH.dxyPanic <= y1b){
+      var ky = yOf1(CORR_TH.dxyPanic);
+      out += '<line x1="' + padL + '" y1="' + ky.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + ky.toFixed(1) +
+             '" stroke="' + cA + '" stroke-width="1" stroke-dasharray="5 4" opacity=".55"/>';
+      out += '<text x="' + (padL + 3) + '" y="' + (ky - 3).toFixed(1) + '" font-size="9.5" font-weight="800" fill="' + cA +
+             '" stroke="' + P2.spLabBg + '" stroke-width="3.2" paint-order="stroke">DXY 108.5 킬 스위치</text>';
+    }
+    function corrPath(arr, yOf, k0, k1){
+      var s = "M" + xOf(k0).toFixed(2) + "," + yOf(arr[k0]).toFixed(2), j;
+      for(j = k0 + 1; j <= k1; j++) s += "L" + xOf(j).toFixed(2) + "," + yOf(arr[j]).toFixed(2);
+      return s;
+    }
+    out += '<path d="' + corrPath(CORR.x, yOf1, i0, i1) + '" fill="none" stroke="' + cA +
+           '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    out += '<path d="' + corrPath(CORR.y, yOf2, i0, i1) + '" fill="none" stroke="' + cB +
+           '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    out += '<circle cx="' + xOf(i1).toFixed(1) + '" cy="' + yOf1(CORR.x[i1]).toFixed(1) + '" r="3" fill="' + cA + '"/>';
+    out += '<circle cx="' + xOf(i1).toFixed(1) + '" cy="' + yOf2(CORR.y[i1]).toFixed(1) + '" r="3" fill="' + cB + '"/>';
+    /* Y축 라벨 — 왼쪽 = DXY(코랄), 오른쪽 = BTC(파랑) */
+    var yl1 = yOf1(mx1) + 4; if(yl1 < 40) yl1 = 40;                   // 왼쪽 위 확대 버튼(+ − ⤢)에 가리지 않게 아래로 비킨다
+    out += '<text x="' + (padL - 4) + '" y="' + yl1.toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="' + cA + '">' + nf(mx1, 1) + '</text>';
+    out += '<text x="' + (padL - 4) + '" y="' + (yOf1(mn1) + 4).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="' + cA + '">' + nf(mn1, 1) + '</text>';
+    function btcK(x){ return x >= 1000 ? (x / 1000).toFixed(1) + "K" : String(Math.round(x)); }
+    out += '<text x="' + (padL + pw + 4) + '" y="' + (yOf2(mx2) + 4).toFixed(1) + '" font-size="10" font-weight="700" fill="' + cB + '">$' + btcK(mx2) + '</text>';
+    out += '<text x="' + (padL + pw + 4) + '" y="' + (yOf2(mn2) + 4).toFixed(1) + '" font-size="10" font-weight="700" fill="' + cB + '">$' + btcK(mn2) + '</text>';
+    /* ② 아래 패널 — 0선 · 기준선(p50·p75·p90) · 60일 r 선 */
+    out += '<line x1="' + padL + '" y1="' + yOfR(0).toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + yOfR(0).toFixed(1) +
+           '" stroke="' + P2.cvMinMax + '" stroke-width="1" stroke-dasharray="2 3"/>';
+    var ths = [[CORR_TH.rRisk, "p90 +0.13", "risk", -3], [CORR_TH.rCaut, "p75 +0.05", "caut", 10], [CORR_TH.rWarn, "p50 −0.11", "calm", 10]];
+    var thLab = "";
+    for(i = 0; i < ths.length; i++){
+      var ty = yOfR(ths[i][0]), tc = spColor(ths[i][2]);
+      out += '<line x1="' + padL + '" y1="' + ty.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + ty.toFixed(1) +
+             '" stroke="' + rgbaOf(tc, .55) + '" stroke-width="1" stroke-dasharray="4 3"/>';
+      thLab += '<text x="' + (padL + 3) + '" y="' + (ty + ths[i][3]).toFixed(1) + '" font-size="9" font-weight="800" fill="' + tc +
+             '" stroke="' + P2.spLabBg + '" stroke-width="3" paint-order="stroke">' + ths[i][1] + '</text>';
+    }
+    var rp = "M", j, first = true;
+    for(j = i0; j <= i1; j++){
+      v = CORR.r60[j]; if(v == null || !isFinite(v)) continue;
+      rp += (first ? "" : "L") + xOf(j).toFixed(2) + "," + yOfR(Math.max(rBot, Math.min(rTop, v))).toFixed(2);
+      first = false;
+    }
+    if(!first) out += '<path d="' + rp + '" fill="none" stroke="' + (themeName() === "day" ? "#3A332B" : "#DCE4EE") +
+           '" stroke-width="1.8" stroke-linejoin="round"/>';
+    out += thLab;                                     // 기준선 글자는 r 선 위에 다시 얹어 가리지 않게
+    if(CORR.r60[i1] != null){
+      var rl = corrRLevel(CORR.r60[i1]), rc = spColor(rl);
+      out += '<circle cx="' + xOf(i1).toFixed(1) + '" cy="' + yOfR(CORR.r60[i1]).toFixed(1) + '" r="4" fill="' + rc +
+             '" stroke="' + P2.dotStroke + '" stroke-width="1.4"/>';
+    }
+    /* 패널 이름 */
+    out += '<text x="' + (padL + 3) + '" y="' + (y2T - 7).toFixed(1) + '" font-size="9.5" font-weight="800" fill="' + P2.cvXLab +
+           '">60일 롤링 r · 초록=역상관 유지 · 주황·빨강=동조</text>';
+    /* X축 날짜 */
+    var ticks = [i0, i0 + Math.round((vs - 1) / 2), i1], anc = ["start", "middle", "end"];
+    for(i = 0; i < 3; i++){
+      var k2 = ticks[i];
+      if(CORR.d[k2] == null) continue;
+      out += '<text x="' + xOf(k2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + anc[i] +
+             '" font-size="10" font-weight="700" fill="' + P2.cvXLab + '">' + cvDay(CORR.d[k2], "1d") + '</text>';
+    }
+    /* 크로스헤어 — 고른 날의 DXY·BTC 점과 r 값 */
+    if(CV.sel >= i0 && CV.sel <= i1){
+      var sx = xOf(CV.sel), sv = CORR.r60[CV.sel];
+      out += '<line x1="' + sx.toFixed(1) + '" y1="' + y1T + '" x2="' + sx.toFixed(1) + '" y2="' + y2B.toFixed(1) +
+             '" stroke="' + P2.cross + '" stroke-width="1" stroke-dasharray="3 3"/>';
+      out += '<circle cx="' + sx.toFixed(1) + '" cy="' + yOf1(CORR.x[CV.sel]).toFixed(1) + '" r="3.4" fill="' + cA + '" stroke="' + P2.dotStroke + '" stroke-width="1.4"/>';
+      out += '<circle cx="' + sx.toFixed(1) + '" cy="' + yOf2(CORR.y[CV.sel]).toFixed(1) + '" r="3.4" fill="' + cB + '" stroke="' + P2.dotStroke + '" stroke-width="1.4"/>';
+      if(sv != null){
+        out += '<circle cx="' + sx.toFixed(1) + '" cy="' + yOfR(Math.max(rBot, Math.min(rTop, sv))).toFixed(1) + '" r="3.6" fill="' + spColor(corrRLevel(sv)) +
+               '" stroke="' + P2.dotStroke + '" stroke-width="1.4"/>';
+      }
+    }
+    svg.innerHTML = out;
+    cvLoad(false);
+    var per = document.getElementById("cvPer");
+    if(per) per.textContent = P.label + " · " + vs + "거래일" + (vs < C ? " / " + C : "") +
+      (CORR.r60[i1] != null ? " · 60일 r " + corrRSign(CORR.r60[i1], 2) : "");
+    try{ corrFillCvCards(a, i0, i1); }catch(e){}
+    try{ corrStrip(); }catch(e){}
+    if(CV_PEND) cvApplyPendLater();
+  }
+  /* 위쪽 봉 정보 줄 — DXY vs BTC 는 날짜·DXY·BTC·60일 r·낙폭·상태 */
+  function corrStrip(){
+    var a = BY[CV.id];
+    if(!a || a.kind !== "corr") return;
+    var L = ["날짜", "DXY", "BTC", "60일 r", "BTC 낙폭", "상태"], j;
+    for(j = 0; j < 6; j++) cvSet("cvLb" + (j + 1), L[j]);
+    var n = CORR.d.length;
+    if(!n){
+      cvSet("cvD", "—"); cvSet("cvO", "—"); cvSet("cvH", "—"); cvSet("cvL", "—"); cvSet("cvC", "—"); cvSet("cvV", "—");
+      return;
+    }
+    var k = (CV.sel >= 0 && CV.sel < n) ? CV.sel : ((CV.g && CV.g.i1 < n) ? CV.g.i1 : n - 1);
+    var sn = corrSnap(k);
+    if(!sn) return;
+    cvSet("cvD", cvDayFull(sn.t, "1d"));
+    cvSet("cvO", nf(sn.dxy, 2));
+    cvSet("cvH", "$" + nf(Math.round(sn.btc), 0));
+    var eL = document.getElementById("cvL");
+    if(eL){ eL.textContent = sn.r60 == null ? "—" : corrRSign(sn.r60, 3); eL.style.color = sn.r60 == null ? "" : spColor(corrRLevel(sn.r60)); }
+    cvSet("cvC", sn.dd == null ? "—" : corrRSign(sn.dd, 1) + "%");
+    var eV = document.getElementById("cvV");
+    if(eV){ eV.textContent = sn.lv ? CORR_TXT[sn.lv] : "—"; eV.style.color = sn.lv ? spColor(sn.lv) : ""; }
+  }
+  /* 스프레드 모달처럼 — 데이터가 없으면 받고, 있으면 바로 그린다 */
+  function corrEnsure(){
+    var a = BY[CV.id];
+    if(!a || a.kind !== "corr") return;
+    if(CORR.d.length >= CORR_W + 2){
+      cvLoad(false); cvStrip(); cvDraw();
+      return;
+    }
+    cvLoad(true); corrStrip(); corrIdleCards(a);
+    corrLoad(true).then(function(ok){
+      if(!CV_OPEN || CV.id !== a.id) return;
+      cvLoad(false);
+      if(CORR.d.length < CORR_W + 2){
+        cvHint("DXY·BTC 3년 일별을 받지 못했습니다 · 잠시 후 다시 열어 주세요", true);
+        return;
+      }
+      cvStrip(); cvDraw();
+    });
   }
 
   /* ───────── 거래시간 · 휴장일 판정 ─────────
@@ -5184,6 +5878,7 @@
     loadHistTASI(tf, pri);
     loadHistK200(tf, pri);
     spAssets().forEach(function(sa){ try{ spLoad(sa, tf); }catch(e){} });   // FR vs DE 10Y · JP vs KR 30Y 스프레드(두 금리 계열의 짝)
+    if(corrAssets().length) try{ corrLoad(); }catch(e){}                   // DXY vs BTC: 3년 일별 60일 롤링 상관(6시간 캐시)
     custom.forEach(function(c, k){
       /* 야후 심볼이 붙은 종목(기본·국내주식 모두)은 위 묶음 요청에 이미 함께 실렸다.
           심볼이 없는 네이버 종목만 개별 수집(종목마다 한 번) — 지금 보고 있는 봉이면 기다리지 않고
@@ -5323,6 +6018,7 @@
   }
   function drawSpark(a, live){
     if(a && a.kind === "spread"){ return drawSpreadSpark(a); }   // 두 금리 선 + 갭 음영
+    if(a && a.kind === "corr"){ return drawCorrSpark(a); }      // DXY vs BTC: 60일 정교화 2선
     var box = document.getElementById("spk-" + a.id);
     if(!box) return;
     var v = HIST[a.id], ghost = false;
@@ -5390,8 +6086,8 @@
     LAST_PX = {};                    // 목록을 새로 만들 때는 첫 값으로 점멸하지 않는다(기준점만 새로 집는다)
     $("#list").innerHTML = ORDER.map(function(id){
       var a = BY[id];
-      var sbr = (a.id==="jpy"||a.id==="jpkr30y"||a.id==="frde") ? " spbrow" : "";   // 상태 배지(이름 아래) 행 — 위험 파동이 이름 칸에 잘리지 않게 .nm 를 연다
-      return '<div class="row cat-'+catOf(a)+' stale'+(a.mkt==="xyz"?' xyz':(a.mkt==="okx"?' okx':''))+sbr+'" id="row-'+a.id+'" data-id="'+a.id+'">'+
+      var sbr = (a.id==="jpy"||a.id==="jpkr30y"||a.id==="frde"||a.kind==="corr") ? " spbrow" : "";   // 상태 배지(이름 아래) 행 — 위험 파동이 이름 칸에 잘리지 않게 .nm 를 연다
+      return '<div class="row cat-'+catOf(a)+' stale'+(a.mkt==="xyz"?' xyz':(a.mkt==="okx"?' okx':''))+(a.kind==="corr"?' corr':'')+sbr+'" id="row-'+a.id+'" data-id="'+a.id+'">'+
         '<i class="ind" aria-hidden="true"><b class="gl"></b></i>'+
         '<div class="del" aria-label="삭제">'+
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/>'+
@@ -5400,7 +6096,7 @@
         '<div class="rc">'+
         '<div class="top">'+
           '<div class="nm"><span class="nl">'+rowName(a)+'</span>'+(a.tag?'<span class="tag">'+a.tag+'</span>':'')+
-            ((a.id==="jpy"||a.id==="jpkr30y"||a.id==="frde")?'<span class="spbadge nmsb" id="nmsb-'+a.id+'" hidden></span>':'')+'</div>'+
+            ((a.id==="jpy"||a.id==="jpkr30y"||a.id==="frde"||a.kind==="corr")?'<span class="spbadge nmsb" id="nmsb-'+a.id+'" hidden></span>':'')+'</div>'+
           '<span class="spk" id="spk-'+a.id+'" role="button" tabindex="0" aria-label="확대 차트 보기"></span>'+
           '<div class="px">—</div>'+
           '<div class="pct flat">—</div>'+
@@ -5437,6 +6133,7 @@
 
   function renderRow(a){
     if(a && a.kind === "spread"){ return renderSpreadRow(a); }   // FR vs DE 10Y: bp + 상태 배지(안정·경계·위험·발작)
+    if(a && a.kind === "corr"){ return renderCorrRow(a); }      // DXY vs BTC: 60일 롤링 r + 상태 배지(안정·경계·주의·위험·발작)
     var el = document.getElementById("row-"+a.id);
     if(!el) return;
     var s = priceOf(a);
@@ -5637,6 +6334,7 @@
      다만 지금 크기(W×H)에 맞춰 한 번에 그리고 선만 조금 두껍게 그린다. */
   function bigSparkHTML(a, W, H, pad){
     if(a && a.kind === "spread") return { html: spBigHTML(a, W, H, pad), live: null, ghost: false };
+    if(a && a.kind === "corr") return { html: corrBigHTML(a, W, H, pad), live: null, ghost: false };
     var v = HIST[a.id], ghost = false;
     if(!v || v.length < 2){ v = histGhost(a.id); ghost = !!(v && v.length > 1); }
     var live = sparkLive(a, state[a.id] && state[a.id].px);
@@ -5718,6 +6416,14 @@
     /* 상단 한 줄: 종목명 · 현재가 · 고점 대비 % · 봉 단위 */
     card.querySelector(".bn").textContent = rowName(a);
     var s = priceOf(a), px = (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null;
+    if(a.kind === "corr"){
+      var csb = corrSnap();
+      card.querySelector(".bv").textContent = (csb && csb.r60 != null) ? ("60일 r " + corrRSign(csb.r60, 2)) : "—";
+      var bcb = card.querySelector(".bc");
+      bcb.textContent = (csb && csb.lv) ? CORR_TXT[csb.lv] : "—";
+      bcb.style.color = (csb && csb.lv) ? spColor(csb.lv) : pal().flat;
+      card.querySelector(".bt").textContent = "60일 정규화";
+    }else{
     card.querySelector(".bv").textContent = px == null ? "—" : (a.kind === "spread" ? spFmt(a, px) : pxs(a, px));
     var pct = (a.ath > 0 && px != null) ? (px - a.ath)/a.ath*100 : null;
     var bc = card.querySelector(".bc");
@@ -5730,8 +6436,9 @@
       bc.style.color = pct == null ? pal().flat : (pct > 0.0001 ? pal().up : (pct < -0.0001 ? pal().down : pal().flat));
     }
     card.querySelector(".bt").textContent = isMin(TF) ? ("분봉 " + minMiv(TF) + "분") : tfMeta(TF).label;
+    }
     /* 차트: 캔들이 있으면 바로, 없으면 스파크라인을 먼저 보여 주고 그 행의 봉을 바로 받아 온다 */
-    var svg = bigCandles(a, W, H), candles = !!svg;
+    var svg = a.kind === "corr" ? null : bigCandles(a, W, H), candles = !!svg;
     if(!svg){ var sp = bigSparkHTML(a, W, H, 4); svg = sp.html; }
     gb.innerHTML = svg || '<div style="padding:52px 0;text-align:center;font-size:13px;color:#8B939D">차트 준비 중</div>';
     /* 위치: 누른 행의 **바로 위**. 맨 위 행처럼 위가 모자라면 그 행 아래로 뒤집는다. */
@@ -5751,7 +6458,7 @@
     card.style.top = Math.round(top) + "px";
     card.style.visibility = "";
     bigCur = id;
-    if(!candles) bigFill(id);                        // OHLC가 오면 캔들로 다시 그린다
+    if(!candles && a.kind !== "corr") bigFill(id);    // OHLC가 오면 캔들로 다시 그린다
     return true;
   }
   /* 캔들 데이터가 늦게 온 경우: 같은 누름이 아직 살아 있을 때만, 그 종목의 봉을 받아 캔들로 갈아 끼운다 */
@@ -7911,6 +8618,7 @@
     }
     if(hasInv) push("inv", getInvQuotes, 18000);
     if(spAssets().length) push("sp", getSpreads, 20000);   // FR vs DE 10Y · JP vs KR 30Y 스프레드(두 종목을 받아 차를 낸다)
+    if(corrAssets().length && !CORR.busy && (!CORR.d.length || (Date.now() - CORR.at) > CORR_TTL)) try{ corrLoad(); }catch(e){}   // DXY vs BTC 3년 일별(6시간 캐시 · 4분 재시도 간격)
     if(hasTe) push("te", getTeQuotes, 16000);
     push("k200", getK200, 11000);
     push("sa", tasiInvesting, 9000);
@@ -8044,7 +8752,7 @@
   var CV_SWIPE_MIN = 64;                       // 스와이프 닫기 임계값(px)
   var CUP = "#E5484D", CDN = "#3B82F6";        // 양봉 빨강 / 음봉 파랑 (한국 증시식)
   var CV_OPEN = false;
-  var CV = {id:null, tf:"1mo", sel:-1, vs:0, ve:0, req:{}, pushed:false, at:0, closing:0, g:null, raf:0};
+  var CV = {id:null, tf:"1mo", cp:"1y", sel:-1, vs:0, ve:0, req:{}, pushed:false, at:0, closing:0, g:null, raf:0};
   var GROUP_COL = {us:"#6AA8FF", cme:"#8FA8FF", jp:"#FF9BA3", cn:"#FFC17A", kr:"#7FD6A4",
                    night:"#B79CFF", sa:"#6FD3C8", coin:"#FFB84D", fx:"#A7B4C4", xyz:"#8FB3D6"};
 
@@ -8370,11 +9078,14 @@
       if(a.kind === "spread"){
         var dst = state[a.id];
         dot.style.background = spColor(spLevelOf(a, dst && dst.px, dst && dst.la)) || "#8B939D";
+      }else if(a.kind === "corr"){
+        var cdot = corrSnap();
+        dot.style.background = (cdot && cdot.lv) ? spColor(cdot.lv) : "#8B939D";
       }else dot.style.background = cvColor(a);
     }
     var spBox = document.getElementById("cvSp");
-    if(spBox && a.kind !== "spread") spBox.classList.remove("on");   // 스프레드 정보칸은 스프레드에서만
-    if(spBox && a.kind === "spread") spBox.classList.add("on");
+    if(spBox && a.kind !== "spread" && a.kind !== "corr") spBox.classList.remove("on");   // 스프레드·역상관 정보칸은 그 종목에서만
+    if(spBox && (a.kind === "spread" || a.kind === "corr")) spBox.classList.add("on");
     try{ cvJpyUI(a); }catch(e){}                      // 달러/엔 엔 캐리 위험 칸(다른 종목에선 숨김)
     var playBox = document.getElementById("cvPlay");
     if(playBox) playBox.classList.toggle("on", !!(a && (a.id === "jpkr30y" || a.id === "jpy")));   // 🧭 엔 캐리 해법 3가지 — JP vs KR 30Y · 달러/엔 두 큰 차트에서만
@@ -8382,6 +9093,35 @@
     if(fiiBox) fiiBox.classList.toggle("on", !!(a && (a.id === "jpkr30y" || a.id === "jpy")));     // 🌏 아시아 외국인 수급 — 같은 두 큰 차트에서만
     var per0 = document.getElementById("cvPer");
     if(per0) per0.textContent = tfMeta(CV.tf).hint + " · " + tfMeta(CV.tf).label;   // 봉 개수는 그린 뒤에
+    if(a.kind === "corr"){
+      /* DXY vs BTC — 가격자리에 60일 r, 그 옆 배지에 단계, 아래 줄에 DXY·BTC 요약 */
+      var csn = corrSnap();
+      if(!csn || csn.r60 == null){
+        cvSet("cvPx", "r —"); cvSet("cvPct", "—", "cvchg flat");
+      }else{
+        cvSet("cvPx", "60일 r " + corrRSign(csn.r60, 2));
+        var elc = document.getElementById("cvPct");
+        if(elc){ elc.className = "cvchg flat"; elc.innerHTML = '<span class="spbadge sp-' + csn.lv + '">' + CORR_TXT[csn.lv] + '</span>'; }
+      }
+      var ahc = document.getElementById("cvAth");
+      if(ahc && csn){
+        var dxyc = corrLiveDxy(); if(dxyc == null) dxyc = csn.dxy;
+        var btcc = corrLiveBtc(); if(btcc == null) btcc = csn.btc;
+        ahc.innerHTML = 'DXY <b>' + nf(dxyc, 2) + '</b>·BTC <b>$' + nf(Math.round(btcc), 0) + '</b>·고점 대비 <b>' + corrRSign(csn.dd, 1) + '%</b>';
+      }else if(ahc) ahc.textContent = "DXY·BTC 3년 일별 조회 중…";
+      var cec = document.getElementById("cvChg");
+      if(cec){
+        cec.style.fontSize = "1.3em";        // DXY vs BTC 는 왼쪽 요약(DXY·BTC·고점 대비)이 길어 전일 숫자를 조금 줄인다
+        var chc = corrLiveChg();
+        if(chc == null || !isFinite(chc)){ cec.textContent = "전일 —"; cec.className = keepFlash(cec, "cvchg2"); }
+        else{
+          cec.textContent = "전일 " + (chc > 0 ? "+" : "") + chc.toFixed(2) + "%";
+          cec.className = keepFlash(cec, "cvchg2 " + (chc > 0.001 ? "up" : (chc < -0.001 ? "down" : "")));
+        }
+      }
+      try{ cvFxUI(a); cvMacroUI(a); fxListUI(a); }catch(e){}
+      return;
+    }
     var s = priceOf(a);
     var px = (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null;
     var cvFlash = 0;
@@ -8428,6 +9168,7 @@
     }
     var ce = document.getElementById("cvChg");
     if(ce){
+      ce.style.fontSize = "";
       if(a.kind === "spread" && s && s.chgBp != null && isFinite(s.chgBp)){
         var vb = Number(s.chgBp);
         ce.textContent = a.chgLabel + " " + (vb > 0 ? "+" : "") + vb.toFixed(1) + "bp";
@@ -8603,6 +9344,8 @@
   function cvSegUI(){
     var box = document.getElementById("cvSeg");
     if(!box) return;
+    var acSeg = BY[CV.id], isCorrSeg = !!(acSeg && acSeg.kind === "corr");
+    box.style.display = isCorrSeg ? "none" : "";                       // DXY vs BTC 는 기간 탭(#cvCorrSeg)을 쓴다
     var bs = box.querySelectorAll("button[data-tf]");
     for(var i = 0; i < bs.length; i++){
       var dtf = bs[i].getAttribute("data-tf");
@@ -8620,11 +9363,14 @@
         cs[j].setAttribute("aria-pressed", on2 ? "true" : "false");
       }
     }
+    cvCorrSegUI();                                      // DXY vs BTC 기간 탭(3개월·6개월·1년·3년) — 다른 종목에선 숨김
   }
   /* 봉 하나의 날짜·시가·고가·저가·종가·거래량을 위쪽 표에 크게 보여 준다 */
   function cvStrip(){
     var a = BY[CV.id]; if(!a) return;
+    var elV0 = document.getElementById("cvV"); if(elV0) elV0.style.color = "";
     if(a.kind === "spread"){ return spStrip(); }
+    if(a.kind === "corr"){ return corrStrip(); }
     var LN = ["날짜", "시가", "고가", "저가", "종가", "거래량"];      // 스프레드에서 바뀌었던 라벨을 되돌린다
     for(var q = 0; q < 6; q++) cvSet("cvLb" + (q + 1), LN[q]);
     var elL = document.getElementById("cvL"), elC = document.getElementById("cvC");
@@ -8653,7 +9399,7 @@
   /* ── 보이는 구간(확대·패닝) ── */
   function cvFit(){
     var a = BY[CV.id], n = cvBarsN(a);
-    CV.vs = n; CV.ve = n - 1; CV.sel = -1;
+    CV.vs = n; CV.ve = (a && a.kind === "corr") ? (CORR.d.length - 1) : (n - 1); CV.sel = -1;
   }
   function cvNeedData(){
     var now = Date.now();
@@ -8685,8 +9431,9 @@
     if(!(n > 0)){ cvNeedData(); return; }        // 아직 봉이 없다 — 다시 받아 보고, 데이터가 오면 이어진다
     var minS = Math.min(n, CV_MINSPAN);
     nv = Math.max(minS, Math.min(n, Math.round(nv)));
+    var base = (a.kind === "corr") ? (CORR.d.length - n) : 0;   // DXY vs BTC 는 전체 3년의 끝 구간에서만 움직인다
     var i0 = Math.round(anchor - frac * (nv - 1));
-    i0 = Math.max(0, Math.min(n - nv, i0));
+    i0 = Math.max(base, Math.min(base + n - nv, i0));
     /* 확대 배율이 그대로라도 중심이 음직였으면(두 손가락 pan) 같이 이동한다 */
     if(nv === CV.vs && i0 === (CV.ve - CV.vs + 1)) return;
     CV.vs = nv; CV.ve = i0 + nv - 1; CV.sel = -1;
@@ -8704,6 +9451,7 @@
     if(!CV_OPEN) return;
     var a = BY[CV.id]; if(!a) return;
     if(a.kind === "spread"){ return cvDrawSpread(a); }   // 두 금리 선 + 갭 음영 + 스프레드 고·저
+    if(a.kind === "corr"){ return cvDrawCorr(a); }      // DXY vs BTC: 이중축 추이 + 60일 롤링 r
     var boxEl = document.getElementById("cvBox"), svg = document.getElementById("cvSvg");
     if(!boxEl || !svg) return;
     var W = Math.round(boxEl.clientWidth), H = Math.round(boxEl.clientHeight);
@@ -8878,6 +9626,7 @@
   function cvEnsure(){
     var a = BY[CV.id]; if(!a) return;
     if(a.kind === "spread"){ return spEnsure(); }        // 스프레드: 두 금리 계열을 따로 받아 그린다
+    if(a.kind === "corr"){ return corrEnsure(); }         // DXY vs BTC: 3년 일별 계열을 받아 그린다
     var tf = CV.tf, b = (BARS[tf] || {})[CV.id];
     var have = !!(b && b.c && b.c.length > 1);
     /* 목록의 분봉은 Yahoo spark(종가만)로 그린 경우가 많다 — 확대 캔들은 진짜 OHLCV로 한 번 받아 그린다 */
@@ -9232,6 +9981,17 @@
       cvSegUI();
       cvHint("핀치 확대 · 탭 시점 · 위쪽 밀면 닫기", false);
       cvLoad(true); cvStrip(); cvDraw(); cvEnsure();
+    });
+    var csb = document.getElementById("cvCorrSeg");
+    if(csb) csb.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("button[data-cp]") : null;
+      if(!b) return;
+      var cp = b.getAttribute("data-cp");
+      if(!CORR_CP[cp] || cp === corrPeriodKey()) return;
+      try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
+      CV.cp = cp; CV.sel = -1; CV.vs = 0; CV.ve = 0;      // 기간을 바꾸면 그 기간 전체가 보이게 폭을 맞춘다
+      cvCorrSegUI();
+      cvStrip(); cvDraw();
     });
     var mb = document.getElementById("cvMiv");           // 확대 차트 안 분봉 간격
     if(mb) mb.addEventListener("click", function(e){
@@ -9915,6 +10675,7 @@
   var CN_SYM_RE = /-USD$/i;
   function isFxChart(a){
     if(!a) return false;
+    if(a.kind === "corr") return false;                        // DXY vs BTC 역상관 행은 환율 계열 버튼을 띄우지 않는다
     if(a.kind === "spread") return a.id === "frde";           // FR vs DE 10Y 만 환율 계열 버튼(주요국 환율 창)을 띄운다
     if(a.mkt === "fx") return true;
     var y = String(a.yahoo || a.histSym || "");
@@ -9940,6 +10701,7 @@
   function isIxChart(a){
     if(!a) return false;
     if(a.kind === "spread") return false;
+    if(a.kind === "corr") return false;
     if(String(a.id || "").indexOf("idx:") === 0) return true;
     try{ if(catOf(a) === "idx") return true; }catch(e){}
     if(/^\^(KS|KQ|GSPC|IXIC|NDX|DJI|RUT|SOX|VIX|N225|TWII|HSI|NSEI|AXJO|STOXX50E|GDAXI|FCHI|FTSE|TASI|SSEC)/i.test(String(a.yahoo || a.histSym || ""))) return true;
@@ -10626,6 +11388,7 @@
   function minModalRefresh(){
     var a = BY[CV.id];
     if(!a || !CV_OPEN || !isMin(CV.tf)) return;
+    if(a.kind === "corr") return;                 // DXY vs BTC 는 분봉이 없다(일별 3년 계열만)
     if(CV.minAt && (Date.now() - CV.minAt) < MIN_TTL) return;
     CV.minAt = Date.now();
     var tf = CV.tf;
@@ -10691,6 +11454,15 @@
             YSYMS:YSYMS.slice()};
   };
 
+  if(DBG) window.__amCorr = function(){
+    var s = corrSnap();
+    return { n: CORR.d.length, at: CORR.at, busy: !!CORR.busy, snap: s,
+             dates: CORR.d.length ? [CORR.d[0], CORR.d[CORR.d.length - 1]] : [],
+             r60: CORR.r60, dd: CORR.dd, pr60: CORR.pr60, x: CORR.x, y: CORR.y,
+             th: CORR_TH, cp: corrPeriodKey(),
+             cv: { vs: CV.vs, ve: CV.ve, sel: CV.sel, g: CV.g ? {i0: CV.g.i0, i1: CV.g.i1, vs: CV.g.vs} : null },
+             lvText: (s && s.lv) ? CORR_TXT[s.lv] : null };
+  };
   if(DBG) window.__amFxl = function(){
     return {open:FXL.open, kind:FXL.kind, at:FXL.at, busy:FXL.busy,
             fxq:Object.keys(FXQ), fx:FXLK(FX_ROWS), cm:FXLK(CM_ROWS), cn:COIN_ROWS.slice(0,30)};
@@ -11054,6 +11826,7 @@
   histAt = HISTS_T[TF] || 0;
   tfUI();
   spAssets().forEach(function(sa){ try{ spRestoreDaily(sa); }catch(e){} });   // FR vs DE 10Y · JP vs KR 30Y: 저장된 일별 계열로 고·저·그래프를 먼저 그린다
+  try{ corrRestore(); renderCorrRow(BY[CORR_ID]); }catch(e){}                    // DXY vs BTC: 저장된 3년 일별로 60일 r·배지를 먼저 그린다
   ordRestore();                    // 저장된 사용자 순서가 있으면 먼저 되살리고 그 순서로 그린다
   buildList();
   /* 꺼 둔 캐시로 **네트워크를 기다리지 않고 0ms에 가깝게** 모든 행의 그래프를 먼저 그린다.
