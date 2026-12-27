@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#142642">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23142642'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23B8934A' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23FAF8F4' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23E7B84B'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
 <style>
 :root{
   --navy:#142642; --navy2:#0e1c33; --navy3:#1d3355;
@@ -113,18 +113,18 @@ button{font-family:inherit; cursor:pointer}
 .leader-dot.gold{fill:#F6D77A; stroke:#7a5a12}
 .callout{
   position:absolute; left:0; top:0; pointer-events:none; /* 핀치 줌이 콜아웃에 걸리지 않게 */
-  background:rgba(250,248,244,.97); border:1px solid rgba(20,38,66,.28); border-left:4px solid #142642;
-  border-radius:12px; padding:9px 13px; box-shadow:0 4px 14px rgba(10,22,43,.25); color:#142642;
+  background:#fff; border:1px solid rgba(20,38,66,.28); border-left:4px solid #142642;
+  border-radius:12px; padding:7px 10px; box-shadow:0 4px 14px rgba(10,22,43,.25); color:#142642;
   will-change:transform; max-width:300px;
 }
-.callout.first{border-color:#B8934A; border-left-color:#B8934A; background:linear-gradient(135deg,#FFFDF5,#FDF2D2); box-shadow:0 6px 18px rgba(184,147,74,.4)}
+.callout.first{border-color:#B8934A; border-left-color:#B8934A; background:#fff; box-shadow:0 6px 18px rgba(184,147,74,.4)}
 .callout .co-top{display:flex; align-items:center; gap:5px; margin-bottom:1px}
-.co-rank{display:inline-flex; align-items:center; gap:2px; font-size:calc(15px * var(--zoom-text)); font-weight:800; background:#142642; color:#FAF8F4; border-radius:99px; padding:1px 6px; white-space:nowrap}
+.co-rank{display:inline-flex; align-items:center; gap:2px; font-size:calc(12px * var(--zoom-text)); font-weight:800; background:#142642; color:#FAF8F4; border-radius:99px; padding:1px 6px; white-space:nowrap}
 .callout.first .co-rank{background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#142642}
-.co-tier{font-size:calc(14px * var(--zoom-text)); font-weight:800; color:#8a4a09}
-.co-name{font-size:calc(19px * var(--zoom-text)); font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em}
-.co-name small{font-size:calc(15.5px * var(--zoom-text)); color:#6d6557; font-weight:700}
-.co-row{font-size:calc(15px * var(--zoom-text)); color:#4a5568; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; line-height:1.45}
+.co-tier{font-size:calc(11.5px * var(--zoom-text)); font-weight:800; color:#8a4a09}
+.co-name{font-size:calc(15.5px * var(--zoom-text)); font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em}
+.co-name small{font-size:calc(12.5px * var(--zoom-text)); color:#6d6557; font-weight:700}
+.co-row{font-size:calc(12.5px * var(--zoom-text)); color:#4a5568; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; line-height:1.45}
 .co-row b{color:#142642; font-weight:800}
 .co-pct{color:#C8402F !important; font-weight:800}
 .callout.mini{
@@ -136,22 +136,36 @@ button{font-family:inherit; cursor:pointer}
 .callout.mini .co-pct{font-size:calc(15px * var(--zoom-text))}
 
 
-/* 가격 연출: 꽂힐 때 아래에서 올라오고, 다 꽂히면 다트 옆에 쫘악 */
+/* 가격 칩: 다트 마커 안에 붙여 비행·떨림·이동·줌을 한 몸으로 따라감 */
 .callout{animation:coRise .55s cubic-bezier(.2,.9,.3,1) both}
 @keyframes coRise{0%{translate:0 12px;opacity:0}60%{opacity:1}100%{translate:0 0;opacity:1}}
-.price-chip{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;
-  background:rgba(20,38,66,.94);color:#FAF8F4;border:1px solid rgba(246,215,122,.65);border-radius:8px;
-  padding:8px 14px;border-radius:11px;box-shadow:0 4px 14px rgba(10,22,43,.35);will-change:transform,translate,opacity;
-  animation:chipSpread .6s cubic-bezier(.2,1.25,.35,1) both}
-.price-chip .pc-rank{font-size:calc(15px * var(--zoom-text));font-weight:800;color:#F6D77A;margin-right:5px}
-.price-chip .pc-price{font-size:calc(24px * var(--zoom-text));font-weight:900;letter-spacing:-.01em}
-.price-chip .pc-pct{font-size:calc(17px * var(--zoom-text));font-weight:800;margin-left:5px;color:#FF9D8A}
-body.mode-up .price-chip .pc-pct{color:#7FE3B8}
-.price-chip.first{background:linear-gradient(135deg,#FFF2C2,#E7B84B);color:#142642;border-color:#7a5a12}
-.price-chip.first .pc-rank{color:#7a5a12}
-.price-chip.first .pc-pct{color:#B03A2E}
-body.mode-up .price-chip.first .pc-pct{color:#0F6B4A}
-@keyframes chipSpread{0%{translate:0 10px;scale:.82;opacity:0}55%{opacity:1}100%{translate:0 0;scale:1;opacity:1}}
+/* 비스듬한 다트 깃털 끝(로컬 55,11) 바로 위에 칩 하단을 붙임 */
+.price-chip{position:absolute;left:55px;top:11px;transform:translate(-50%,calc(-100% - 6px));pointer-events:auto;cursor:pointer;z-index:6;white-space:nowrap;touch-action:none;
+  background:rgba(0,0,0,.92);color:#fff;border:1px solid rgba(255,255,255,.4);
+  padding:5px 10px;border-radius:9px;box-shadow:0 4px 14px rgba(10,22,43,.35)}
+/* 다트와 같은 --sc 배율로 커지고 줄어듦. 기본 줌에서 약 15~17px로 보이도록 20px 기준 */
+.price-chip .pc-price{font-size:20px;line-height:1.15;font-weight:900;letter-spacing:-.01em}
+.price-chip.first{background:rgba(0,0,0,.92);color:#F6D77A;border-color:rgba(246,215,122,.8)}
+.price-chip:hover,.price-chip.focus{outline:2px solid #F6D77A;outline-offset:1px}
+/* 검은 가격 칩은 상세 카드가 열려도 그대로 보이고, 흰 상세 카드는 그 바로 위에 붙음 (2026-12-27).
+   흰 카드를 별도 레이어가 아니라 다트 마커 안에 넣어 다트·검은 가격·흰 카드가 한몸으로 움직임.
+   가격 칩 상단은 로컬 y=-30px이므로 흰 카드 하단을 4px 위(y=-34px)에 둠. */
+.callout.marker-callout{
+  display:none; left:55px; top:auto; bottom:calc(100% + 34px); width:max-content; max-width:340px;
+  transform:translateX(-50%) scale(var(--callout-counter-scale,1));
+  transform-origin:50% 100%;
+}
+.callout.marker-callout.show{display:block}
+@media(max-width:900px){
+  .callout.marker-callout{max-width:300px; transform:translateX(-50%) scale(calc(var(--callout-counter-scale,1)*.58))}
+}
+.callout.focus{pointer-events:auto;cursor:pointer;z-index:8;border-color:#B8934A;border-left-color:#B8934A;transform-origin:50% 100%;
+  box-shadow:0 10px 28px rgba(10,22,43,.4);animation:coPop .28s cubic-bezier(.2,1.3,.35,1) both}
+.callout.focus .co-name{font-size:calc(19px * var(--zoom-text))}
+.callout.focus .co-name small{font-size:calc(15px * var(--zoom-text))}
+.callout.focus .co-row{font-size:calc(15px * var(--zoom-text))}
+.callout.focus .co-rank{font-size:calc(14px * var(--zoom-text))}
+@keyframes coPop{0%{scale:.72;opacity:0}100%{scale:1;opacity:1}}
 @media(prefers-reduced-motion:reduce){.callout,.price-chip{animation:none}}
 
 /* 다트 핀 */
@@ -161,6 +175,7 @@ body.mode-up .price-chip.first .pc-pct{color:#0F6B4A}
   filter:drop-shadow(0 3px 3px rgba(10,20,38,.35)); pointer-events:auto;
 }
 .dart svg{display:block; width:46px; height:72px; overflow:visible; transform-origin:50% 91.7%}
+.dart-rig{position:relative; width:46px; height:72px; transform-origin:50% 96%}
 .dart .t-body{fill:var(--body,#3E6FB0); stroke:var(--dark,#142642); stroke-width:1.25; stroke-linejoin:round}
 .dart .t-flight{fill:var(--flight,#E9EDF5); stroke:var(--dark,#142642); stroke-width:1; stroke-linejoin:round}
 .dart .t-flight-mid{fill:var(--body,#3E6FB0); stroke:var(--dark,#142642); stroke-width:1; stroke-linejoin:round}
@@ -187,14 +202,14 @@ body.mode-up .price-chip.first .pc-pct{color:#0F6B4A}
 .dart.tier-mid .ripple{--ring:#D08A2E}
 .dart.tier-crash .ripple{--ring:#C0392B}
 .dart.first .ripple{--ring:#E7B84B; border-width:3px}
-.dart.drop-anim{animation:dartDrop .42s cubic-bezier(.3,.7,.4,1) both}
-.dart.first.drop-anim{animation:dartDropFirst .5s cubic-bezier(.3,.7,.4,1) both}
-.dart.drop-anim .ripple{animation:ripple .72s ease-out .26s both}
+.dart.drop-anim{animation:dartDrop .63s cubic-bezier(.3,.7,.4,1) both}
+.dart.first.drop-anim{animation:dartDropFirst .75s cubic-bezier(.3,.7,.4,1) both}
+.dart.drop-anim .ripple{animation:ripple .72s ease-out .39s both}
 .dart.first.drop-anim .ripple{animation:ripple .95s ease-out .34s both}
-.dart.drop-anim .ripple.r2{animation-delay:.38s}
+.dart.drop-anim .ripple.r2{animation-delay:.57s}
 .dart.first.drop-anim .ripple.r2{animation-delay:.48s}
-.dart.drop-anim svg{animation:dartWiggle .6s ease-out .22s both}
-.dart.first.drop-anim svg{animation:dartWiggle .75s ease-out .26s both}
+.dart.drop-anim .dart-rig{animation:dartWiggle .85s ease-out .33s both}
+.dart.first.drop-anim .dart-rig{animation:dartWiggle 1s ease-out .39s both}
 @keyframes dartDrop{
   0%{transform:translate(165px,-185px) scale(calc(var(--sc,1)*1.06)); opacity:0}
   10%{opacity:1}
@@ -207,7 +222,7 @@ body.mode-up .price-chip.first .pc-pct{color:#0F6B4A}
   50%{transform:translate(0,0) scale(var(--sc,1)); opacity:1}
   100%{transform:translate(0,0) scale(var(--sc,1)); opacity:1}
 }
-@keyframes dartWiggle{0%{transform:rotate(0)}25%{transform:rotate(9deg)}50%{transform:rotate(-7deg)}75%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@keyframes dartWiggle{0%{transform:rotate(0)}14%{transform:rotate(7deg)}28%{transform:rotate(-5.5deg)}42%{transform:rotate(4deg)}56%{transform:rotate(-2.8deg)}70%{transform:rotate(1.8deg)}82%{transform:rotate(-1deg)}92%{transform:rotate(.5deg)}100%{transform:rotate(0)}}
 @keyframes ripple{0%{transform:scale(.35); opacity:.95}100%{transform:scale(3); opacity:0}}
 
 .start-btn{
@@ -283,10 +298,10 @@ body.mode-up .price-chip.first .pc-pct{color:#0F6B4A}
 /* ── 상세 카드(바텀시트) ── */
 .detail{
   position:fixed; z-index:1500; background:#FAF8F4; color:#142642; border:1px solid #B8934A; border-radius:16px;
-  box-shadow:0 16px 44px rgba(8,16,32,.45); padding:13px 14px 12px; width:320px;
+  box-shadow:0 16px 44px rgba(8,16,32,.45); padding:11px 12px 10px; width:300px;
   left:calc(var(--panel-w) + 24px); bottom:14px;
   transform:translateY(calc(100% + 40px)); opacity:0; pointer-events:none;
-  transition:transform .26s ease, opacity .2s ease; max-height:70dvh; overflow:auto;
+  transition:transform .26s ease, opacity .2s ease; max-height:54dvh; overflow:auto;
 }
 .detail.open{transform:none; opacity:1; pointer-events:auto}
 .dt-close{position:absolute; top:8px; right:8px; width:28px; height:28px; border-radius:50%; border:1px solid #d5cbb5; background:#fff; color:#142642; font-size:13px; font-weight:800; display:grid; place-items:center}
@@ -298,10 +313,10 @@ body.mode-up .price-chip.first .pc-pct{color:#0F6B4A}
 .dt-name{margin:5px 0 1px; font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.2}
 .dt-name small{font-size:14px; color:#5f584a; font-weight:700}
 .dt-sub{margin:0 0 6px; font-size:11.5px; color:#7a7364}
-.dt-spark{margin:4px 0 8px; border-radius:10px; background:#f3eee2; padding:6px 8px; line-height:0}
-.dt-spark svg{width:100%; height:56px; display:block}
-.dt-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px}
-.dt-cell{background:#f1ebdd; border-radius:10px; padding:6px 8px; min-width:0}
+.dt-spark{margin:3px 0 6px; border-radius:10px; background:#f3eee2; padding:4px 7px; line-height:0}
+.dt-spark svg{width:100%; height:34px; display:block}
+.dt-grid{display:grid; grid-template-columns:1fr 1fr; gap:5px}
+.dt-cell{background:#f1ebdd; border-radius:10px; padding:5px 7px; min-width:0}
 .dt-cell span{display:block; font-size:10px; color:#857c68; font-weight:700}
 .dt-cell b{display:block; font-size:13.5px; font-weight:800; color:#142642; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .dt-cell i{display:block; font-style:normal; font-size:10px; color:#857c68}
@@ -354,7 +369,7 @@ body.mode-up .rr-tier.t-first{background:linear-gradient(180deg,#F6D77A,#E0A933)
 body.mode-up .rr-spark{display:none}
 body.mode-up .rr-new{display:inline-block; font-style:normal; font-size:9.5px; font-weight:800; padding:1px 5px; border-radius:6px; background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#3b2a05; white-space:nowrap; margin-right:3px; vertical-align:1px}
 body.mode-up .callout{border-left-color:#1E6B52; border-color:rgba(15,68,51,.35)}
-body.mode-up .callout.first{border-color:#B8934A; border-left-color:#B8934A; background:linear-gradient(135deg,#FFFDF5,#FDF2D2); box-shadow:0 6px 18px rgba(184,147,74,.45)}
+body.mode-up .callout.first{border-color:#B8934A; border-left-color:#B8934A; background:#fff; box-shadow:0 6px 18px rgba(184,147,74,.45)}
 body.mode-up .callout .co-rank{background:#1E6B52; color:#FAF8F4}
 body.mode-up .callout.first .co-rank{background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#0F4433}
 body.mode-up .co-tier{color:#146B4F}
@@ -448,9 +463,17 @@ body:not(.mode-up) .callout.first .co-rank{background:#142642; color:#FAF8F4}
 
   .detail{
     left:0; right:0; bottom:0; width:auto; border-radius:18px 18px 0 0; border-left:0; border-right:0; border-bottom:0;
-    max-height:74dvh; padding:16px 14px calc(14px + env(safe-area-inset-bottom,0px)); transform:translateY(104%);
+    /* 지도가 잘 보이게 화면 아래쪽만 차지하고, 나머지는 카드 안에서 스크롤 */
+    max-height:38dvh; padding:12px 12px calc(10px + env(safe-area-inset-bottom,0px)); transform:translateY(104%);
   }
-  .detail::before{content:''; display:block; width:40px; height:4px; border-radius:99px; background:#cfc5ae; margin:-8px auto 8px}
+  .detail::before{content:''; display:block; width:40px; height:4px; border-radius:99px; background:#cfc5ae; margin:-6px auto 6px}
+  .dt-name{font-size:17px}
+  .dt-pct{font-size:18px}
+  .dt-sub{font-size:11px; margin-bottom:4px}
+  .dt-spark svg{height:26px}
+  .dt-grid{gap:4px}
+  .dt-cell{padding:4px 6px}
+  .dt-cell b{font-size:12.5px}
   #toast{bottom:14px}
 }
 
@@ -478,13 +501,13 @@ body:not(.mode-up) .callout.first .co-rank{background:#142642; color:#FAF8F4}
       <span class="logo" aria-hidden="true">🎯</span>
       <div>
         <h1>서울 25구 아파트 다트 지도</h1>
-        <p class="sub" id="subLine">실거래 하락 TOP 10 · 다트로 꽂아 보기</p>
+        <p class="sub" id="subLine">실거래 신고가(상승) TOP 10 · 다트로 꽂아 보기</p>
       </div>
     </div>
     <div class="controls">
       <div class="seg mode-seg" id="modeSeg" role="tablist" aria-label="하락·상승 모드">
-        <button type="button" data-mode="down" class="on" role="tab" aria-selected="true">📉 하락</button>
-        <button type="button" data-mode="up" role="tab" aria-selected="false">📈 상승</button>
+        <button type="button" data-mode="up" class="on" role="tab" aria-selected="true">📈 상승</button>
+        <button type="button" data-mode="down" role="tab" aria-selected="false">📉 하락</button>
       </div>
       <div class="seg" id="sortSeg" role="tablist" aria-label="정렬 기준">
         <button type="button" data-sort="pct" class="on" role="tab" aria-selected="true">하락률순</button>
@@ -591,7 +614,7 @@ function tierBadge(item, rank) {
 
 /* ───────── 상태 ───────── */
 var DATA = null, DATA_UP = null;
-var state = { gu: '강남구', sort: 'pct', mode: 'down' };
+var state = { gu: '강남구', sort: 'pct', mode: 'up' }; /* 디폴트 상승 먼저 (2026-12-27) */
 var soundOn = true, audioUnlocked = false;
 function isUp() { return state.mode === 'up'; }
 function dataset() { return isUp() ? DATA_UP : DATA; }
@@ -1037,9 +1060,13 @@ function initMap() {
   L.control.zoom({ position: 'topright' }).addTo(map);
   // CartoDB Positron은 API 키 워터마크 타일만 무키로 내려오고, Esri Light Gray는 서울 z14+ 데이터가 없어
   // 무료·무키 OpenStreetMap.de 타일을 약간 탈색 필터로 씌워 Positron 같은 밝은 지도로 사용
-  L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
+  var tileLayer = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
     maxZoom: 19, minZoom: 9, attribution: '© OpenStreetMap contributors'
   }).addTo(map);
+  var tileErr = 0;
+  tileLayer.on('tileerror', function () { /* 타일 서버 장애 시 예비 서버로 교체 */
+    if (++tileErr === 6) tileLayer.setUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+  });
   map.setView([37.5665, 126.9780], 10);
   map.on('move zoom zoomanim resize zoomend moveend', scheduleCalloutLayout);
   updateZoomScale();
@@ -1495,37 +1522,86 @@ function dartSvgMarkup(rank) {
     '</g></svg>';
 }
 
+/* 디폴트(구 선택 후 자리잡은 줌) 글씨 크기는 그대로 두고,
+   축소하면 같이 줄어들고 확대하면 같이 커지게 기준 줌 대비 배율 적용 (2026-12-27) */
+var refZoom = null;
+function zoomRatio(z) {
+  if (refZoom == null) return 1;
+  return Math.max(0.32, Math.min(2.3, Math.pow(2, (z - refZoom) * 0.55)));
+}
 function dartScale(isFirst) {
-  var sc = isFirst ? 1.28 : 1;
+  var sc = isFirst ? 1.18 : 0.92;
   if (isMobile()) sc *= 0.92;
   var z = map ? map.getZoom() : 13;
-  sc *= Math.max(0.82, Math.min(1.18, 0.97 + (z - 13) * 0.055));
+  var rz = refZoom == null ? z : refZoom;
+  sc *= Math.max(0.68, Math.min(1.3, 0.78 + (rz - 13) * 0.1)) * zoomRatio(z);
   return sc;
 }
 function updateZoomScale() {
   if (!map) return;
   var z = map.getZoom();
-  var ts = Math.max(0.9, Math.min(1.22, 1 + (z - 13) * 0.045));
+  var rz = refZoom == null ? z : refZoom;
+  var ts = Math.max(0.3, Math.min(2.4, Math.max(0.55, Math.min(1.55, 0.62 + (rz - 13) * 0.19)) * zoomRatio(z)));
   document.body.style.setProperty('--zoom-text', ts.toFixed(3));
   Object.keys(curEntries).forEach(function (rk) {
     var en = curEntries[rk]; if (!en || !en.marker) return;
     var mEl = en.marker.getElement();
     var d = mEl ? mEl.querySelector('.dart') : null;
-    if (d) d.style.setProperty('--sc', dartScale(en.isFirst));
+    if (d) {
+      var sc = dartScale(en.isFirst);
+      d.style.setProperty('--sc', sc);
+      d.style.setProperty('--callout-counter-scale', 1 / sc);
+    }
   });
 }
 function spawnDart(it, rank, isFirst, instant) {
   var tier = tierNow(it);
-  var html = '<div class="dart rank-' + rank + ' tier-' + tier + (isFirst ? ' first' : '') + (instant ? '' : ' drop-anim') + '" style="--sc:' + dartScale(isFirst) + '">' +
+  var sc = dartScale(isFirst);
+  var html = '<div class="dart rank-' + rank + ' tier-' + tier + (isFirst ? ' first' : '') + (instant ? '' : ' drop-anim') + '" style="--sc:' + sc + ';--callout-counter-scale:' + (1 / sc) + '">' +
     '<span class="ripple"></span><span class="ripple r2"></span>' +
-    '' +
-    dartSvgMarkup(rank) +
+    '<div class="dart-rig">' + dartSvgMarkup(rank) +
+      '<div class="price-chip' + (isFirst ? ' first' : '') + '" data-rank="' + rank + '"><span class="pc-price">' + fmtEokShort(it.recentEok) + '</span></div>' +
+      '<div class="callout focus marker-callout' + (isFirst ? ' first' : '') + '" data-rank="' + rank + '" aria-hidden="true"></div>' +
+    '</div>' +
     '<span class="rank-tag">' + rank + '</span>' +
   '</div>';
   var icon = L.divIcon({ className: 'dart-icon', html: html, iconSize: [46, 72], iconAnchor: [23, 66] });
   var m = L.marker([it._lat, it._lng], {
     icon: icon, zIndexOffset: isFirst ? 3000 : (1200 - rank * 10), riseOnHover: true, bubblingMouseEvents: false, keyboard: false
   }).addTo(map);
+  var chipEl = m.getElement() ? m.getElement().querySelector('.price-chip') : null;
+  if (chipEl) {
+    priceChipEls.set(rank, chipEl);
+    // 가격 칩 자체를 눌러도 상세 카드가 열리고, 같은 칩을 다시 누르면 닫힘.
+    // 모바일에서는 칩이 마커 박스 밖에 있어 합성 click이 지도 클릭으로 새는 경우가 있어 touchend를 직접 받음.
+    var chipTouch = null;
+    chipEl.addEventListener('touchstart', function (ev) {
+      var t = ev.changedTouches && ev.changedTouches[0];
+      chipTouch = t ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+    }, { passive: true });
+    chipEl.addEventListener('touchend', function (ev) {
+      var t = ev.changedTouches && ev.changedTouches[0];
+      if (!t || !chipTouch) return;
+      var moved = Math.hypot(t.clientX - chipTouch.x, t.clientY - chipTouch.y);
+      var held = Date.now() - chipTouch.at;
+      chipTouch = null;
+      if (moved > 14 || held > 700) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      replayRank(rank);
+    }, { passive: false });
+    chipEl.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      replayRank(rank);
+    });
+  }
+  var calloutEl = m.getElement() ? m.getElement().querySelector('.marker-callout') : null;
+  if (calloutEl) {
+    calloutEls.set(rank, calloutEl);
+    calloutEl.addEventListener('click', function (ev) { ev.stopPropagation(); replayRank(rank); });
+    calloutEl.addEventListener('mouseenter', function () { hoverRank(rank); });
+    calloutEl.addEventListener('mouseleave', function () { unhoverRank(rank); });
+  }
   m.on('click', function (ev) { if (ev && ev.originalEvent) L.DomEvent.stopPropagation(ev); replayRank(rank); });
   m.on('mouseover', function () { hoverRank(rank); });
   m.on('mouseout', function () { unhoverRank(rank); });
@@ -1535,7 +1611,7 @@ function spawnDart(it, rank, isFirst, instant) {
 
 function clearDarts() {
   dartMarkers.forEach(function (m) { try { map.removeLayer(m); } catch (e) {} });
-  dartMarkers = []; curEntries = {};
+  dartMarkers = []; curEntries = {}; priceChipEls.clear();
   selectedRank = null; tempRank = null;
   el.detail.classList.remove('open');
   el.detail.setAttribute('aria-hidden', 'true');
@@ -1569,11 +1645,12 @@ function calloutHtml(it, rank, mini) {
 }
 
 function calloutRanks() {
-  var k = isMobile() ? 3 : 5;
+  // 평소에는 지도만 보이게 콜아웃 숨김. 마우스 올리거나 눌러 상세 카드가 열린 아파트만
+  // 검은 가격 바로 위에 흰 상세 카드를 붙여 보여줌.
   var set = {};
-  for (var r = 1; r <= Math.min(k, curList.length); r++) if (curEntries[r]) set[r] = true;
+  var detailOpen = el.detail.classList.contains('open');
   if (tempRank && curEntries[tempRank]) set[tempRank] = true;
-  if (selectedRank && curEntries[selectedRank]) set[selectedRank] = true;
+  if (detailOpen && selectedRank && curEntries[selectedRank]) set[selectedRank] = true;
   return Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
 }
 
@@ -1581,20 +1658,35 @@ function refreshCallouts() {
   var want = calloutRanks();
   var keep = {};
   want.forEach(function (r) { keep[r] = true; });
-  calloutEls.forEach(function (node, rank) {
-    if (!keep[rank]) { node.remove(); calloutEls.delete(rank); }
+
+  // 흰 카드는 각 다트 마커 안에 있으므로 별도 레이어로 옮기지 않고 표시만 켜고 끔.
+  // 그래서 비행·꽂힘·부르르 떨림·지도 이동·줌 때 다트와 검은 가격에 한몸으로 붙어 감.
+  Object.keys(curEntries).forEach(function (rankKey) {
+    var rank = +rankKey;
+    var entry = curEntries[rank];
+    var markerEl = entry && entry.marker ? entry.marker.getElement() : null;
+    var node = markerEl ? markerEl.querySelector('.marker-callout') : null;
+    if (!node) return;
+    if (keep[rank]) {
+      var it = curList[rank - 1];
+      if (!it) return;
+      node.className = 'callout focus marker-callout show' + (rank === 1 ? ' first' : '');
+      node.innerHTML = calloutHtml(it, rank, false);
+      node.setAttribute('aria-hidden', 'false');
+      calloutEls.set(rank, node);
+    } else {
+      node.classList.remove('show');
+      node.setAttribute('aria-hidden', 'true');
+      calloutEls.delete(rank);
+    }
   });
-  var mini = isMobile();
-  want.forEach(function (rank) {
-    if (calloutEls.has(rank)) return;
-    var it = curList[rank - 1]; if (!it) return;
-    var node = document.createElement('div');
-    node.className = 'callout' + (mini ? ' mini' : '') + (rank === 1 ? ' first' : '');
-    node.dataset.rank = rank;
-    node.innerHTML = calloutHtml(it, rank, mini);
-    node.addEventListener('click', function (ev) { ev.stopPropagation(); replayRank(rank); });
-    el.calloutLayer.appendChild(node);
-    calloutEls.set(rank, node);
+
+  // 검은 가격 칩은 흰 상세 카드가 열려도 사라지지 않음.
+  var detailOpen = el.detail.classList.contains('open');
+  priceChipEls.forEach(function (chip, rank) {
+    var active = rank === tempRank || (detailOpen && rank === selectedRank);
+    chip.classList.toggle('focus', active);
+    chip.classList.remove('detail-hidden');
   });
   layoutCallouts();
 }
@@ -1616,70 +1708,16 @@ function blockerRect(node) {
 }
 
 function layoutCallouts() {
-  if (!map || !el.mapWrap) return;
-  var W = el.mapWrap.clientWidth, H = el.mapWrap.clientHeight;
-  if (!W || !H) return;
-  el.leaderSvg.setAttribute('width', W); el.leaderSvg.setAttribute('height', H);
-  el.leaderSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  if (!calloutEls.size) { el.leaderSvg.innerHTML = ''; return; }
-  var zoomCtrl = document.querySelector('.leaflet-control-zoom');
-  var blockers = [el.rankPanel, el.summary, el.startBtn, el.detail, zoomCtrl].map(blockerRect).filter(Boolean);
-  var pinBoxes = [];
-  Object.keys(curEntries).forEach(function (rk) {
-    var en = curEntries[rk]; if (!en) return;
-    var pp = map.latLngToContainerPoint([en.item._lat, en.item._lng]);
-    var dsc = dartScale(en.isFirst);
-    pinBoxes.push({ x: pp.x - 23 * dsc - 3, y: pp.y - 66 * dsc - 3, w: 46 * dsc + 6, h: 72 * dsc + 6 });
-  });
-  var placed = [];
-  var lines = '';
-  var ranks = Array.from(calloutEls.keys()).sort(function (a, b) { return a - b; });
-  ranks.forEach(function (rank) {
-    var entry = curEntries[rank]; var node = calloutEls.get(rank);
-    if (!entry || !node) return;
-    var p = map.latLngToContainerPoint([entry.item._lat, entry.item._lng]);
-    if (p.x < -12 || p.y < -12 || p.x > W + 12 || p.y > H + 12) { node.style.display = 'none'; return; }
-    node.style.display = '';
-    var w = node.offsetWidth || 190, h = node.offsetHeight || 64;
-    var mini = node.classList.contains('mini');
-    // 다트 전체 노출: 정보 카드는 가격 칩보다 더 위, 다트 상단과 분리해서만 배치
-    var dartClear = 66 * dartScale(entry.isFirst) + 14;
-    var baseDy = -dartClear - 62 - h;
-    var dxs = [[-w / 2, baseDy], [-w / 2 - 42, baseDy], [-w / 2 + 42, baseDy],
-               [-w / 2 - 84, baseDy - 18], [-w / 2 + 84, baseDy - 18],
-               [-w / 2, baseDy - 48], [-w / 2 - 64, baseDy - 64], [-w / 2 + 64, baseDy - 64]];
-    var best = null, bestScore = Infinity;
-    for (var ci = 0; ci < dxs.length; ci++) {
-      var rawX = p.x + dxs[ci][0], rawY = p.y + dxs[ci][1];
-      var x = Math.max(4, Math.min(W - w - 4, rawX));
-      var y = Math.max(4, Math.min(H - h - 4, rawY));
-      var rect = { x: x, y: y, w: w, h: h };
-      var overlap = 0;
-      for (var pj = 0; pj < placed.length; pj++) overlap += interArea(rect, placed[pj]);
-      for (var bi = 0; bi < blockers.length; bi++) overlap += interArea(rect, blockers[bi]);
-      var pinHit = 0;
-      for (var pi = 0; pi < pinBoxes.length; pi++) pinHit += interArea(rect, pinBoxes[pi]);
-      var moved = Math.abs(x - rawX) + Math.abs(y - rawY);
-      var score = overlap * 100 + pinHit * 1000 + moved * 6;
-      if (score < bestScore) { bestScore = score; best = rect; if (score === 0) break; }
-    }
-    node.style.transform = 'translate(' + Math.round(best.x) + 'px,' + Math.round(best.y) + 'px)';
-    placed.push(best);
-    var ex = Math.max(best.x, Math.min(best.x + w, p.x));
-    var ey = Math.max(best.y, Math.min(best.y + h, p.y));
-    // 지시선이 다트 몸통을 가로지르지 않도록 선은 그리지 않음
-  });
-  el.leaderSvg.innerHTML = lines;
-  layoutPriceChips();
+  // 흰 카드는 다트 마커 내부에 붙어 있어 별도 좌표 계산이나 프레임 추적이 필요 없음.
+  if (el.leaderSvg) el.leaderSvg.innerHTML = '';
 }
-
 var layoutRaf = 0;
 function scheduleCalloutLayout() {
   if (layoutRaf) return;
   layoutRaf = requestAnimationFrame(function () { layoutRaf = 0; updateZoomScale(); layoutCallouts(); });
 }
 
-function hoverRank(rank) { if (isMobile()) return; tempRank = rank; refreshCallouts(); }
+function hoverRank(rank) { if (tempRank === rank) return; tempRank = rank; refreshCallouts(); }
 function unhoverRank(rank) { if (tempRank === rank) { tempRank = null; refreshCallouts(); } }
 
 /* ───────── 시퀀스 ───────── */
@@ -1690,7 +1728,10 @@ function schedule(run, ms, fn) {
 }
 function clearCallouts() {
   clearPriceChips();
-  calloutEls.forEach(function (node) { node.remove(); });
+  calloutEls.forEach(function (node) {
+    node.classList.remove('show');
+    node.setAttribute('aria-hidden', 'true');
+  });
   calloutEls.clear();
   el.leaderSvg.innerHTML = '';
   tempRank = null; selectedRank = null;
@@ -1734,10 +1775,14 @@ function runDistrict(opts) {
   var bounds = L.latLngBounds(curList.map(function (it) { return [it._lat, it._lng]; }));
   var started = false;
   var start = function () { if (started || run !== runSeq) return; started = true; declutterDarts(); playDrops(run, curList); };
+  /* 디폴트 줌 = 이 구를 화면에 맞춘 목표 줌. 여기서 글씨 크기가 지금과 같아짐 */
+  try { refZoom = map._getBoundsCenterZoom(bounds, Object.assign({ maxZoom: 16 }, mapPad())).zoom; }
+  catch (e) { try { refZoom = map.getBoundsZoom(bounds); } catch (e2) { refZoom = null; } }
+  updateZoomScale();
   var goFly = function (dur) {
     map.flyToBounds(bounds, Object.assign({ duration: dur, maxZoom: 16, easeLinearity: 0.2 }, mapPad()));
-    map.once('moveend', function () { schedule(run, 150, start); });
-    schedule(run, Math.round(dur * 1000) + 520, start);
+    map.once('moveend', function () { schedule(run, 1000, start); });
+    schedule(run, Math.round(dur * 1000) + 1500, start);
   };
   if (opts.fly) {
     goFly(0.78);
@@ -1745,7 +1790,7 @@ function runDistrict(opts) {
     var inView = false;
     try { inView = map.getBounds().pad(-0.12).contains(bounds); } catch (e) {}
     if (!inView) goFly(0.62);
-    else schedule(run, 160, start);
+    else schedule(run, 1000, start);
   }
 }
 
@@ -1783,15 +1828,15 @@ function declutterDarts() {
 
 function playDrops(run, list) {
   var n = list.length;
-  var stepGap = 320, firstPause = n > 1 ? 640 : 140;
+  var stepGap = 480; /* 10~4위 지금 속도, 3·2·1위는 아래에서 1초 간격 (2026-12-27) */
   var t = 0;
   for (var idx = n - 1; idx >= 0; idx--) {
     (function (idx) {
       var rank = idx + 1;
       var it = list[idx];
       var isFirst = rank === 1;
-      if (isFirst && n > 1) t += firstPause;
-      var landMs = isFirst ? 320 : 210;
+      if (rank <= 3 && idx < n - 1) t += 520; /* 앞 다트와 1초 간격 */
+      var landMs = isFirst ? 480 : 315;
       var at = t;
       schedule(run, at, function () {
         curEntries[rank] = spawnDart(it, rank, isFirst, false);
@@ -1840,40 +1885,11 @@ function onLand(it, rank, isFirst) {
 }
 
 
-/* ───────── 가격 칩: 다 꽂힌 뒤 다트 위에 쫘악 ───────── */
+/* ───────── 가격 칩: spawnDart에서 다트 안에 붙여 생성 ───────── */
 var priceChipEls = new Map();
-function clearPriceChips(){ priceChipEls.forEach(function(n){n.remove()}); priceChipEls.clear(); }
-function showPriceChips(run){
-  clearPriceChips();
-  for(var rank=1; rank<=curList.length; rank++){
-    (function(rank){
-      schedule(run,(rank-1)*95,function(){
-        var it=curList[rank-1]; if(!it||!curEntries[rank])return;
-        var node=document.createElement('div');
-        node.className='price-chip'+(rank===1?' first':'');
-        var pct=isUp()?it.risePct:it.dropPct;
-        node.innerHTML='<span class="pc-rank">'+rank+'위</span><span class="pc-price">'+fmtEokShort(it.recentEok)+'</span><span class="pc-pct">'+fmtPct(pct)+'</span>';
-        el.calloutLayer.appendChild(node);
-        priceChipEls.set(rank,node);
-        layoutPriceChips();
-      });
-    })(rank);
-  }
-}
-function layoutPriceChips(){
-  if(!map||!el.mapWrap||!priceChipEls.size)return;
-  var W=el.mapWrap.clientWidth,H=el.mapWrap.clientHeight;
-  priceChipEls.forEach(function(node,rank){
-    var entry=curEntries[rank]; if(!entry){node.style.display='none';return}
-    var p=map.latLngToContainerPoint([entry.item._lat,entry.item._lng]);
-    var w=node.offsetWidth||110,h=node.offsetHeight||28;
-    // 가격은 다트 위 중앙. 다트 상단(앵커에서 66*scale 위)과 12px 이상 분리해 전체 노출
-    var x=p.x-w/2, y=p.y-(66*dartScale(rank===1)+12)-h;
-    x=Math.max(4,Math.min(W-w-4,x)); y=Math.max(4,Math.min(H-h-4,y));
-    node.style.display='';
-    node.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
-  });
-}
+function clearPriceChips(){ priceChipEls.clear(); }
+function showPriceChips(run){ /* 이미 다트에 붙어 함께 날아오므로 별도 표시 단계 없음 */ }
+function layoutPriceChips(){ /* 마커 내부 배치라 지도 이동·줌 시 별도 좌표 계산 없음 */ }
 
 function ensureAllDarts() {
   if (!Object.keys(curEntries).length) declutterDarts();
@@ -1887,16 +1903,30 @@ function ensureAllDarts() {
 function replayRank(rank) {
   if (!DATA) return;
   unlockAudio();
+  // 이미 열린 같은 아파트를 다시 누르면 상세 카드를 닫음 (모바일 탭 토글)
+  if (el.detail.classList.contains('open') && selectedRank === rank) {
+    tempRank = null;
+    hideDetail();
+    return;
+  }
   var it = curList[rank - 1]; if (!it) return;
   var run = ++runSeq;
   clearTimers();
   ensureAllDarts();
+  tempRank = rank;
+  refreshCallouts();
   var entry = curEntries[rank]; if (!entry) return;
   var mEl = entry.marker.getElement();
   var dartEl = mEl ? mEl.querySelector('.dart') : null;
   if (dartEl) { dartEl.classList.remove('drop-anim'); void dartEl.offsetWidth; dartEl.classList.add('drop-anim'); }
   var isFirst = rank === 1;
-  map.flyTo([it._lat, it._lng], Math.max(map.getZoom(), 15), { duration: 0.45 });
+  var targetZoom = Math.max(map.getZoom(), 16);
+  var flyTarget = [it._lat, it._lng];
+  if (isMobile()) {
+    // 모바일에서는 다트를 화면 아래쪽에 두어 검은 가격 위 흰 카드가 헤더에 잘리지 않게 함
+    try { flyTarget = map.unproject(map.project(flyTarget, targetZoom).subtract([0, 80]), targetZoom); } catch (e) {}
+  }
+  map.flyTo(flyTarget, targetZoom, { duration: 0.45 });
   Snd.step(rank, 0.26, itemPct(it), isFirst);
   schedule(run, 270, function () { onLand(it, rank, isFirst); });
   schedule(run, 300, function () { showDetailForRank(rank); });
@@ -1958,6 +1988,7 @@ function hideDetail(silent) {
   if (!el.detail.classList.contains('open')) { selectedRank = null; return; }
   el.detail.classList.remove('open');
   el.detail.setAttribute('aria-hidden', 'true');
+  if (tempRank === selectedRank) tempRank = null;
   selectedRank = null;
   setActiveRow(0);
   if (!silent) refreshCallouts();
@@ -2017,11 +2048,24 @@ function bindUI() {
     if (!row) return;
     replayRank(+row.dataset.rank);
   });
+  el.rankList.addEventListener('mouseover', function (e) {
+    var row = e.target.closest ? e.target.closest('.rank-row') : null;
+    if (row) hoverRank(+row.dataset.rank);
+  });
+  el.rankList.addEventListener('mouseleave', function () {
+    if (tempRank) { tempRank = null; refreshCallouts(); }
+  });
 
   /* pointerdown unlock은 unlockAudio 쪽 전역 리스너가 담당 (v9) */
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') hideDetail();
+  });
+
+  // 데스크톱에서는 상세 카드에서 마우스를 치우면 닫힘. 검은 가격 칩은 계속 보임.
+  // 터치 기기는 탭 토글/X/지도 탭으로 닫음.
+  el.detail.addEventListener('mouseleave', function () {
+    if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) hideDetail();
   });
 
   var rz = 0;
@@ -2030,8 +2074,6 @@ function bindUI() {
     rz = setTimeout(function () {
       if (!map) return;
       map.invalidateSize();
-      calloutEls.forEach(function (node) { node.remove(); });
-      calloutEls.clear();
       refreshCallouts();
     }, 180);
   });
@@ -2101,7 +2143,13 @@ window.__seoulDart = {
   playDartSound: Snd.playDartSound, playRiseEffect: Snd.playRiseEffect, playFanfare: Snd.playFanfare
 };
 
-boot();
+if (typeof L === 'undefined') {
+  var ls = document.createElement('script');
+  ls.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+  ls.onload = boot;
+  ls.onerror = function () { var l = document.getElementById('loader'); if (l) l.innerHTML = '<div>⚠️ 지도를 불러오지 못했어요<small>네트워크 확인 후 새로고침해 주세요</small></div>'; };
+  document.head.appendChild(ls);
+} else boot();
 })();
 </script>
 </body>
