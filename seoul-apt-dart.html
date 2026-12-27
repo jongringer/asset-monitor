@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>서울 25구 아파트 다트 지도</title>
-<meta name="description" content="서울 25개 구 아파트 실거래 하락·상승(신고가) TOP 10을 다트·로켓으로 꽂아 보는 지도 — 하락률순·하락액순·상승률순·상승액순, 실제 좌표·실거래">
+<meta name="description" content="서울 25개 구 아파트 실거래 하락·상승(신고가) TOP 10을 실물 다트로 꽂아 보는 지도 — 하락률순·하락액순·상승률순·상승액순, 실제 좌표·실거래">
 <meta property="og:title" content="🎯 서울 25구 아파트 다트 지도">
-<meta property="og:description" content="📉 하락 모드는 다트·붕괴 효과음, 📈 상승(신고가) 모드는 로켓·폭죽 빵빠레로 실거래 TOP 10을 보여줍니다.">
+<meta property="og:description" content="📉 하락 모드는 다트·붕괴 효과음, 📈 상승(신고가) 모드는 금빛 다트·폭죽 빵빠레로 실거래 TOP 10을 보여줍니다.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#142642">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23142642'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23B8934A' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23FAF8F4' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23E7B84B'/%3E%3C/svg%3E">
@@ -140,7 +140,9 @@ button{font-family:inherit; cursor:pointer}
 }
 .dart svg{display:block; width:46px; height:72px; overflow:visible; transform-origin:50% 91.7%}
 .dart .t-body{fill:var(--body,#3E6FB0); stroke:var(--dark,#142642); stroke-width:1.25; stroke-linejoin:round}
-.dart .t-flight{fill:var(--flight,#E9EDF5); stroke:var(--dark,#142642); stroke-width:1.25; stroke-linejoin:round}
+.dart .t-flight{fill:var(--flight,#E9EDF5); stroke:var(--dark,#142642); stroke-width:1; stroke-linejoin:round}
+.dart .t-flight-mid{fill:var(--body,#3E6FB0); stroke:var(--dark,#142642); stroke-width:1; stroke-linejoin:round}
+.dart .t-barrel-band{fill:var(--body,#3E6FB0); opacity:.9}
 .dart .t-needle{fill:#DCE2EC; stroke:#142642; stroke-width:1; stroke-linejoin:round}
 .dart .t-grip{stroke:var(--dark,#142642); stroke-width:1.15; opacity:.55}
 .dart .t-crown{fill:#FFD75E; stroke:#7a5a12; stroke-width:1.15; stroke-linejoin:round}
@@ -150,11 +152,11 @@ button{font-family:inherit; cursor:pointer}
 .dart.tier-crash{--body:#C0392B; --flight:#FFE1DC; --dark:#5A1410}
 .dart.first{--body:#F0BE4A; --flight:#FFF2C2; --dark:#7A5A12; filter:drop-shadow(0 0 10px rgba(246,215,122,.95)) drop-shadow(0 4px 4px rgba(10,20,38,.4))}
 .dart .rank-tag{
-  position:absolute; top:15px; right:-3px; min-width:19px; height:19px; padding:0 4px; border-radius:99px;
+  position:absolute; top:2px; left:-8px; min-width:19px; height:19px; padding:0 4px; border-radius:99px;
   background:#FAF8F4; color:#142642; border:1.5px solid #142642; font-size:11px; font-weight:800;
   display:grid; place-items:center; z-index:2; line-height:1; font-variant-numeric:tabular-nums;
 }
-.dart.first .rank-tag{background:linear-gradient(180deg,#FFF2C2,#E7B84B); border-color:#7a5a12; font-size:12.5px; min-width:22px; height:22px; top:-2px; right:-8px}
+.dart.first .rank-tag{background:linear-gradient(180deg,#FFF2C2,#E7B84B); border-color:#7a5a12; font-size:12.5px; min-width:22px; height:22px; top:-4px; left:-12px}
 .dart .ripple{
   position:absolute; left:50%; bottom:4px; width:20px; height:20px; margin-left:-10px; border-radius:50%;
   border:2px solid var(--ring,rgba(184,147,74,.85)); opacity:0; pointer-events:none;
@@ -163,30 +165,25 @@ button{font-family:inherit; cursor:pointer}
 .dart.tier-mid .ripple{--ring:#D08A2E}
 .dart.tier-crash .ripple{--ring:#C0392B}
 .dart.first .ripple{--ring:#E7B84B; border-width:3px}
-.dart.drop-anim{animation:dartDrop .47s cubic-bezier(.25,.6,.35,1) both}
-.dart.first.drop-anim{animation:dartDropFirst .6s cubic-bezier(.25,.6,.35,1) both}
+.dart.drop-anim{animation:dartDrop .42s cubic-bezier(.3,.7,.4,1) both}
+.dart.first.drop-anim{animation:dartDropFirst .5s cubic-bezier(.3,.7,.4,1) both}
 .dart.drop-anim .ripple{animation:ripple .72s ease-out .26s both}
 .dart.first.drop-anim .ripple{animation:ripple .95s ease-out .34s both}
 .dart.drop-anim .ripple.r2{animation-delay:.38s}
 .dart.first.drop-anim .ripple.r2{animation-delay:.48s}
-.dart.drop-anim svg{animation:dartWiggle .55s ease-out .3s both}
-.dart.first.drop-anim svg{animation:dartWiggle .7s ease-out .38s both}
+.dart.drop-anim svg{animation:dartWiggle .6s ease-out .22s both}
+.dart.first.drop-anim svg{animation:dartWiggle .75s ease-out .26s both}
 @keyframes dartDrop{
-  0%{transform:translateY(-190px) scale(var(--sc,1)) rotate(-6deg); opacity:0}
-  12%{opacity:1}
-  56%{transform:translateY(3px) scale(var(--sc,1)) rotate(0deg)}
-  70%{transform:translateY(-8px) scale(var(--sc,1))}
-  84%{transform:translateY(2px) scale(var(--sc,1))}
-  100%{transform:translateY(0) scale(var(--sc,1))}
+  0%{transform:translate(165px,-185px) scale(calc(var(--sc,1)*1.06)); opacity:0}
+  10%{opacity:1}
+  52%{transform:translate(0,0) scale(var(--sc,1)); opacity:1}
+  100%{transform:translate(0,0) scale(var(--sc,1)); opacity:1}
 }
 @keyframes dartDropFirst{
-  0%{transform:translateY(-260px) scale(var(--sc,1)) rotate(-10deg); opacity:0}
-  12%{opacity:1}
-  54%{transform:translateY(4px) scale(var(--sc,1)) rotate(0deg)}
-  66%{transform:translateY(-10px) scale(var(--sc,1))}
-  80%{transform:translateY(3px) scale(var(--sc,1))}
-  91%{transform:translateY(-2px) scale(var(--sc,1))}
-  100%{transform:translateY(0) scale(var(--sc,1))}
+  0%{transform:translate(220px,-250px) scale(calc(var(--sc,1)*1.1)); opacity:0}
+  10%{opacity:1}
+  50%{transform:translate(0,0) scale(var(--sc,1)); opacity:1}
+  100%{transform:translate(0,0) scale(var(--sc,1)); opacity:1}
 }
 @keyframes dartWiggle{0%{transform:rotate(0)}25%{transform:rotate(9deg)}50%{transform:rotate(-7deg)}75%{transform:rotate(4deg)}100%{transform:rotate(0)}}
 @keyframes ripple{0%{transform:scale(.35); opacity:.95}100%{transform:scale(3); opacity:0}}
@@ -369,8 +366,8 @@ body.mode-up .dart.tier-crash .ripple{--ring:#E7B84B}
 body.mode-up .dart.first .ripple{--ring:#E7B84B; border-width:3px}
 @keyframes rocketRise{0%{transform:translateY(210px) scale(var(--sc,1)) rotate(4deg); opacity:0} 12%{opacity:1} 58%{transform:translateY(-6px) scale(var(--sc,1)) rotate(0deg)} 72%{transform:translateY(4px) scale(var(--sc,1))} 86%{transform:translateY(-2px) scale(var(--sc,1))} 100%{transform:translateY(0) scale(var(--sc,1))}}
 @keyframes rocketRiseFirst{0%{transform:translateY(260px) scale(var(--sc,1)) rotate(6deg); opacity:0} 12%{opacity:1} 56%{transform:translateY(-8px) scale(var(--sc,1)) rotate(0deg)} 70%{transform:translateY(5px) scale(var(--sc,1))} 84%{transform:translateY(-3px) scale(var(--sc,1))} 100%{transform:translateY(0) scale(var(--sc,1))}}
-body.mode-up .dart.drop-anim{animation:rocketRise .56s cubic-bezier(.25,.6,.35,1) both}
-body.mode-up .dart.first.drop-anim{animation:rocketRiseFirst .66s cubic-bezier(.25,.6,.35,1) both}
+
+
 body.mode-up .dart .ripple{animation-name:ripple}
 /* 하락 모드 1등: 축하용 금빛 대신 경고성 크림슨, 1등 콜아웃도 평범한 카드로 */
 body:not(.mode-up) .dart.first{--body:#B03A2E; --flight:#FFE1DC; --dark:#5A1410; filter:drop-shadow(0 0 9px rgba(200,64,47,.9)) drop-shadow(0 4px 4px rgba(10,20,38,.4))}
@@ -1069,7 +1066,7 @@ function updateFootnote() {
 function applyMode() {
   document.body.classList.toggle('mode-up', isUp());
   document.title = isUp() ? '서울 25구 아파트 다트 지도 — 상승(신고가)' : '서울 25구 아파트 다트 지도';
-  el.subLine.textContent = isUp() ? '실거래 신고가(상승) TOP 10 · 로켓으로 솟아 보기' : '실거래 하락 TOP 10 · 다트로 꽂아 보기';
+  el.subLine.textContent = isUp() ? '실거래 신고가(상승) TOP 10 · 다트로 꽂아 보기' : '실거래 하락 TOP 10 · 다트로 꽂아 보기';
   syncModeUI(); syncSortUI(); updateLegend(); updateFootnote();
 }
 function onMode(mode) {
@@ -1213,32 +1210,26 @@ function setActiveRow(rank) {
 var dartMarkers = [];
 
 function dartSvgMarkup(isFirst) {
-  if (isUp()) {
-    // 상승 모드: 다트 대신 🚀 로켓 (에메랄드 몸통 · 골드 노즈/핀 · 불꽃)
-    var crownUp = isFirst
-      ? '<path class="t-crown" d="M11 17 L12.5 6 L18.5 11.5 L23 2 L27.5 11.5 L33.5 6 L35 17 Z"/><circle class="t-crown-dot" cx="23" cy="14.5" r="1.7"/>'
-      : '';
-    return '<svg viewBox="0 0 46 72" aria-hidden="true">' + crownUp +
-      '<path class="t-flame" d="M23 51 C30 58 29.5 66 23 72 C16.5 66 16 58 23 51 Z"/>' +
-      '<path class="t-flame-core" d="M23 55 C26.4 59.5 26.2 64.5 23 68 C19.8 64.5 19.6 59.5 23 55 Z"/>' +
-      '<path class="t-flight" d="M12.5 40 L4 56 L13.5 51 Z"/>' +
-      '<path class="t-flight" d="M33.5 40 L42 56 L32.5 51 Z"/>' +
-      '<path class="t-body" d="M23 6 C30 14 34 25 34 41 L34 52 L12 52 L12 41 C12 25 16 14 23 6 Z"/>' +
-      '<path class="t-nose" d="M23 6 C27 11 29.6 16 30.6 21 L15.4 21 C16.4 16 19 11 23 6 Z"/>' +
-      '<circle class="t-window" cx="23" cy="31" r="5"/>' +
-      '<line class="t-grip" x1="13" y1="44" x2="33" y2="44"/>' +
-      '<line class="t-grip" x1="13" y1="48" x2="33" y2="48"/>' +
-    '</svg>';
-  }
-  var crown = '';   // 하락 모드: 왕관 없이 깔끔한 다트만
-  return '<svg viewBox="0 0 46 72" aria-hidden="true">' + crown +
-    '<path class="t-flight" d="M23 20 L36 25 L33 36 L23 31 L13 36 L10 25 Z"/>' +
-    '<path class="t-body" d="M23 33 L29.5 38 L27.5 48 L23 53 L18.5 48 L16.5 38 Z"/>' +
-    '<line class="t-grip" x1="19" y1="40" x2="27" y2="40"/>' +
-    '<line class="t-grip" x1="19" y1="45" x2="27" y2="45"/>' +
-    '<path d="M23 34 L21 40 L22 48" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.3" stroke-linecap="round"/>' +
-    '<path class="t-needle" d="M23 53 L24.8 58 L23 66 L21.2 58 Z"/>' +
-  '</svg>';
+  // 실물 다트: 강철 촉 · 텅스텐 배럴(그립 링) · 샤프트 · 플라이트(깃털). 비스듬히 꽂힌 자세, 촉 끝이 앵커(23,66)
+  return '<svg viewBox="0 0 46 72" aria-hidden="true">' +
+    '<defs><linearGradient id="dartMetal" x1="0" y1="0" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#6E7684"/><stop offset=".35" stop-color="#E8ECF2"/><stop offset=".55" stop-color="#9AA3B2"/><stop offset="1" stop-color="#565E6C"/></linearGradient></defs>' +
+    '<g transform="rotate(30 23 66)">' +
+    // 플라이트(깃털) — 좌우 날개 + 가운데 날개
+    '<path class="t-flight" d="M23 4 L35 10 L34 24 L23 19 Z"/>' +
+    '<path class="t-flight" d="M23 4 L11 10 L12 24 L23 19 Z"/>' +
+    '<path class="t-flight-mid" d="M23 2 L27 8 L26.5 20 L23 18 L19.5 20 L19 8 Z"/>' +
+    // 샤프트
+    '<rect x="21.6" y="17" width="2.8" height="15" rx="1.2" fill="url(#dartMetal)"/>' +
+    // 배럴(몸통) — 금속 그라데이션 + 그립 링
+    '<path d="M19.5 31 L26.5 31 L25.6 47 L23 51 L20.4 47 Z" fill="url(#dartMetal)" stroke="rgba(20,28,42,.55)" stroke-width=".8" stroke-linejoin="round"/>' +
+    '<path class="t-barrel-band" d="M19.7 34.5 L26.3 34.5 L26.1 38 L19.9 38 Z"/>' +
+    '<line class="t-grip" x1="20" y1="41" x2="26" y2="41"/>' +
+    '<line class="t-grip" x1="20.2" y1="44" x2="25.8" y2="44"/>' +
+    '<line class="t-grip" x1="20.5" y1="47" x2="25.5" y2="47"/>' +
+    // 강철 촉(포인트)
+    '<path d="M23 50 L24.1 55 L23 66 L21.9 55 Z" fill="#C7CEDA" stroke="#4A5262" stroke-width=".7" stroke-linejoin="round"/>' +
+    '</g></svg>';
 }
 
 function dartScale(isFirst) {
