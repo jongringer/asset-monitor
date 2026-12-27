@@ -2911,6 +2911,44 @@
     var c = (a && SP_CFG[a.id]) || SP_CFG.frde;
     return (c.txt && c.txt[lv]) || "";
   }
+  /* ═════════ 5단계 킬 스위치 상태 배지 — 미국채 10년물 · 미국 달러 지수 · 원/달러 환율 (v57, 2026-12-27) ═════════
+     기존 FR vs DE 10Y · 달러/엔 · JP vs KR 30Y · DXY vs BTC 와 같은 자리(이름 아래 왼쪽)·같은 배지(.spbadge sp-*)를 쓰고,
+     기준값은 공개 kill-switch.html · CORR_TH(DXY) 와 정합한다:
+       · 미국채 10년물(^TNX)   안정 <4.85% · 경계 4.85~5.00 · 주의 5.00~5.20 · 위험 5.20~5.40 (킬 스위치 ①) · 발작 ≥5.40
+       · 미국 달러 지수(DXY)   안정 <104.27 · 경계 104.27~105.00 · 주의 105.00~106.16 · 위험 106.16~108.50 · 발작 ≥108.50 (킬 스위치 ①)
+       · 원/달러 환율(KRW=X)  안정 <1,340원 · 경계 1,340~1,360 · 주의 1,360~1,380 · 위험 1,380~1,420 (킬 스위치 ④) · 발작 ≥1,420원 */
+  var SP5_TXT = { calm: "안정", warn: "경계", caut: "주의", risk: "위험", panic: "발작" };
+  var SP5_KEYS = ["calm", "warn", "caut", "risk", "panic"];
+  var SP5_CFG = {
+    tnx: { aria: "미국채 10년물 상태 기준", cuts: [4.85, 5.00, 5.20, 5.40],
+           segs: ["&lt;4.85%", "4.85~5.00", "5.00~5.20", "5.20~5.40", "≥5.40%"],
+           lines: [ { v: 4.85, t: "4.85 경계", k: "warn" },
+                    { v: 5.00, t: "5.00 주의", k: "caut" },
+                    { v: 5.20, t: "5.20 위험 · 킬 스위치 ①", k: "risk" },
+                    { v: 5.40, t: "5.40 발작", k: "panic" } ] },
+    dxy: { aria: "미국 달러 지수 상태 기준", cuts: [104.27, 105.00, 106.16, 108.50],
+           segs: ["&lt;104.3", "104.3~105", "105~106.2", "106.2~108.5", "≥108.5"],
+           lines: [ { v: 104.27, t: "104.27 경계", k: "warn" },
+                    { v: 105.00, t: "105.00 주의", k: "caut" },
+                    { v: 106.16, t: "106.16 위험", k: "risk" },
+                    { v: 108.50, t: "108.50 발작 · 킬 스위치 ①", k: "panic" } ] },
+    krw: { aria: "원/달러 환율 상태 기준", cuts: [1340, 1360, 1380, 1420],
+           segs: ["&lt;1,340", "1,340~1,360", "1,360~1,380", "1,380~1,420", "≥1,420"],
+           lines: [ { v: 1340, t: "1,340 경계", k: "warn" },
+                    { v: 1360, t: "1,360 주의", k: "caut" },
+                    { v: 1380, t: "1,380 위험 · 킬 스위치 ④", k: "risk" },
+                    { v: 1420, t: "1,420 발작", k: "panic" } ] }
+  };
+  function sp5Level(id, v){
+    var c = SP5_CFG[id];
+    if(!c || v == null || !isFinite(v)) return null;
+    v = Number(v);
+    if(v >= c.cuts[3]) return "panic";
+    if(v >= c.cuts[2]) return "risk";
+    if(v >= c.cuts[1]) return "caut";
+    if(v >= c.cuts[0]) return "warn";
+    return "calm";
+  }
   /* 상태 색 — 안정 녹색 · 경계 주황 · 주의 주홍 · 위험 빨강 · 발작 보라(배지가 빠르게 점멸) */
   function spColor(lv){
     var day = themeName() === "day";
@@ -3490,6 +3528,32 @@
              '<em>' + seg[i][1] + '엔</em></span>';
     }
     return h + '</div>';
+  }
+  /* ── 미국채 10년물 · 미국 달러 지수 · 원/달러 환율: 간결한 5칸 범례 (v57) ──
+     DXY vs BTC 5단계 범례(.cvsp · .stl.s5)와 같은 모양을 그대로 쓴다 — 지금 값이 든 칸만 테두리·바탕을 진하게. */
+  function sp5Legend(id, lv){
+    var c = SP5_CFG[id]; if(!c) return "";
+    var h = '<div class="stl s5" role="group" aria-label="' + c.aria + '">', i, k, col, on;
+    for(i = 0; i < 5; i++){
+      k = SP5_KEYS[i]; col = spColor(k); on = (lv === k);
+      h += '<span class="sc" style="background:' + rgbaOf(col, on ? .18 : .07) +
+           ';border-color:' + rgbaOf(col, on ? .95 : .28) + '">' +
+           '<i style="background:' + col + '"></i>' +
+           '<b style="color:' + col + '">' + SP5_TXT[k] + '</b>' +
+           '<em>' + c.segs[i] + '</em></span>';
+    }
+    return h + '</div>';
+  }
+  /* 확대 차트에 미국채 10년물·미국 달러 지수·원/달러 환율일 때만 범례를 채운다 — 1초마다 cvHead가 다시 부른다 */
+  function cvSp5UI(a){
+    var box = document.getElementById("cvSp"); if(!box) return;
+    if(!(a && SP5_CFG[a.id])) return;
+    var s = priceOf(a), px = (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null;
+    var h = sp5Legend(a.id, sp5Level(a.id, px));
+    if(box.getAttribute("data-sp5") === h && box.classList.contains("on")) return;   // 값이 그대로면 다시 그리지 않는다
+    box.innerHTML = h;
+    box.setAttribute("data-sp5", h);
+    box.classList.add("on");
   }
   /* 확대 차트에 달러/엔일 때만 패널을 채운다 — 1초마다 cvHead가 다시 부른다 */
   function cvJpyUI(a){
@@ -6086,7 +6150,8 @@
     LAST_PX = {};                    // 목록을 새로 만들 때는 첫 값으로 점멸하지 않는다(기준점만 새로 집는다)
     $("#list").innerHTML = ORDER.map(function(id){
       var a = BY[id];
-      var sbr = (a.id==="jpy"||a.id==="jpkr30y"||a.id==="frde"||a.kind==="corr") ? " spbrow" : "";   // 상태 배지(이름 아래) 행 — 위험 파동이 이름 칸에 잘리지 않게 .nm 를 연다
+      var hasSb = !!(a.id==="jpy"||a.id==="jpkr30y"||a.id==="frde"||a.kind==="corr"||SP5_CFG[a.id]);   // 상태 배지(이름 아래) 행(v57: 미국채 10년물·미국 달러 지수·원/달러 환율 포함)
+      var sbr = hasSb ? " spbrow" : "";   // 위험 파동이 이름 칸에 잘리지 않게 .nm 를 연다
       return '<div class="row cat-'+catOf(a)+' stale'+(a.mkt==="xyz"?' xyz':(a.mkt==="okx"?' okx':''))+(a.kind==="corr"?' corr':'')+sbr+'" id="row-'+a.id+'" data-id="'+a.id+'">'+
         '<i class="ind" aria-hidden="true"><b class="gl"></b></i>'+
         '<div class="del" aria-label="삭제">'+
@@ -6096,7 +6161,7 @@
         '<div class="rc">'+
         '<div class="top">'+
           '<div class="nm"><span class="nl">'+rowName(a)+'</span>'+(a.tag?'<span class="tag">'+a.tag+'</span>':'')+
-            ((a.id==="jpy"||a.id==="jpkr30y"||a.id==="frde"||a.kind==="corr")?'<span class="spbadge nmsb" id="nmsb-'+a.id+'" hidden></span>':'')+'</div>'+
+            (hasSb?'<span class="spbadge nmsb" id="nmsb-'+a.id+'" hidden></span>':'')+'</div>'+
           '<span class="spk" id="spk-'+a.id+'" role="button" tabindex="0" aria-label="확대 차트 보기"></span>'+
           '<div class="px">—</div>'+
           '<div class="pct flat">—</div>'+
@@ -6158,20 +6223,23 @@
       LAST_PX[a.id] = null;                       // 값이 사라졌다 돌아올 때 점멸하지 않도록
       pxEl.textContent = "—"; pEl.textContent = "—"; pEl.className = "pct flat";
       dcEl.textContent = "대기";
-      if(nmsbEl){ nmsbEl.hidden = true; nmsbEl.textContent = ""; el.classList.remove("sp-warnrow", "sp-riskrow"); }
+      if(nmsbEl){ nmsbEl.hidden = true; nmsbEl.textContent = ""; el.classList.remove("sp-warnrow", "sp-riskrow", "sp-panic"); }
       try{ drawSpark(a, null); }catch(e){}
       return;
     }
 
     var px = Number(s.px);
     if(nmsbEl){                                     // 달러/엔: 158~161.9 주의 · ≥162 또는 급락 전환(−1.5%↓) 위험 (2026-12-23 개편)
-      var jlv = jpyLevel(px, s.chg);
-      el.classList.toggle("sp-warnrow", jlv === "warn");
-      el.classList.toggle("sp-riskrow", jlv === "risk");
+      // v57: 미국채 10년물(^TNX) · 미국 달러 지수(dxy) · 원/달러 환율(krw) 도 같은 자리에 5단계 배지
+      var isJpy = (a.id === "jpy");
+      var jlv = isJpy ? jpyLevel(px, s.chg) : (SP5_CFG[a.id] ? sp5Level(a.id, px) : null);
+      el.classList.toggle("sp-warnrow", jlv === "caut" || (isJpy && jlv === "warn"));   // DXY vs BTC 와 같게 '주의'(caut)는 주황 테두리
+      el.classList.toggle("sp-riskrow", jlv === "risk" || jlv === "panic");
+      el.classList.toggle("sp-panic", jlv === "panic");
       if(jlv){
         nmsbEl.hidden = false;
-        nmsbEl.className = "spbadge nmsb sp-" + jlv + (jlv === "risk" ? " sp-hot" : "");
-        nmsbEl.textContent = JPY_TXT[jlv];
+        nmsbEl.className = "spbadge nmsb sp-" + jlv + ((isJpy && jlv === "risk") ? " sp-hot" : "");
+        nmsbEl.textContent = isJpy ? JPY_TXT[jlv] : SP5_TXT[jlv];
       }else{
         nmsbEl.hidden = true; nmsbEl.textContent = "";
       }
@@ -9084,8 +9152,11 @@
       }else dot.style.background = cvColor(a);
     }
     var spBox = document.getElementById("cvSp");
-    if(spBox && a.kind !== "spread" && a.kind !== "corr") spBox.classList.remove("on");   // 스프레드·역상관 정보칸은 그 종목에서만
+    var sp5On = !!(a && SP5_CFG[a.id]);                                   // v57: 미국채 10년물·미국 달러 지수·원/달러 환율
+    if(spBox && !sp5On) spBox.removeAttribute("data-sp5");
+    if(spBox && a.kind !== "spread" && a.kind !== "corr" && !sp5On) spBox.classList.remove("on");   // 스프레드·역상관·5단계 정보칸은 그 종목에서만
     if(spBox && (a.kind === "spread" || a.kind === "corr")) spBox.classList.add("on");
+    if(sp5On){ try{ cvSp5UI(a); }catch(e){} }
     try{ cvJpyUI(a); }catch(e){}                      // 달러/엔 엔 캐리 위험 칸(다른 종목에선 숨김)
     var playBox = document.getElementById("cvPlay");
     if(playBox) playBox.classList.toggle("on", !!(a && (a.id === "jpkr30y" || a.id === "jpy")));   // 🧭 엔 캐리 해법 3가지 — JP vs KR 30Y · 달러/엔 두 큰 차트에서만
@@ -9520,7 +9591,7 @@
     var jpLv = (a.id === "jpy") ? [
       { v: JPY_WARN,  t: "158 주의",       k: "warn" },
       { v: JPY_RISK,  t: "162 청산 위험",  k: "risk" }
-    ] : null, jpLab = "";
+    ] : (SP5_CFG[a.id] ? SP5_CFG[a.id].lines : null), jpLab = "";   // v57: 미국채 10년물・미국 달러 지수・원/달러 환율 킬 스위치 기준선
     if(jpLv){
       var jpLast = -99, jpX = padL + 86;      // 왼쪽 위 확대 버튼(+ − ⤢)을 지나친 자리에 글자를 둔다
       for(i = 0; i < jpLv.length; i++){
