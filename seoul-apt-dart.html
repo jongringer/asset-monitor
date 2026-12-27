@@ -465,6 +465,7 @@ function fmtRange(a, b) {
 }
 function tierOf(pct) { if (pct <= -25) return 'crash'; if (pct <= -15) return 'mid'; return 'mild'; }
 var TIER_LABEL = { mild: '🎯', mid: '🪵 우지직', crash: '💥 붕괴' };
+var TIER_EMOJI = { mild: '🎯', mid: '🪵', crash: '💥' };
 function tierBadge(item, rank) {
   if (rank === 1) return { cls: 't-first', text: '👑 1등' };
   var t = tierOf(item.dropPct);
@@ -1100,14 +1101,14 @@ function clearDarts() {
 
 /* ───────── 콜아웃 ───────── */
 function calloutHtml(it, rank, mini) {
+  var tier = tierOf(it.dropPct);
+  var isFirst = rank === 1;
   if (mini) {
-    return '<span class="co-rank">' + (rank === 1 ? '👑 1등' : rank + '위') + '</span>' +
+    return '<span class="co-rank">' + (isFirst ? '👑 1등' : TIER_EMOJI[tier] + ' ' + rank + '위') + '</span>' +
       '<span class="co-name">' + esc(it.name) + '</span>' +
       '<b class="co-pct">' + fmtPct(it.dropPct) + '</b>';
   }
-  var tier = tierOf(it.dropPct);
-  var isFirst = rank === 1;
-  return '<div class="co-top"><span class="co-rank">' + (isFirst ? '👑 1등' : rank + '위') + '</span>' + (isFirst ? '<span class="co-tier">' + TIER_LABEL[tier] + '</span>' : '') + '</div>' +
+  return '<div class="co-top"><span class="co-rank">' + (isFirst ? '👑 1등' : rank + '위') + '</span><span class="co-tier">' + TIER_LABEL[tier] + '</span></div>' +
     '<div class="co-name">' + esc(it.base) + ' <small>' + fmtP(it.pyeong) + '평</small></div>' +
     '<div class="co-row">최근 <b>' + fmtEokShort(it.recentEok) + '</b> · 최고 ' + fmtEokShort(it.peakEok) + '</div>' +
     '<div class="co-row"><b class="co-pct">' + fmtPct(it.dropPct) + '</b> ' + esc(it.dropAmtText) + ' · 평당 <b>' + ppEokText(it.ppyeong) + '</b></div>';
