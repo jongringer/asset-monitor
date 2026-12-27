@@ -250,6 +250,12 @@ img,svg{display:block}
   .ksrow .kst{grid-column:3/4;grid-row:1}
   .ksrow .kn{grid-row:1;grid-column:1}
 }
+/* 좁은 화면: 화살표가 줄 앞에 홀로 남지 않게 ①②③ 번호로 순서를 읽는다 */
+@media (max-width:560px){
+  .hero-flow i{display:none}
+  .hero-flow span{padding:3px 9px;font-size:12px}
+  .hero-flow span small{font-size:10px}
+}
 @media (max-width:359px){
   .kpi{gap:7px}
   .khead{font-size:11.5px;padding:5px 8px}
