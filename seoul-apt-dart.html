@@ -155,7 +155,49 @@ button{font-family:inherit; cursor:pointer}
   transform:translateX(-50%) scale(var(--callout-counter-scale,1));
   transform-origin:50% 100%;
 }
-.callout.marker-callout.show{display:block}
+/* 마우스 대면 흰 사각형이 검은 가격 위로 날아오르고, 치우면 내려와 닫힘 (2026-12-27) */
+.callout.marker-callout.show{display:block; z-index:50; animation:none; translate:0 -18px; opacity:1}
+.callout.marker-callout.show.closing{pointer-events:none; animation:none; opacity:0; visibility:hidden}
+@keyframes whiteFlyUp{
+  0%{translate:0 76px; scale:.76; opacity:0}
+  45%{translate:0 -34px; scale:1.05; opacity:1}
+  70%{translate:0 -8px; scale:.99; opacity:1}
+  100%{translate:0 -18px; scale:1; opacity:1}
+}
+@keyframes whiteFlyDown{
+  0%{translate:0 -18px; scale:1; opacity:1}
+  100%{translate:0 76px; scale:.76; opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.callout.marker-callout.show,.callout.marker-callout.show.closing{animation:none}}
+/* 흰 상세 카드가 열린 마커는 다른 아파트 검은 가격 칩보다 항상 위에 노출 (2026-12-27) */
+.leaflet-marker-icon.dart-top{z-index:100000 !important}
+/* v20: 닫힘 애니메이션이 끊겨도 흰 사각형이 남지 않게 */
+.callout.marker-callout.closing{opacity:0; visibility:hidden}
+.callout.marker-callout:not(.show){display:none !important}
+/* v20: 부분 줌에서 타일 사이 흰 틈/어긋남 방지 */
+.leaflet-tile-pane .leaflet-tile{box-shadow:0 0 1px rgba(0,0,0,0); backface-visibility:hidden}
+.leaflet-image-layer{max-width:none !important; max-height:none !important}
+/* v20: 위쪽 창(제목·상승하락·구 버튼) 접기 — 폰/PC 모두 지도가 제대로 보이게 */
+.top-handle{flex:none; width:100%; height:30px; border:0; background:#0F4433; color:#F6D77A; font-size:13px; font-weight:800; letter-spacing:.01em; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; z-index:1200; padding:0 10px}
+body.mode-down .top-handle{background:#142642}
+.top-panel{position:absolute; top:30px; left:0; right:0; z-index:1150; transition:transform .32s ease,opacity .25s ease; box-shadow:0 10px 24px rgba(8,16,32,.35)}
+body.top-closed .top-panel{transform:translateY(-112%); opacity:0; pointer-events:none}
+/* v21: 마우스·터치가 움직이는 동안 우하단 구 요약 네모를 치워 지도를 가리지 않음 */
+.summary{transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
+body.summary-hidden .summary{opacity:0; visibility:hidden; transform:translateY(12px); pointer-events:none}
+@media(max-width:900px){body.summary-hidden .summary{display:none}}
+/* v21: 다트 꽂히는 과정이 전부 보이게 위쪽 창·아래 목록·요약 네모를 치움 */
+.rank-panel{transition:opacity .25s ease,transform .25s ease,visibility .25s ease}
+body.throwing .top-handle{display:none}
+body.throwing .top-panel{transform:translateY(-112%); opacity:0; pointer-events:none}
+body.throwing .rank-panel{opacity:0; visibility:hidden; transform:translateX(-18px); pointer-events:none}
+body.throwing .summary{opacity:0; visibility:hidden; transform:translateY(12px); pointer-events:none}
+body.throwing .start-btn{opacity:0; visibility:hidden; pointer-events:none}
+@media(max-width:900px){body.throwing .rank-panel,body.throwing .summary{display:none}}
+#app{position:relative}
+/* v20: 폰/PC 모두 지도 많이 보이게 */
+@media(max-width:900px){.map-wrap{flex:1 1 auto !important; height:auto !important; min-height:280px}.summary{padding:4px 10px !important}.sm-grid{display:none !important}.sm-head{margin:0 !important}.rank-panel{flex:none !important; height:24dvh}}
+@media(min-width:901px){.rank-panel{width:288px; top:126px}.summary{width:272px}}
 @media(max-width:900px){
   .callout.marker-callout{max-width:300px; transform:translateX(-50%) scale(calc(var(--callout-counter-scale,1)*.58))}
 }
@@ -238,7 +280,7 @@ button{font-family:inherit; cursor:pointer}
 
 /* ── 순위 패널 ── */
 .rank-panel{
-  position:absolute; top:10px; left:10px; bottom:10px; width:var(--panel-w); z-index:600;
+  position:absolute; top:126px; left:10px; bottom:78px; width:var(--panel-w); z-index:600;
   display:flex; flex-direction:column; background:rgba(250,248,244,.97);
   border-radius:16px; border:1px solid rgba(184,147,74,.55); box-shadow:0 10px 30px rgba(10,22,43,.25); overflow:hidden;
 }
@@ -332,45 +374,48 @@ button{font-family:inherit; cursor:pointer}
 
 /* ── 상승(신고가) 모드: 에메랄드·골드 톤 ── */
 .mode-seg button.on{background:var(--gold); color:#142642}
-body.mode-up .topbar{background:linear-gradient(180deg,#0d3a2c 0%, #1E6B52 100%); border-bottom-color:rgba(231,184,75,.55)}
-body.mode-up .brand .logo{background:radial-gradient(circle at 35% 30%, #2f8f70, #14543F)}
-body.mode-up .brand .sub{color:#e5d3a2}
-body.mode-up .seg{background:#0a2a20; border-color:rgba(231,184,75,.6)}
-body.mode-up .seg button{color:#d8e8df}
-body.mode-up .seg button.on{background:linear-gradient(180deg,#F0C25A,#B8934A); color:#0F4433}
-body.mode-up .ctrl{border-color:rgba(231,184,75,.6); color:#f6f1e2}
-body.mode-up .ctrl:hover{background:rgba(231,184,75,.18)}
-body.mode-up .ctrl.off{color:#a8bdb3}
-body.mode-up .snd-chip{background:#14543F; border-color:rgba(231,184,75,.55); color:#f6efd9}
-body.mode-up .snd-chip:hover{background:#1E6B52}
-body.mode-up .sound-label{color:#e5d3a2}
-body.mode-up .gu-bar{background:#0d3a2c; border-bottom-color:rgba(231,184,75,.4)}
-body.mode-up .gu-chip{background:#155442; border-color:rgba(231,184,75,.4); color:#e2efe8}
-body.mode-up .gu-chip.on{background:linear-gradient(180deg,#F0C25A,#B8934A); border-color:#F6D77A; color:#0F4433; box-shadow:0 2px 8px rgba(231,184,75,.4)}
-body.mode-up .map-wrap, body.mode-up #map{background:#e4ece7}
-body.mode-up .summary{background:linear-gradient(160deg,#1E6B52,#0b3327); border-color:var(--gold)}
-body.mode-up .sm-gu{color:#F6D77A}
-body.mode-up .sm-sort{background:var(--gold2); color:#0F4433}
-body.mode-up .sm-cell{background:rgba(255,255,255,.07); border-color:rgba(231,184,75,.32)}
-body.mode-up .sm-k{color:#e7d6a6}
-body.mode-up .sm-sub{color:#d3e6dc}
-body.mode-up .sm-sub.red{color:#ffe1a3}
-body.mode-up .sm-legend{color:#d9d0b8}
-body.mode-up .rank-head .rh-title{color:#0F4433}
-body.mode-up .rank-row:hover{background:#e9f3ee}
-body.mode-up .rank-row.active{background:#e2f1ea; border-color:#1E6B52}
+body.mode-up .top-handle{background:linear-gradient(135deg,#FFFDF6 0%,#FAF0D8 48%,#F1DFBB 100%); color:#142642; box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(184,147,74,.22)}
+body.mode-up .topbar{background:linear-gradient(135deg,#FFFDF6 0%,#FAF0D8 48%,#F3E4C2 100%); color:#142642; border-bottom-color:rgba(184,147,74,.45); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 24px rgba(120,90,30,.12)}
+body.mode-up .brand .logo{background:radial-gradient(circle at 35% 30%, #FFFDF6, #F0DDA8); border-color:rgba(184,147,74,.65); box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(120,90,30,.16)}
+body.mode-up .brand .sub{color:#7a6a4a}
+body.mode-up .seg{background:rgba(255,253,246,.72); border-color:rgba(184,147,74,.5); box-shadow:inset 0 1px 0 #fff}
+body.mode-up .seg button{color:#142642}
+body.mode-up .seg button.on{background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#142642; box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+body.mode-up .ctrl{background:rgba(255,253,246,.72); border-color:rgba(184,147,74,.55); color:#142642; box-shadow:inset 0 1px 0 #fff}
+body.mode-up .ctrl:hover{background:#F6E7BE}
+body.mode-up .ctrl.off{color:#8a7d63}
+body.mode-up .snd-chip{background:rgba(255,253,246,.8); border-color:rgba(184,147,74,.5); color:#142642}
+body.mode-up .snd-chip:hover{background:#F6E7BE}
+body.mode-up .sound-label{color:#7a6a4a}
+body.mode-up .gu-bar{background:linear-gradient(135deg,#FFF8E8 0%,#F7EBCB 55%,#EFDCB4 100%); border-bottom-color:rgba(184,147,74,.4); box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+body.mode-up .gu-chip{background:rgba(255,253,246,.82); border-color:rgba(184,147,74,.45); color:#142642; box-shadow:inset 0 1px 0 #fff}
+body.mode-up .gu-chip.on{background:linear-gradient(180deg,#F6D77A,#D9A93A); border-color:#E7B84B; color:#142642; box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 2px 8px rgba(184,147,74,.32)}
+body.mode-up .map-wrap, body.mode-up #map{background:#F7EFDA}
+body.mode-up .summary{background:linear-gradient(145deg,#FFFDF6 0%,#FAF0D8 48%,#F1DFBB 100%); color:#142642; border-color:rgba(184,147,74,.65); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(184,147,74,.18),0 12px 32px rgba(120,90,30,.18)}
+body.mode-up .sm-gu{color:#142642}
+body.mode-up .sm-gu small{color:#7a6a4a}
+body.mode-up .sm-sort{background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#142642}
+body.mode-up .sm-cell{background:rgba(255,253,246,.62); border-color:rgba(184,147,74,.34); box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+body.mode-up .sm-v{color:#142642}
+body.mode-up .sm-k{color:#7a6a4a}
+body.mode-up .sm-sub{color:#6d6250}
+body.mode-up .sm-sub.red{color:#9a5a12}
+body.mode-up .sm-legend{color:#7a6a4a}
+body.mode-up .rank-head .rh-title{color:#142642}
+body.mode-up .rank-row:hover{background:#FBF3DE}
+body.mode-up .rank-row.active{background:#F6E7BE; border-color:#B8934A}
 body.mode-up .rr-pct{color:#1E6B52}
 body.mode-up .rr-amt{color:#146B4F}
 body.mode-up .rr-base{color:#146B4F}
-body.mode-up .rr-tier.t-mild{background:#E3F3EC; color:#146B4F}
-body.mode-up .rr-tier.t-mid{background:#BFE6D5; color:#0B3327}
+body.mode-up .rr-tier.t-mild{background:#FBF0D2; color:#7a5a12}
+body.mode-up .rr-tier.t-mid{background:#F3E0AC; color:#5f4308}
 body.mode-up .rr-tier.t-crash{background:linear-gradient(180deg,#FFF2C2,#F0C25A); color:#3b2a05}
 body.mode-up .rr-tier.t-first{background:linear-gradient(180deg,#F6D77A,#E0A933); color:#3b2a05}
 body.mode-up .rr-spark{display:none}
-body.mode-up .rr-new{display:inline-block; font-style:normal; font-size:9.5px; font-weight:800; padding:1px 5px; border-radius:6px; background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#3b2a05; white-space:nowrap; margin-right:3px; vertical-align:1px}
+body.mode-up .rr-new{display:inline-block; font-style:normal; font-size:9.5px; font-weight:800; padding:1px 5px; border-radius:6px; background:linear-gradient(180deg,#FFB066,#FF7A1A); color:#111; white-space:nowrap; margin-right:3px; vertical-align:1px}
 body.mode-up .callout{border-left-color:#1E6B52; border-color:rgba(15,68,51,.35)}
 body.mode-up .callout.first{border-color:#B8934A; border-left-color:#B8934A; background:#fff; box-shadow:0 6px 18px rgba(184,147,74,.45)}
-body.mode-up .callout .co-rank{background:#1E6B52; color:#FAF8F4}
+body.mode-up .callout .co-rank{background:#142642; color:#FAF8F4}
 body.mode-up .callout.first .co-rank{background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#0F4433}
 body.mode-up .co-tier{color:#146B4F}
 body.mode-up .co-pct{color:#1E6B52 !important}
@@ -379,14 +424,37 @@ body.mode-up .leader-line{stroke:#1E6B52; stroke-opacity:.8}
 body.mode-up .leader-line.gold{stroke:#B8934A}
 body.mode-up .leader-dot{stroke:#1E6B52}
 body.mode-up .leader-dot.gold{fill:#F6D77A; stroke:#7a5a12}
-body.mode-up .dt-badge{background:#1E6B52}
+body.mode-up .dt-badge{background:#142642; color:#FAF8F4}
 body.mode-up .dt-badge.first{background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#0F4433}
 body.mode-up .dt-tier{color:#146B4F}
 body.mode-up .dt-pct{color:#1E6B52}
-body.mode-up .rank-panel{border-color:rgba(30,107,82,.55)}
-body.mode-up .footnote{background:#eef4ef}
-body.mode-up .loader{color:#0F4433}
-body.mode-up .loader button{background:#1E6B52}
+body.mode-up .rank-panel{background:linear-gradient(160deg,#FFFDF6,#FAF3E2); border-color:rgba(184,147,74,.55); box-shadow:inset 0 1px 0 #fff,0 10px 30px rgba(120,90,30,.16)}
+body.mode-up .footnote{background:#FAF0D8}
+body.mode-up .loader{background:rgba(250,243,226,.9); color:#142642}
+body.mode-up .loader button{background:linear-gradient(180deg,#FF8A2A,#F45D00); color:#fff}
+/* v21 바이브 스타일: 따뜻한 크림 그라데이션·검은 글씨·선명한 오렌지 포인트·알약 태그 */
+body.mode-up{color:#111}
+body.mode-up .top-handle,body.mode-up .brand h1,body.mode-up .seg button,body.mode-up .ctrl,body.mode-up .gu-chip,body.mode-up .sm-gu,body.mode-up .sm-v,body.mode-up .rank-head .rh-title{color:#111}
+body.mode-up .brand .logo{background:radial-gradient(circle at 35% 30%,#FFFDF6,#FFD9B8); border-color:#FF7A1A; box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(244,93,0,.18)}
+body.mode-up .seg button.on,body.mode-up .gu-chip.on,body.mode-up .sm-sort{background:linear-gradient(180deg,#FF8A2A,#F45D00); border-color:#F45D00; color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 10px rgba(244,93,0,.28)}
+body.mode-up .ctrl:hover,body.mode-up .snd-chip:hover{background:#FFE3CC}
+body.mode-up .summary{border-color:rgba(255,122,26,.55)}
+body.mode-up .sm-cell{border-color:rgba(255,122,26,.28)}
+body.mode-up .rank-panel{border-color:rgba(255,122,26,.45)}
+body.mode-up .rank-row:hover{background:#FFF1E2}
+body.mode-up .rank-row.active{background:#FFE3CC; border-color:#FF7A1A}
+body.mode-up .rr-pct,body.mode-up .co-pct,body.mode-up .dt-pct{color:#E65100 !important}
+body.mode-up .rr-amt,body.mode-up .rr-base,body.mode-up .co-tier,body.mode-up .dt-tier{color:#C24E00}
+body.mode-up .rr-tier.t-mild{background:#FFE8D6; color:#9A3D00}
+body.mode-up .rr-tier.t-mid{background:#FFD2AD; color:#7A2E00}
+body.mode-up .rr-tier.t-crash,body.mode-up .rr-tier.t-first{background:linear-gradient(180deg,#FFB066,#FF7A1A); color:#111}
+body.mode-up .callout{border-left-color:#FF7A1A; border-color:rgba(255,122,26,.45)}
+body.mode-up .callout .co-rank,body.mode-up .dt-badge{background:#FF6B00; color:#fff}
+body.mode-up .callout.first .co-rank,body.mode-up .dt-badge.first{background:linear-gradient(180deg,#FF8A2A,#F45D00); color:#fff}
+body.mode-up .price-chip.first{color:#FF8A2A; border-color:rgba(255,138,42,.9)}
+body.mode-up .start-btn{background:linear-gradient(180deg,#FF8A2A,#F45D00); color:#fff; box-shadow:0 6px 20px rgba(244,93,0,.35),0 0 0 3px rgba(255,138,42,.25)}
+body.mode-up .leaflet-control-zoom a{background:#FFFDF6 !important; color:#111 !important; border-color:#F0D9BE !important}
+body.mode-up .leaflet-control-zoom a:hover{background:#FFE3CC !important}
 /* 상승 모드 다트(로켓) */
 .dart .t-nose{fill:#E7B84B; stroke:var(--dark,#0B3327); stroke-width:1.25; stroke-linejoin:round}
 .dart .t-window{fill:#D8F0E6; stroke:var(--dark,#0B3327); stroke-width:1.25}
@@ -397,9 +465,13 @@ body.mode-up .dart.tier-mild{--body:#3FA985; --flight:#FFE9A8; --dark:#0F4433}
 body.mode-up .dart.tier-mid{--body:#1E6B52; --flight:#F6D77A; --dark:#0B3327}
 body.mode-up .dart.tier-crash{--body:#D9A93A; --flight:#FFF2C2; --dark:#6B4E10}
 body.mode-up .dart.first{--body:#F0BE4A; --flight:#FFF2C2; --dark:#7A5A12; filter:drop-shadow(0 0 10px rgba(246,215,122,.95)) drop-shadow(0 4px 4px rgba(10,20,38,.4))}
-body.mode-up .dart.tier-mild .ripple{--ring:#3FA985}
-body.mode-up .dart.tier-mid .ripple{--ring:#1E6B52}
-body.mode-up .dart.tier-crash .ripple{--ring:#E7B84B}
+body.mode-up .dart.rank-1{--body:#F0BE4A; --flight:#FFF2C2; --dark:#7A5A12}
+body.mode-up .dart.rank-2{--body:#C7CEDA; --flight:#F4F6FA; --dark:#5B6575}
+body.mode-up .dart.rank-3{--body:#C98A5A; --flight:#F3D2B3; --dark:#6B3E1E}
+body.mode-up .dart.rank-4,body.mode-up .dart.rank-5,body.mode-up .dart.rank-6,body.mode-up .dart.rank-7,body.mode-up .dart.rank-8,body.mode-up .dart.rank-9,body.mode-up .dart.rank-10{--body:#7B8494; --flight:#D7DCE5; --dark:#3F4654}
+body.mode-up .dart.tier-mild .ripple{--ring:#FF8A2A}
+body.mode-up .dart.tier-mid .ripple{--ring:#FF6B00}
+body.mode-up .dart.tier-crash .ripple{--ring:#F45D00}
 body.mode-up .dart.first .ripple{--ring:#E7B84B; border-width:3px}
 @keyframes rocketRise{0%{transform:translateY(210px) scale(var(--sc,1)) rotate(4deg); opacity:0} 12%{opacity:1} 58%{transform:translateY(-6px) scale(var(--sc,1)) rotate(0deg)} 72%{transform:translateY(4px) scale(var(--sc,1))} 86%{transform:translateY(-2px) scale(var(--sc,1))} 100%{transform:translateY(0) scale(var(--sc,1))}}
 @keyframes rocketRiseFirst{0%{transform:translateY(260px) scale(var(--sc,1)) rotate(6deg); opacity:0} 12%{opacity:1} 56%{transform:translateY(-8px) scale(var(--sc,1)) rotate(0deg)} 70%{transform:translateY(5px) scale(var(--sc,1))} 84%{transform:translateY(-3px) scale(var(--sc,1))} 100%{transform:translateY(0) scale(var(--sc,1))}}
@@ -432,7 +504,7 @@ body:not(.mode-up) .callout.first .co-rank{background:#142642; color:#FAF8F4}
 
   .stage{display:flex; flex-direction:column}
   .map-wrap{position:relative; inset:auto; flex:none; height:38dvh; min-height:250px; width:100%}
-  .start-btn{bottom:8px; padding:8px 14px; font-size:12.5px}
+  .start-btn{bottom:8px; left:8px; transform:none; padding:8px 12px; font-size:12.5px}
 
   .summary{
     position:relative; right:auto; bottom:auto; width:100%; border-radius:0; flex:none;
@@ -496,7 +568,8 @@ body:not(.mode-up) .callout.first .co-rank{background:#142642; color:#FAF8F4}
 </head>
 <body>
 <div id="app">
-  <header class="topbar">
+  <button type="button" id="topHandle" class="top-handle" aria-expanded="false">🎯 서울 25구 아파트 다트 지도&nbsp; <span id="topHandleTxt">▾ 구·상승/하락 열기</span></button>
+  <div class="top-panel"><header class="topbar">
     <div class="brand">
       <span class="logo" aria-hidden="true">🎯</span>
       <div>
@@ -519,7 +592,7 @@ body:not(.mode-up) .callout.first .co-rank{background:#142642; color:#FAF8F4}
     </div>
   </header>
 
-  <nav class="gu-bar" id="guBar" aria-label="서울 25개 구 선택"></nav>
+  <nav class="gu-bar" id="guBar" aria-label="서울 25개 구 선택"></nav></div>
 
   <main class="stage">
     <div class="map-wrap" id="mapWrap">
@@ -626,7 +699,7 @@ function tierNow(it) { return isUp() ? tierOfUp(it.risePct) : tierOf(it.dropPct)
 var curList = [];        // 현재 구·정렬 TOP 10 (rank 순)
 var curEntries = {};     // rank -> {item, rank, isFirst, tier, marker}
 var calloutEls = new Map();
-var tempRank = null, selectedRank = null;
+var tempRank = null, selectedRank = null, unhoverTimer = null;
 var runSeq = 0, timers = [];
 var map = null;
 var el = {};
@@ -1061,7 +1134,7 @@ function initMap() {
   // CartoDB Positron은 API 키 워터마크 타일만 무키로 내려오고, Esri Light Gray는 서울 z14+ 데이터가 없어
   // 무료·무키 OpenStreetMap.de 타일을 약간 탈색 필터로 씌워 Positron 같은 밝은 지도로 사용
   var tileLayer = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
-    maxZoom: 19, minZoom: 9, attribution: '© OpenStreetMap contributors'
+    maxZoom: 19, minZoom: 9, keepBuffer: 6, updateWhenIdle: false, attribution: '© OpenStreetMap contributors'
   }).addTo(map);
   var tileErr = 0;
   tileLayer.on('tileerror', function () { /* 타일 서버 장애 시 예비 서버로 교체 */
@@ -1070,7 +1143,7 @@ function initMap() {
   map.setView([37.5665, 126.9780], 10);
   map.on('move zoom zoomanim resize zoomend moveend', scheduleCalloutLayout);
   updateZoomScale();
-  map.on('click', function () { if (el.detail.classList.contains('open')) hideDetail(); });
+  map.on('click', function () { hideDetail(); });
 }
 
 /* ───────── 토스트 ───────── */
@@ -1142,7 +1215,7 @@ function syncModeUI() {
 function updateLegend() {
   if (isUp()) {
     el.smLegend.hidden = false;
-    el.smLegend.innerHTML = '<span>🔔 +10% 미만</span><span>🚀 +10~20%</span><span>🎆 +20% 이상 신고가</span>';
+    el.smLegend.innerHTML = '<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFB066;margin-right:3px"></i>+10% 미만</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF7A1A;margin-right:3px"></i>+10~20%</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#F45D00;margin-right:3px"></i>+20% 이상 신고가</span>';
   } else {
     el.smLegend.hidden = true;
     el.smLegend.innerHTML = '';
@@ -1567,7 +1640,7 @@ function spawnDart(it, rank, isFirst, instant) {
   '</div>';
   var icon = L.divIcon({ className: 'dart-icon', html: html, iconSize: [46, 72], iconAnchor: [23, 66] });
   var m = L.marker([it._lat, it._lng], {
-    icon: icon, zIndexOffset: isFirst ? 3000 : (1200 - rank * 10), riseOnHover: true, bubblingMouseEvents: false, keyboard: false
+    icon: icon, zIndexOffset: isFirst ? 3000 : (1200 - rank * 10), riseOnHover: false, bubblingMouseEvents: false, keyboard: false
   }).addTo(map);
   var chipEl = m.getElement() ? m.getElement().querySelector('.price-chip') : null;
   if (chipEl) {
@@ -1591,14 +1664,16 @@ function spawnDart(it, rank, isFirst, instant) {
       replayRank(rank);
     }, { passive: false });
     chipEl.addEventListener('click', function (ev) {
+      ev.preventDefault();
       ev.stopPropagation();
+      if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
       replayRank(rank);
     });
   }
   var calloutEl = m.getElement() ? m.getElement().querySelector('.marker-callout') : null;
   if (calloutEl) {
     calloutEls.set(rank, calloutEl);
-    calloutEl.addEventListener('click', function (ev) { ev.stopPropagation(); replayRank(rank); });
+    calloutEl.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); replayRank(rank); });
     calloutEl.addEventListener('mouseenter', function () { hoverRank(rank); });
     calloutEl.addEventListener('mouseleave', function () { unhoverRank(rank); });
   }
@@ -1667,17 +1742,40 @@ function refreshCallouts() {
     var markerEl = entry && entry.marker ? entry.marker.getElement() : null;
     var node = markerEl ? markerEl.querySelector('.marker-callout') : null;
     if (!node) return;
+    // 흰 카드가 열린 아파트 마커를 맨 위로: 다른 가격 칩 뒤로 가려지지 않게 함.
+    // Leaflet 마커 z-index는 위도(y) 기반이라 남쪽 마커가 위로 오므로 offset을 크게 줌.
+    var baseZ = rank === 1 ? 3000 : (1200 - rank * 10);
+    var descending = !keep[rank] && node.classList.contains('show');
+    var topZ = rank === tempRank ? 20000 : ((keep[rank] || descending) ? 10000 : baseZ);
+    if (entry.marker && entry.marker.setZIndexOffset) entry.marker.setZIndexOffset(topZ);
+    if (markerEl) markerEl.classList.toggle('dart-top', !!(keep[rank] || descending));
     if (keep[rank]) {
       var it = curList[rank - 1];
       if (!it) return;
-      node.className = 'callout focus marker-callout show' + (rank === 1 ? ' first' : '');
-      node.innerHTML = calloutHtml(it, rank, false);
+      if (node._closeTimer) { clearTimeout(node._closeTimer); node._closeTimer = null; }
+      var alreadyUp = node.classList.contains('show') && !node.classList.contains('closing');
+      node.classList.remove('closing');
+      if (!alreadyUp) {
+        node.className = 'callout focus marker-callout show' + (rank === 1 ? ' first' : '');
+        node.innerHTML = calloutHtml(it, rank, false);
+      }
       node.setAttribute('aria-hidden', 'false');
       calloutEls.set(rank, node);
     } else {
-      node.classList.remove('show');
       node.setAttribute('aria-hidden', 'true');
       calloutEls.delete(rank);
+      if (node.classList.contains('show') && !node.classList.contains('closing')) {
+        // 마우스를 치우면 즉시 사라지지 않고 아래로 내려온 뒤 닫힘.
+        node.classList.add('closing');
+        node._closeTimer = setTimeout(function () {
+          node._closeTimer = null;
+          node.classList.remove('show', 'closing');
+          if (markerEl) markerEl.classList.remove('dart-top');
+          if (entry.marker && entry.marker.setZIndexOffset) entry.marker.setZIndexOffset(baseZ);
+        }, 430);
+      } else if (!node.classList.contains('closing')) {
+        node.classList.remove('show');
+      }
     }
   });
 
@@ -1717,10 +1815,39 @@ function scheduleCalloutLayout() {
   layoutRaf = requestAnimationFrame(function () { layoutRaf = 0; updateZoomScale(); layoutCallouts(); });
 }
 
-function hoverRank(rank) { if (tempRank === rank) return; tempRank = rank; refreshCallouts(); }
-function unhoverRank(rank) { if (tempRank === rank) { tempRank = null; refreshCallouts(); } }
+function hoverRank(rank) {
+  if (unhoverTimer) { clearTimeout(unhoverTimer); unhoverTimer = null; }
+  if (window.__topSetClosed) window.__topSetClosed(true);
+  if (tempRank === rank) return;
+  tempRank = rank; refreshCallouts();
+}
+function unhoverRank(rank) {
+  if (tempRank !== rank) return;
+  if (unhoverTimer) clearTimeout(unhoverTimer);
+  // 흰 카드가 날아오르며 마우스를 스치거나 가격과 카드 사이 간격을 건널 때 바로 닫히지 않게 함.
+  // 실제로 마우스를 치우면 잠시 뒤 내려와 닫힘.
+  unhoverTimer = setTimeout(function () {
+    unhoverTimer = null;
+    if (tempRank !== rank) return;
+    var chip = priceChipEls.get(rank);
+    var node = calloutEls.get(rank);
+    var fineHover = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if (fineHover && ((chip && chip.matches(':hover')) || (node && node.matches(':hover')))) return;
+    tempRank = null; refreshCallouts();
+    if (!el.detail.classList.contains('open') && window.__topSetClosed) window.__topSetClosed(false);
+  }, 160);
+}
 
 /* ───────── 시퀀스 ───────── */
+function setThrowing(on) {
+  document.body.classList.toggle('throwing', !!on);
+  if (window.__topSetClosed) {
+    if (on) window.__topSetClosed(true);
+    else if (!tempRank && !(el.detail && el.detail.classList.contains('open'))) window.__topSetClosed(false);
+  }
+  // 지도 크기 변화는 ResizeObserver가 처리함. 비행 중 resize를 쏘면 맞춤이 어긋날 수 있어 쏘지 않음
+  if (!window.ResizeObserver) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 340);
+}
 function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 function schedule(run, ms, fn) {
   var id = setTimeout(function () { if (run === runSeq) fn(); }, ms);
@@ -1729,7 +1856,8 @@ function schedule(run, ms, fn) {
 function clearCallouts() {
   clearPriceChips();
   calloutEls.forEach(function (node) {
-    node.classList.remove('show');
+    if (node._closeTimer) { clearTimeout(node._closeTimer); node._closeTimer = null; }
+    node.classList.remove('show', 'closing');
     node.setAttribute('aria-hidden', 'true');
   });
   calloutEls.clear();
@@ -1738,10 +1866,11 @@ function clearCallouts() {
 }
 
 function mapPad() {
-  if (isMobile()) return { paddingTopLeft: [12, 82], paddingBottomRight: [12, 22] };
-  var left = (el.rankPanel ? el.rankPanel.offsetWidth : 322) + 26;
-  var bottom = (el.summary ? el.summary.offsetHeight : 190) + 26;
-  return { paddingTopLeft: [left, 96], paddingBottomRight: [20, bottom] };
+  // 꽂히는 다트·검은 가격·날아오는 궤적까지 모두 한 화면에 들어오게 넉넉히 축소
+  if (isMobile()) return { paddingTopLeft: [42, 118], paddingBottomRight: [54, 150] };
+  var left = (el.rankPanel ? el.rankPanel.offsetWidth : 322) + 72;
+  var bottom = (el.summary ? el.summary.offsetHeight : 190) + 64;
+  return { paddingTopLeft: [left, 176], paddingBottomRight: [176, bottom] };
 }
 
 function fxPoint(lat, lng) {
@@ -1771,27 +1900,22 @@ function runDistrict(opts) {
   renderList();
   renderSummary();
   setActiveRow(0);
-  if (!curList.length) return;
+  if (!curList.length) { setThrowing(false); return; }
+  setThrowing(true);
+  try { map.invalidateSize({ pan: false }); } catch (e) {}
   var bounds = L.latLngBounds(curList.map(function (it) { return [it._lat, it._lng]; }));
   var started = false;
   var start = function () { if (started || run !== runSeq) return; started = true; declutterDarts(); playDrops(run, curList); };
   /* 디폴트 줌 = 이 구를 화면에 맞춘 목표 줌. 여기서 글씨 크기가 지금과 같아짐 */
-  try { refZoom = map._getBoundsCenterZoom(bounds, Object.assign({ maxZoom: 16 }, mapPad())).zoom; }
+  var target = null;
+  try { target = map._getBoundsCenterZoom(bounds, Object.assign({ maxZoom: 16 }, mapPad())); refZoom = target.zoom; }
   catch (e) { try { refZoom = map.getBoundsZoom(bounds); } catch (e2) { refZoom = null; } }
   updateZoomScale();
-  var goFly = function (dur) {
-    map.flyToBounds(bounds, Object.assign({ duration: dur, maxZoom: 16, easeLinearity: 0.2 }, mapPad()));
-    map.once('moveend', function () { schedule(run, 1000, start); });
-    schedule(run, Math.round(dur * 1000) + 1500, start);
-  };
-  if (opts.fly) {
-    goFly(0.78);
-  } else {
-    var inView = false;
-    try { inView = map.getBounds().pad(-0.12).contains(bounds); } catch (e) {}
-    if (!inView) goFly(0.62);
-    else schedule(run, 1000, start);
-  }
+  // 다시 꽂기·정렬 변경 때도 전체가 한 화면에 들어오게 항상 축소해 맞춤.
+  // 비행 애니메이션이 중간에 끊겨 오른쪽 다트가 화면 밖으로 나가지 않게 목표 위치로 바로 맞춤
+  if (target) map.setView(target.center, target.zoom, { animate: false });
+  else map.fitBounds(bounds, Object.assign({ animate: false, maxZoom: 16 }, mapPad()));
+  schedule(run, 1000, start);
 }
 
 function declutterDarts() {
@@ -1848,6 +1972,7 @@ function playDrops(run, list) {
   }
   var doneAt = t + 520;
   schedule(run, doneAt, function () { refreshCallouts(); showPriceChips(run); });
+  schedule(run, doneAt + 1400, function () { setThrowing(false); });
 }
 
 function onLand(it, rank, isFirst) {
@@ -1900,8 +2025,12 @@ function ensureAllDarts() {
   refreshCallouts();
 }
 
+var lastReplayAt = 0, lastReplayRank = null;
 function replayRank(rank) {
   if (!DATA) return;
+  var nowMs = Date.now();
+  if (rank === lastReplayRank && nowMs - lastReplayAt < 450) return; // v20: 같은 탭의 중복 이벤트로 다시 열리는 것 방지
+  lastReplayAt = nowMs; lastReplayRank = rank;
   unlockAudio();
   // 이미 열린 같은 아파트를 다시 누르면 상세 카드를 닫음 (모바일 탭 토글)
   if (el.detail.classList.contains('open') && selectedRank === rank) {
@@ -1913,6 +2042,7 @@ function replayRank(rank) {
   var run = ++runSeq;
   clearTimers();
   ensureAllDarts();
+  setThrowing(true);
   tempRank = rank;
   refreshCallouts();
   var entry = curEntries[rank]; if (!entry) return;
@@ -1926,10 +2056,12 @@ function replayRank(rank) {
     // 모바일에서는 다트를 화면 아래쪽에 두어 검은 가격 위 흰 카드가 헤더에 잘리지 않게 함
     try { flyTarget = map.unproject(map.project(flyTarget, targetZoom).subtract([0, 80]), targetZoom); } catch (e) {}
   }
+  try { map.invalidateSize({ pan: false }); } catch (e) {}
   map.flyTo(flyTarget, targetZoom, { duration: 0.45 });
   Snd.step(rank, 0.26, itemPct(it), isFirst);
   schedule(run, 270, function () { onLand(it, rank, isFirst); });
   schedule(run, 300, function () { showDetailForRank(rank); });
+  schedule(run, 1000, function () { setThrowing(false); });
 }
 
 /* ───────── 상세 카드 ───────── */
@@ -1978,20 +2110,23 @@ function showDetailForRank(rank) {
   el.detail.classList.add('open');
   el.detail.setAttribute('aria-hidden', 'false');
   var closeBtn = el.detail.querySelector('#dtClose');
-  if (closeBtn) closeBtn.addEventListener('click', function (ev) { ev.stopPropagation(); hideDetail(); });
+  if (closeBtn) { var closeDetail = function (ev) { ev.preventDefault(); ev.stopPropagation(); hideDetail(); }; closeBtn.addEventListener('click', closeDetail); closeBtn.addEventListener('touchend', closeDetail, { passive: false }); }
   selectedRank = rank;
   setActiveRow(rank);
   refreshCallouts();
+  if (window.__topSetClosed) window.__topSetClosed(true);
 }
 
 function hideDetail(silent) {
-  if (!el.detail.classList.contains('open')) { selectedRank = null; return; }
+  // v20: 아래 상세 카드와 흰 사각형을 항상 함께 닫음. 상세가 안 열려 있어도 호버 흰 카드까지 지움.
   el.detail.classList.remove('open');
   el.detail.setAttribute('aria-hidden', 'true');
-  if (tempRank === selectedRank) tempRank = null;
+  if (unhoverTimer) { clearTimeout(unhoverTimer); unhoverTimer = null; }
+  tempRank = null;
   selectedRank = null;
   setActiveRow(0);
   if (!silent) refreshCallouts();
+  if (!silent && window.__topSetClosed) window.__topSetClosed(false);
 }
 
 /* ───────── 이벤트 바인딩 ───────── */
@@ -2053,7 +2188,7 @@ function bindUI() {
     if (row) hoverRank(+row.dataset.rank);
   });
   el.rankList.addEventListener('mouseleave', function () {
-    if (tempRank) { tempRank = null; refreshCallouts(); }
+    if (tempRank) { tempRank = null; refreshCallouts(); if (!el.detail.classList.contains('open') && window.__topSetClosed) window.__topSetClosed(false); }
   });
 
   /* pointerdown unlock은 unlockAudio 쪽 전역 리스너가 담당 (v9) */
@@ -2069,15 +2204,96 @@ function bindUI() {
   });
 
   var rz = 0;
-  window.addEventListener('resize', function () {
+  var onMapResize = function () {
     clearTimeout(rz);
     rz = setTimeout(function () {
       if (!map) return;
-      map.invalidateSize();
+      var sz = map.getSize();
+      if (!el.mapWrap || sz.x !== Math.round(el.mapWrap.clientWidth) || sz.y !== Math.round(el.mapWrap.clientHeight)) {
+        map.invalidateSize({ pan: false });
+      }
       refreshCallouts();
-    }, 180);
-  });
+    }, 120);
+  };
+  window.addEventListener('resize', onMapResize);
+  window.addEventListener('orientationchange', onMapResize);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', onMapResize);
+  if (window.ResizeObserver && el.mapWrap) new ResizeObserver(onMapResize).observe(el.mapWrap);
 }
+
+/* v20: 위쪽 창 접기/펴기 — 마우스 대면 내려오고, 치우면 닫힘. 폰은 탭. */
+(function () {
+  var handle = document.getElementById('topHandle');
+  var txt = document.getElementById('topHandleTxt');
+  var topbar = document.querySelector('.topbar');
+  var guBar = document.getElementById('guBar');
+  if (!handle || !topbar) return;
+  var closeTimer = 0;
+  function setClosed(closed) {
+    document.body.classList.toggle('top-closed', closed);
+    handle.setAttribute('aria-expanded', closed ? 'false' : 'true');
+    if (txt) txt.textContent = closed ? '▾ 구·상승/하락 열기' : '▴ 위쪽 창 닫기';
+    // 지도 크기 변화는 ResizeObserver가 처리함. 비행 중 resize를 쏘면 맞춤이 어긋남
+    if (!window.ResizeObserver) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 340);
+  }
+  function openTop() { if (document.querySelector('.marker-callout.show')) return; clearTimeout(closeTimer); setClosed(false); }
+  function scheduleClose() {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () { setClosed(true); }, 260);
+  }
+  setClosed(false); window.__topSetClosed = setClosed; // 처음엔 위쪽 창 보임, 다트에 마우스 대면 치워지고 치우면 다시 등장
+  handle.addEventListener('click', function () { setClosed(!document.body.classList.contains('top-closed')); });
+  var fine = function () { return window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches; };
+  [handle, topbar, guBar].forEach(function (node) {
+    if (!node) return;
+    node.addEventListener('mouseenter', function () { if (fine()) openTop(); });
+    node.addEventListener('mouseleave', function (ev) {
+      if (!fine()) return;
+      var to = ev.relatedTarget;
+      if (to && (handle.contains(to) || topbar.contains(to) || (guBar && guBar.contains(to)))) return;
+      /* 위쪽 창은 다트에서 마우스 치울 때 다시 등장하므로 헤더 이탈만으로 닫지 않음 */
+    });
+  });
+  document.addEventListener('mousemove', function (ev) { if (fine() && ev.clientY <= 6) openTop(); });
+})();
+
+/* v21: 마우스·터치 이동 중 우하단 구 요약 네모 숨김, 멈추면 다시 표시 */
+(function () {
+  var summary = document.getElementById('summary');
+  var mapWrap = document.getElementById('mapWrap');
+  if (!summary) return;
+  var showTimer = 0;
+  var hidden = false;
+  function setHidden(next) {
+    if (hidden === next) return;
+    hidden = next;
+    document.body.classList.toggle('summary-hidden', next);
+    summary.setAttribute('aria-hidden', next ? 'true' : 'false');
+    // 폰에서 요약 줄이 접히며 바뀌는 지도 높이는 ResizeObserver가 처리함
+    if (!window.ResizeObserver) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30);
+  }
+  function hideWhileMoving() {
+    setHidden(true);
+    clearTimeout(showTimer);
+    showTimer = setTimeout(function () { setHidden(false); }, 900);
+  }
+  document.addEventListener('pointermove', function (ev) {
+    if (!ev.pointerType || ev.pointerType === 'mouse' || ev.pointerType === 'pen') hideWhileMoving();
+  }, { passive: true, capture: true });
+  document.addEventListener('mousemove', hideWhileMoving, { passive: true, capture: true });
+  if (mapWrap) {
+    mapWrap.addEventListener('wheel', hideWhileMoving, { passive: true, capture: true });
+    mapWrap.addEventListener('touchstart', hideWhileMoving, { passive: true, capture: true });
+    mapWrap.addEventListener('touchmove', hideWhileMoving, { passive: true, capture: true });
+    mapWrap.addEventListener('touchend', hideWhileMoving, { passive: true, capture: true });
+    mapWrap.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType === 'touch') hideWhileMoving();
+    }, { passive: true });
+    mapWrap.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType === 'touch') hideWhileMoving();
+    }, { passive: true });
+  }
+})();
 
 /* ───────── 링크 복사 ───────── */
 function copyLink() {
