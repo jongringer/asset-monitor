@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>서울 25구 아파트 다트 지도</title>
-<meta name="description" content="서울 25개 구 아파트 실거래 하락률 TOP 10을 다트로 꽂아 보는 지도 — 하락률순·하락액순, 실제 좌표·실거래">
+<meta name="description" content="서울 25개 구 아파트 실거래 하락·상승(신고가) TOP 10을 다트·로켓으로 꽂아 보는 지도 — 하락률순·하락액순·상승률순·상승액순, 실제 좌표·실거래">
 <meta property="og:title" content="🎯 서울 25구 아파트 다트 지도">
-<meta property="og:description" content="구를 고르면 다트가 꽂히며 실거래 하락 TOP 10을 보여줍니다. 1등은 빵빠레!">
+<meta property="og:description" content="📉 하락 모드는 다트·붕괴 효과음, 📈 상승(신고가) 모드는 로켓·폭죽 빵빠레로 실거래 TOP 10을 보여줍니다.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#142642">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23142642'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23B8934A' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23FAF8F4' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23E7B84B'/%3E%3C/svg%3E">
@@ -296,6 +296,91 @@ button{font-family:inherit; cursor:pointer}
 }
 #toast.show{opacity:1; transform:translate(-50%,0)}
 
+/* ── 상승(신고가) 모드: 에메랄드·골드 톤 ── */
+.mode-seg button.on{background:var(--gold); color:#142642}
+body.mode-up .topbar{background:linear-gradient(180deg,#0d3a2c 0%, #1E6B52 100%); border-bottom-color:rgba(231,184,75,.55)}
+body.mode-up .brand .logo{background:radial-gradient(circle at 35% 30%, #2f8f70, #14543F)}
+body.mode-up .brand .sub{color:#e5d3a2}
+body.mode-up .seg{background:#0a2a20; border-color:rgba(231,184,75,.6)}
+body.mode-up .seg button{color:#d8e8df}
+body.mode-up .seg button.on{background:linear-gradient(180deg,#F0C25A,#B8934A); color:#0F4433}
+body.mode-up .ctrl{border-color:rgba(231,184,75,.6); color:#f6f1e2}
+body.mode-up .ctrl:hover{background:rgba(231,184,75,.18)}
+body.mode-up .ctrl.off{color:#a8bdb3}
+body.mode-up .snd-chip{background:#14543F; border-color:rgba(231,184,75,.55); color:#f6efd9}
+body.mode-up .snd-chip:hover{background:#1E6B52}
+body.mode-up .sound-label{color:#e5d3a2}
+body.mode-up .gu-bar{background:#0d3a2c; border-bottom-color:rgba(231,184,75,.4)}
+body.mode-up .gu-chip{background:#155442; border-color:rgba(231,184,75,.4); color:#e2efe8}
+body.mode-up .gu-chip.on{background:linear-gradient(180deg,#F0C25A,#B8934A); border-color:#F6D77A; color:#0F4433; box-shadow:0 2px 8px rgba(231,184,75,.4)}
+body.mode-up .map-wrap, body.mode-up #map{background:#e4ece7}
+body.mode-up .summary{background:linear-gradient(160deg,#1E6B52,#0b3327); border-color:var(--gold)}
+body.mode-up .sm-gu{color:#F6D77A}
+body.mode-up .sm-sort{background:var(--gold2); color:#0F4433}
+body.mode-up .sm-cell{background:rgba(255,255,255,.07); border-color:rgba(231,184,75,.32)}
+body.mode-up .sm-k{color:#e7d6a6}
+body.mode-up .sm-sub{color:#d3e6dc}
+body.mode-up .sm-sub.red{color:#ffe1a3}
+body.mode-up .sm-legend{color:#d9d0b8}
+body.mode-up .rank-head .rh-title{color:#0F4433}
+body.mode-up .rank-row:hover{background:#e9f3ee}
+body.mode-up .rank-row.active{background:#e2f1ea; border-color:#1E6B52}
+body.mode-up .rr-pct{color:#1E6B52}
+body.mode-up .rr-amt{color:#146B4F}
+body.mode-up .rr-base{color:#146B4F}
+body.mode-up .rr-tier.t-mild{background:#E3F3EC; color:#146B4F}
+body.mode-up .rr-tier.t-mid{background:#BFE6D5; color:#0B3327}
+body.mode-up .rr-tier.t-crash{background:linear-gradient(180deg,#FFF2C2,#F0C25A); color:#3b2a05}
+body.mode-up .rr-tier.t-first{background:linear-gradient(180deg,#F6D77A,#E0A933); color:#3b2a05}
+body.mode-up .rr-spark{display:none}
+body.mode-up .rr-new{display:inline-block; font-style:normal; font-size:9.5px; font-weight:800; padding:1px 5px; border-radius:6px; background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#3b2a05; white-space:nowrap; margin-right:3px; vertical-align:1px}
+body.mode-up .callout{border-left-color:#1E6B52; border-color:rgba(15,68,51,.35)}
+body.mode-up .callout.first{border-color:#B8934A; border-left-color:#B8934A; background:linear-gradient(135deg,#FFFDF5,#FDF2D2); box-shadow:0 6px 18px rgba(184,147,74,.45)}
+body.mode-up .callout .co-rank{background:#1E6B52; color:#FAF8F4}
+body.mode-up .callout.first .co-rank{background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#0F4433}
+body.mode-up .co-tier{color:#146B4F}
+body.mode-up .co-pct{color:#1E6B52 !important}
+body.mode-up .co-row{color:#3d4a44}
+body.mode-up .leader-line{stroke:#1E6B52; stroke-opacity:.8}
+body.mode-up .leader-line.gold{stroke:#B8934A}
+body.mode-up .leader-dot{stroke:#1E6B52}
+body.mode-up .leader-dot.gold{fill:#F6D77A; stroke:#7a5a12}
+body.mode-up .dt-badge{background:#1E6B52}
+body.mode-up .dt-badge.first{background:linear-gradient(180deg,#F6D77A,#D9A93A); color:#0F4433}
+body.mode-up .dt-tier{color:#146B4F}
+body.mode-up .dt-pct{color:#1E6B52}
+body.mode-up .rank-panel{border-color:rgba(30,107,82,.55)}
+body.mode-up .footnote{background:#eef4ef}
+body.mode-up .loader{color:#0F4433}
+body.mode-up .loader button{background:#1E6B52}
+/* 상승 모드 다트(로켓) */
+.dart .t-nose{fill:#E7B84B; stroke:var(--dark,#0B3327); stroke-width:1.25; stroke-linejoin:round}
+.dart .t-window{fill:#D8F0E6; stroke:var(--dark,#0B3327); stroke-width:1.25}
+.dart .t-flame{fill:#FFB23E; stroke:#B8620E; stroke-width:.8; transform-origin:50% 74%; animation:flame .26s ease-in-out infinite alternate}
+.dart .t-flame-core{fill:#FFF2B0}
+@keyframes flame{from{transform:scale(.86) scaleY(.84)}to{transform:scale(1.08) scaleY(1.16)}}
+body.mode-up .dart.tier-mild{--body:#3FA985; --flight:#FFE9A8; --dark:#0F4433}
+body.mode-up .dart.tier-mid{--body:#1E6B52; --flight:#F6D77A; --dark:#0B3327}
+body.mode-up .dart.tier-crash{--body:#D9A93A; --flight:#FFF2C2; --dark:#6B4E10}
+body.mode-up .dart.first{--body:#F0BE4A; --flight:#FFF2C2; --dark:#7A5A12; filter:drop-shadow(0 0 10px rgba(246,215,122,.95)) drop-shadow(0 4px 4px rgba(10,20,38,.4))}
+body.mode-up .dart.tier-mild .ripple{--ring:#3FA985}
+body.mode-up .dart.tier-mid .ripple{--ring:#1E6B52}
+body.mode-up .dart.tier-crash .ripple{--ring:#E7B84B}
+body.mode-up .dart.first .ripple{--ring:#E7B84B; border-width:3px}
+@keyframes rocketRise{0%{transform:translateY(210px) scale(var(--sc,1)) rotate(4deg); opacity:0} 12%{opacity:1} 58%{transform:translateY(-6px) scale(var(--sc,1)) rotate(0deg)} 72%{transform:translateY(4px) scale(var(--sc,1))} 86%{transform:translateY(-2px) scale(var(--sc,1))} 100%{transform:translateY(0) scale(var(--sc,1))}}
+@keyframes rocketRiseFirst{0%{transform:translateY(260px) scale(var(--sc,1)) rotate(6deg); opacity:0} 12%{opacity:1} 56%{transform:translateY(-8px) scale(var(--sc,1)) rotate(0deg)} 70%{transform:translateY(5px) scale(var(--sc,1))} 84%{transform:translateY(-3px) scale(var(--sc,1))} 100%{transform:translateY(0) scale(var(--sc,1))}}
+body.mode-up .dart.drop-anim{animation:rocketRise .56s cubic-bezier(.25,.6,.35,1) both}
+body.mode-up .dart.first.drop-anim{animation:rocketRiseFirst .66s cubic-bezier(.25,.6,.35,1) both}
+body.mode-up .dart .ripple{animation-name:ripple}
+/* 하락 모드 1등: 축하용 금빛 대신 경고성 크림슨, 1등 콜아웃도 평범한 카드로 */
+body:not(.mode-up) .dart.first{--body:#B03A2E; --flight:#FFE1DC; --dark:#5A1410; filter:drop-shadow(0 0 9px rgba(200,64,47,.9)) drop-shadow(0 4px 4px rgba(10,20,38,.4))}
+body:not(.mode-up) .dart.first .ripple{--ring:#C0392B}
+body:not(.mode-up) .dart.first .rank-tag{background:linear-gradient(180deg,#FFE3D9,#F0A899); border-color:#7a1d12}
+body:not(.mode-up) .callout.first{border-color:rgba(20,38,66,.28); border-left-color:#142642; background:rgba(250,248,244,.97); box-shadow:0 4px 14px rgba(10,22,43,.25)}
+body:not(.mode-up) .callout.first .co-rank{background:#142642; color:#FAF8F4}
+.rr-base{font-size:10px; font-weight:700; color:#6f6859; line-height:1.2}
+.empty-note{padding:26px 16px; text-align:center; color:#7a7364; font-weight:700; font-size:13px; line-height:1.6}
+
 /* ── 모바일 ── */
 @media (max-width: 900px){
   .topbar{padding:5px 10px 4px; gap:4px 5px}
@@ -358,10 +443,14 @@ button{font-family:inherit; cursor:pointer}
       <span class="logo" aria-hidden="true">🎯</span>
       <div>
         <h1>서울 25구 아파트 다트 지도</h1>
-        <p class="sub">실거래 하락 TOP 10 · 다트로 꽂아 보기</p>
+        <p class="sub" id="subLine">실거래 하락 TOP 10 · 다트로 꽂아 보기</p>
       </div>
     </div>
     <div class="controls">
+      <div class="seg mode-seg" id="modeSeg" role="tablist" aria-label="하락·상승 모드">
+        <button type="button" data-mode="down" class="on" role="tab" aria-selected="true">📉 하락</button>
+        <button type="button" data-mode="up" role="tab" aria-selected="false">📈 상승</button>
+      </div>
       <div class="seg" id="sortSeg" role="tablist" aria-label="정렬 기준">
         <button type="button" data-sort="pct" class="on" role="tab" aria-selected="true">하락률순</button>
         <button type="button" data-sort="amt" role="tab" aria-selected="false">하락액순</button>
@@ -369,13 +458,6 @@ button{font-family:inherit; cursor:pointer}
       <button type="button" id="btnSound" class="ctrl on" aria-pressed="true">🔊 소리 ON</button>
       <button type="button" id="btnReplay" class="ctrl">▶ 다시 꽂기</button>
       <button type="button" id="btnCopy" class="ctrl">🔗 링크 복사</button>
-    </div>
-    <div class="sound-row" aria-label="사운드 미리듣기">
-      <span class="sound-label">사운드 미리듣기</span>
-      <button type="button" class="snd-chip" data-preview="dart">🎯 탁</button>
-      <button type="button" class="snd-chip" data-preview="creak">🪵 우지직</button>
-      <button type="button" class="snd-chip" data-preview="collapse">💥 붕괴</button>
-      <button type="button" class="snd-chip" data-preview="fanfare">👑 빵빠레</button>
     </div>
   </header>
 
@@ -414,9 +496,7 @@ button{font-family:inherit; cursor:pointer}
           <b class="sm-v" id="smPp">–</b>
         </div>
       </div>
-      <div class="sm-legend">
-        <span>🎯 −15% 미만</span><span>🪵 −15~25%</span><span>💥 −25% 이상</span><span>👑 1등</span>
-      </div>
+      <div class="sm-legend" id="smLegend" hidden></div>
     </section>
 
     <aside class="rank-panel" id="rankPanel" aria-label="구 순위 목록">
@@ -425,7 +505,7 @@ button{font-family:inherit; cursor:pointer}
         <span class="rh-sub">탭하면 그 다트로 이동</span>
       </div>
       <div class="rank-list" id="rankList"></div>
-      <div class="footnote">
+      <div class="footnote" id="footnote">
         <b>출처</b> 리치고 하락 레이스 · 국토교통부 실거래가 공개시스템 신고 기준 · 2026.12.26 수집<br>
         실거래(공식 신고 기준)이며 실시간 비공개 약정사례는 포함되지 않음. 지도 © OpenStreetMap contributors
       </div>
@@ -464,18 +544,27 @@ function fmtRange(a, b) {
   return f(a) + '~' + f(b);
 }
 function tierOf(pct) { if (pct <= -25) return 'crash'; if (pct <= -15) return 'mid'; return 'mild'; }
-var TIER_LABEL = { mild: '🎯', mid: '🪵 우지직', crash: '💥 붕괴' };
-var TIER_EMOJI = { mild: '🎯', mid: '🪵', crash: '💥' };
+function tierOfUp(pct) { if (pct >= 20) return 'crash'; if (pct >= 10) return 'mid'; return 'mild'; }
+var TIER_LABEL_UP = { mild: '🔔 딩동', mid: '🚀 로켓', crash: '🎆 폭발' };
+var TIER_EMOJI_UP = { mild: '🔔', mid: '🚀', crash: '🎆' };
 function tierBadge(item, rank) {
-  if (rank === 1) return { cls: 't-first', text: '👑 1등' };
-  var t = tierOf(item.dropPct);
-  return { cls: 't-' + t, text: TIER_LABEL[t] };
+  if (!isUp()) return null;   // 하락 모드: 구간 배지 없이 깔끔한 순위·하락률만
+  if (rank === 1) return { cls: 't-first', text: '👑 1등 신고가' };
+  var t = tierNow(item);
+  return { cls: 't-' + t, text: TIER_LABEL_UP[t] };
 }
 
 /* ───────── 상태 ───────── */
-var DATA = null;
-var state = { gu: '강남구', sort: 'pct' };
+var DATA = null, DATA_UP = null;
+var state = { gu: '강남구', sort: 'pct', mode: 'down' };
 var soundOn = true, audioUnlocked = false;
+function isUp() { return state.mode === 'up'; }
+function dataset() { return isUp() ? DATA_UP : DATA; }
+function distOf(gu) { var d = dataset(); return d && d.districts ? d.districts[gu] : null; }
+function itemPct(it) { return isUp() ? it.risePct : it.dropPct; }
+function itemAmtMan(it) { return isUp() ? it.riseAmtMan : it.dropAmtMan; }
+function itemAmtText(it) { return isUp() ? it.riseAmtText : it.dropAmtText; }
+function tierNow(it) { return isUp() ? tierOfUp(it.risePct) : tierOf(it.dropPct); }
 var curList = [];        // 현재 구·정렬 TOP 10 (rank 순)
 var curEntries = {};     // rank -> {item, rank, isFirst, tier, marker}
 var calloutEls = new Map();
@@ -487,6 +576,7 @@ var el = {};
 /* ───────── Web Audio 합성 사운드 ───────── */
 var Snd = (function () {
   var ctx = null, master = null, noiseBuf = null, brownBuf = null, armed = false;
+  var counts = { dart: 0, fanfare: 0, chime: 0, rocket: 0, firework: 0 };
 
   function allowed() { return soundOn; }
 
@@ -565,109 +655,9 @@ var Snd = (function () {
     o2.connect(g2); g2.connect(master); o2.start(t); o2.stop(t + 0.09);
   }
 
-  /* ③ 큰 나무가 쪼개지며 넘어지는 소리 '우지직' — 반환: 총 길이(초) */
-  function woodCrackAt(t) {
-    // 1) 마른 wood snap 3연타 (1.2~2.8kHz bandpass + saw 크랙)
-    [0, 0.085, 0.16].forEach(function (dt, i) {
-      var ts = t + dt;
-      var s = src(noiseBuf, false);
-      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
-      bp.frequency.value = [2700, 1900, 2300][i] * (0.9 + Math.random() * 0.2); bp.Q.value = 3.4;
-      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, ts); g.gain.exponentialRampToValueAtTime(0.52, ts + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, ts + 0.05);
-      s.connect(bp); bp.connect(hp); hp.connect(g); g.connect(master);
-      s.start(ts, Math.random()); s.stop(ts + 0.07);
-
-      var o = ctx.createOscillator(); o.type = 'sawtooth';
-      o.frequency.setValueAtTime(900 + Math.random() * 500, ts); o.frequency.exponentialRampToValueAtTime(190, ts + 0.035);
-      var obp = ctx.createBiquadFilter(); obp.type = 'bandpass'; obp.frequency.value = 1500; obp.Q.value = 1.3;
-      var og = ctx.createGain(); og.gain.setValueAtTime(0.2, ts); og.gain.exponentialRampToValueAtTime(0.0001, ts + 0.05);
-      o.connect(obp); obp.connect(og); og.connect(master); o.start(ts); o.stop(ts + 0.06);
-    });
-    // 2) 삐걱/우지직 creak & groan: sawtooth 310→92Hz + LFO 떨림
-    var c0 = t + 0.12;
-    var co = ctx.createOscillator(); co.type = 'sawtooth';
-    co.frequency.setValueAtTime(310, c0); co.frequency.exponentialRampToValueAtTime(92, c0 + 0.6);
-    var cbp = ctx.createBiquadFilter(); cbp.type = 'bandpass'; cbp.frequency.value = 430; cbp.Q.value = 2.2;
-    var cg = ctx.createGain();
-    cg.gain.setValueAtTime(0.0001, c0); cg.gain.exponentialRampToValueAtTime(0.22, c0 + 0.1);
-    cg.gain.setValueAtTime(0.18, c0 + 0.42); cg.gain.exponentialRampToValueAtTime(0.0001, c0 + 0.66);
-    var lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 18;
-    var lg = ctx.createGain(); lg.gain.value = 26; lfo.connect(lg); lg.connect(co.frequency);
-    var trem = ctx.createGain(); trem.gain.value = 1;
-    var tl = ctx.createOscillator(); tl.type = 'sine'; tl.frequency.value = 13;
-    var tg = ctx.createGain(); tg.gain.value = 0.35; tl.connect(tg); tg.connect(trem.gain);
-    co.connect(cbp); cbp.connect(cg); cg.connect(trem); trem.connect(master);
-    co.start(c0); co.stop(c0 + 0.7); lfo.start(c0); lfo.stop(c0 + 0.7); tl.start(c0); tl.stop(c0 + 0.7);
-    // 3) 쓰러지며 쿵! 98→38Hz
-    var tt = t + 0.64;
-    var to = ctx.createOscillator(); to.type = 'sine';
-    to.frequency.setValueAtTime(98, tt); to.frequency.exponentialRampToValueAtTime(38, tt + 0.32);
-    var tg2 = ctx.createGain();
-    tg2.gain.setValueAtTime(0.0001, tt); tg2.gain.exponentialRampToValueAtTime(0.88, tt + 0.012); tg2.gain.exponentialRampToValueAtTime(0.0001, tt + 0.44);
-    to.connect(tg2); tg2.connect(master); to.start(tt); to.stop(tt + 0.46);
-    // 4) 나뭇잎/잔가지 바스락
-    var rs = src(noiseBuf, false);
-    var rhp = ctx.createBiquadFilter(); rhp.type = 'highpass'; rhp.frequency.value = 2300;
-    var rg = ctx.createGain();
-    rg.gain.setValueAtTime(0.0001, tt); rg.gain.exponentialRampToValueAtTime(0.15, tt + 0.03); rg.gain.exponentialRampToValueAtTime(0.0001, tt + 0.3);
-    rs.connect(rhp); rhp.connect(rg); rg.connect(master); rs.start(tt, Math.random()); rs.stop(tt + 0.34);
-    return 1.2;
-  }
-
-  /* ④ 건물 무너지는 소리 '쿠구구궁~!' — 반환: 총 길이(초) */
-  function collapseAt(t) {
-    var dur = 1.18;
-    // 저역 럼블 (브라운 노이즈 + lowpass 스윕)
-    var r = src(brownBuf, true);
-    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(230, t); lp.frequency.exponentialRampToValueAtTime(65, t + dur);
-    var rg = ctx.createGain();
-    rg.gain.setValueAtTime(0.0001, t); rg.gain.exponentialRampToValueAtTime(0.95, t + 0.07);
-    rg.gain.setValueAtTime(0.82, t + 0.62); rg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    var trem = ctx.createGain(); trem.gain.value = 1;
-    var tl = ctx.createOscillator(); tl.frequency.value = 10; var tg = ctx.createGain(); tg.gain.value = 0.3;
-    tl.connect(tg); tg.connect(trem.gain);
-    r.connect(lp); lp.connect(rg); rg.connect(trem); trem.connect(master);
-    r.start(t, Math.random()); r.stop(t + dur + 0.05); tl.start(t); tl.stop(t + dur + 0.05);
-    // 서브베이스 쿵 2회
-    [[0, 1.0], [0.56, 0.72]].forEach(function (pair) {
-      var dt = pair[0], v = pair[1];
-      var o = ctx.createOscillator(); o.type = 'sine';
-      o.frequency.setValueAtTime(90, t + dt); o.frequency.exponentialRampToValueAtTime(26, t + dt + 0.34);
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t + dt); g.gain.exponentialRampToValueAtTime(v, t + dt + 0.014); g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.42);
-      o.connect(g); g.connect(master); o.start(t + dt); o.stop(t + dt + 0.45);
-    });
-    // 잔해/콘크리트 와르르 4연타
-    [[0.04, 0.46, 360], [0.24, 0.4, 540], [0.46, 0.36, 300], [0.7, 0.3, 640]].forEach(function (b, i) {
-      var ts = t + b[0], v = b[1], fq = b[2];
-      var s = src(noiseBuf, false);
-      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(fq * 1.8, ts); bp.frequency.exponentialRampToValueAtTime(fq * 0.6, ts + 0.28); bp.Q.value = 0.9;
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, ts); g.gain.exponentialRampToValueAtTime(v, ts + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ts + 0.32);
-      s.connect(bp); bp.connect(g); g.connect(master); s.start(ts, Math.random() * 1.2); s.stop(ts + 0.36);
-      var o = ctx.createOscillator(); o.type = 'sawtooth';
-      o.frequency.setValueAtTime(82 + i * 8, ts); o.frequency.exponentialRampToValueAtTime(32, ts + 0.25);
-      var olp = ctx.createBiquadFilter(); olp.type = 'lowpass'; olp.frequency.value = 260;
-      var og = ctx.createGain(); og.gain.setValueAtTime(0.2, ts); og.gain.exponentialRampToValueAtTime(0.0001, ts + 0.27);
-      o.connect(olp); olp.connect(og); og.connect(master); o.start(ts); o.stop(ts + 0.29);
-    });
-    // 철근 메탈 클랭
-    [[0.18, 520], [0.52, 760]].forEach(function (m) {
-      var ts = t + m[0], fq = m[1];
-      var o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(fq, ts); o.frequency.exponentialRampToValueAtTime(fq * 0.86, ts + 0.25);
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, ts); g.gain.exponentialRampToValueAtTime(0.09, ts + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, ts + 0.3);
-      o.connect(g); g.connect(master); o.start(ts); o.stop(ts + 0.32);
-    });
-    return dur;
-  }
-
   /* ⑤ 구 1등 브라스 빵빠레: C5-G5-C6 → E5-G5-C6 → C5-E5-G5-C6 서스테인 + 벨 아르페지오 */
   function fanfareAt(t) {
+    counts.fanfare++;
     var C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5;
     function brass(freq, ts, dur, vol) {
       var o1 = ctx.createOscillator(); o1.type = 'sawtooth';
@@ -704,38 +694,152 @@ var Snd = (function () {
     return (tc - t) + 1.35;
   }
 
-  /* 하락률 구간별 효과음 — 다트가 꽂힌 직후 호출 (t0: ctx 시간) */
-  function effectAt(t0, pct, isFirst) {
-    var base = t0 + 0.015;
-    var end = 0;
-    if (pct <= -25) end = collapseAt(base);
-    else if (pct <= -15) end = woodCrackAt(base);
-    if (isFirst) {
-      var start = pct <= -25 ? end * 0.74 : (pct <= -15 ? end * 0.64 : 0.05);
-      fanfareAt(base + start);
-    }
+  /* ⑥ 상승 — 🔔 딩동 차임 (소폭 상승 < +10%): 밝은 벨 아르페지오 */
+  function chimeAt(t) {
+    counts.chime++;
+    var notes = [659.25, 783.99, 1046.5, 1318.51];   // E5 → G5 → C6 → E6
+    var times = [0, 0.11, 0.22, 0.34];
+    notes.forEach(function (f, i) {
+      var ts = t + times[i];
+      var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      var o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 2.0;
+      var o3 = ctx.createOscillator(); o3.type = 'sine'; o3.frequency.value = f * 3.01;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, ts); g.gain.exponentialRampToValueAtTime(0.24, ts + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, ts + 0.85);
+      var g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.06, ts); g2.gain.exponentialRampToValueAtTime(0.0001, ts + 0.32);
+      var g3 = ctx.createGain();
+      g3.gain.setValueAtTime(0.03, ts); g3.gain.exponentialRampToValueAtTime(0.0001, ts + 0.18);
+      o.connect(g); g.connect(master); o2.connect(g2); g2.connect(master); o3.connect(g3); g3.connect(master);
+      o.start(ts); o2.start(ts); o3.start(ts);
+      o.stop(ts + 0.9); o2.stop(ts + 0.36); o3.stop(ts + 0.2);
+    });
+    return 1.25;
   }
 
-  /* 한 단계: whoosh(t) → hit(t+landSec) → 효과음 + (1등이면) 빵빠레 */
+  /* ⑦ 상승 — 🚀 로켓 발사/솟는 소리 (≥ +10% · 1등 신고가): 저역 럼블 + 상승 whoosh 180→3800Hz + 하이 휘슬 */
+  function rocketAt(t) {
+    counts.rocket++;
+    var dur = 1.55;
+    // 1) 저역 럼블: 브라운 노이즈 → lowpass 70→240Hz, 떨림
+    var r = src(brownBuf, true);
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 1.0;
+    lp.frequency.setValueAtTime(70, t); lp.frequency.exponentialRampToValueAtTime(240, t + dur * 0.85);
+    var rg = ctx.createGain();
+    rg.gain.setValueAtTime(0.0001, t); rg.gain.exponentialRampToValueAtTime(0.82, t + 0.12);
+    rg.gain.setValueAtTime(0.74, t + dur * 0.7); rg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    var trem = ctx.createGain(); trem.gain.value = 1;
+    var tl = ctx.createOscillator(); tl.type = 'sine'; tl.frequency.setValueAtTime(24, t); tl.frequency.linearRampToValueAtTime(38, t + dur);
+    var tg = ctx.createGain(); tg.gain.value = 0.22; tl.connect(tg); tg.connect(trem.gain);
+    r.connect(lp); lp.connect(rg); rg.connect(trem); trem.connect(master);
+    r.start(t, Math.random()); r.stop(t + dur + 0.05); tl.start(t); tl.stop(t + dur + 0.05);
+    // 2) 상승 밴드패스 노이즈 whoosh 180 → 3800Hz
+    var s = src(noiseBuf, true);
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.9;
+    bp.frequency.setValueAtTime(180, t); bp.frequency.exponentialRampToValueAtTime(3800, t + dur * 0.9);
+    var wg = ctx.createGain();
+    wg.gain.setValueAtTime(0.0001, t); wg.gain.exponentialRampToValueAtTime(0.42, t + dur * 0.45);
+    wg.gain.setValueAtTime(0.38, t + dur * 0.78); wg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(bp); bp.connect(wg); wg.connect(master); s.start(t, Math.random() * 0.4); s.stop(t + dur + 0.05);
+    // 3) 하이 피치 휘슬: 880 → 3400Hz (비브라토)
+    var o = ctx.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(880, t + 0.08); o.frequency.exponentialRampToValueAtTime(3400, t + dur * 0.88);
+    var vib = ctx.createOscillator(); vib.frequency.value = 9;
+    var vg = ctx.createGain(); vg.gain.value = 42; vib.connect(vg); vg.connect(o.frequency);
+    var og = ctx.createGain();
+    og.gain.setValueAtTime(0.0001, t + 0.08); og.gain.exponentialRampToValueAtTime(0.08, t + 0.4);
+    og.gain.setValueAtTime(0.07, t + dur * 0.8); og.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(og); og.connect(master); o.start(t + 0.08); o.stop(t + dur + 0.05); vib.start(t + 0.08); vib.stop(t + dur + 0.05);
+    // 4) 발사 초기 서브 쿵 72→32Hz
+    var b = ctx.createOscillator(); b.type = 'sine';
+    b.frequency.setValueAtTime(72, t); b.frequency.exponentialRampToValueAtTime(32, t + 0.42);
+    var bg = ctx.createGain(); bg.gain.setValueAtTime(0.0001, t); bg.gain.exponentialRampToValueAtTime(0.72, t + 0.02); bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    b.connect(bg); bg.connect(master); b.start(t); b.stop(t + 0.52);
+    return dur;
+  }
+
+  /* ⑧ 상승 — 🎆 하늘에서 팡! 폭죽 터지는 소리 */
+  function fireworkAt(t) {
+    counts.firework++;
+    // 1) 팡! — 저역 펀치 + 브로드 사이드 노이즈 버스트
+    var o = ctx.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.22);
+    var og = ctx.createGain(); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.9, t + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    o.connect(og); og.connect(master); o.start(t); o.stop(t + 0.36);
+    var s = src(noiseBuf, false);
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
+    bp.frequency.setValueAtTime(1900, t); bp.frequency.exponentialRampToValueAtTime(520, t + 0.3);
+    var sg = ctx.createGain(); sg.gain.setValueAtTime(0.0001, t); sg.gain.exponentialRampToValueAtTime(0.62, t + 0.008); sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+    s.connect(bp); bp.connect(sg); sg.connect(master); s.start(t, Math.random()); s.stop(t + 0.42);
+    // 2) 파직파직 잔불 크래클 18그레인
+    for (var i = 0; i < 18; i++) {
+      var ts = t + 0.16 + Math.random() * 0.75;
+      var gs = src(noiseBuf, false);
+      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2600 + Math.random() * 2600;
+      var gg = ctx.createGain();
+      gg.gain.setValueAtTime(0.0001, ts); gg.gain.exponentialRampToValueAtTime(0.1 + Math.random() * 0.14, ts + 0.004); gg.gain.exponentialRampToValueAtTime(0.0001, ts + 0.035 + Math.random() * 0.04);
+      gs.connect(hp); hp.connect(gg); gg.connect(master); gs.start(ts, Math.random()); gs.stop(ts + 0.1);
+    }
+    // 3) 반짝 스파클 핑
+    [1568, 2093, 2637, 3136, 2349].forEach(function (f, j) {
+      var ts2 = t + 0.12 + j * 0.07;
+      var p = ctx.createOscillator(); p.type = 'sine';
+      p.frequency.setValueAtTime(f, ts2); p.frequency.exponentialRampToValueAtTime(f * 0.86, ts2 + 0.3);
+      var pg = ctx.createGain(); pg.gain.setValueAtTime(0.0001, ts2); pg.gain.exponentialRampToValueAtTime(0.07, ts2 + 0.006); pg.gain.exponentialRampToValueAtTime(0.0001, ts2 + 0.36);
+      p.connect(pg); pg.connect(master); p.start(ts2); p.stop(ts2 + 0.4);
+    });
+    return 1.15;
+  }
+
+  /* 상승 모드 — playRiseEffect(pct, isFirst): 딩동 차임(<10%) · 🚀 로켓(≥10%) · 1등은 로켓→🎆 폭죽→👑 빵빠레 */
+  function riseEffectAt(t0, pct, isFirst) {
+    var base = t0 + 0.015;
+    if (isFirst) {
+      var rk = rocketAt(base);
+      var boom = base + rk * 0.80;
+      fireworkAt(boom);
+      fanfareAt(boom + 0.08);
+      return (boom - t0) + 2.45;
+    }
+    if (pct >= 10) return rocketAt(base);
+    return chimeAt(base);
+  }
+  function playRiseEffect(pct, isFirst) {
+    var c = liveCtx(); if (!c) return false;
+    riseEffectAt(c.currentTime + 0.02, pct, isFirst);
+    return true;
+  }
+  function playFanfare() {
+    var c = liveCtx(); if (!c) return false;
+    fanfareAt(c.currentTime + 0.02);
+    return true;
+  }
+
+  /* 다트 꽂히는 소리만: 쉭~(whoosh) → 탁!(hit) — 하락 모드 기본음 */
+  function playDartSound(rank, landSec) {
+    var c = liveCtx(); if (!c) return false;
+    var t = c.currentTime + 0.02;
+    counts.dart++;
+    whooshAt(t);
+    hitAt(t + (landSec == null ? 0.21 : landSec), rank || 6);
+    return true;
+  }
+
+  /* 한 단계: whoosh(t) → hit(t+landSec) → (상승 모드에서만) 딩동/로켓/폭죽/빵빠레 */
   function step(rank, landSec, pct, isFirst) {
     var c = liveCtx(); if (!c) return;
     var t = c.currentTime + 0.02;
     whooshAt(t);
     hitAt(t + landSec, rank);
-    effectAt(t + landSec, pct, isFirst);
+    if (state.mode === 'up') {
+      counts.dart++;
+      riseEffectAt(t + landSec, pct, isFirst);
+    } else {
+      counts.dart++;
+    }
   }
 
-  function preview(kind) {
-    var c = liveCtx(); if (!c) return false;
-    var t = c.currentTime + 0.02;
-    if (kind === 'dart') { whooshAt(t); hitAt(t + 0.2, 6); }
-    else if (kind === 'creak') { hitAt(t, 6); woodCrackAt(t + 0.05); }
-    else if (kind === 'collapse') { hitAt(t, 6); collapseAt(t + 0.05); }
-    else if (kind === 'fanfare') { fanfareAt(t + 0.02); }
-    return true;
-  }
-
-  return { unlock: unlock, suspend: suspend, step: step, preview: preview, ensure: ensure, isActive: active };
+  return { unlock: unlock, suspend: suspend, step: step, ensure: ensure, isActive: active, playDartSound: playDartSound, playRiseEffect: playRiseEffect, playFanfare: playFanfare, counts: counts };
 })();
 
 /* ───────── FX 캔버스 (골드 콘페티 · 회색 먼지 · 잔해) ───────── */
@@ -753,8 +857,12 @@ window.addEventListener('resize', resizeFx);
 resizeFx();
 
 var GOLD_COLORS = ['#F6D77A', '#E7B84B', '#B8934A', '#FFF3C4', '#FFD75E', '#D9A93A'];
-function spawnGold(x, y, count) {
+var UP_COLORS = ['#1E6B52', '#2E9B75', '#7ADBB5', '#F6D77A', '#E7B84B', '#B8934A', '#FFF3C4', '#9BE8C6'];
+var fxStats = { gold: 0, up: 0, dust: 0, spark: 0, chip: 0, firework: 0 };
+function spawnConfetti(x, y, count, colors) {
   count = count || 190;
+  var pal = colors && colors.length ? colors : GOLD_COLORS;
+  if (colors === undefined) fxStats.gold++; else fxStats.up++;
   for (var i = 0; i < count; i++) {
     var ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.3;
     var spd = 3.2 + Math.random() * 9.5;
@@ -764,49 +872,43 @@ function spawnGold(x, y, count) {
       vy: Math.sin(ang) * spd - Math.random() * 1.5,
       w: 4 + Math.random() * 6, h: 6 + Math.random() * 8,
       rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.35,
-      color: GOLD_COLORS[(Math.random() * GOLD_COLORS.length) | 0],
+      color: pal[(Math.random() * pal.length) | 0],
       life: 0, max: 1500 + Math.random() * 1100, g: 0.17 + Math.random() * 0.06,
       drag: 0.985, shape: Math.random() < 0.25 ? 'circle' : 'rect', sway: 1.4 + Math.random() * 2
     });
   }
   startFx();
 }
-function spawnDust(x, y, big) {
-  var n = big ? 48 : 34;
-  for (var i = 0; i < n; i++) {
+/* 상승 모드: 에메랄드·골드 스파클 + 하늘 폭죽 */
+function spawnSparkle(x, y, count) {
+  fxStats.spark++;
+  count = count || 24;
+  for (var i = 0; i < count; i++) {
     var ang = Math.random() * Math.PI * 2;
-    var spd = 0.4 + Math.random() * 2.4;
+    var spd = 0.6 + Math.random() * 3.2;
     particles.push({
-      type: 'dust', x: x + (Math.random() - 0.5) * 18, y: y + (Math.random() - 0.5) * 10 - 6,
-      vx: Math.cos(ang) * spd, vy: -0.25 - Math.random() * 1.0 + Math.sin(ang) * 0.4,
-      r: 6 + Math.random() * 10, grow: 0.3 + Math.random() * 0.45,
-      life: 0, max: 1300 + Math.random() * 900, alpha: 0.32 + Math.random() * 0.2
-    });
-  }
-  for (var j = 0; j < 34; j++) {
-    var a2 = -Math.PI / 2 + (Math.random() - 0.5) * 2.6;
-    var s2 = 1.5 + Math.random() * 5.5;
-    particles.push({
-      type: 'debris', x: x + (Math.random() - 0.5) * 14, y: y - 2,
-      vx: Math.cos(a2) * s2, vy: Math.sin(a2) * s2, s: 2 + Math.random() * 4,
-      rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.5,
-      color: ['#8a8175', '#6b6458', '#a59c8d', '#4f4a42'][(Math.random() * 4) | 0],
-      life: 0, max: 800 + Math.random() * 500, g: 0.3
+      type: 'spark', x: x + (Math.random() - 0.5) * 14, y: y + (Math.random() - 0.5) * 8,
+      vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.9,
+      r: 1.6 + Math.random() * 2.4, color: UP_COLORS[(Math.random() * UP_COLORS.length) | 0],
+      life: 0, max: 700 + Math.random() * 650, g: 0.03, drag: 0.965
     });
   }
   startFx();
 }
-function spawnChips(x, y) {
-  for (var i = 0; i < 16; i++) {
-    var ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
-    var spd = 1.2 + Math.random() * 3.6;
-    particles.push({
-      type: 'debris', x: x, y: y - 4, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, s: 2 + Math.random() * 3,
-      rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.6,
-      color: ['#D08A2E', '#8a5a16', '#f0c987', '#6b4a1c'][(Math.random() * 4) | 0],
-      life: 0, max: 650 + Math.random() * 350, g: 0.26
-    });
-  }
+function spawnFirework(x, y, big) {
+  fxStats.firework++;
+  var rings = [['#F6D77A', big ? 46 : 26], ['#2E9B75', big ? 40 : 22], ['#7ADBB5', big ? 26 : 16]];
+  rings.forEach(function (ring, k) {
+    var col = ring[0], n = ring[1];
+    for (var i = 0; i < n; i++) {
+      var ang = (i / n) * Math.PI * 2 + Math.random() * 0.25;
+      var spd = (k === 0 ? 3.6 : 2.7) + Math.random() * 3.0;
+      particles.push({
+        type: 'spark', x: x, y: y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        r: 2 + Math.random() * 2.8, color: col, life: 0, max: 900 + Math.random() * 650, g: 0.045, drag: 0.955
+      });
+    }
+  });
   startFx();
 }
 function startFx() { if (!fxRaf) { lastFxTs = performance.now(); fxRaf = requestAnimationFrame(fxTick); } }
@@ -827,19 +929,13 @@ function fxTick(ts) {
       if (p.shape === 'circle') { fxCtx.beginPath(); fxCtx.arc(0, 0, p.w * 0.6, 0, Math.PI * 2); fxCtx.fill(); }
       else { fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.rot * 1.3)) + 1.5); }
       fxCtx.restore();
-    } else if (p.type === 'dust') {
-      p.x += p.vx * k; p.y += p.vy * k; p.vx *= Math.pow(0.97, k); p.vy *= Math.pow(0.98, k); p.r += p.grow * k;
-      var a = p.alpha * (1 - t) * Math.min(1, t * 8);
-      var grad = fxCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-      grad.addColorStop(0, 'rgba(112,105,96,' + a.toFixed(3) + ')');
-      grad.addColorStop(0.65, 'rgba(128,120,110,' + (a * 0.6).toFixed(3) + ')');
-      grad.addColorStop(1, 'rgba(140,132,122,0)');
-      fxCtx.fillStyle = grad; fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fxCtx.fill();
-    } else if (p.type === 'debris') {
-      p.vy += p.g * k; p.x += p.vx * k; p.y += p.vy * k; p.rot += p.vr * k; p.vx *= Math.pow(0.99, k);
-      fxCtx.save(); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
-      fxCtx.globalAlpha = t > 0.7 ? Math.max(0, (1 - t) / 0.3) : 1;
-      fxCtx.fillStyle = p.color; fxCtx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s);
+    } else if (p.type === 'spark') {
+      p.vx *= Math.pow(p.drag, k); p.vy = p.vy * Math.pow(p.drag, k) + p.g * k;
+      p.x += p.vx * k; p.y += p.vy * k;
+      var sa = t > 0.6 ? Math.max(0, (1 - t) / 0.4) : 1;
+      fxCtx.save(); fxCtx.globalAlpha = sa; fxCtx.fillStyle = p.color;
+      fxCtx.shadowColor = p.color; fxCtx.shadowBlur = 10;
+      fxCtx.beginPath(); fxCtx.arc(p.x, p.y, Math.max(0.4, p.r * (1 - t * 0.7)), 0, Math.PI * 2); fxCtx.fill();
       fxCtx.restore();
     }
   }
@@ -873,6 +969,10 @@ function initRefs() {
   el.smFirstSub = $('#smFirstSub');
   el.smRange = $('#smRange');
   el.smPp = $('#smPp');
+  el.modeSeg = $('#modeSeg');
+  el.subLine = $('#subLine');
+  el.smLegend = $('#smLegend');
+  el.footnote = $('#footnote');
 }
 
 function initMap() {
@@ -940,7 +1040,46 @@ function syncSortUI() {
     var on = b.dataset.sort === state.sort;
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
+    if (b.dataset.sort === 'pct') b.textContent = isUp() ? '상승률순' : '하락률순';
+    else b.textContent = isUp() ? '상승액순' : '하락액순';
   });
+}
+function syncModeUI() {
+  Array.prototype.slice.call(el.modeSeg.querySelectorAll('button')).forEach(function (b) {
+    var on = b.dataset.mode === state.mode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+
+function updateLegend() {
+  if (isUp()) {
+    el.smLegend.hidden = false;
+    el.smLegend.innerHTML = '<span>🔔 +10% 미만</span><span>🚀 +10~20%</span><span>🎆 +20% 이상 신고가</span>';
+  } else {
+    el.smLegend.hidden = true;
+    el.smLegend.innerHTML = '';
+  }
+}
+function updateFootnote() {
+  el.footnote.innerHTML = isUp()
+    ? '<b>출처</b> 집값 전망 연구소(houseprice-outlook.app/data/newhigh) · 국토교통부 실거래가 공개시스템 신고 기준 · 2026.10~12 계약분(12월 집계 중)<br>같은 단지·평형 신고가는 가장 높은 거래 1건만 표시 · 좌표가 확인되는 단지만. 지도 © OpenStreetMap contributors'
+    : '<b>출처</b> 리치고 하락 레이스 · 국토교통부 실거래가 공개시스템 신고 기준 · 2026.12.26 수집<br>실거래(공식 신고 기준)이며 실시간 비공개 약정사례는 포함되지 않음. 지도 © OpenStreetMap contributors';
+}
+function applyMode() {
+  document.body.classList.toggle('mode-up', isUp());
+  document.title = isUp() ? '서울 25구 아파트 다트 지도 — 상승(신고가)' : '서울 25구 아파트 다트 지도';
+  el.subLine.textContent = isUp() ? '실거래 신고가(상승) TOP 10 · 로켓으로 솟아 보기' : '실거래 하락 TOP 10 · 다트로 꽂아 보기';
+  syncModeUI(); syncSortUI(); updateLegend(); updateFootnote();
+}
+function onMode(mode) {
+  if (mode !== 'up' && mode !== 'down') return;
+  if (state.mode === mode) return;
+  if (mode === 'up' && !DATA_UP) { toast('상승(신고가) 데이터를 불러오지 못했어요'); return; }
+  unlockAudio();
+  state.mode = mode;
+  applyMode(); writeURL();
+  runDistrict({ fly: true });
 }
 
 /* ───────── URL ───────── */
@@ -949,24 +1088,27 @@ function readURL() {
     var sp = new URLSearchParams(location.search);
     var g = sp.get('gu');
     var s = sp.get('sort');
-    if (g && DATA.districts[g]) state.gu = g;
+    var m = sp.get('mode');
+    if (g && DATA && DATA.districts[g]) state.gu = g;
     if (s === 'amt' || s === 'pct') state.sort = s;
+    if (m === 'up' || m === 'down') state.mode = m;
   } catch (e) {}
 }
 function writeURL() {
   try {
     var u = new URL(location.href);
-    var q = '?gu=' + encodeURIComponent(state.gu) + '&sort=' + state.sort;
+    var q = '?gu=' + encodeURIComponent(state.gu) + '&mode=' + state.mode + '&sort=' + state.sort;
     history.replaceState(null, '', u.pathname + q + (u.hash || ''));
   } catch (e) {}
 }
 
 /* ───────── 목록/요약 계산 ───────── */
 function getTopList(gu, sort) {
-  var d = DATA.districts[gu]; if (!d) return [];
+  var d = distOf(gu); if (!d) return [];
   var items = d.items.slice();
-  if (sort === 'amt') items.sort(function (a, b) { return a.dropAmtMan - b.dropAmtMan || a.dropPct - b.dropPct; });
-  else items.sort(function (a, b) { return a.dropPct - b.dropPct || a.dropAmtMan - b.dropAmtMan; });
+  var up = isUp();
+  if (sort === 'amt') items.sort(function (a, b) { return up ? (b.riseAmtMan - a.riseAmtMan || b.risePct - a.risePct) : (a.dropAmtMan - b.dropAmtMan || a.dropPct - b.dropPct); });
+  else items.sort(function (a, b) { return up ? (b.risePct - a.risePct || b.riseAmtMan - a.riseAmtMan) : (a.dropPct - b.dropPct || a.dropAmtMan - b.dropAmtMan); });
   var top = items.slice(0, 10);
   // 같은 단지의 다른 평형 2건이 한 목록에 있으면 좌표를 살짝 벌림
   var groups = {};
@@ -997,26 +1139,41 @@ function sparkSvg(it) {
     '<path d="' + safe + '" fill="none" stroke="#C8402F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
     '</svg>';
 }
+function riseSparkSvg() {
+  // 실제 두 값(기준가 → 신고가)만 잇는 2점 상승선 — 가운데 거래 경로를 지어내지 않음
+  return '<svg class="rspk" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M4,44 L96,8 L96,50 L4,50 Z" fill="rgba(30,107,82,.13)"/>' +
+    '<line x1="4" y1="44" x2="96" y2="44" stroke="#B7C9BF" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>' +
+    '<path d="M4,44 L96,8" fill="none" stroke="#1E6B52" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
+    '<circle cx="96" cy="8" r="3.2" fill="#E7B84B" stroke="#7a5a12" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
+    '</svg>';
+}
 
 function renderList() {
-  var sort = state.sort;
-  el.rankTitle.textContent = state.gu + ' ' + (sort === 'amt' ? '하락액순' : '하락률순') + ' TOP ' + curList.length;
+  var sort = state.sort, up = isUp();
+  var sortTxt = up ? (sort === 'amt' ? '상승액순' : '상승률순') : (sort === 'amt' ? '하락액순' : '하락률순');
+  el.rankTitle.textContent = state.gu + ' ' + sortTxt + ' TOP ' + curList.length;
+  if (!curList.length) {
+    el.rankList.innerHTML = '<div class="empty-note">' + (up ? '이 구는 실제 신고가(상승) 거래가 없어요 (0건)<br>다른 구를 골라 보세요.' : '이 구는 하락 거래가 없어요 (0건)<br>다른 구를 골라 보세요.') + '</div>';
+    return;
+  }
   var h = '';
   curList.forEach(function (it, i) {
     var rank = i + 1;
     var tb = tierBadge(it, rank);
-    var main = sort === 'amt' ? it.dropAmtText : fmtPct(it.dropPct);
-    var sub = sort === 'amt' ? fmtPct(it.dropPct) : it.dropAmtText;
+    var pctTxt = fmtPct(itemPct(it)), amtTxt = itemAmtText(it);
+    var main = sort === 'amt' ? amtTxt : pctTxt;
+    var sub = sort === 'amt' ? pctTxt : amtTxt;
     h += '<button type="button" class="rank-row r' + (rank <= 3 ? rank : '') + '" data-rank="' + rank + '">' +
       '<span class="rr-no">' + rank + '</span>' +
       '<span class="rr-main">' +
-        '<span class="rr-line1"><b class="rr-name">' + esc(it.base) + ' <small>' + fmtP(it.pyeong) + '평</small></b></span>' +
-        '<span class="rr-line2"><em class="rr-tier ' + tb.cls + '">' + tb.text + '</em>' + esc(it.dong) + ' · 최근 <b>' + fmtEokShort(it.recentEok) + '</b></span>' +
+        '<span class="rr-line1"><b class="rr-name">' + esc(it.base) + ' <small>' + fmtP(it.pyeong) + '평</small></b>' + (up ? '<em class="rr-new">신고가</em>' : '') + '</span>' +
+        '<span class="rr-line2">' + (tb ? '<em class="rr-tier ' + tb.cls + '">' + tb.text + '</em>' : '') + esc(it.dong) + ' · 최근 <b>' + fmtEokShort(it.recentEok) + '</b></span>' +
       '</span>' +
       '<span class="rr-side">' +
         '<b class="rr-pct">' + main + '</b>' +
         '<small class="rr-amt">' + sub + '</small>' +
-        '<span class="rr-spark">' + sparkSvg(it) + '</span>' +
+        (up ? '<small class="rr-base">기준 ' + fmtEokShort(it.prevEok) + '</small>' : '<span class="rr-spark">' + sparkSvg(it) + '</span>') +
       '</span>' +
     '</button>';
   });
@@ -1024,15 +1181,16 @@ function renderList() {
 }
 
 function renderSummary() {
-  var d = DATA.districts[state.gu];
-  el.smGu.innerHTML = esc(state.gu) + '<small>하락 지도</small>';
-  el.smSort.textContent = state.sort === 'amt' ? '하락액순' : '하락률순';
+  var d = distOf(state.gu), up = isUp();
+  var sortTxt = up ? (state.sort === 'amt' ? '상승액순' : '상승률순') : (state.sort === 'amt' ? '하락액순' : '하락률순');
+  el.smGu.innerHTML = esc(state.gu) + '<small>' + (up ? '상승(신고가) 지도' : '하락 지도') + '</small>';
+  el.smSort.textContent = sortTxt;
   el.smCount.textContent = curList.length + '곳';
-  el.smValid.textContent = '유효 ' + (d ? d.validCount : 0) + '곳 중';
+  el.smValid.textContent = up ? ('신고가 ' + (d ? d.totalUnits : 0) + '건 중 ' + (d ? d.validCount : 0) + '곳') : ('유효 ' + (d ? d.validCount : 0) + '곳 중');
   var first = curList[0];
   if (first) {
     el.smFirst.textContent = first.name;
-    el.smFirstSub.textContent = '▼ ' + fmtPct(first.dropPct) + ' · ' + first.dropAmtText;
+    el.smFirstSub.textContent = up ? ('▲ ' + fmtPct(first.risePct) + ' · ' + first.riseAmtText) : ('▼ ' + fmtPct(first.dropPct) + ' · ' + first.dropAmtText);
     var recs = curList.map(function (x) { return x.recentEok; }).filter(function (v) { return v != null; });
     if (recs.length) el.smRange.textContent = fmtRange(Math.min.apply(null, recs), Math.max.apply(null, recs));
     var pps = curList.map(function (x) { return x.ppyeong; }).filter(function (v) { return v != null; });
@@ -1055,9 +1213,24 @@ function setActiveRow(rank) {
 var dartMarkers = [];
 
 function dartSvgMarkup(isFirst) {
-  var crown = isFirst
-    ? '<path class="t-crown" d="M11 18 L12.5 7 L18.5 12.5 L23 3 L27.5 12.5 L33.5 7 L35 18 Z"/><circle class="t-crown-dot" cx="23" cy="15.5" r="1.7"/>'
-    : '';
+  if (isUp()) {
+    // 상승 모드: 다트 대신 🚀 로켓 (에메랄드 몸통 · 골드 노즈/핀 · 불꽃)
+    var crownUp = isFirst
+      ? '<path class="t-crown" d="M11 17 L12.5 6 L18.5 11.5 L23 2 L27.5 11.5 L33.5 6 L35 17 Z"/><circle class="t-crown-dot" cx="23" cy="14.5" r="1.7"/>'
+      : '';
+    return '<svg viewBox="0 0 46 72" aria-hidden="true">' + crownUp +
+      '<path class="t-flame" d="M23 51 C30 58 29.5 66 23 72 C16.5 66 16 58 23 51 Z"/>' +
+      '<path class="t-flame-core" d="M23 55 C26.4 59.5 26.2 64.5 23 68 C19.8 64.5 19.6 59.5 23 55 Z"/>' +
+      '<path class="t-flight" d="M12.5 40 L4 56 L13.5 51 Z"/>' +
+      '<path class="t-flight" d="M33.5 40 L42 56 L32.5 51 Z"/>' +
+      '<path class="t-body" d="M23 6 C30 14 34 25 34 41 L34 52 L12 52 L12 41 C12 25 16 14 23 6 Z"/>' +
+      '<path class="t-nose" d="M23 6 C27 11 29.6 16 30.6 21 L15.4 21 C16.4 16 19 11 23 6 Z"/>' +
+      '<circle class="t-window" cx="23" cy="31" r="5"/>' +
+      '<line class="t-grip" x1="13" y1="44" x2="33" y2="44"/>' +
+      '<line class="t-grip" x1="13" y1="48" x2="33" y2="48"/>' +
+    '</svg>';
+  }
+  var crown = '';   // 하락 모드: 왕관 없이 깔끔한 다트만
   return '<svg viewBox="0 0 46 72" aria-hidden="true">' + crown +
     '<path class="t-flight" d="M23 20 L36 25 L33 36 L23 31 L13 36 L10 25 Z"/>' +
     '<path class="t-body" d="M23 33 L29.5 38 L27.5 48 L23 53 L18.5 48 L16.5 38 Z"/>' +
@@ -1074,7 +1247,7 @@ function dartScale(isFirst) {
   return sc;
 }
 function spawnDart(it, rank, isFirst, instant) {
-  var tier = tierOf(it.dropPct);
+  var tier = tierNow(it);
   var html = '<div class="dart tier-' + tier + (isFirst ? ' first' : '') + (instant ? '' : ' drop-anim') + '" style="--sc:' + dartScale(isFirst) + '">' +
     '<span class="ripple"></span><span class="ripple r2"></span>' +
     dartSvgMarkup(isFirst) +
@@ -1101,14 +1274,26 @@ function clearDarts() {
 
 /* ───────── 콜아웃 ───────── */
 function calloutHtml(it, rank, mini) {
-  var tier = tierOf(it.dropPct);
+  var up = isUp();
+  var tier = tierNow(it);
   var isFirst = rank === 1;
+  if (up) {
+    if (mini) {
+      return '<span class="co-rank">' + (isFirst ? '👑 1등' : TIER_EMOJI_UP[tier] + ' ' + rank + '위') + '</span>' +
+        '<span class="co-name">' + esc(it.name) + '</span>' +
+        '<b class="co-pct">' + fmtPct(it.risePct) + '</b>';
+    }
+    return '<div class="co-top"><span class="co-rank">' + (isFirst ? '👑 1등' : rank + '위') + '</span><span class="co-tier">' + (isFirst ? '👑 1등 신고가' : TIER_LABEL_UP[tier] + ' 신고가') + '</span></div>' +
+      '<div class="co-name">' + esc(it.base) + ' <small>' + fmtP(it.pyeong) + '평</small></div>' +
+      '<div class="co-row">최근 <b>' + fmtEokShort(it.recentEok) + '</b> · 기준 ' + fmtEokShort(it.prevEok) + '</div>' +
+      '<div class="co-row"><b class="co-pct">' + fmtPct(it.risePct) + '</b> ' + esc(it.riseAmtText) + ' · 평당 <b>' + ppEokText(it.ppyeong) + '</b></div>';
+  }
   if (mini) {
-    return '<span class="co-rank">' + (isFirst ? '👑 1등' : TIER_EMOJI[tier] + ' ' + rank + '위') + '</span>' +
+    return '<span class="co-rank">' + rank + '위</span>' +
       '<span class="co-name">' + esc(it.name) + '</span>' +
       '<b class="co-pct">' + fmtPct(it.dropPct) + '</b>';
   }
-  return '<div class="co-top"><span class="co-rank">' + (isFirst ? '👑 1등' : rank + '위') + '</span><span class="co-tier">' + TIER_LABEL[tier] + '</span></div>' +
+  return '<div class="co-top"><span class="co-rank">' + (isFirst ? '1위' : rank + '위') + '</span></div>' +
     '<div class="co-name">' + esc(it.base) + ' <small>' + fmtP(it.pyeong) + '평</small></div>' +
     '<div class="co-row">최근 <b>' + fmtEokShort(it.recentEok) + '</b> · 최고 ' + fmtEokShort(it.peakEok) + '</div>' +
     '<div class="co-row"><b class="co-pct">' + fmtPct(it.dropPct) + '</b> ' + esc(it.dropAmtText) + ' · 평당 <b>' + ppEokText(it.ppyeong) + '</b></div>';
@@ -1210,7 +1395,7 @@ function layoutCallouts() {
     placed.push(best);
     var ex = Math.max(best.x, Math.min(best.x + w, p.x));
     var ey = Math.max(best.y, Math.min(best.y + h, p.y));
-    var gold = rank === 1 ? ' gold' : '';
+    var gold = (isUp() && rank === 1) ? ' gold' : '';
     lines += '<line x1="' + p.x.toFixed(1) + '" y1="' + p.y.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" class="leader-line' + gold + '"/>' +
       '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="2.4" class="leader-dot' + gold + '"/>';
   });
@@ -1338,7 +1523,7 @@ function playDrops(run, list) {
       var at = t;
       schedule(run, at, function () {
         curEntries[rank] = spawnDart(it, rank, isFirst, false);
-        Snd.step(rank, landMs / 1000, it.dropPct, isFirst);
+        Snd.step(rank, landMs / 1000, itemPct(it), isFirst);
       });
       schedule(run, at + landMs, function () { onLand(it, rank, isFirst); });
       t += stepGap;
@@ -1350,13 +1535,34 @@ function playDrops(run, list) {
 
 function onLand(it, rank, isFirst) {
   var p = fxPoint(it._lat, it._lng);
-  var tier = tierOf(it.dropPct);
-  if (isFirst) shake('gold');
-  else if (tier === 'crash') shake('strong');
-  else if (tier === 'mid') shake('soft');
-  if (tier === 'crash') spawnDust(p.x, p.y, isFirst);
-  if (tier === 'mid') spawnChips(p.x, p.y);
-  if (isFirst) spawnGold(p.x, p.y, 200);
+  if (isUp()) {
+    // 상승 모드: 에메랄드·골드 스파클 / 1등 신고가는 로켓 → 하늘 폭죽 → 빵빠레
+    var ut = tierOfUp(it.risePct);
+    if (isFirst) {
+      shake('gold');
+      spawnSparkle(p.x, p.y, 46);
+      spawnConfetti(p.x, p.y, 150, UP_COLORS);
+      schedule(runSeq, 1180, function () {
+        var mw = el.mapWrap.getBoundingClientRect();
+        var fx2 = Math.max(mw.width * 0.22, 70);
+        var fy2 = Math.min(fx2, mw.height * 0.3);
+        var bx = Math.min(Math.max(p.x, mw.left + 40), mw.right - 40);
+        var by = Math.min(Math.max(p.y - 90, mw.top + 40), mw.bottom - 40);
+        spawnFirework(bx, by, true);
+        spawnConfetti(bx, by, 120, UP_COLORS);
+      });
+    } else if (ut === 'crash') {
+      shake('soft');
+      spawnSparkle(p.x, p.y, 34);
+      spawnConfetti(p.x, p.y, 60, UP_COLORS);
+    } else if (ut === 'mid') {
+      shake('soft');
+      spawnSparkle(p.x, p.y, 26);
+    } else {
+      spawnSparkle(p.x, p.y, 12);
+    }
+  }
+  // 하락 모드: 소리·파티클 없이 다트 바운스/리플만 (onLand에서는 순위·콜아웃만 갱신)
   setActiveRow(rank);
   refreshCallouts();
 }
@@ -1383,7 +1589,7 @@ function replayRank(rank) {
   if (dartEl) { dartEl.classList.remove('drop-anim'); void dartEl.offsetWidth; dartEl.classList.add('drop-anim'); }
   var isFirst = rank === 1;
   map.flyTo([it._lat, it._lng], Math.max(map.getZoom(), 15), { duration: 0.45 });
-  Snd.step(rank, 0.26, it.dropPct, isFirst);
+  Snd.step(rank, 0.26, itemPct(it), isFirst);
   schedule(run, 270, function () { onLand(it, rank, isFirst); });
   schedule(run, 300, function () { showDetailForRank(rank); });
 }
@@ -1391,24 +1597,46 @@ function replayRank(rank) {
 /* ───────── 상세 카드 ───────── */
 function showDetailForRank(rank) {
   var it = curList[rank - 1]; if (!it) return;
+  var up = isUp();
   var tb = tierBadge(it, rank);
-  var tier = tierOf(it.dropPct);
+  var tier = tierNow(it);
+  var inner;
+  if (up) {
+    inner =
+      '<div class="dt-head">' +
+        '<span class="dt-badge' + (rank === 1 ? ' first' : '') + '">' + (rank === 1 ? '👑 1등' : rank + '위') + '</span>' +
+        '<span class="dt-tier">' + (rank === 1 ? '👑 1등 신고가' : '🚀 신고가 · ' + TIER_LABEL_UP[tier]) + '</span>' +
+        '<span class="dt-pct">' + fmtPct(it.risePct) + '</span>' +
+      '</div>' +
+      '<h3 class="dt-name">' + esc(it.base) + ' <small>' + fmtP(it.pyeong) + '평</small></h3>' +
+      '<p class="dt-sub">' + esc(state.gu) + ' ' + esc(it.dong) + ' · 신고가 경신 (' + esc(it.recentDate) + ' 거래) · 상승액 ' + esc(it.riseAmtText) + '</p>' +
+      '<div class="dt-spark">' + riseSparkSvg() + '</div>' +
+      '<div class="dt-grid">' +
+        '<div class="dt-cell"><span>최근 실거래 (신고가)</span><b>' + fmtEokShort(it.recentEok) + '</b><i>' + esc(it.recentDate || '') + '</i></div>' +
+        '<div class="dt-cell"><span>기준가 (직전 최고)</span><b>' + fmtEokShort(it.prevEok) + '</b><i>' + esc(it.prevYm || '') + '</i></div>' +
+        '<div class="dt-cell"><span>상승률 / 상승액</span><b>' + fmtPct(it.risePct) + ' · ' + esc(it.riseAmtText) + '</b></div>' +
+        '<div class="dt-cell"><span>평당가</span><b>' + (it.ppyeong != null ? fmtNum(it.ppyeong) + '만원' : '–') + '</b><i>' + ppEokText(it.ppyeong) + '/평</i></div>' +
+        '<div class="dt-cell"><span>면적 / 층</span><b>' + (it.area != null ? (+it.area.toFixed(1)) + '㎡' : '–') + ' · ' + (it.floor ? it.floor + '층' : '–') + '</b></div>' +
+        '<div class="dt-cell"><span>구분</span><b>🚀 신고가 경신</b><i>기준가 대비</i></div>' +
+      '</div>';
+  } else {
+    inner =
+      '<div class="dt-head">' +
+        '<span class="dt-badge">' + rank + '위</span>' +
+        '<span class="dt-pct">' + fmtPct(it.dropPct) + '</span>' +
+      '</div>' +
+      '<h3 class="dt-name">' + esc(it.base) + ' <small>' + fmtP(it.pyeong) + '평</small></h3>' +
+      '<p class="dt-sub">' + esc(state.gu) + ' ' + esc(it.dong) + (it.period ? ' · ' + esc(it.period) : ' · 최고가 대비 하락') + ' · 하락액 ' + esc(it.dropAmtText) + '</p>' +
+      '<div class="dt-spark">' + sparkSvg(it) + '</div>' +
+      '<div class="dt-grid">' +
+        '<div class="dt-cell"><span>최근 실거래</span><b>' + fmtEokShort(it.recentEok) + '</b><i>' + esc(it.recentDate || '') + '</i></div>' +
+        '<div class="dt-cell"><span>최고가</span><b>' + fmtEokShort(it.peakEok) + '</b><i>' + esc(it.peakDate || '') + '</i></div>' +
+        '<div class="dt-cell"><span>하락률 / 하락액</span><b>' + fmtPct(it.dropPct) + ' · ' + esc(it.dropAmtText) + '</b></div>' +
+        '<div class="dt-cell"><span>평당가</span><b>' + (it.ppyeong != null ? fmtNum(it.ppyeong) + '만원' : '–') + '</b><i>' + ppEokText(it.ppyeong) + '/평</i></div>' +
+      '</div>';
+  }
   el.detail.innerHTML =
-    '<button type="button" class="dt-close" id="dtClose" aria-label="닫기">✕</button>' +
-    '<div class="dt-head">' +
-      '<span class="dt-badge' + (rank === 1 ? ' first' : '') + '">' + (rank === 1 ? '👑 1등' : rank + '위') + '</span>' +
-      '<span class="dt-tier">' + TIER_LABEL[tier] + '</span>' +
-      '<span class="dt-pct">' + fmtPct(it.dropPct) + '</span>' +
-    '</div>' +
-    '<h3 class="dt-name">' + esc(it.base) + ' <small>' + fmtP(it.pyeong) + '평</small></h3>' +
-    '<p class="dt-sub">' + esc(state.gu) + ' ' + esc(it.dong) + (it.period ? ' · ' + esc(it.period) : ' · 최고가 대비 하락') + ' · 하락액 ' + esc(it.dropAmtText) + '</p>' +
-    '<div class="dt-spark">' + sparkSvg(it) + '</div>' +
-    '<div class="dt-grid">' +
-      '<div class="dt-cell"><span>최근 실거래</span><b>' + fmtEokShort(it.recentEok) + '</b><i>' + esc(it.recentDate || '') + '</i></div>' +
-      '<div class="dt-cell"><span>최고가</span><b>' + fmtEokShort(it.peakEok) + '</b><i>' + esc(it.peakDate || '') + '</i></div>' +
-      '<div class="dt-cell"><span>하락률 / 하락액</span><b>' + fmtPct(it.dropPct) + ' · ' + esc(it.dropAmtText) + '</b></div>' +
-      '<div class="dt-cell"><span>평당가</span><b>' + (it.ppyeong != null ? fmtNum(it.ppyeong) + '만원' : '–') + '</b><i>' + ppEokText(it.ppyeong) + '/평</i></div>' +
-    '</div>';
+    '<button type="button" class="dt-close" id="dtClose" aria-label="닫기">✕</button>' + inner;
   el.detail.classList.add('open');
   el.detail.setAttribute('aria-hidden', 'false');
   var closeBtn = el.detail.querySelector('#dtClose');
@@ -1429,6 +1657,12 @@ function hideDetail(silent) {
 
 /* ───────── 이벤트 바인딩 ───────── */
 function bindUI() {
+  el.modeSeg.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-mode]') : null;
+    if (!b) return;
+    onMode(b.getAttribute('data-mode'));
+  });
+
   el.sortSeg.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button[data-sort]') : null;
     if (!b) return;
@@ -1468,23 +1702,6 @@ function bindUI() {
     runDistrict({ fly: false });
   });
 
-  Array.prototype.slice.call(document.querySelectorAll('.snd-chip')).forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (!soundOn) { toast('🔇 소리가 꺼져 있어요 — 소리 버튼을 켜 주세요'); return; }
-      unlockAudio();
-      var kind = btn.getAttribute('data-preview');
-      var ok = Snd.preview(kind);
-      if (!ok) return;
-      btn.classList.add('ping');
-      setTimeout(function () { btn.classList.remove('ping'); }, 360);
-      var mw = el.mapWrap.getBoundingClientRect();
-      var cx = mw.left + mw.width / 2, cy = mw.top + mw.height / 2;
-      if (kind === 'creak') { shake('soft'); spawnChips(cx, cy); }
-      else if (kind === 'collapse') { shake('strong'); spawnDust(cx, cy, false); }
-      else if (kind === 'fanfare') { shake('gold'); spawnGold(cx, cy - mw.height * 0.22, 190); }
-    });
-  });
-
   el.rankList.addEventListener('click', function (e) {
     var row = e.target.closest ? e.target.closest('.rank-row') : null;
     if (!row) return;
@@ -1514,7 +1731,7 @@ function bindUI() {
 
 /* ───────── 링크 복사 ───────── */
 function copyLink() {
-  var url = location.origin + location.pathname + '?gu=' + encodeURIComponent(state.gu) + '&sort=' + state.sort;
+  var url = location.origin + location.pathname + '?gu=' + encodeURIComponent(state.gu) + '&mode=' + state.mode + '&sort=' + state.sort;
   function fallback() {
     try {
       var ta = document.createElement('textarea');
@@ -1535,14 +1752,19 @@ function boot() {
   initRefs();
   initMap();
   bindUI();
-  fetch('data/seoul_dart_data.json?v=' + Date.now(), { cache: 'no-store' })
+  var pDown = fetch('data/seoul_dart_data.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
+  var pUp = fetch('data/seoul_dart_up_data.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-    .then(function (json) {
-      DATA = json;
+    .catch(function () { return null; });
+  Promise.all([pDown, pUp])
+    .then(function (arr) {
+      DATA = arr[0]; DATA_UP = arr[1];
       el.loader.hidden = true;
       buildChips();
       readURL();
-      syncSortUI();
+      if (state.mode === 'up' && !DATA_UP) state.mode = 'down';
+      applyMode();
       updateChips();
       try { map.invalidateSize(); } catch (e) {}
       el.startBtn.hidden = false;
@@ -1563,7 +1785,12 @@ window.__seoulDart = {
   get soundOn() { return soundOn; },
   get audioUnlocked() { return audioUnlocked; },
   get sndActive() { return Snd.isActive(); },
-  runDistrict: runDistrict, replayRank: replayRank
+  get dataUp() { return DATA_UP; },
+  get dataDown() { return DATA; },
+  get sndCounts() { return Snd.counts; },
+  get fxStats() { return fxStats; },
+  runDistrict: runDistrict, replayRank: replayRank, onMode: onMode,
+  playDartSound: Snd.playDartSound, playRiseEffect: Snd.playRiseEffect, playFanfare: Snd.playFanfare
 };
 
 boot();
