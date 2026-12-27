@@ -8,169 +8,107 @@
 <title>2027년 경제전망 — OUTLOOK 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#04070d; --panel:rgba(9,16,29,.88); --panel2:rgba(13,23,40,.92);
- --line:#1b2c47; --line2:#274263;
- --txt:#e8f1fc; --mut:#8fa6c4; --dim:#5d7494;
- --cy:#00e5ff; --bl:#3d9bff; --or:#ff7a1a; --rd:#ff4d6d; --gn:#2ee6a8; --yl:#ffd166; --vi:#9d7bff;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--txt);font-family:"Noto Sans KR",sans-serif;
-background:
- radial-gradient(1000px 520px at 12% -8%,rgba(0,229,255,.14) 0,transparent 60%),
- radial-gradient(900px 560px at 96% 4%,rgba(255,122,26,.12) 0,transparent 55%),
- linear-gradient(rgba(61,155,255,.055) 1px,transparent 1px),
- linear-gradient(90deg,rgba(61,155,255,.055) 1px,transparent 1px),
- var(--bg);
-background-size:auto,auto,44px 44px,44px 44px,auto;
-padding:0 14px max(36px,env(safe-area-inset-bottom,0px));}
-.mono{font-family:"JetBrains Mono",monospace}
+:root{--bg:#000;--panel:#050505;--panel2:#0a0a0a;--line:#3a2f14;--line2:#6b5518;--gold:#c9a227;--gold2:#e6c65c;--txt:#fff;--mut:#d8d8d8;--dim:#9a9a9a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font-family:"Noto Sans KR",sans-serif;padding:0 18px max(40px,env(safe-area-inset-bottom,0px))}
+.mono{font-family:"Noto Sans KR",sans-serif}
 button{min-height:38px;font:inherit;cursor:pointer}
-.wrap{max-width:1120px;margin:0 auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
- padding:16px 2px 14px;border-bottom:1px solid var(--line)}
-.logo{font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:.14em;font-size:15px}
-.logo b{color:var(--cy);text-shadow:0 0 12px rgba(0,229,255,.65)}
-.logo span{color:var(--dim);font-weight:400}
-.status{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mut);letter-spacing:.08em}
-.dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gn);
- box-shadow:0 0 10px var(--gn);margin-right:7px;vertical-align:1px}
-.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:30px;align-items:center;padding:44px 0 8px}
-.tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.18em;
- color:var(--cy);border:1px solid rgba(0,229,255,.5);padding:6px 12px;background:rgba(0,229,255,.06);
- clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-.hero h1{font-size:clamp(46px,7.4vw,82px);font-weight:900;line-height:1.04;margin:20px 0 8px;letter-spacing:-.02em}
-.hero h1 em{font-style:normal;color:var(--or);text-shadow:0 0 26px rgba(255,122,26,.55)}
-.hero h1 .yr{font-family:"JetBrains Mono",monospace;font-weight:800;color:var(--cy);
- text-shadow:0 0 26px rgba(0,229,255,.55);letter-spacing:-.04em}
-.hero .sub{font-size:clamp(19px,2.8vw,25px);font-weight:700;color:#cfe3fa;line-height:1.45;margin:10px 0 14px}
-p{line-height:1.78;font-size:16.5px;color:#d5e4f6}
-.hl{color:var(--yl);font-weight:700}
-.hl-p{color:#ff9db1;font-weight:700}
-.hl-t{color:var(--cy);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 2px 14px;border-bottom:2px solid var(--gold)}
+.logo{font-weight:900;letter-spacing:.18em;font-size:15px;color:#fff}.logo b{color:var(--gold2)}.logo span{color:var(--dim);font-weight:400}
+.status{font-size:13px;color:var(--mut);letter-spacing:.06em;font-weight:700}
+.dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold2);margin-right:7px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start;padding:42px 0 8px}
+.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.22em;color:#000;background:var(--gold2);padding:6px 12px}
+.hero h1{font-size:clamp(48px,7.4vw,84px);font-weight:900;line-height:1.04;margin:20px 0 8px;letter-spacing:-.02em;color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold2)}.hero h1 .yr{font-weight:900;color:var(--gold2);letter-spacing:-.04em}
+.hero .sub{font-size:clamp(19px,2.8vw,25px);font-weight:800;color:#fff;line-height:1.45;margin:10px 0 14px;border-left:3px solid var(--gold);padding-left:14px}
+p{line-height:1.78;font-size:16.5px;color:#e8e8e8}
+.hl,.hl-p,.hl-t{color:var(--gold2);font-weight:800}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.pill{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.05em;color:var(--mut);
- border:1px solid var(--line2);padding:6px 12px;background:rgba(13,23,40,.7)}
-.pill.o{color:var(--or);border-color:rgba(255,122,26,.55)}
-.pill.t{color:var(--cy);border-color:rgba(0,229,255,.45)}
-.panel{background:var(--panel);border:1px solid var(--line);position:relative;
- clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
- box-shadow:0 0 0 1px rgba(0,0,0,.4),0 18px 44px rgba(0,0,0,.5)}
-.panel:before{content:"";position:absolute;top:0;left:0;right:16px;height:2px;
- background:linear-gradient(90deg,var(--cy),transparent 55%)}
-.signal{padding:22px 24px 18px}
-.signal h3{margin:0 0 4px}
-.sig-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
- padding:11px 0;border-bottom:1px dashed rgba(61,155,255,.22)}
+.pill{font-size:12.5px;font-weight:700;letter-spacing:.05em;color:#fff;border:1px solid var(--line2);padding:6px 12px}
+.pill.o,.pill.t{color:var(--gold2);border-color:var(--gold)}
+.panel{background:#050505;border:1px solid var(--line)}
+.signal{padding:22px 20px 18px;overflow:hidden;border-top:3px solid var(--gold)}
+.signal h3{margin:0 0 4px;color:var(--gold2)}
+.sig-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
 .sig-row:last-of-type{border-bottom:none}
-.sig-row .k{font-size:14px;color:var(--mut);font-weight:500}
-.sig-row .v{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:19px;color:var(--cy);
- text-shadow:0 0 14px rgba(0,229,255,.45);white-space:nowrap}
-.sig-row .v.or{color:var(--or);text-shadow:0 0 14px rgba(255,122,26,.45)}
-.sig-row .v.yl{color:var(--yl);text-shadow:0 0 14px rgba(255,209,102,.4)}
-.snap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-.snap .panel{padding:18px 20px 14px;text-align:left}
-.snap .lab{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--dim)}
-.snap .big{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:clamp(26px,3.6vw,36px);
- line-height:1.15;margin:6px 0 2px;color:#fff}
-small{color:var(--mut);line-height:1.6;display:block;font-size:13.5px}
-.up{color:var(--rd)} .dn{color:var(--bl)}
-nav{position:sticky;top:10px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 4px;
- background:rgba(6,11,20,.88);backdrop-filter:blur(10px);padding:10px;border:1px solid var(--line)}
-nav a{text-decoration:none;color:var(--mut);font-family:"JetBrains Mono",monospace;font-weight:600;
- font-size:13.5px;letter-spacing:.06em;padding:8px 14px;border:1px solid var(--line);
- min-height:38px;display:inline-flex;align-items:center;transition:.15s}
-nav a:hover{color:var(--cy);border-color:rgba(0,229,255,.6);box-shadow:0 0 14px rgba(0,229,255,.18) inset}
-section{padding:40px 0 10px;border-top:1px solid var(--line);margin-top:30px}
-.kicker{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.22em;color:var(--cy)}
-.kicker:before{content:"// "}
-h2{font-size:clamp(30px,4.6vw,44px);font-weight:900;margin:8px 0 12px;letter-spacing:-.01em;line-height:1.2}
-h2 .no{display:inline-grid;place-items:center;width:44px;height:44px;margin-right:12px;vertical-align:2px;
- font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:800;color:var(--cy);
- border:1px solid rgba(0,229,255,.55);background:rgba(0,229,255,.07);
- clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-h3{font-size:19px;font-weight:700;margin:4px 0 10px;color:#f2f8ff}
-.card{background:var(--panel);border:1px solid var(--line);padding:20px 22px;position:relative;
- clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
-.card:before{content:"";position:absolute;top:0;left:0;right:14px;height:2px;
- background:linear-gradient(90deg,var(--bl),transparent 60%)}
+.sig-row .k{flex:1;min-width:0;font-size:14px;color:var(--mut);font-weight:500}
+.sig-row .v{font-weight:900;font-size:17px;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.sig-row .v.or,.sig-row .v.yl{color:var(--gold2)}
+.snap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border:1px solid var(--line)}
+.snap .panel{padding:18px 20px 14px;border:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.snap .lab{font-size:12px;letter-spacing:.14em;color:var(--gold2);font-weight:800}
+.snap .big{font-weight:900;font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:6px 0 2px;color:#fff}
+small{color:var(--dim);line-height:1.6;display:block;font-size:13.5px}
+.up,.dn{color:var(--gold2);font-weight:800}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:0;flex-wrap:wrap;margin:28px 0 4px;background:#000;padding:10px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;color:#fff;font-weight:800;font-size:13.5px;letter-spacing:.06em;padding:8px 14px;border-right:1px solid var(--line);min-height:38px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--gold2)}
+section{padding:40px 0 10px;border-top:1px solid var(--gold);margin-top:30px}
+.kicker{font-size:12.5px;font-weight:900;letter-spacing:.24em;color:var(--gold2)}
+h2{font-size:clamp(30px,4.6vw,44px);font-weight:900;margin:8px 0 12px;line-height:1.2;color:#fff}
+h2 .no{display:inline-grid;place-items:center;width:44px;height:44px;margin-right:12px;vertical-align:2px;font-size:19px;font-weight:900;color:#000;background:var(--gold2)}
+h3{font-size:19px;font-weight:800;margin:4px 0 10px;color:#fff}
+.card{background:#050505;border:1px solid var(--line);border-top:2px solid var(--gold);padding:20px 22px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-.note-panel{padding:18px 20px;background:var(--panel2);border:1px solid var(--line);
- border-left:3px solid var(--yl);font-size:15.5px;line-height:1.7;color:#d5e4f6}
-.note-panel b.t{display:block;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.2em;
- color:var(--yl);margin-bottom:7px}
-.note-panel.pk{border-left-color:var(--rd)} .note-panel.pk b.t{color:#ff9db1}
-.note-panel.mn{border-left-color:var(--gn)} .note-panel.mn b.t{color:var(--gn)}
-.note-panel.bl{border-left-color:var(--cy)} .note-panel.bl b.t{color:var(--cy)}
+.note-panel{padding:18px 20px;background:#0a0a0a;border:1px solid var(--line);border-left:3px solid var(--gold);font-size:15.5px;line-height:1.7;color:#e8e8e8}
+.note-panel b.t{display:block;font-size:12px;letter-spacing:.2em;color:var(--gold2);margin-bottom:7px;font-weight:900}
 .bars{display:grid;gap:12px;margin-top:14px}
 .bar-row{display:grid;grid-template-columns:118px 1fr 82px;gap:10px;align-items:center;font-size:14.5px}
-.bar-row .lab{font-weight:700;text-align:right;line-height:1.3;color:#cfe3fa}
-.bar-row .lab small{font-size:11px;color:var(--dim);font-family:"JetBrains Mono",monospace}
-.track{height:20px;position:relative;background:rgba(61,155,255,.07);
- background-image:repeating-linear-gradient(90deg,rgba(61,155,255,.16) 0 1px,transparent 1px 25%);
- border:1px solid rgba(61,155,255,.18)}
-.fill{height:100%;min-width:3px;transition:width .7s ease;
- background:linear-gradient(90deg,rgba(255,255,255,.06),var(--c,#00e5ff));
- box-shadow:0 0 12px var(--c,#00e5ff)}
-.val{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:16.5px;white-space:nowrap;color:#fff}
-.axis{display:flex;justify-content:space-between;color:var(--dim);font-size:11.5px;
- font-family:"JetBrains Mono",monospace;margin:6px 92px 0 128px}
+.bar-row .lab{font-weight:800;text-align:right;line-height:1.3;color:#fff}
+.bar-row .lab small{font-size:11px;color:var(--dim)}
+.track{height:20px;position:relative;background:#111;border:1px solid var(--line)}
+.fill{height:100%;min-width:3px;transition:width .7s ease;background:var(--c,#c9a227)}
+.val{font-weight:900;font-size:17px;white-space:nowrap;color:#fff}
+.axis{display:flex;justify-content:space-between;color:var(--dim);font-size:11.5px;margin:6px 92px 0 128px}
 .src{font-size:12.5px;color:var(--dim);margin-top:14px;line-height:1.65}
-.note{font-family:"JetBrains Mono",monospace;font-size:13.5px;color:var(--or);line-height:1.6;margin-top:12px}
+.note{font-size:13.5px;color:var(--gold2);font-weight:700;line-height:1.6;margin-top:12px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;line-height:1.45;color:#d5e4f6}
-th{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.14em;color:var(--cy);
- background:rgba(0,229,255,.06)}
-td.num{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:17px;white-space:nowrap;color:#fff}
-.range{position:relative;height:58px;margin:34px 6px 8px;border-bottom:1px solid var(--line2);
- background:repeating-linear-gradient(90deg,rgba(61,155,255,.14) 0 1px,transparent 1px 10%)}
-.band{position:absolute;top:18px;height:20px;border:1px solid var(--yl);
- background:rgba(255,209,102,.16);box-shadow:0 0 16px rgba(255,209,102,.35)}
-.dot{position:absolute;top:22px;width:11px;height:11px;border-radius:50%;background:var(--or);
- box-shadow:0 0 12px var(--or);transform:translateX(-50%)}
-.dot span{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
-
- font-family:"JetBrains Mono",monospace;font-weight:600;font-size:12px;white-space:nowrap;color:#ffd9bd}
-.range-lab{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;
- font-size:13px;color:var(--mut)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;line-height:1.45;color:#e8e8e8}
+th{font-size:12.5px;letter-spacing:.14em;color:#000;background:var(--gold2);font-weight:900}
+td.num{font-weight:900;font-size:17px;white-space:nowrap;color:#fff}
+.range{position:relative;height:58px;margin:34px 6px 8px;border-bottom:1px solid var(--gold)}
+.band{position:absolute;top:18px;height:20px;border:1px solid var(--gold2);background:rgba(201,162,39,.25)}
+.dot{position:absolute;top:22px;width:11px;height:11px;border-radius:50%;background:var(--gold2);transform:translateX(-50%)}
+.dot span{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-weight:800;font-size:12px;white-space:nowrap;color:#fff}
+.range-lab{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-weight:700}
 .toggle{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.toggle button{border:1px solid var(--line2);background:transparent;color:var(--mut);
- padding:7px 16px;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:13px;letter-spacing:.05em}
-.toggle button[aria-pressed="true"]{background:rgba(0,229,255,.12);color:var(--cy);
- border-color:rgba(0,229,255,.65);box-shadow:0 0 14px rgba(0,229,255,.2)}
+.toggle button{border:1px solid var(--line2);background:transparent;color:#fff;padding:7px 16px;font-weight:800;font-size:13px}
+.toggle button[aria-pressed="true"]{background:var(--gold2);color:#000;border-color:var(--gold2)}
 ul.ticks{list-style:none;padding:0;margin:10px 0}
-ul.ticks li{padding:8px 0 8px 30px;position:relative;line-height:1.68;font-size:16px;color:#d5e4f6;
- border-bottom:1px dashed rgba(61,155,255,.14)}
+ul.ticks li{padding:8px 0 8px 30px;position:relative;line-height:1.68;font-size:16px;color:#e8e8e8;border-bottom:1px solid var(--line)}
 ul.ticks li:last-child{border-bottom:none}
-ul.ticks li:before{content:"▸";position:absolute;left:4px;top:7px;color:var(--cy);font-weight:800}
-ul.ticks li.warn:before{content:"!";color:var(--or);font-family:"JetBrains Mono",monospace}
+ul.ticks li:before{content:"▸";position:absolute;left:4px;top:7px;color:var(--gold2);font-weight:900}
+ul.ticks li.warn:before{content:"!";color:var(--gold2);font-weight:900}
 ol.steps{counter-reset:s;list-style:none;padding:0}
-ol.steps li{counter-increment:s;position:relative;padding:16px 0 16px 66px;line-height:1.72;font-size:16.5px;
- color:#d5e4f6;border-bottom:1px solid var(--line)}
-ol.steps li:before{content:"0" counter(s);position:absolute;left:0;top:14px;width:48px;height:40px;
- display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:800;font-size:16px;
- color:var(--cy);border:1px solid rgba(0,229,255,.5);background:rgba(0,229,255,.06)}
-.quote{font-size:clamp(23px,3.6vw,32px);font-weight:900;line-height:1.5;text-align:center;
- padding:34px 22px;border:1px solid rgba(0,229,255,.4);background:rgba(0,229,255,.04);
- box-shadow:0 0 34px rgba(0,229,255,.1) inset}
-footer{margin-top:44px;border-top:1px solid var(--line);padding-top:20px}
-.disclaimer{border:1px solid rgba(255,122,26,.55);background:rgba(255,122,26,.06);
- padding:18px 20px;line-height:1.72;font-size:14.5px;color:#f3ddcb}
-.disclaimer b{color:var(--or);font-family:"JetBrains Mono",monospace;letter-spacing:.16em;font-size:13px}
-svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
-@media(max-width:860px){
- .hero,.grid2{grid-template-columns:1fr}
- .grid3,.snap{grid-template-columns:1fr 1fr}
- .bar-row{grid-template-columns:88px 1fr 68px;gap:7px;font-size:13px}
- .axis{margin-left:95px;margin-right:75px}
- .val{font-size:14.5px}
-}
-@media(max-width:520px){.grid3,.snap{grid-template-columns:1fr}.hero{padding-top:30px}}
+ol.steps li{counter-increment:s;position:relative;padding:16px 0 16px 66px;line-height:1.72;font-size:16.5px;color:#e8e8e8;border-bottom:1px solid var(--line)}
+ol.steps li:before{content:"0" counter(s);position:absolute;left:0;top:14px;width:48px;height:40px;display:grid;place-items:center;font-weight:900;font-size:16px;color:#000;background:var(--gold2)}
+.quote{font-size:clamp(23px,3.6vw,32px);font-weight:900;line-height:1.5;text-align:center;padding:34px 22px;border:1px solid var(--gold);background:#050505;color:#fff}
+footer{margin-top:44px;border-top:2px solid var(--gold);padding-top:20px}
+.disclaimer{border:1px solid var(--gold);background:#0a0a0a;padding:18px 20px;line-height:1.72;font-size:14.5px;color:#e8e8e8}
+.disclaimer b{color:var(--gold2);letter-spacing:.16em;font-size:13px}
+svg text{font-family:"Noto Sans KR",sans-serif;font-weight:800}
+@media(max-width:860px){.hero,.grid2{grid-template-columns:1fr}.grid3,.snap{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:88px 1fr 68px;gap:7px;font-size:13px}.axis{margin-left:95px;margin-right:75px}.val{font-size:14.5px}}
+@media(max-width:520px){.sig-row .v{font-size:15px}.sig-row .k{font-size:13px}.grid3,.snap{grid-template-columns:1fr}.hero{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.sig-row{position:relative;padding-left:34px;padding-right:8px;opacity:.28;transition:opacity .35s,background .35s}
+.sig-row .pin{position:absolute;left:2px;top:50%;width:22px;height:22px;margin-top:-11px;opacity:0;transform:translate(-14px,-18px) scale(1.7) rotate(-24deg);transition:all .38s cubic-bezier(.2,1.6,.4,1)}
+.sig-row .pin:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#000 0 18%,#fff 19% 38%,#c9a227 39% 62%,#fff 63% 82%,#c9a227 83%)}
+.sig-row .pin:after{content:"";position:absolute;left:50%;top:50%;width:26px;height:2px;background:#e6c65c;transform:rotate(-38deg);transform-origin:left center}
+.sig-row.hit{opacity:1;background:rgba(201,162,39,.10)}
+.sig-row.hit .pin{opacity:1;transform:translate(0,0) scale(1) rotate(0)}
+.sig-row.hit .v{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.28)}100%{transform:scale(1)}}
+.replay{margin-top:14px;background:transparent;border:1px solid var(--gold);color:var(--gold2);font-weight:900;padding:8px 16px;letter-spacing:.08em}
+.replay:hover{background:var(--gold2);color:#000}
+.fill{width:0!important}
+.fill.go{width:var(--w)!important;transition:width .8s ease}
+@media(prefers-reduced-motion:reduce){.sig-row{opacity:1}.sig-row .pin{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -183,29 +121,30 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
 
 <header class="hero">
  <div>
-  <span class="tag">MACRO OUTLOOK · 2027</span>
+  <span class="tag">2027 경제전망 신고</span>
   <h1><span class="yr">2027</span>년<br>경제전망</h1>
   <p class="sub">“반도체 호황”과 “고금리”의 줄다리기 —<br>성장은 위로, 금리는 안 내려오는 해</p>
   <p>한국은행·IMF·OECD·연준 등 기관 전망과 자체 시나리오를 겹쳐 읽었습니다. 결론부터 말하면, <span class="hl"><b>2027년은 호황의 숫자와 긴축의 가격이 동시에 오는 해</b></span>입니다.</p>
   <div class="meta">
-    <span class="pill o">BASE DATE 2026-12-27</span>
-    <span class="pill t">LATEST CLOSE 2026-12-24</span>
-    <span class="pill">CHARTS 9 · 전 수치 출처 표기</span>
+    <span class="pill o">기준일 2026-12-27</span>
+    <span class="pill t">최근 마감 2026-12-24</span>
+    <span class="pill">그래프 9개 · 전 수치 출처 표기</span>
   </div>
  </div>
  <div class="panel signal" aria-label="핵심 신호 요약">
-  <h3 class="mono" style="font-size:13px;letter-spacing:.22em;color:var(--cy)">SIGNAL BOARD</h3>
-  <div class="sig-row"><span class="k">한국 성장률 — 국내 vs 해외</span><span class="v">3.9~4.1% / 3.1~3.3%</span></div>
-  <div class="sig-row"><span class="k">연준 점도표 2027년 말</span><span class="v or">4.6%</span></div>
-  <div class="sig-row"><span class="k">원/달러 연평균 중심</span><span class="v">1,300~1,360원</span></div>
-  <div class="sig-row"><span class="k">코스피 상단 평균 (8곳)</span><span class="v yl">8,388</span></div>
-  <div class="sig-row"><span class="k">서울 매매 / 전세</span><span class="v">+0.5% / +3.7%</span></div>
-  <div class="sig-row"><span class="k">핵심 매수 구간 (시나리오)</span><span class="v or">2027 2~3분기</span></div>
+  <h3>핵심 전망 신고</h3>
+  <div class="sig-row"><span class="pin" aria-hidden="true"></span><span class="k">한국 성장률 — 국내 vs 해외</span><span class="v">3.9~4.1% / 3.1~3.3%</span></div>
+  <div class="sig-row"><span class="pin" aria-hidden="true"></span><span class="k">연준 점도표 2027년 말</span><span class="v or">4.6%</span></div>
+  <div class="sig-row"><span class="pin" aria-hidden="true"></span><span class="k">원/달러 연평균 중심</span><span class="v">1,300~1,360원</span></div>
+  <div class="sig-row"><span class="pin" aria-hidden="true"></span><span class="k">코스피 상단 평균 (8곳)</span><span class="v yl">8,388</span></div>
+  <div class="sig-row"><span class="pin" aria-hidden="true"></span><span class="k">서울 매매 / 전세</span><span class="v">+0.5% / +3.7%</span></div>
+  <div class="sig-row"><span class="pin" aria-hidden="true"></span><span class="k">핵심 매수 구간 (시나리오)</span><span class="v or">2027 2~3분기</span></div>
   <svg viewBox="0 0 460 64" width="100%" style="margin-top:14px" role="img" aria-label="W자 경로 미니 스파크라인">
    <path d="M6 18 C70 10 110 50 165 54 C215 58 240 24 295 20 C350 16 380 8 420 14 C440 17 450 30 456 44"
-    fill="none" stroke="#00e5ff" stroke-width="2.5" style="filter:drop-shadow(0 0 6px rgba(0,229,255,.8))"/>
-   <circle cx="165" cy="54" r="4" fill="#ff7a1a" style="filter:drop-shadow(0 0 6px #ff7a1a)"/>
+    fill="none" stroke="#e6c65c" stroke-width="2.5"/>
+   <circle cx="165" cy="54" r="4" fill="#ffffff"/>
   </svg>
+  <button class="replay" id="replayDart" type="button">▶ 다트 효과 다시 보기</button>
  </div>
 </header>
 
@@ -224,7 +163,7 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
 </nav>
 
 <section id="growth">
- <div class="kicker">SECTION 01 / GROWTH</div>
+ <div class="kicker">제01 · 성장</div>
  <h2><span class="no">01</span>국내 <span class="hl">3.9~4.1%</span> vs 해외 <span class="hl-p">3.1~3.3%</span></h2>
  <p>같은 2027년을 두고 국내 기관이 해외 기관보다 <b>0.6~1.0%p</b> 높게 봅니다. 갈림길은 하나, <span class="hl-t"><b>반도체 호황이 얼마나 오래 가느냐</b></span>입니다. 성장률 상향의 엔진이 반도체 단일 엔진이라는 점이 이 분석 전체의 첫 번째 경고등입니다.</p>
  <div class="grid2">
@@ -245,13 +184,13 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
     <div class="bars" id="worldGrowth"></div>
     <p class="src">IMF 2026-10-13 WEO · OECD 12-04 · 연준 12-09 발표. 중국 4.3%·유로 1.1%는 OECD 전망.</p>
    </div>
-   <div class="note-panel" style="margin-top:18px"><b class="t">ANALYST NOTE</b>세계 3.3~3.4%, 미국 2.3~2.5% — 침체 전망은 없습니다. 문제는 “성장하느냐”가 아니라 <b>그 성장이 반도체 한 곳에 몰려 있느냐</b>입니다. 몰린 성장은 꺾일 때도 한 번에 꺾입니다.</div>
+   <div class="note-panel" style="margin-top:18px"><b class="t">분석 메모</b>세계 3.3~3.4%, 미국 2.3~2.5% — 침체 전망은 없습니다. 문제는 “성장하느냐”가 아니라 <b>그 성장이 반도체 한 곳에 몰려 있느냐</b>입니다. 몰린 성장은 꺾일 때도 한 번에 꺾입니다.</div>
   </div>
  </div>
 </section>
 
 <section id="rates">
- <div class="kicker">SECTION 02 / RATES &amp; INFLATION</div>
+ <div class="kicker">제02 · 금리·물가</div>
  <h2><span class="no">02</span>연준 점도표 <span class="hl-p">2027년 말 4.6%</span></h2>
  <p>2027년의 가장 불편한 숫자입니다. 연준 현재 금리는 <b>4.00~4.25%</b>인데 2027년 말 점도표 중앙값은 <b>4.6%</b> — 시장이 기대하는 인하가 아니라 <span class="hl"><b>추가 인상 2회 경로</b></span>입니다. 장기 금리는 3.4%로 제시됐지만, 그 “장기”가 2027년은 아닙니다.</p>
  <div class="grid2">
@@ -273,13 +212,13 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
     </table>
     <p class="src">한국은행 전망: 소비자물가 2.4%, 근원 2.6%</p>
    </div>
-   <div class="note-panel pk" style="margin-top:18px"><b class="t">ANALYST NOTE</b>근원물가 2.6~2.7%는 “물가 잡혔다”가 아니라 <b>“2% 목표로 못 내려간다”</b>는 숫자입니다. 그래서 금리가 안 내려오고, 그래서 밸류에이션 부담이 2027년 내내 따라다닙니다.</div>
+   <div class="note-panel pk" style="margin-top:18px"><b class="t">분석 메모</b>근원물가 2.6~2.7%는 “물가 잡혔다”가 아니라 <b>“2% 목표로 못 내려간다”</b>는 숫자입니다. 그래서 금리가 안 내려오고, 그래서 밸류에이션 부담이 2027년 내내 따라다닙니다.</div>
   </div>
  </div>
 </section>
 
 <section id="fx">
- <div class="kicker">SECTION 03 / FX</div>
+ <div class="kicker">제03 · 환율</div>
  <h2><span class="no">03</span>원/달러 연평균 <span class="hl-t">1,280~1,400원</span></h2>
  <p>기관 전망의 중심은 <b>1,300~1,360원</b>입니다. 한·미 금리차 축소가 원화 강세 재료이지만, 고금리 장기화가 그 재료를 계속 갉아먹는 구조라 <span class="hl">강세로 단정하기 어려운 해</span>입니다.</p>
  <div class="card">
@@ -292,7 +231,7 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
 </section>
 
 <section id="stocks">
- <div class="kicker">SECTION 04 / EQUITIES &amp; W-PATH</div>
+ <div class="kicker">제04 · 증시·W자</div>
  <h2><span class="no">04</span>코스피 상단 <span class="hl">7,500~9,000</span>, 그러나 길은 W자</h2>
  <p>증권사 8곳(2026-12-23 집계)의 코스피 2027 밴드는 하단 <b>4,300~5,100</b>, 상단 <b>7,500~9,000</b>(상단 평균 약 8,388)입니다. 반면 자체 시나리오(2026-12-13)는 <span class="hl-p"><b>향후 1년 자산 유지, 핵심 매수 구간은 2027년 2~3분기 바닥</b></span>으로 봅니다. 목적지는 비슷해도 <b>가는 길</b>이 정반대인 셈입니다.</p>
  <div class="grid2">
@@ -312,18 +251,17 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
  <div class="card" style="margin-top:20px">
   <h3>W자 시나리오 — 2026~2029 경로 (개념도)</h3>
   <svg viewBox="0 0 920 300" width="100%" role="img" aria-label="2027년 2~3분기 바닥, 2028년 랠리, 2029년 AI 버블 경계로 이어지는 W자 개념 경로">
-   <g stroke="rgba(61,155,255,.18)" stroke-width="1"><path d="M60 40H880M60 110H880M60 180H880M60 250H880"/></g>
+   <g stroke="rgba(201,162,39,.35)" stroke-width="1"><path d="M60 40H880M60 110H880M60 180H880M60 250H880"/></g>
    <path d="M70 90 C170 70 230 210 320 228 C400 242 450 120 540 105 C630 90 680 60 760 78 C820 92 850 150 880 205"
-    fill="none" stroke="#00e5ff" stroke-width="3.5" stroke-linecap="round"
-    style="filter:drop-shadow(0 0 8px rgba(0,229,255,.75))"/>
-   <g><circle cx="320" cy="228" r="7" fill="#ff7a1a" style="filter:drop-shadow(0 0 8px #ff7a1a)"/>
-   <circle cx="760" cy="78" r="7" fill="#2ee6a8" style="filter:drop-shadow(0 0 8px #2ee6a8)"/>
-   <circle cx="880" cy="205" r="7" fill="#ff4d6d" style="filter:drop-shadow(0 0 8px #ff4d6d)"/></g>
+    fill="none" stroke="#e6c65c" stroke-width="3.5" stroke-linecap="round"/>
+   <g><circle cx="320" cy="228" r="7" fill="#ffffff"/>
+   <circle cx="760" cy="78" r="7" fill="#c9a227"/>
+   <circle cx="880" cy="205" r="7" fill="#ffffff"/></g>
    <g font-size="19">
-    <text x="70" y="55" fill="#8fa6c4">2026 자산 유지</text>
-    <text x="205" y="275" fill="#ff7a1a">2027 2~3분기 바닥 ★ 핵심 매수 구간</text>
-    <text x="560" y="45" fill="#2ee6a8">2028 총선·미 대선 랠리·AI 대형 IPO</text>
-    <text x="700" y="255" fill="#ff4d6d">2029 AI 버블 붕괴 경계</text>
+    <text x="70" y="55" fill="#d8d8d8">2026 자산 유지</text>
+    <text x="205" y="275" fill="#ffffff">2027 2~3분기 바닥 ★ 핵심 매수 구간</text>
+    <text x="560" y="45" fill="#c9a227">2028 총선·미 대선 랠리·AI 대형 IPO</text>
+    <text x="700" y="255" fill="#ffffff">2029 AI 버블 붕괴 경계</text>
    </g>
   </svg>
   <p class="src">2026~2029 통합 시나리오(금리역전·중간선거·W자 경로·대응 로드맵) 기반 개념도입니다. 지수 수치가 아닌 경로의 모양만 그린 것입니다.</p>
@@ -336,7 +274,7 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
 </section>
 
 <section id="house">
- <div class="kicker">SECTION 05 / HOUSING &amp; AUCTION</div>
+ <div class="kicker">제05 · 부동산·경매</div>
  <h2><span class="no">05</span>서울 매매 <span class="hl">+0.5%</span>, 전세 <span class="hl-t">+3.7%</span></h2>
  <p>주택산업연구원(2026-12-23)은 서울 매매 <b>+0.5%</b>(상반기 -0.5%, 하반기 +1.0%의 상저하고), 수도권 -0.7%, 전국 -0.6%로 봅니다. 한국건설산업연구원은 수도권 <b>+3.0%</b>로 더 낙관적입니다. 반면 자체 부동산 시나리오는 <span class="hl-p"><b>2027년 하락 국면 진입, 연초 데드크로스 가능성, 하락기 1년 반~2년</b></span>을 경고합니다.</p>
  <div class="grid2">
@@ -346,8 +284,8 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
    <p class="src">주택산업연구원 2026-12-23 · 한국건설산업연구원 수도권 +3.0%. 전세 상승은 기관 공통 전망.</p>
   </div>
   <div>
-   <div class="note-panel bl"><b class="t">CYCLE NOTE</b>서울 집값 사이클이 짧아졌습니다. 하락기 <b>15~16개월</b>, 상승기 <b>3.5~4년</b>. 짧아진 사이클에서는 “기다리면 오른다”보다 <b>어느 구간에 서 있느냐</b>가 중요합니다.</div>
-   <div class="note-panel" style="margin-top:16px"><b class="t">ANALYST NOTE</b>전세 +3.7% 상승이 매매 하방을 받치는 구조입니다. 그래서 급락보다 <b>긴 횡보·완만한 하락</b>이 기본 그림이고, 전세 수요가 매매로 전환되는지가 하반기 +1.0%의 관건입니다.</div>
+   <div class="note-panel bl"><b class="t">사이클 메모</b>서울 집값 사이클이 짧아졌습니다. 하락기 <b>15~16개월</b>, 상승기 <b>3.5~4년</b>. 짧아진 사이클에서는 “기다리면 오른다”보다 <b>어느 구간에 서 있느냐</b>가 중요합니다.</div>
+   <div class="note-panel" style="margin-top:16px"><b class="t">분석 메모</b>전세 +3.7% 상승이 매매 하방을 받치는 구조입니다. 그래서 급락보다 <b>긴 횡보·완만한 하락</b>이 기본 그림이고, 전세 수요가 매매로 전환되는지가 하반기 +1.0%의 관건입니다.</div>
   </div>
  </div>
 
@@ -357,12 +295,12 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
    <div class="bars" id="auctionBars"></div>
    <p class="src">서울 586 · 경기 872 · 인천 361, 총 1,819건. 기준금리 3.25%, 예상대출금리 4.8%.</p>
   </div>
-  <div class="note-panel pk"><b class="t">WHY IT MATTERS</b>예상대출금리 <b>4.8%</b>가 유지되는 한 경매 물량은 줄기 어렵습니다. 집값 전망이 갈리는 이유의 절반은 <b>금리 4.8%를 버틸 가계가 얼마나 되느냐</b>입니다.</div>
+  <div class="note-panel pk"><b class="t">주목 이유</b>예상대출금리 <b>4.8%</b>가 유지되는 한 경매 물량은 줄기 어렵습니다. 집값 전망이 갈리는 이유의 절반은 <b>금리 4.8%를 버틸 가계가 얼마나 되느냐</b>입니다.</div>
  </div>
 </section>
 
 <section id="risk">
- <div class="kicker">SECTION 06 / RISK MATRIX</div>
+ <div class="kicker">제06 · 리스크</div>
  <h2><span class="no">06</span>리스크 체크리스트</h2>
  <div class="grid2">
   <div class="card">
@@ -382,7 +320,7 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
 </section>
 
 <section id="plan">
- <div class="kicker">SECTION 07 / PLAYBOOK</div>
+ <div class="kicker">제07 · 대응</div>
  <h2><span class="no">07</span>대응 로드맵</h2>
  <ol class="steps">
   <li><b>현금 비중을 먼저 확보합니다.</b> 시나리오의 핵심은 “자산 유지 → 2027년 2~3분기 바닥 투입”입니다. 기관 상단(코스피 7,500~9,000)에 취해 현금을 먼저 쓰면 W자의 골에서 살 수 없습니다.</li>
@@ -401,7 +339,7 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
    </ul>
   </div>
   <div class="card">
-   <span class="tag" style="color:var(--or);border-color:rgba(255,122,26,.55);background:rgba(255,122,26,.06)">현재 보유자 · HOLDER</span>
+   <span class="tag">현재 보유자 · HOLDER</span>
    <ul class="ticks">
     <li><b>유지가 기본</b>입니다. 시나리오는 “향후 1년 자산 유지”이고, 기관 상단은 7,500~9,000입니다.</li>
     <li><b>일부 축소 기준:</b> 금리 민감·레버리지 자산부터 줄입니다. 연준 점도표 4.6%, 예상대출금리 4.8%가 살아 있는 동안이 축소 구간입니다.</li>
@@ -417,20 +355,20 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:600}
 </section>
 
 <footer>
- <h3 class="mono" style="font-size:13px;letter-spacing:.22em;color:var(--cy)">SOURCES &amp; BASIS</h3>
+ <h3>출처 및 기준</h3>
  <p class="src" style="font-size:13.5px">
  기관 전망: 한국은행(2026-11-26), KDI(11-18), 정부(12-22), IMF(11-17 연례협의·10-13 WEO), OECD(12-04), 연준(12-09), 씨티, 주택산업연구원(12-23), 한국건설산업연구원, 증권사 8곳 코스피 밴드(12-23 집계), 글로벌 IB S&amp;P500 목표, 메리츠·KB·NH·하나·상상인 환율 전망.<br>
  자체 시나리오: 2026~2029 W자 경로, 부동산 하락 국면, 경매 1,819건(2026-12-24 마감 기준).<br>
  이 페이지의 모든 수치는 2026-12-27 기준 위 자료에서 가져왔으며, 전망은 발표 시점의 기관 판단으로 실제 결과와 다를 수 있습니다.
  </p>
- <div class="disclaimer"><b>DISCLAIMER</b><br>
+ <div class="disclaimer"><b>면책 고지</b><br>
  ※ 공유된 글·도표 분석 요약, 투자 판단 책임은 본인에게 있음.<br>
  투자 권유가 아니며, 표시되는 시세는 참고용입니다.</div>
 </footer>
 
 </div>
 <script>
-var COLORS=["#00e5ff","#3d9bff","#ff7a1a","#ff4d6d","#9d7bff","#2ee6a8","#ffd166","#ff7ac6"];
+var COLORS=["#e6c65c","#8a8a8a","#ffffff","#ffffff","#8a8a8a","#c9a227","#ffffff","#bdbdbd"];
 function bars(id,data,opts){
  opts=opts||{};
  var max=opts.max||Math.max.apply(null,data.map(function(d){return Math.abs(d.v)}));
@@ -440,17 +378,17 @@ function bars(id,data,opts){
   var pct=Math.max(2,Math.abs(d.v)/max*100);
   var neg=d.v<0;
   row.innerHTML='<div class="lab">'+d.l+(d.s?'<small>'+d.s+'</small>':'')+'</div>'+
-   '<div class="track"><div class="fill" style="width:'+pct+'%;--c:'+(neg?"#3d9bff":(d.c||COLORS[i%COLORS.length]))+'"></div></div>'+
-   '<div class="val" style="color:'+(neg?"#6db9ff":"#ffffff")+'">'+(opts.fmt?opts.fmt(d.v):d.v)+'</div>';
+   '<div class="track"><div class="fill" style="--w:'+pct+'%;--c:'+(neg?"#8a8a8a":(d.c||COLORS[i%COLORS.length]))+'"></div></div>'+
+   '<div class="val" style="color:'+(neg?"#ffffff":"#ffffff")+'">'+(opts.fmt?opts.fmt(d.v):d.v)+'</div>';
   el.appendChild(row);
  });
 }
 var kr=[
- {l:"한국은행",s:"국내 · 11-26",v:4.1,g:"dom",c:"#ff7a1a"},
- {l:"KDI",s:"국내 · 11-18",v:3.9,g:"dom",c:"#ffd166"},
- {l:"정부",s:"국내 · 12-22",v:3.9,g:"dom",c:"#ffb703"},
- {l:"IMF",s:"해외 · 11-17",v:3.3,g:"for",c:"#3d9bff"},
- {l:"OECD",s:"해외 · 12-04",v:3.1,g:"for",c:"#00e5ff"}
+ {l:"한국은행",s:"국내 · 11-26",v:4.1,g:"dom",c:"#ffffff"},
+ {l:"KDI",s:"국내 · 11-18",v:3.9,g:"dom",c:"#ffffff"},
+ {l:"정부",s:"국내 · 12-22",v:3.9,g:"dom",c:"#c9a227"},
+ {l:"IMF",s:"해외 · 11-17",v:3.3,g:"for",c:"#8a8a8a"},
+ {l:"OECD",s:"해외 · 12-04",v:3.1,g:"for",c:"#e6c65c"}
 ];
 function renderKr(g){
  bars("krGrowth",kr.filter(function(d){return g==="all"||d.g===g}),{max:4.5,fmt:function(v){return v.toFixed(1)+"%"}});
@@ -465,18 +403,18 @@ document.getElementById("btnFor").onclick=function(){renderKr("for")};
 renderKr("all");
 
 bars("worldGrowth",[
- {l:"중국 (OECD)",v:4.3,c:"#ff4d6d"},{l:"세계 (IMF)",v:3.4,c:"#ffd166"},
- {l:"세계 (OECD)",v:3.3,c:"#ffb703"},{l:"미국 (연준)",v:2.5,c:"#3d9bff"},
- {l:"미국 (OECD)",v:2.4,c:"#00e5ff"},{l:"미국 (IMF)",v:2.3,c:"#2ee6a8"},
- {l:"유로 (OECD)",v:1.1,c:"#9d7bff"}
+ {l:"중국 (OECD)",v:4.3,c:"#ffffff"},{l:"세계 (IMF)",v:3.4,c:"#ffffff"},
+ {l:"세계 (OECD)",v:3.3,c:"#c9a227"},{l:"미국 (연준)",v:2.5,c:"#8a8a8a"},
+ {l:"미국 (OECD)",v:2.4,c:"#e6c65c"},{l:"미국 (IMF)",v:2.3,c:"#c9a227"},
+ {l:"유로 (OECD)",v:1.1,c:"#8a8a8a"}
 ],{max:4.5,fmt:function(v){return v.toFixed(1)+"%"}});
 
 bars("ratesBars",[
- {l:"연준 2027말",s:"점도표 중앙값",v:4.6,c:"#ff4d6d"},
- {l:"연준 현재",s:"4.00~4.25% 상단",v:4.25,c:"#ff7ac6"},
- {l:"한은 점도표",s:"중간값",v:3.5,c:"#ff7a1a"},
- {l:"연준 장기",s:"장기 금리",v:3.4,c:"#3d9bff"},
- {l:"한국은행 현재",s:"11-26 인상",v:3.25,c:"#ffd166"}
+ {l:"연준 2027말",s:"점도표 중앙값",v:4.6,c:"#ffffff"},
+ {l:"연준 현재",s:"4.00~4.25% 상단",v:4.25,c:"#bdbdbd"},
+ {l:"한은 점도표",s:"중간값",v:3.5,c:"#ffffff"},
+ {l:"연준 장기",s:"장기 금리",v:3.4,c:"#8a8a8a"},
+ {l:"한국은행 현재",s:"11-26 인상",v:3.25,c:"#ffffff"}
 ],{max:5,fmt:function(v){return v.toFixed(2).replace(/0$/,"")+"%"}});
 
 var fx=[{l:"메리츠",v:1300},{l:"KB",v:1320},{l:"NH",v:1345},{l:"하나",v:1358},{l:"상상인",v:1400}];
@@ -495,32 +433,58 @@ bars("fxBars",fx,{max:1450,fmt:function(v){return v.toLocaleString()+"원"}});
 })();
 
 bars("kospiBars",[
- {l:"KB",v:9000,c:"#ff4d6d"},{l:"메리츠",v:8700,c:"#ff7a1a"},
- {l:"삼성",v:8500,c:"#ffd166"},{l:"상단 평균",s:"8곳",v:8388,c:"#00e5ff"},
- {l:"대신",v:7500,c:"#3d9bff"},{l:"현재",s:"12-24",v:5246,c:"#5d7494"}
+ {l:"KB",v:9000,c:"#ffffff"},{l:"메리츠",v:8700,c:"#ffffff"},
+ {l:"삼성",v:8500,c:"#ffffff"},{l:"상단 평균",s:"8곳",v:8388,c:"#e6c65c"},
+ {l:"대신",v:7500,c:"#8a8a8a"},{l:"현재",s:"12-24",v:5246,c:"#555555"}
 ],{max:9500,fmt:function(v){return v.toLocaleString()}});
 
 bars("spBars",[
- {l:"도이체",v:9000,c:"#ff4d6d"},{l:"UBS",v:8900,c:"#ff7ac6"},
- {l:"골드만",v:8700,c:"#ff7a1a"},{l:"모건스탠리",v:8700,c:"#ffd166"},
- {l:"바클레이즈",v:8700,c:"#ffb703"},{l:"씨티",v:8300,c:"#00e5ff"},
- {l:"BofA",v:7800,c:"#3d9bff"},{l:"JPM",v:7700,c:"#9d7bff"},
- {l:"현재",s:"12-24",v:7431,c:"#5d7494"}
+ {l:"도이체",v:9000,c:"#ffffff"},{l:"UBS",v:8900,c:"#bdbdbd"},
+ {l:"골드만",v:8700,c:"#ffffff"},{l:"모건스탠리",v:8700,c:"#ffffff"},
+ {l:"바클레이즈",v:8700,c:"#c9a227"},{l:"씨티",v:8300,c:"#e6c65c"},
+ {l:"BofA",v:7800,c:"#8a8a8a"},{l:"JPM",v:7700,c:"#8a8a8a"},
+ {l:"현재",s:"12-24",v:7431,c:"#555555"}
 ],{max:9500,fmt:function(v){return v.toLocaleString()}});
 
 bars("houseBars",[
- {l:"서울 전세",s:"주산연",v:3.7,c:"#00e5ff"},
- {l:"수도권 매매",s:"건산연",v:3.0,c:"#2ee6a8"},
- {l:"서울 하반기",s:"주산연",v:1.0,c:"#ffd166"},
- {l:"서울 매매",s:"연간",v:0.5,c:"#ff7a1a"},
+ {l:"서울 전세",s:"주산연",v:3.7,c:"#e6c65c"},
+ {l:"수도권 매매",s:"건산연",v:3.0,c:"#c9a227"},
+ {l:"서울 하반기",s:"주산연",v:1.0,c:"#ffffff"},
+ {l:"서울 매매",s:"연간",v:0.5,c:"#ffffff"},
  {l:"서울 상반기",s:"주산연",v:-0.5},
  {l:"전국 매매",s:"주산연",v:-0.6},
  {l:"수도권 매매",s:"주산연",v:-0.7}
 ],{max:4,fmt:function(v){return (v>0?"+":"")+v.toFixed(1)+"%"}});
 
 bars("auctionBars",[
- {l:"경기",v:872,c:"#ff4d6d"},{l:"서울",v:586,c:"#ff7a1a"},{l:"인천",v:361,c:"#00e5ff"}
+ {l:"경기",v:872,c:"#ffffff"},{l:"서울",v:586,c:"#ffffff"},{l:"인천",v:361,c:"#e6c65c"}
 ],{max:950,fmt:function(v){return v.toLocaleString()+"건"}});
+
+(function(){
+ var rows=[].slice.call(document.querySelectorAll('.sig-row')),timer=null;
+ function play(){
+  rows.forEach(function(r){r.classList.remove('hit')});
+  var i=0; clearInterval(timer);
+  timer=setInterval(function(){
+   if(i>=rows.length){clearInterval(timer);return}
+   rows[i].classList.add('hit'); i++;
+  },750);
+ }
+ var btn=document.getElementById('replayDart');
+ if(btn)btn.onclick=play;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  rows.forEach(function(r){r.classList.add('hit')});
+ }else{
+  setTimeout(play,450);
+ }
+ // bars stagger on view
+ var bio=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return; bio.unobserve(e.target);
+  var fills=e.target.querySelectorAll('.fill');
+  fills.forEach(function(f,i){setTimeout(function(){f.classList.add('go')},i*160)});
+ })},{threshold:.25});
+ document.querySelectorAll('.bars').forEach(function(b){bio.observe(b)});
+})();
 </script>
 </body>
 </html>
