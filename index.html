@@ -1534,17 +1534,36 @@
     46%{box-shadow:inset 0 0 0 1.6px rgba(220,38,38,.42), inset 0 0 8px rgba(220,38,38,.05)}
   }
   @media (prefers-reduced-motion: reduce){ .row.sp-riskrow{animation:none} }
+  /* 발작(.sp-panic) 행 테두리 — 보라 테두리 + 보라 은은 점멸 (v58 JP vs KR 30Y · 달러/엔 발작 단계) */
+  .row.sp-panic{--pr1:rgba(176,107,255,.95);--pr2:rgba(176,107,255,.24);--pr3:rgba(176,107,255,.48);--pr4:rgba(176,107,255,.06);
+    box-shadow:inset 0 0 0 1.8px var(--pr1), inset 0 0 24px var(--pr2);
+    animation:spRowPanic .9s ease-in-out infinite}
+  html[data-theme="day"] .row.sp-panic{--pr1:rgba(110,31,192,.92);--pr2:rgba(110,31,192,.18);--pr3:rgba(110,31,192,.44);--pr4:rgba(110,31,192,.05)}
+  @keyframes spRowPanic{
+    0%,100%{box-shadow:inset 0 0 0 1.8px var(--pr1), inset 0 0 24px var(--pr2)}
+    46%{box-shadow:inset 0 0 0 1.8px var(--pr3), inset 0 0 10px var(--pr4)}
+  }
+  @media (prefers-reduced-motion: reduce){ .row.sp-panic{animation:none} }
   /* 강한 레드 배지 — 달러/엔 ≥162엔 · 급락 전환(청산 가능성 높음). 흰 글씨 + 진한 빨강 */
   .spbadge.sp-hot{color:#FFFFFF;background:#DC2626;border-color:#B91C1C;
     box-shadow:0 0 0 1px rgba(185,28,28,.55), 0 0 10px rgba(220,38,38,.55)}
   html[data-theme="day"] .spbadge.sp-hot{color:#FFFFFF;background:#B91C1C;border-color:#991B1B}
-  /* 3칸 상태 범례(JP vs KR 30Y · 달러/엔) */
+  /* 3칸 상태 범례(FR vs DE 10Y) · 4칸 상태 범례(JP vs KR 30Y · 달러/엔 — v58 발작 단계 추가) */
   .cvsp .stl.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cvsp .stl.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cvsp .stl.s4 .sc{padding:.3em .05em .34em}
+  .cvsp .stl.s4 .sc b{font-size:.82em}
+  .cvsp .stl.s4 .sc em{font-size:.64em;letter-spacing:-.03em}
   /* 현재값 칸 강조 — 달러/엔이 강한 레드 구간일 때 */
   .cvsp .c.hot{background:rgba(220,38,38,.20);box-shadow:inset 0 0 0 1.5px rgba(220,38,38,.6)}
   html[data-theme="day"] .cvsp .c.hot{background:rgba(185,28,28,.12);box-shadow:inset 0 0 0 1.5px rgba(185,28,28,.55)}
   .cvsp .c.hot b{color:#FF6B6D}
   html[data-theme="day"] .cvsp .c.hot b{color:#B91C1C}
+  /* 현재값 칸 강조 — 달러/엔 발작(≥164엔 · 당일 −2.5%↓) 구간일 때 보라 */
+  .cvsp .c.pan{background:rgba(176,107,255,.20);box-shadow:inset 0 0 0 1.5px rgba(176,107,255,.62)}
+  html[data-theme="day"] .cvsp .c.pan{background:rgba(110,31,192,.12);box-shadow:inset 0 0 0 1.5px rgba(110,31,192,.55)}
+  .cvsp .c.pan b{color:#D7B6FF}
+  html[data-theme="day"] .cvsp .c.pan b{color:#6E1FC0}
   /* 엔 캐리 청산 체크 조건(①~④) — 큰 차트 .cvsp 안의 .jn 블록 */
   .cvsp .jn.echeck{margin-top:.16em}
   .cvsp .ecs{display:flex;flex-direction:column;gap:.3em;margin-top:.28em}
@@ -2241,12 +2260,13 @@
           <div class="sprow">
             <label>주의 시작<input id="j30Warn" type="number" inputmode="decimal" step="0.05" min="0" value="3.80" aria-label="주의 시작 %"></label>
             <label>위험 시작<input id="j30Risk" type="number" inputmode="decimal" step="0.05" min="0" value="4.00" aria-label="위험 시작 %"></label>
+            <label>발작 시작<input id="j30Panic" type="number" inputmode="decimal" step="0.05" min="0" value="4.20" aria-label="발작 시작 %"></label>
           </div>
           <div class="spbtns">
             <button class="go" id="j30Save" type="button">저장</button>
             <button id="j30Reset" type="button">기본값</button>
           </div>
-          <div class="snote" id="j30Msg">기본 · 안정 &lt;3.80% · 주의 3.80~ · 위험 4.00%~</div>
+          <div class="snote" id="j30Msg">기본 · 안정 &lt;3.80% · 주의 3.80~ · 위험 4.00~ · 발작 4.20%~</div>
         </div>
 
         <div class="scard">
@@ -2826,8 +2846,8 @@
        · 분봉 = 두 종목의 분봉(PT1M·PT5M·PT30M)을 시각으로 짝지어 차를 낸 계열
      상태(안정·경계·위험·발작) 규칙은 종목마다 다르다:
        · frde    = 스프레드(bp) → SP_TH(기본 80 · 140 · 175bp) · ⚙️ 설정에서 조정
-       · jpkr30y = 일본 30년물의 절대 금리(%) → JP30_TH(기본 주의 3.80% · 위험 4.00%) · ⚙️ 설정에서 조정
-                  4.00% 이상은 위험(빨강 · 은은한 깜박임 · 경고 테두리), 3.80~3.99% 는 주의(주황) 톤.
+       · jpkr30y = 일본 30년물의 절대 금리(%) → JP30_TH(기본 주의 3.80% · 위험 4.00% · 발작 4.20%) · ⚙️ 설정에서 조정
+                  4.20% 이상은 발작(보라 · 빠른 점멸 · 보라 테두리), 4.00~4.19% 는 위험(빨강 · 은은한 깜박임 · 경고 테두리), 3.80~3.99% 는 주의(주황) 톤.
      JP vs KR 30Y · 달러/엔 두 큰 차트에는 엔 캐리 청산 체크 조건(①~④ · 현재 N/4개 경계)을 함께 보여 준다. */
   var SP_KEY = "apm.spread.v1";
   var SP_DEF = { warn: 80, risk: 140, panic: 175 };          // bp — 안정 <80 · 경계 80~ · 위험 140~ · 발작 175~
@@ -2846,24 +2866,25 @@
     return o;
   })();
   var SP_TXT = { calm: "안정", warn: "경계", risk: "위험", panic: "발작" };
-  /* JP vs KR 30Y — 일본 30년물 절대 금리(%) 기준. 3.80~ 주의 · 4.00~ 위험 (2026-12-23 사용자 요청) */
+  /* JP vs KR 30Y — 일본 30년물 절대 금리(%) 기준. 3.80~ 주의 · 4.00~ 위험 · 4.20~ 발작 (2026-12-23 → v58 발작 단계 추가)
+     기존 localStorage(apm.jp30y.v1)에 panic 이 없으면 기본 4.20 을 그대로 채운다. */
   var JP30_KEY = "apm.jp30y.v1";
-  var JP30_DEF = { warn: 3.80, risk: 4.00 };
+  var JP30_DEF = { warn: 3.80, risk: 4.00, panic: 4.20 };
   var JP30_TH = (function(){
-    var o = { warn: JP30_DEF.warn, risk: JP30_DEF.risk }, c;
+    var o = { warn: JP30_DEF.warn, risk: JP30_DEF.risk, panic: JP30_DEF.panic }, c;
     try{
       c = JSON.parse(localStorage.getItem(JP30_KEY) || "null");
       if(c && typeof c === "object"){
-        ["warn","risk"].forEach(function(k2){
+        ["warn","risk","panic"].forEach(function(k2){
           var v = Number(c[k2]);
           if(isFinite(v) && v > 0 && v < 20) o[k2] = Math.round(v * 100) / 100;
         });
       }
     }catch(e){}
-    if(!(o.warn < o.risk)) return { warn: JP30_DEF.warn, risk: JP30_DEF.risk };
+    if(!(o.warn < o.risk && o.risk < o.panic)) return { warn: JP30_DEF.warn, risk: JP30_DEF.risk, panic: JP30_DEF.panic };
     return o;
   })();
-  var JP30_TXT = { calm: "안정", warn: "주의", risk: "위험" };
+  var JP30_TXT = { calm: "안정", warn: "주의", risk: "위험", panic: "발작" };
 
   /* 스프레드 종목별 설정 — 짝(pair id)·이름·단위·선 색.
      scale: 금리 차에 곱해 표시 단위로 바꾸는 수 (frde ×100 → bp · jpkr30y ×1 → %p) */
@@ -2895,9 +2916,10 @@
     if(bp >= SP_TH.warn) return "warn";
     return "calm";
   }
-  /* JP vs KR 30Y 상태 — 일본 30년물 금리(%) 기준: 안정 <3.80 · 주의 3.80~ · 위험 ≥4.00 */
+  /* JP vs KR 30Y 상태 — 일본 30년물 금리(%) 기준: 안정 <3.80 · 주의 3.80~ · 위험 4.00~ · 발작 ≥4.20 */
   function jp30Level(v){
     if(v == null || !isFinite(v)) return null;
+    if(v >= JP30_TH.panic) return "panic";
     if(v >= JP30_TH.risk) return "risk";
     if(v >= JP30_TH.warn) return "warn";
     return "calm";
@@ -3382,10 +3404,10 @@
     if(ind) ind.style.background = lv ? spColor(lv) : "";
     el.classList.toggle("stale", !s || (Date.now() - (s.t || 0)) > STALE_MS);
     el.classList.toggle("sp-panic", lv === "panic");
-    /* JP vs KR 30Y — 일본 30년물이 주의(3.80~3.99%)면 주황 테두리, 위험(≥4.00%)이면 빨간 경고 테두리 + 은은한 점멸 */
+    /* JP vs KR 30Y — 일본 30년물이 주의(3.80~3.99%)면 주황 테두리, 위험(4.00~4.19%)·발작(≥4.20%)이면 경고 테두리(+발작은 보라) */
     if(a.id === "jpkr30y"){
       el.classList.toggle("sp-warnrow", lv === "warn");
-      el.classList.toggle("sp-riskrow", lv === "risk");
+      el.classList.toggle("sp-riskrow", lv === "risk" || lv === "panic");
     }
 
     if(!s || s.px == null){
@@ -3460,9 +3482,9 @@
   function spStateLegend(a, lv){
     var seg, i, k, c, on, cls;
     if(a && a.id === "jpkr30y"){
-      var Wj = Number(JP30_TH.warn).toFixed(2), Rj = Number(JP30_TH.risk).toFixed(2);
-      seg = [["calm", "&lt;" + Wj + "%"], ["warn", Wj + "~" + Rj], ["risk", "≥" + Rj + "%"]];
-      cls = "stl s3";
+      var Wj = Number(JP30_TH.warn).toFixed(2), Rj = Number(JP30_TH.risk).toFixed(2), Pj = Number(JP30_TH.panic).toFixed(2);
+      seg = [["calm", "&lt;" + Wj + "%"], ["warn", Wj + "~" + Rj], ["risk", Rj + "~" + Pj], ["panic", "≥" + Pj + "%"]];
+      cls = "stl s4";
       var hj = '<div class="' + cls + '" role="group" aria-label="일본 30년물 위험 기준">';
       for(i=0;i<seg.length;i++){
         k = seg[i][0]; c = spColor(k); on = (lv === k);
@@ -3493,14 +3515,17 @@
     }
     return h + '</div>';
   }
-  /* ── 달러/엔 엔 캐리 위험 표시 (2026-12-11 사용자 요청 → 2026-12-23 단계 개편) ──
-     162엔 돌파 또는 당일 −1.5% 이상 급락(엔화 강세 급전환) = 위험(강한 레드 · 은은한 점멸 · 청산 가능성 높음)
+  /* ── 달러/엔 엔 캐리 위험 표시 (2026-12-11 사용자 요청 → 2026-12-23 단계 개편 → v58 발작 단계 추가) ──
+     164엔 돌파 또는 당일 −2.5% 이상 급락 = 발작(보라 · 빠른 점멸 · 폭발 파동)
+     162.0~163.9엔 또는 당일 −1.5% 이상 급락 = 위험(강한 레드 · 은은한 점멸 · 청산 가능성 높음)
      158.0~161.9엔 = 주의(주황 · 임박) · 158엔 미만 = 안정.
      FR vs DE 10Y 상태 범례와 같은 모양(.cvsp·.stl·spColor)을 그대로 쓴다. */
-  var JPY_WARN = 158, JPY_RISK = 162, JPY_DROP = -1.5;
-  var JPY_TXT = { calm: "안정", warn: "주의", risk: "위험" };
+  var JPY_WARN = 158, JPY_RISK = 162, JPY_DROP = -1.5, JPY_PANIC = 164, JPY_PANIC_DROP = -2.5;
+  var JPY_TXT = { calm: "안정", warn: "주의", risk: "위험", panic: "발작" };
   function jpyLevel(v, chg){
-    if(chg != null && isFinite(chg) && chg <= JPY_DROP) return "risk";   // 급격한 엔화 강세 전환(급락)
+    if(chg != null && isFinite(chg) && chg <= JPY_PANIC_DROP) return "panic";   // 당일 −2.5%↓ 급락(엔화 강세 급전환)
+    if(v != null && isFinite(v) && v >= JPY_PANIC) return "panic";             // 164엔 돌파
+    if(chg != null && isFinite(chg) && chg <= JPY_DROP) return "risk";          // 급격한 엔화 강세 전환(급락)
     if(v == null || !isFinite(v)) return null;
     if(v >= JPY_RISK) return "risk";
     if(v >= JPY_WARN) return "warn";
@@ -3508,6 +3533,10 @@
   }
   /* 지금 값에 맞춘 한 줄 제목 — 단계가 올라갈수록 문구가 강해진다 */
   function jpyHeadline(lv, px, chg){
+    if(lv === "panic"){
+      if(chg != null && chg <= JPY_PANIC_DROP) return "🚨 급격한 엔화 강세 전환 — 엔 캐리 청산 발작 구간";
+      return "🚨 164엔 돌파 — 엔 캐리 청산 발작 구간";
+    }
     if(lv === "risk"){
       if(chg != null && chg <= JPY_DROP) return "⚠ 급격한 엔화 강세 전환 — 엔 캐리 청산 가능성 높음";
       return "⚠ 162엔 돌파 — 엔 캐리 청산 가능성 높음";
@@ -3515,10 +3544,10 @@
     if(lv === "warn") return "⚠ 162엔 근접 — 엔 캐리 위험 주의";
     return "⚠ 엔 캐리 위험 감시";
   }
-  /* 세 칸 범례 — 지금 값이 든 칸만 테두리·바탕을 진하게 */
+  /* 네 칸 범례 — 지금 값이 든 칸만 테두리·바탕을 진하게 */
   function jpyLegend(lv){
-    var seg = [["calm", "&lt;158"], ["warn", "158~161.9"], ["risk", "≥162"]];
-    var h = '<div class="stl s3" role="group" aria-label="달러/엔 엔 캐리 위험 기준">', i, k, c, on;
+    var seg = [["calm", "&lt;158"], ["warn", "158~161.9"], ["risk", "162~163.9"], ["panic", "≥164"]];
+    var h = '<div class="stl s4" role="group" aria-label="달러/엔 엔 캐리 위험 기준">', i, k, c, on;
     for(i = 0; i < seg.length; i++){
       k = seg[i][0]; c = spColor(k); on = (lv === k);
       h += '<span class="sc" style="background:' + rgbaOf(c, on ? .18 : .07) +
@@ -3562,28 +3591,32 @@
     var s = priceOf(a), px = (s && s.px != null && isFinite(s.px)) ? Number(s.px) : null;
     var chg = (s && s.chg != null && isFinite(s.chg)) ? Number(s.chg) : null;
     var lv = jpyLevel(px, chg), col = spColor(lv || "calm");
-    var hot = lv === "risk";
-    /* 둘째 칸 — 다음 위험선까지 남은 엔: 158엔(주의) → 162엔(청산 위험) */
+    var hot = lv === "risk", pan = lv === "panic";
+    /* 둘째 칸 — 다음 기준선까지 남은 엔: 158엔(주의) → 162엔(청산 위험) → 164엔(발작) */
     var nlb, nx = null, ndt, ncol;
-    if(px == null){ nlb = "청산 위험선 162엔까지"; ndt = "162~161.9엔 주의"; ncol = spColor("risk"); }
+    if(px == null){ nlb = "발작선 164엔까지"; ndt = "164엔 이상이면 발작"; ncol = spColor("panic"); }
     else if(px < JPY_WARN){ nlb = "주의선 158엔까지"; nx = JPY_WARN - px; ndt = "넘으면 주의 158~161.9엔"; ncol = spColor("warn"); }
-    else if(px < JPY_RISK){ nlb = "청산 위험선 162엔까지"; nx = JPY_RISK - px; ndt = "넘으면 청산 위험"; ncol = spColor("risk"); }
-    else { nlb = "162엔 돌파"; nx = px - JPY_RISK; ndt = "청산 가능성 높음 · 강한 레드"; ncol = spColor("risk"); }
+    else if(px < JPY_RISK){ nlb = "청산 위험선 162엔까지"; nx = JPY_RISK - px; ndt = "넘으면 위험 162~163.9엔"; ncol = spColor("risk"); }
+    else if(px < JPY_PANIC){ nlb = "발작선 164엔까지"; nx = JPY_PANIC - px; ndt = "넘으면 발작 · 엔 캐리 청산 발작 구간"; ncol = spColor("panic"); }
+    else { nlb = "164엔 돌파"; nx = px - JPY_PANIC; ndt = "발작 구간 · 엔 캐리 청산 위험 극대"; ncol = spColor("panic"); }
     var ntxt = (nx == null) ? "—"
       : ((nx > 0.0001 ? "+" : (nx < -0.0001 ? "−" : "")) + nf(Math.abs(nx), 2) + "엔");
-    var dtTxt = lv ? (JPY_TXT[lv] + " · " + (lv === "calm" ? "&lt;158엔" : lv === "warn" ? "158~161.9엔" : "≥162엔")) : "시세 대기";
-    if(chg != null && chg <= JPY_DROP) dtTxt += " · 급락 전환 " + chg.toFixed(2) + "%";
+    var dtTxt = lv ? (JPY_TXT[lv] + " · " + (lv === "calm" ? "&lt;158엔" : lv === "warn" ? "158~161.9엔" : lv === "risk" ? "162~163.9엔" : "≥164엔")) : "시세 대기";
+    if(chg != null && chg <= JPY_PANIC_DROP) dtTxt += " · 급락 발작 " + chg.toFixed(2) + "%";
+    else if(chg != null && chg <= JPY_DROP) dtTxt += " · 급락 전환 " + chg.toFixed(2) + "%";
+    var cCls = pan ? " pan" : (hot ? " hot" : "");
+    var hdCol = pan ? (themeName() === "day" ? "#6E1FC0" : "#D7B6FF") : (hot ? (themeName() === "day" ? "#B91C1C" : "#FF8A8C") : col);
     box.innerHTML =
-      '<div class="c' + (hot ? ' hot' : '') + '"><span>현재 달러/엔</span><b style="color:' + col + '">' +
+      '<div class="c' + cCls + '"><span>현재 달러/엔</span><b style="color:' + col + '">' +
         (px == null ? "—" : nf(px, 2)) + '엔</b><span class="dt" style="color:' + col + '">' + dtTxt + '</span></div>' +
       '<div class="c"><span>' + nlb + '</span><b style="color:' + ncol + '">' + ntxt +
         '</b><span class="dt">' + ndt + '</span></div>' +
       jpyLegend(lv) +
-      '<div class="jn' + (hot ? ' hot' : '') + '" style="border-color:' + rgbaOf(col, hot ? .85 : .34) +
-        ';background:' + rgbaOf(col, hot ? .20 : (lv ? .11 : .05)) + '">' +
-        '<span class="hd" style="color:' + (hot ? (themeName() === "day" ? "#B91C1C" : "#FF8A8C") : col) + '">' +
+      '<div class="jn' + cCls + '" style="border-color:' + rgbaOf(col, (hot || pan) ? .85 : .34) +
+        ';background:' + rgbaOf(col, (hot || pan) ? .20 : (lv ? .11 : .05)) + '">' +
+        '<span class="hd" style="color:' + hdCol + '">' +
           jpyHeadline(lv, px, chg) + '</span>' +
-        '162엔 돌파 · 당일 −1.5% 이상 급락, 또는 日 국채 금리 급등 용인 시<br>' +
+        '162엔 돌파 · 당일 −1.5% 이상 급락 → 위험 · 164엔 돌파 · 당일 −2.5% 이상 급락 → 발작<br>' +
         '<span class="ar" style="color:' + col + '">→</span> 엔 캐리 트레이드 청산 · 위안화 동반 약세 · 외국인 아시아 증시 이탈' +
       '</div>' + spEcHTML();
     box.classList.add("on");
@@ -3592,7 +3625,7 @@
      JP vs KR 30Y · 달러/엔 두 큰 차트 아래에 같은 목록을 보여 주고, 지금 충족한 개수(N/4)를 머리말에 쓴다.
        ① 일본 30년물 ≥ 4.00%                         (JP30Y 절대 금리)
        ② JP30Y − KR30Y > 0%p 역전 지속                (스프레드 > 0)
-       ③ USD/JPY ≥ 162엔 또는 급락 전환(당일 −1.5%↓)   (달러/엔 + 전일 대비)
+       ③ USD/JPY ≥ 162엔 또는 급락 전환(당일 −1.5%↓)   (달러/엔 + 전일 대비 · 164엔/당일 −2.5%↓ 는 발작 표기)
        ④ 미·일 10Y 금리차 축소 + VIX 급등              (US10Y − JP10Y 20일 평균 대비 축소 & VIX 급등/높음)
      값은 모두 앱이 실제로 받은 시세(state)에서 읽는다 — 없으면 '대기'로 둔다. */
   var EC_IDS = ["jpkr30y", "jpy", "vix", "tnx"];
@@ -3644,7 +3677,7 @@
     else if(E.sp > 0) d2 = "현재 +" + nf(E.sp, 3) + "%p (+" + nf(E.sp * 100, 1) + "bp) · 역전 지속";
     else d2 = "현재 " + (E.sp < 0 ? "−" : "") + nf(Math.abs(E.sp), 3) + "%p (" +
               (E.sp * 100 > 0 ? "+" : (E.sp * 100 < 0 ? "−" : "")) + nf(Math.abs(E.sp * 100), 1) + "bp) · 역전 아님";
-    /* ③ USD/JPY ≥ 162엔 또는 급락 전환(당일 −1.5%↓) */
+    /* ③ USD/JPY ≥ 162엔 또는 급락 전환(당일 −1.5%↓) — 체크 불리언은 162엔 기준 유지, 164엔/당일 −2.5%↓ 는 '발작' 표기 */
     var c3 = (E.jpyPx != null && E.jpyPx >= JPY_RISK) || (E.jpyChg != null && E.jpyChg <= JPY_DROP);
     var d3;
     if(E.jpyPx == null) d3 = "달러/엔 대기";
@@ -3653,8 +3686,10 @@
       d3 = "달러/엔 " + nf(E.jpyPx, 2) + "엔" +
            (E.jpyChg != null ? " · 전일 " + (E.jpyChg > 0 ? "+" : "") + E.jpyChg.toFixed(2) + "%" : "") +
            (jath ? " · 3년 고점 대비 " + ((E.jpyPx - jath) / jath * 100).toFixed(1) + "%" : "");
-      if(E.jpyPx >= JPY_RISK) d3 += " · 162엔 돌파";
-      if(E.jpyChg != null && E.jpyChg <= JPY_DROP) d3 += " · 급락 전환";
+      if(E.jpyPx >= JPY_PANIC) d3 += " · 164엔 발작 돌파";
+      else if(E.jpyPx >= JPY_RISK) d3 += " · 162엔 돌파";
+      if(E.jpyChg != null && E.jpyChg <= JPY_PANIC_DROP) d3 += " · 급락 발작";
+      else if(E.jpyChg != null && E.jpyChg <= JPY_DROP) d3 += " · 급락 전환";
     }
     /* ④ 미·일 10Y 금리차 축소 + VIX 급등
        금리차 = 미 10Y − 일 10Y. 전일 금리차와 비교해 0.03%p 이상 줄면 '축소'.
@@ -3691,7 +3726,7 @@
       '<div class="ecs">' +
         ec("①", c1, '일본 30년물 ≥ ' + nf(R, 2) + '%', d1) +
         ec("②", c2, 'JP30Y − KR30Y &gt; 0%p 역전 지속', d2) +
-        ec("③", c3, 'USD/JPY ≥ 162엔 / 급락 전환(당일 −1.5%↓)', d3) +
+        ec("③", c3, 'USD/JPY ≥ 162엔 / 급락 전환(당일 −1.5%↓) · 164엔 발작', d3) +
         ec("④", c4, '미·일 10Y 금리차 축소 + VIX 급등', d4) +
       '</div>' +
       '<span class="ar" style="color:' + headCol + '">→ ①~④ 겹치면 본격 디레버리징(엔 캐리 청산) 경계</span>' +
@@ -3781,12 +3816,13 @@
       out += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + gy.toFixed(1) +
              '" stroke="' + P.cvGrid + '" stroke-width="1"/>';
     }
-    /* JP vs KR 30Y — 일본 30년물 금리의 주의(3.80%)·위험(4.00%) 가로 점선 */
+    /* JP vs KR 30Y — 일본 30년물 금리의 주의(3.80%)·위험(4.00%)·발작(4.20%) 가로 점선 */
     var ecLab = "";
     if(a.id === "jpkr30y"){
       var ecLines = [
         { v: JP30_TH.warn, t: nf(JP30_TH.warn, 2) + "% 주의", k: "warn" },
-        { v: JP30_TH.risk, t: nf(JP30_TH.risk, 2) + "% 위험", k: "risk" }
+        { v: JP30_TH.risk, t: nf(JP30_TH.risk, 2) + "% 위험", k: "risk" },
+        { v: JP30_TH.panic, t: nf(JP30_TH.panic, 2) + "% 발작", k: "panic" }
       ], ecLast = -99;
       for(i = 0; i < ecLines.length; i++){
         var ev = ecLines[i].v;
@@ -4010,38 +4046,39 @@
       var v = parseFloat(String(el.value).replace(/[^\d.\-]/g, ""));
       return isFinite(v) ? v : null;
     }
-    return { warn: num("j30Warn"), risk: num("j30Risk") };
+    return { warn: num("j30Warn"), risk: num("j30Risk"), panic: num("j30Panic") };
   }
   function j30Save(){
     var v = j30ReadInputs(), bad = null, msg = document.getElementById("j30Msg");
-    if(v.warn == null || v.risk == null) bad = "두 칸을 모두 숫자로 넣어 주세요";
+    if(v.warn == null || v.risk == null || v.panic == null) bad = "세 칸을 모두 숫자로 넣어 주세요";
     else if(v.warn <= 0) bad = "0보다 큰 금리(%)로 넣어 주세요";
-    else if(!(v.warn < v.risk)) bad = "주의 시작 < 위험 시작 순서로 커야 합니다";
+    else if(!(v.warn < v.risk && v.risk < v.panic)) bad = "주의 시작 < 위험 시작 < 발작 시작 순서로 커야 합니다";
     if(bad){ if(msg) msg.textContent = bad; toast(bad); return false; }
-    JP30_TH = { warn: Math.round(v.warn * 100) / 100, risk: Math.round(v.risk * 100) / 100 };
+    JP30_TH = { warn: Math.round(v.warn * 100) / 100, risk: Math.round(v.risk * 100) / 100, panic: Math.round(v.panic * 100) / 100 };
     try{ localStorage.setItem(JP30_KEY, JSON.stringify(JP30_TH)); }catch(e){}
     spApply();
-    if(msg) msg.textContent = "저장됨 · 안정 <" + Number(JP30_TH.warn).toFixed(2) + "% · 주의 " + Number(JP30_TH.warn).toFixed(2) + "~ · 위험 " + Number(JP30_TH.risk).toFixed(2) + "% ≤";
-    toast("일본 30년물 기준 저장 · 주의 " + Number(JP30_TH.warn).toFixed(2) + "% · 위험 " + Number(JP30_TH.risk).toFixed(2) + "%");
+    if(msg) msg.textContent = "저장됨 · 안정 <" + Number(JP30_TH.warn).toFixed(2) + "% · 주의 " + Number(JP30_TH.warn).toFixed(2) + "~" + Number(JP30_TH.risk).toFixed(2) + " · 위험 " + Number(JP30_TH.risk).toFixed(2) + "~" + Number(JP30_TH.panic).toFixed(2) + " · 발작 " + Number(JP30_TH.panic).toFixed(2) + "% ≤";
+    toast("일본 30년물 기준 저장 · 주의 " + Number(JP30_TH.warn).toFixed(2) + "% · 위험 " + Number(JP30_TH.risk).toFixed(2) + "% · 발작 " + Number(JP30_TH.panic).toFixed(2) + "%");
     return true;
   }
   function j30Defaults(){
-    JP30_TH = { warn: JP30_DEF.warn, risk: JP30_DEF.risk };
+    JP30_TH = { warn: JP30_DEF.warn, risk: JP30_DEF.risk, panic: JP30_DEF.panic };
     try{ localStorage.setItem(JP30_KEY, JSON.stringify(JP30_TH)); }catch(e){}
-    var w = document.getElementById("j30Warn"), r = document.getElementById("j30Risk");
+    var w = document.getElementById("j30Warn"), r = document.getElementById("j30Risk"), p = document.getElementById("j30Panic");
     if(w) w.value = Number(JP30_TH.warn).toFixed(2);
     if(r) r.value = Number(JP30_TH.risk).toFixed(2);
+    if(p) p.value = Number(JP30_TH.panic).toFixed(2);
     spApply();
     var msg = document.getElementById("j30Msg");
-    if(msg) msg.textContent = "기본값으로 되돌렸습니다 · 주의 3.80% · 위험 4.00%";
+    if(msg) msg.textContent = "기본값으로 되돌렸습니다 · 주의 3.80% · 위험 4.00% · 발작 4.20%";
     toast("일본 30년물 기준을 기본값으로 되돌렸어요");
   }
   function j30Preview(){
     var v = j30ReadInputs();
-    if(v.warn == null || v.risk == null) return;
-    if(!(v.warn < v.risk)) return;
-    if(JP30_TH.warn === v.warn && JP30_TH.risk === v.risk) return;
-    JP30_TH = { warn: v.warn, risk: v.risk };
+    if(v.warn == null || v.risk == null || v.panic == null) return;
+    if(!(v.warn < v.risk && v.risk < v.panic)) return;
+    if(JP30_TH.warn === v.warn && JP30_TH.risk === v.risk && JP30_TH.panic === v.panic) return;
+    JP30_TH = { warn: v.warn, risk: v.risk, panic: v.panic };
     spApply();
   }
 
@@ -9590,7 +9627,8 @@
        선은 캔들보다 먼저 깔아 봉을 가리지 않고, 글자 라벨만 캔들 위에 다시 얹는다. */
     var jpLv = (a.id === "jpy") ? [
       { v: JPY_WARN,  t: "158 주의",       k: "warn" },
-      { v: JPY_RISK,  t: "162 청산 위험",  k: "risk" }
+      { v: JPY_RISK,  t: "162 청산 위험",  k: "risk" },
+      { v: JPY_PANIC, t: "164 발작 · 킬 스위치 ③", k: "panic" }
     ] : (SP5_CFG[a.id] ? SP5_CFG[a.id].lines : null), jpLab = "";   // v57: 미국채 10년물・미국 달러 지수・원/달러 환율 킬 스위치 기준선
     if(jpLv){
       var jpLast = -99, jpX = padL + 86;      // 왼쪽 위 확대 버튼(+ − ⤢)을 지나친 자리에 글자를 둔다
@@ -12210,7 +12248,7 @@
     /* JP vs KR 30Y — 일본 30년물 기준값·지금 값 */
     var vJ = document.getElementById("vJ30Now");
     if(vJ) vJ.textContent = spNowTextOf(findAssetById("jpkr30y"));
-    var jIn = { j30Warn: Number(JP30_TH.warn).toFixed(2), j30Risk: Number(JP30_TH.risk).toFixed(2) };
+    var jIn = { j30Warn: Number(JP30_TH.warn).toFixed(2), j30Risk: Number(JP30_TH.risk).toFixed(2), j30Panic: Number(JP30_TH.panic).toFixed(2) };
     for(spId in jIn){
       if(!Object.prototype.hasOwnProperty.call(jIn, spId)) continue;
       var jEl = document.getElementById(spId);
@@ -12228,11 +12266,12 @@
     if(p) p.value = String(SP_TH.panic);
     var sm = document.getElementById("spMsg");
     if(sm) sm.textContent = "저장됨 · 안정 <" + SP_TH.warn + " · 경계 <" + SP_TH.risk + " · 위험 <" + SP_TH.panic + "bp ≤ 발작";
-    var jw = document.getElementById("j30Warn"), jr = document.getElementById("j30Risk");
+    var jw = document.getElementById("j30Warn"), jr = document.getElementById("j30Risk"), jp = document.getElementById("j30Panic");
     if(jw) jw.value = Number(JP30_TH.warn).toFixed(2);
     if(jr) jr.value = Number(JP30_TH.risk).toFixed(2);
+    if(jp) jp.value = Number(JP30_TH.panic).toFixed(2);
     var jm = document.getElementById("j30Msg");
-    if(jm) jm.textContent = "저장됨 · 안정 <" + Number(JP30_TH.warn).toFixed(2) + "% · 주의 " + Number(JP30_TH.warn).toFixed(2) + "~ · 위험 " + Number(JP30_TH.risk).toFixed(2) + "% ≤";
+    if(jm) jm.textContent = "저장됨 · 안정 <" + Number(JP30_TH.warn).toFixed(2) + "% · 주의 " + Number(JP30_TH.warn).toFixed(2) + "~" + Number(JP30_TH.risk).toFixed(2) + " · 위험 " + Number(JP30_TH.risk).toFixed(2) + "~" + Number(JP30_TH.panic).toFixed(2) + " · 발작 " + Number(JP30_TH.panic).toFixed(2) + "% ≤";
     syncSettingsUI();
     var b = document.getElementById("setbtn");
     if(b) b.setAttribute("aria-expanded", "true");
@@ -12412,7 +12451,7 @@
       if(["spWarn", "spRisk", "spPanic"].indexOf(t.id) >= 0){
         if(spT) clearTimeout(spT);
         spT = setTimeout(function(){ spT = 0; try{ spPreview(); }catch(err){} }, 220);
-      }else if(["j30Warn", "j30Risk"].indexOf(t.id) >= 0){
+      }else if(["j30Warn", "j30Risk", "j30Panic"].indexOf(t.id) >= 0){
         if(spT) clearTimeout(spT);
         spT = setTimeout(function(){ spT = 0; try{ j30Preview(); }catch(err){} }, 220);
       }
@@ -12423,7 +12462,7 @@
       if(!t || !t.id) return;
       if(["spWarn", "spRisk", "spPanic"].indexOf(t.id) >= 0){
         e.preventDefault(); try{ t.blur(); }catch(err){} spSave();
-      }else if(["j30Warn", "j30Risk"].indexOf(t.id) >= 0){
+      }else if(["j30Warn", "j30Risk", "j30Panic"].indexOf(t.id) >= 0){
         e.preventDefault(); try{ t.blur(); }catch(err){} j30Save();
       }
     });
