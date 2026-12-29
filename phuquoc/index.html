@@ -267,6 +267,55 @@ footer b{color:var(--navy)}
 .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px); background:var(--navy); color:#fff; padding:12px 18px; border-radius:999px; font-size:15px; font-weight:700; opacity:0; pointer-events:none; transition:all .22s; z-index:99; box-shadow:0 8px 30px rgba(0,0,0,.25); max-width:90vw; text-align:center}
 .toast.show{opacity:1; transform:translate(-50%,0)}
 
+/* ---------- eSIM guide ---------- */
+.esim-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px}
+.ecard{background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:16px; box-shadow:var(--shadow); min-width:0}
+.ecard.full{grid-column:1/-1}
+.ecard.hot{border:2px solid var(--gold); background:linear-gradient(180deg,#FFFDF8 0%,#FCF4E2 100%)}
+.ehead{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+.eno{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--navy); color:#fff; font-size:15px; font-weight:800; flex:0 0 auto}
+.ecard h3{margin:0; font-size:19px; color:var(--navy); line-height:1.3; letter-spacing:-.02em}
+.ebody{margin:0; font-size:15.5px; line-height:1.65}
+.ebody b{color:var(--navy)}
+.etime{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:2px 0 10px}
+.et{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:11px 13px; min-width:0}
+.etlbl{display:inline-block; font-size:12.5px; font-weight:800; color:var(--gold-deep); background:var(--gold-soft); border-radius:999px; padding:1px 9px; margin-bottom:4px; line-height:1.5}
+.et .etbig{display:block; font-size:19px; font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.3; font-variant-numeric:tabular-nums}
+.et small{display:block; font-size:13.5px; color:var(--muted); line-height:1.55; margin-top:3px; font-weight:600}
+.et small b{color:var(--navy)}
+.echips{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 8px}
+.echip{display:inline-block; font-size:14px; font-weight:800; color:var(--navy); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; white-space:nowrap}
+.echip b{color:var(--gold-deep)}
+.enote{margin:0 0 10px; font-size:14.5px; color:var(--muted); line-height:1.55}
+.enote b{color:var(--navy)}
+.ekeys{display:inline-block; font-size:18px; font-weight:800; color:#fff; background:var(--navy); border-radius:8px; padding:1px 10px; letter-spacing:.04em; vertical-align:1px; font-variant-numeric:tabular-nums}
+.ewarn{margin:10px 0 0; background:var(--coral-soft); border:1.5px solid #E5B79D; border-radius:12px; padding:10px 12px; font-size:14.5px; line-height:1.55}
+.ewarn b{color:#8E3A22}
+.eitem{margin-top:12px}
+.eitem.first{margin-top:0}
+.elbl{display:inline-block; font-size:12.5px; font-weight:800; color:var(--gold-deep); letter-spacing:.02em; margin-bottom:5px}
+.epath{display:block; background:var(--navy); color:#fff; border-radius:12px; padding:9px 12px; font-size:15px; font-weight:800; line-height:1.55; overflow-wrap:anywhere}
+.eitem p{margin:6px 0 0; font-size:14.5px; line-height:1.55}
+.eitem p b{color:var(--navy)}
+.eitem p small{display:block; font-size:13px; color:var(--muted); font-weight:700; margin-top:2px}
+.etip{margin-top:12px; background:var(--gold-soft); border:1.5px solid #EBD9AE; border-radius:12px; padding:10px 12px; font-size:14.5px; line-height:1.55}
+.etip b{color:var(--navy)}
+.etip .etip-h{display:block; color:var(--gold-deep); font-weight:800; margin-bottom:2px}
+.egrid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.ebox{background:var(--paper); border:1.5px solid var(--line-2); border-radius:14px; padding:11px 12px; min-width:0}
+.ebox .ebh{display:block; font-size:15.5px; color:var(--navy); margin-bottom:3px}
+.ebox p{margin:0; font-size:14.5px; line-height:1.55}
+.ebox p b{color:var(--navy)}
+.ebox.alarm{background:var(--coral-soft); border-color:#E5B79D}
+.ebox.alarm .ebh{color:#8E3A22}
+@media (max-width:860px){
+  .egrid3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .esim-grid{grid-template-columns:minmax(0,1fr)}
+  .etime{grid-template-columns:minmax(0,1fr)}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:620px){
   table.stack{display:block; min-width:0; width:100%}
@@ -356,6 +405,7 @@ footer b{color:var(--navy)}
 <nav class="qnav" aria-label="빠른 이동">
   <div class="in">
     <a href="#cautions">⚠ 주의사항</a>
+    <a href="#esim">📶 eSIM·로밍</a>
     <a href="#flights">항공권</a>
     <a href="#stay">숙소 상세</a>
     <a href="#shuttle">공항 셔틀</a>
@@ -388,6 +438,88 @@ footer b{color:var(--navy)}
       <li><b>비엣젯 위탁수하물</b> — 이번 예약은 <b>위탁 20kg 포함</b>(단일 예약권) · 초과 수하물은 출국 전 온라인 사전 추가</li>
       <li><b>수돗물 음용 금지</b> — 양치·음용은 생수·리조트 정수물 사용</li>
     </ol>
+  </div>
+</section>
+
+<!-- ============================ eSIM & ROAMING ============================ -->
+<section id="esim" class="wrap" style="padding-top:28px">
+  <div class="sec-head"><span class="sec-no">PREP</span><h2>📶 eSIM 신청 · 갤럭시/아이폰 등록 · 로밍 주의</h2></div>
+  <p class="sub">가족 누구나 그대로 따라 하면 됩니다. <b>출발 3~7일 전 구매 → 출발 하루 전 한국 Wi-Fi에서 QR 등록</b> 순서만 기억하세요.</p>
+
+  <div class="esim-grid">
+
+    <!-- ① 언제 신청? -->
+    <div class="ecard full hot">
+      <div class="ehead"><span class="eno">1</span><h3>언제 신청? — 3~7일 전 구매 · 하루 전 QR 등록</h3></div>
+      <div class="etime">
+        <div class="et">
+          <span class="etlbl">구매</span>
+          <span class="etbig">1/12(화) ~ 1/16(토)</span>
+          <small>출발 3~7일 전 · Trip.com에서 <b>Viettel 5G eSIM (매일 5GB)</b> 구매</small>
+        </div>
+        <div class="et">
+          <span class="etlbl">QR 등록</span>
+          <span class="etbig">1/17(일) ~ 1/18(월)</span>
+          <small>출발 하루 전 · <b>한국 Wi-Fi</b>에서 미리 QR 등록</small>
+        </div>
+      </div>
+      <div class="echips">
+        <span class="echip">1인 최저 <b>3,794원~</b></span>
+        <span class="echip">3인 약 <b>11,400원~</b></span>
+        <span class="echip">Viettel 5G · 매일 5GB</span>
+      </div>
+      <p class="enote">AI 통역 · 카카오톡 · Grab · 지도 정도 쓰면 하루 <b>1GB</b>면 충분해요.</p>
+      <a class="btn pri" href="https://kr.trip.com/things-to-do/experiences/phuquocisland-simcard/" target="_blank" rel="noopener">Trip.com eSIM 보기 ↗</a>
+    </div>
+
+    <!-- ② 공통 확인 -->
+    <div class="ecard full">
+      <div class="ehead"><span class="eno">2</span><h3>출발 전 공통 확인 — 내 폰 EID 번호</h3></div>
+      <p class="ebody">전화 키패드에 <b class="ekeys">*#06#</b> 입력 → 화면에 뜨는 <b>EID</b> 번호를 확인하세요. eSIM 신청·등록 때 필요합니다.</p>
+      <p class="ewarn">⚠️ <b>QR 코드 삭제 금지!</b> — QR 코드는 한 번 등록한 뒤 삭제하면 재등록이 안 되는 상품이 많습니다. 등록해도 QR 캡처·사진은 지우지 말고 보관하세요.</p>
+    </div>
+
+    <!-- ③ 갤럭시 -->
+    <div class="ecard">
+      <div class="ehead"><span class="eno">3</span><h3>갤럭시(삼성) 등록 · 데이터 로밍 OFF</h3></div>
+      <div class="eitem first">
+        <span class="elbl">등록 · 한국에서</span>
+        <div class="epath">설정 → 연결 → SIM 관리자 → eSIM 추가 → QR 스캔</div>
+        <p>이름은 <b>베트남</b>으로 지정. 도착 전까지는 데이터 <b>한국 유심</b> 유지 · 데이터 로밍 <b>OFF</b></p>
+      </div>
+      <div class="eitem">
+        <span class="elbl">로밍 OFF 위치</span>
+        <div class="epath">설정 → 연결 → 해외 로밍 → 데이터 로밍 → 끄기</div>
+        <p>(또는 <b>모바일 네트워크 → 데이터 로밍</b>)</p>
+      </div>
+      <div class="etip"><span class="etip-h">💡 갤럭시 팁</span>갤럭시는 <b>데이터 로밍</b> 스위치가 <b>공통 1개</b>인 모델이 많아요 → 도착 후 <b>모바일 데이터 = 베트남 eSIM</b> 선택 + <b>데이터 로밍 ON</b>. 확실히 막으려면 출발 전 통신사 앱에서 무료 <b>해외 데이터 로밍 차단</b>을 신청하세요. (문자는 정상 수신!)</div>
+    </div>
+
+    <!-- ④ 아이폰 -->
+    <div class="ecard">
+      <div class="ehead"><span class="eno">4</span><h3>아이폰 등록 · 데이터 로밍 OFF</h3></div>
+      <div class="eitem first">
+        <span class="elbl">등록 · 한국에서</span>
+        <div class="epath">설정 → 셀룰러 → eSIM 추가 → QR 스캔</div>
+        <p>레이블은 <b>베트남</b>. 도착 전까지는 <b>한국 회선</b> 데이터 유지 · <b>베트남 eSIM</b> 데이터 로밍 <b>OFF</b></p>
+      </div>
+      <div class="eitem">
+        <span class="elbl">도착 후</span>
+        <div class="epath">셀룰러 데이터 → 베트남 eSIM 선택</div>
+        <p><b>한국 회선</b> → 데이터 로밍 <b>OFF</b> · <b>베트남 eSIM</b> → 데이터 로밍 <b>ON</b><small>아이폰은 회선별로 따로 끄고 켤 수 있어요!</small></p>
+      </div>
+    </div>
+
+    <!-- ⑤ 도착 후 · 귀국 후 · 전화요금 -->
+    <div class="ecard full">
+      <div class="ehead"><span class="eno">5</span><h3>도착 후 · 귀국 후 · 전화요금 주의</h3></div>
+      <div class="egrid3">
+        <div class="ebox"><span class="ebh">📡 안 잡히면</span><p>비행기 모드 <b>10초</b> 켰다 끄기</p></div>
+        <div class="ebox alarm"><span class="ebh">📞 전화요금 주의</span><p>한국 번호로 <b>일반 전화 수신·발신 금지</b> (분당 수백~2천 원대 부과)<br>문자(카드 승인·인증 SMS)는 <b>무료 수신</b><br>통화는 무조건 <b>카카오톡 보이스톡</b> (eSIM 데이터로 무료!)</p></div>
+        <div class="ebox"><span class="ebh">✈️ 귀국 후</span><p>모바일 데이터를 <b>한국 유심</b>으로 복귀 → <b>베트남 eSIM</b> 사용 안 함 → <b>삭제</b></p></div>
+      </div>
+    </div>
+
   </div>
 </section>
 
