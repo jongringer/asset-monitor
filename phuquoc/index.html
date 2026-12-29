@@ -261,6 +261,16 @@ footer b{color:var(--navy)}
 .toast.show{opacity:1; transform:translate(-50%,0)}
 
 /* ---------- responsive ---------- */
+@media (max-width:620px){
+  table.stack{display:block; min-width:0; width:100%}
+  table.stack thead{display:none}
+  table.stack tbody{display:block}
+  table.stack tr{display:block; padding:10px 12px; border-bottom:1px solid var(--line-2)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{display:block; border:0; padding:2px 0; white-space:normal; text-align:left}
+  table.stack td[data-label]:before{content:attr(data-label); display:inline-block; font-size:12px; font-weight:800; color:var(--gold-deep); background:var(--paper-2); border-radius:999px; padding:1px 8px; margin:4px 6px 2px 0; vertical-align:1px}
+  table.stack td.amt{white-space:normal}
+}
 @media (max-width:860px){
   .flights{grid-template-columns:minmax(0,1fr)}
   .stay-gallery{grid-template-columns:minmax(0,1fr)}
@@ -463,23 +473,23 @@ footer b{color:var(--navy)}
     </div>
 
     <div class="tblwrap">
-      <table>
+      <table class="stack">
         <thead><tr><th>판매처</th><th>3박 총액 (성인 3인 · 세금 포함)</th><th>포함 · 조건</th></tr></thead>
         <tbody>
           <tr class="best">
             <td><b>공식 예약엔진</b> (리조트) <span class="best-chip">최저가</span></td>
-            <td class="amt">2,349,250원</td>
-            <td>조식 · 애프터눈 티 · 매일 칵테일 1잔 · 무료 공항셔틀 · <b>1/5 전 무료취소</b> · 지금 결제 · <b>1채 남음</b></td>
+            <td class="amt" data-label="3박 총액">2,349,250원</td>
+            <td data-label="포함 · 조건">조식 · 애프터눈 티 · 매일 칵테일 1잔 · 무료 공항셔틀 · <b>1/5 전 무료취소</b> · 지금 결제 · <b>1채 남음</b></td>
           </tr>
           <tr>
             <td><b>Agoda</b></td>
-            <td class="amt">2,438,238원</td>
-            <td>조식 포함 · 환불불가 · 1채 남음 (1박당 812,746원 × 3박 환산)</td>
+            <td class="amt" data-label="3박 총액">2,438,238원</td>
+            <td data-label="포함 · 조건">조식 포함 · 환불불가 · 1채 남음 (1박당 812,746원 × 3박 환산)</td>
           </tr>
           <tr>
             <td><b>Booking.com</b></td>
-            <td class="amt">2,730,369원</td>
-            <td>정가 3,212,199원에서 15% 할인 · 조식 · 환불불가 · 1/12까지 1회 일정변경 · 숙소 결제 · 1채 남음</td>
+            <td class="amt" data-label="3박 총액">2,730,369원</td>
+            <td data-label="포함 · 조건">정가 3,212,199원에서 15% 할인 · 조식 · 환불불가 · 1/12까지 1회 일정변경 · 숙소 결제 · 1채 남음</td>
           </tr>
         </tbody>
       </table>
@@ -658,43 +668,43 @@ footer b{color:var(--navy)}
     </div>
 
     <div class="tblwrap">
-      <table>
+      <table class="stack">
         <thead><tr><th>구분</th><th>내용</th><th>금액 (3인)</th></tr></thead>
         <tbody>
           <tr>
             <td><b>DAY 1</b><br>1/19(화)</td>
-            <td>항공 3인 + 숙소 3박 (공식 최저가 2,349,250원 + 항공료)</td>
-            <td><span class="amt-opt" data-f="VJ">비엣젯 3,368,950원</span><br><span class="amt-opt" data-f="LJ">진에어 4,136,650원</span></td>
+            <td data-label="내용">항공 3인 + 숙소 3박 (공식 최저가 2,349,250원 + 항공료)</td>
+            <td data-label="금액 (3인)"><span class="amt-opt" data-f="VJ">비엣젯 3,368,950원</span><br><span class="amt-opt" data-f="LJ">진에어 4,136,650원</span></td>
           </tr>
           <tr>
             <td><b>DAY 1</b></td>
-            <td>비자 / 관광세 / 공항 셔틀</td>
-            <td class="amt">0원</td>
+            <td data-label="내용">비자 / 관광세 / 공항 셔틀</td>
+            <td class="amt" data-label="금액 (3인)">0원</td>
           </tr>
           <tr>
             <td><b>DAY 1</b><br>(선택)</td>
-            <td>전용차 7인승 400,000 VND (공항↔리조트 편도) — 셔틀 시간이 안 맞을 때</td>
-            <td>약 <b>20,500원</b><br><span style="color:var(--muted)">22:00~06:00 야간 약 30,800원</span></td>
+            <td data-label="내용">전용차 7인승 400,000 VND (공항↔리조트 편도) — 셔틀 시간이 안 맞을 때</td>
+            <td data-label="금액 (3인)">약 <b>20,500원</b><br><span style="color:var(--muted)">22:00~06:00 야간 약 30,800원</span></td>
           </tr>
           <tr>
             <td><b>DAY 2</b><br>1/20(수)</td>
-            <td>비치 레스토랑 저녁 12만 + 스파 10만</td>
-            <td class="amt">220,000원</td>
+            <td data-label="내용">비치 레스토랑 저녁 12만 + 스파 10만</td>
+            <td class="amt" data-label="금액 (3인)">220,000원</td>
           </tr>
           <tr>
             <td><b>DAY 3</b><br>1/21(목)</td>
-            <td>안토이 3섬 스노클링 호핑투어 3인 14만 + 저녁·간식 8만</td>
-            <td class="amt">220,000원</td>
+            <td data-label="내용">안토이 3섬 스노클링 호핑투어 3인 14만 + 저녁·간식 8만</td>
+            <td class="amt" data-label="금액 (3인)">220,000원</td>
           </tr>
           <tr>
             <td><b>DAY 4</b><br>1/22(금)</td>
-            <td>킹콩마트 8만 + 식사·eSIM·보험 7만</td>
-            <td class="amt">150,000원</td>
+            <td data-label="내용">킹콩마트 8만 + 식사·eSIM·보험 7만</td>
+            <td class="amt" data-label="금액 (3인)">150,000원</td>
           </tr>
           <tr class="best">
             <td><b>합계</b><br>(보증금 제외)</td>
-            <td>현지 경비 590,000원 포함</td>
-            <td><span class="amt-opt" data-f="VJ">비엣젯 3,958,950원<br><small>1인 약 132.0만 원</small></span><br><br><span class="amt-opt" data-f="LJ">진에어 4,726,650원<br><small>1인 약 157.6만 원</small></span></td>
+            <td data-label="내용">현지 경비 590,000원 포함</td>
+            <td data-label="금액 (3인)"><span class="amt-opt" data-f="VJ">비엣젯 3,958,950원<br><small>1인 약 132.0만 원</small></span><br><br><span class="amt-opt" data-f="LJ">진에어 4,726,650원<br><small>1인 약 157.6만 원</small></span></td>
           </tr>
         </tbody>
       </table>
