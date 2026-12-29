@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jongringer.github.io/asset-monitor/phuquoc/">
 <meta property="og:title" content="푸꾸옥 가족여행 3박 4일 · 2027.01.19(화)~22(금) · 세일링 클럽 3BR 풀빌라">
-<meta property="og:description" content="인천 출발 푸꾸옥 3박 4일 · 성인 3인 · 1인 1침실 285㎡ 풀빌라 · 풀빌라 휴양 + 3섬 호핑 & 혼똔섬 케이블카·아쿠아토피아 콤보 · 3인 총예산 436.8만~ · 무료 공항셔틀 · 하루별 일정·지도·준비물 체크">
+<meta property="og:description" content="인천 출발 푸꾸옥 3박 4일 · 성인 3인 · 1인 1침실 285㎡ 풀빌라 · 풀빌라 휴양 + 3섬 호핑 & 혼똔섬 케이블카·아쿠아토피아 콤보 · 비엣젯 왕복 확정 · 3인 총예산 436.8만 원 · 무료 공항셔틀 · 하루별 일정·지도·준비물 체크">
 <meta property="og:image" content="https://jongringer.github.io/asset-monitor/phuquoc/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -88,7 +88,7 @@ h3{letter-spacing:-.02em}
 .pill.g{background:var(--ok-soft); color:var(--ok)}
 
 /* ---------- flight cards ---------- */
-.flights{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+.flights{display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
 .fcard{position:relative; background:var(--card); border:2px solid var(--line); border-radius:20px; padding:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:9px; text-align:left; min-width:0}
 .fcard .tag{display:inline-block; font-size:13px; font-weight:800; letter-spacing:.02em; padding:3px 10px; border-radius:999px; background:var(--gold-soft); color:var(--gold-deep); align-self:flex-start}
 .fcard h3{margin:2px 0 0; font-size:21px; color:var(--navy); line-height:1.3}
@@ -103,13 +103,9 @@ h3{letter-spacing:-.02em}
 .fcard .total-mini span{font-size:13px; font-weight:800; color:var(--gold-deep); width:100%}
 .fcard .total-mini b{font-size:21px; color:var(--navy); letter-spacing:-.02em}
 .fcard .total-mini em{font-style:normal; font-size:13.5px; color:var(--muted); font-weight:700}
-.fcard .pick{margin-top:auto; border:1.5px solid var(--navy); background:var(--card); color:var(--navy); border-radius:12px; padding:10px 12px; font-weight:800; font-size:15px; text-align:center}
-.fcard.selected{border-color:var(--navy); box-shadow:0 0 0 3px rgba(20,33,61,.12), var(--shadow)}
-.fcard.selected .pick{background:var(--navy); color:#fff}
-.fcard.selected:after{content:"선택됨"; position:absolute; right:14px; top:14px; font-size:12.5px; font-weight:800; background:var(--gold); color:#fff; padding:2px 9px; border-radius:999px}
-.fcard.selected .tag{max-width:calc(100% - 72px)}
-.cmp-strip{margin-top:12px; background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:11px 14px; font-size:15px; color:var(--ink)}
-.cmp-strip b{color:var(--navy)}
+.fcard.confirmed{border-color:var(--navy); box-shadow:0 0 0 3px rgba(20,33,61,.12), var(--shadow); max-width:720px}
+.confirm-strip{margin-top:12px; background:var(--ok-soft); border:1.5px solid #BFDCCB; border-radius:14px; padding:11px 14px; font-size:15px; color:var(--ink)}
+.confirm-strip b{color:var(--navy)}
 
 /* ---------- stay ---------- */
 .stay-card{background:var(--card); border:1.5px solid var(--line); border-radius:22px; padding:18px; box-shadow:var(--shadow)}
@@ -149,8 +145,6 @@ td b{color:var(--navy)}
 tr:last-child td{border-bottom:0}
 tr.best td{background:var(--gold-soft)}
 .amt{font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:800; color:var(--navy)}
-.amt-opt{opacity:.5; display:inline-block; padding:0 4px; border-radius:6px}
-.amt-opt.on{opacity:1; background:var(--gold-soft); font-weight:800; color:var(--navy)}
 .best-chip{display:inline-block; font-size:12px; font-weight:800; background:var(--navy); color:#fff; border-radius:999px; padding:1px 8px; margin-left:4px; vertical-align:1px}
 
 /* shuttle */
@@ -328,7 +322,7 @@ footer b{color:var(--navy)}
 <div class="wrap hero">
   <div class="kicker">2027. 01. 19(화) ~ 01. 22(금) · 3박 4일 (인천 귀국 1/23 새벽)</div>
   <h1>푸꾸옥 3박 4일,<br><em>2027. 1. 19(화)</em> ~ <em>1. 22(금)</em></h1>
-  <p class="lede">베트남 푸꾸옥 서남부 롱비치의 <b>세일링 클럽 시그니처 리조트</b>, 285㎡ 3베드룸 전용 풀빌라에서 보내는 가족여행입니다. <b>성인 3인 · 1인 1침실</b>로 사용하며, 일정은 <b>거의 숙소 안에서 휴양</b>하고 3일차에는 <b>안토이 3섬 스피드보트 호핑 + 혼똔섬 해상 케이블카 + 아쿠아토피아 워터파크 + 점심 뷔페 + 선셋타운 키스브릿지</b> 올인원 콤보로 나갑니다. 비엣젯 항공(예약 확정) 기준 3인 총예산은 <b>4,367,897원</b>이고, 항공 카드를 누르면 3인 총예산과 1일차·4일차 공항 셔틀 안내가 바로 바뀝니다.</p>
+  <p class="lede">베트남 푸꾸옥 서남부 롱비치의 <b>세일링 클럽 시그니처 리조트</b>, 285㎡ 3베드룸 전용 풀빌라에서 보내는 가족여행입니다. <b>성인 3인 · 1인 1침실</b>로 사용하며, 일정은 <b>거의 숙소 안에서 휴양</b>하고 3일차에는 <b>안토이 3섬 스피드보트 호핑 + 혼똔섬 해상 케이블카 + 아쿠아토피아 워터파크 + 점심 뷔페 + 선셋타운 키스브릿지</b> 올인원 콤보로 나갑니다. 비엣젯 항공(예약 확정) 기준 3인 총예산은 <b>4,367,897원</b>(1인 약 145.6만 원)이고, 인천공항 출발은 <b>1/18(월) 밤</b>, 귀국은 <b>1/23(토) 새벽 01:20</b>입니다.</p>
 
   <figure class="hero-fig">
     <img src="img/hero.jpg" alt="세일링 클럽 시그니처 리조트 푸꾸옥 — 시그니처 3베드룸 풀빌라의 전용 수영장과 야자수" width="1600" height="900" fetchpriority="high">
@@ -354,7 +348,7 @@ footer b{color:var(--navy)}
 <nav class="qnav" aria-label="빠른 이동">
   <div class="in">
     <a href="#cautions">⚠ 주의사항</a>
-    <a href="#flights">항공 비교</a>
+    <a href="#flights">항공권</a>
     <a href="#stay">숙소 상세</a>
     <a href="#shuttle">공항 셔틀</a>
     <a href="#days">하루별 일정</a>
@@ -391,12 +385,12 @@ footer b{color:var(--navy)}
 
 <!-- ============================ 01. FLIGHTS ============================ -->
 <section id="flights" class="wrap">
-  <div class="sec-head"><span class="sec-no">01</span><h2>항공편 — 비엣젯 예약 확정 · 진에어 참고 비교 (인천 ↔ 푸꾸옥 직항 왕복)</h2></div>
-  <p class="sub">2027-01-19(화) 인천(ICN) 출발 → 01-22(금) 푸꾸옥(PQC) 출발 · <b>성인 3인 왕복 총액</b>(세금 포함 · 2026-12-29 기준). 비엣젯은 <b>Trip.com 예약 확정</b>(1,234,200원 · 위탁 20kg 포함), 진에어는 참고 비교가입니다. 카드를 누르면 <b>3인 총예산 · 1일차/4일차 일정 · 공항 셔틀 시간</b>이 그 항공편 기준으로 바로 바뀝니다.</p>
+  <div class="sec-head"><span class="sec-no">01</span><h2>항공권 — 비엣젯(VietJet) 왕복 · 예약 확정 (인천 ↔ 푸꾸옥 직항)</h2></div>
+  <p class="sub">2027-01-19(화) 인천(ICN) 출발 → 01-22(금) 푸꾸옥(PQC) 출발 · <b>성인 3인 왕복 총액</b>(세금 포함 · 2026-12-29 기준). <b>Trip.com 예약 확정</b>(1,234,200원 · 위탁 20kg 포함)이며, 인천공항 출발은 <b>1/18(월) 밤</b>, 인천 귀국은 <b>1/23(토) 새벽 01:20</b>입니다.</p>
 
-  <div class="flights" id="flightCards">
-    <button class="fcard selected" data-flight="VJ" aria-pressed="true" type="button">
-      <span class="tag">① 예약 확정 · Trip.com · 새벽 출발</span>
+  <div class="flights">
+    <div class="fcard confirmed">
+      <span class="tag">예약 확정 · Trip.com · 새벽 출발</span>
       <h3>비엣젯 (VietJet) 왕복</h3>
       <div class="price">1,234,200원<small> 3인 총액 · 1인 411,400원</small></div>
       <div class="route-row"><b>가는 편</b><span>1/19(화) 02:20 인천 → 06:00 푸꾸옥 · 5시간 40분 (VJ979)</span></div>
@@ -408,29 +402,12 @@ footer b{color:var(--navy)}
         <li>인천 귀국 1/23(토) 새벽 01:20</li>
       </ul>
       <div class="total-mini"><span>3인 총예산</span><b>4,367,897원</b><em>1인 약 145.6만 원</em></div>
-      <span class="pick">이 항공으로 보기</span>
-    </button>
-
-    <button class="fcard" data-flight="LJ" aria-pressed="false" type="button">
-      <span class="tag">② 비교 참고 · 미예약 · 저녁 출국</span>
-      <h3>진에어 (Jin Air) 자사 왕복</h3>
-      <div class="price">1,787,400원<small> 3인 총액 · 1인 595,800원</small></div>
-      <div class="route-row"><b>가는 편</b><span>1/19(화) 17:05 인천 → 21:00 푸꾸옥 · 5시간 55분 (LJ135)</span></div>
-      <div class="route-row"><b>오는 편</b><span>1/22(금) 22:10 푸꾸옥 → 05:20(+1) 인천 · 5시간 10분 (LJ136)</span></div>
-      <ul>
-        <li>첫날 <b>21:00 도착</b> → 무료 셔틀 <b>23:00 픽업</b> (또는 전용차 약 20,500원 · 야간 약 30,800원) → 자정 전 체크인</li>
-        <li>마지막 날 무료 셔틀 <b>18:00 드롭</b> → 22:10 출발 → <b>마지막 날 온전</b> (오전·오후 모두 사용)</li>
-        <li>진에어 자사 왕복(LJ135 / LJ136) · <b>참고 비교용(미예약)</b> · 수하물 조건은 예약 전 확인</li>
-        <li>인천 귀국 1/23(토) 새벽 05:20</li>
-      </ul>
-      <div class="total-mini"><span>3인 총예산</span><b>4,921,097원</b><em>1인 약 164.0만 원</em></div>
-      <span class="pick">이 항공으로 보기</span>
-    </button>
+    </div>
   </div>
 
-  <div class="cmp-strip">비엣젯이 <b>553,200원 더 저렴</b> · 비엣젯은 <b>Trip.com에서 예약 확정</b>(위탁 20kg 포함)이고 진에어는 참고 비교입니다. 진에어는 <b>첫날 저녁 도착 · 마지막 날 온전</b>이라 1일차·4일차 일정이 다릅니다. 두 항공 모두 인천 귀국은 <b>1/23(토) 새벽</b>입니다.</div>
+  <div class="confirm-strip">✓ <b>확정 항공</b> · 비엣젯 VJ979 / VJ978 왕복 3인 <b>1,234,200원</b>(위탁 20kg 포함) · 무료 공항셔틀 <b>07:00 픽업 · 15:00 드롭</b> · 1일차·4일차 일정과 셔틀 시간표도 이 항공 기준입니다.</div>
 
-  <p class="note" style="margin-top:10px"><b>조회 조건과 주의</b> · 비엣젯 3인 총액은 Trip.com 예약 확정 운임(1,234,200원 · 위탁수하물 20kg 포함 · 세금 포함)이고, 진에어는 Google Flights에서 2027-01-19(화)→01-22(금) 인천(ICN)↔푸꾸옥(PQC) 왕복, 성인 3인, 직항으로 2026-12-29 조회한 참고가(1,787,400원)입니다. · 비엣젯은 1/19 02:20 출발이라 <b>1/18(월) 밤에 인천공항</b>으로 가야 합니다. · 푸꾸옥 현지 시각은 <b>한국보다 2시간 느립니다</b>(UTC+7).</p>
+  <p class="note" style="margin-top:10px"><b>조회 조건과 주의</b> · 비엣젯 3인 총액은 Trip.com 예약 확정 운임(1,234,200원 · 위탁수하물 20kg 포함 · 세금 포함)입니다. · 비엣젯은 1/19 02:20 출발이라 <b>1/18(월) 밤에 인천공항</b>으로 가야 합니다. · 푸꾸옥 현지 시각은 <b>한국보다 2시간 느립니다</b>(UTC+7).</p>
 </section>
 
 <!-- ============================ 02. STAY ============================ -->
@@ -520,17 +497,17 @@ footer b{color:var(--navy)}
         <div class="sh-box">
           <h4>공항 → 리조트 (픽업)</h4>
           <div class="sh-times" id="shIn">
-            <span class="sh-time" data-t="07:00">07:00</span><span class="sh-time" data-t="09:30">09:30</span><span class="sh-time" data-t="12:30">12:30</span><span class="sh-time" data-t="15:30">15:30</span><span class="sh-time" data-t="18:30">18:30</span><span class="sh-time" data-t="23:00">23:00</span>
+            <span class="sh-time cur" data-t="07:00">07:00</span><span class="sh-time" data-t="09:30">09:30</span><span class="sh-time" data-t="12:30">12:30</span><span class="sh-time" data-t="15:30">15:30</span><span class="sh-time" data-t="18:30">18:30</span><span class="sh-time" data-t="23:00">23:00</span>
           </div>
         </div>
         <div class="sh-box">
           <h4>리조트 → 공항 (드롭)</h4>
           <div class="sh-times" id="shOut">
-            <span class="sh-time" data-t="06:30">06:30</span><span class="sh-time" data-t="09:00">09:00</span><span class="sh-time" data-t="12:00">12:00</span><span class="sh-time" data-t="15:00">15:00</span><span class="sh-time" data-t="18:00">18:00</span><span class="sh-time" data-t="21:00">21:00</span>
+            <span class="sh-time" data-t="06:30">06:30</span><span class="sh-time" data-t="09:00">09:00</span><span class="sh-time" data-t="12:00">12:00</span><span class="sh-time cur" data-t="15:00">15:00</span><span class="sh-time" data-t="18:00">18:00</span><span class="sh-time" data-t="21:00">21:00</span>
           </div>
         </div>
       </div>
-      <div class="sh-now" id="shNow">지금 선택한 항공은 <b>비엣젯</b> — 공항→리조트 <b>07:00</b> 픽업 · 리조트→공항 <b>15:00</b> 드롭</div>
+      <div class="sh-now" id="shNow">확정 항공 <b>비엣젯 VJ979 / VJ978</b> — 공항→리조트 <b>07:00</b> 픽업 · 리조트→공항 <b>15:00</b> 드롭</div>
       <p class="note" style="margin-top:10px"><b>시간이 안 맞을 때 · 유료 전용차</b> — 7인승 VND 400,000/편도(약 <b>20,500원</b>, 4인·수하물 4) · <b>22:00~06:00 야간</b>은 VND 600,000(약 <b>30,800원</b>). 도착·출발이 늦거나 셔틀 시간과 어긋나면 프런트에 전용차를 요청하세요.</p>
     </div>
   </div>
@@ -539,7 +516,7 @@ footer b{color:var(--navy)}
 <!-- ============================ 03. DAYS ============================ -->
 <section id="days" class="wrap">
   <div class="sec-head"><span class="sec-no">03</span><h2>DAY 1 ~ DAY 4 하루별 일정 타임라인</h2></div>
-  <p class="sub">실측 구글맵 평점과 이동 시간(km)을 붙였습니다. <b>1일차와 4일차는 위에서 고른 항공편에 따라</b> 공항 도착·셔틀·출발 시간이 바뀝니다. 장소마다 <b>구글맵에서 열기</b> 버튼으로 바로 길찾기하세요.</p>
+  <p class="sub">실측 구글맵 평점과 이동 시간(km)을 붙였습니다. <b>1일차와 4일차는 확정 항공(비엣젯 VJ979 / VJ978) 기준</b>으로 공항 도착·셔틀·출발 시간을 짜 두었습니다. 장소마다 <b>구글맵에서 열기</b> 버튼으로 바로 길찾기하세요.</p>
 
   <div class="tabs" role="tablist" aria-label="일차 선택">
     <button class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="day1" type="button">1일차<small>1/19(화) 도착·야시장</small></button>
@@ -681,7 +658,7 @@ footer b{color:var(--navy)}
         <div><span>숙소 3박</span><b>2,340,557원</b></div>
         <div><span>현지 경비</span><b>793,140원</b></div>
       </div>
-      <div class="hint">보증금 2,000,000 VND(약 102,700원)은 체크아웃 시 환급되어 제외 · 전용차 이용 시 별도 · 항공 카드를 누르면 이 카드가 바뀝니다.</div>
+      <div class="hint">보증금 2,000,000 VND(약 102,700원)은 체크아웃 시 환급되어 제외 · 전용차 이용 시 별도 · 확정 항공(비엣젯) 기준입니다.</div>
     </div>
 
     <div class="tblwrap">
@@ -691,7 +668,7 @@ footer b{color:var(--navy)}
           <tr>
             <td><b>DAY 1</b><br>1/19(화)</td>
             <td data-label="내용">항공 3인 + 숙소 3박 (확정 숙소 2,340,557원 + 항공료)</td>
-            <td data-label="금액 (3인)"><span class="amt-opt" data-f="VJ">비엣젯 3,574,757원</span><br><span class="amt-opt" data-f="LJ">진에어 4,127,957원</span></td>
+            <td class="amt" data-label="금액 (3인)">3,574,757원</td>
           </tr>
           <tr>
             <td><b>DAY 1</b></td>
@@ -710,8 +687,13 @@ footer b{color:var(--navy)}
           </tr>
           <tr>
             <td><b>DAY 3</b><br>1/21(목)</td>
-            <td data-label="내용">Trip.com 올인원 콤보(3섬 호핑 + 혼똔섬 케이블카 + 아쿠아토피아 워터파크 + 점심 뷔페 + 키스브릿지) 3인 약 343,140원 + 저녁·간식 8만</td>
-            <td class="amt" data-label="금액 (3인)">423,140원</td>
+            <td data-label="내용"><b>Trip.com 올인원 콤보</b> — 3섬 스피드보트 호핑 + 혼똔섬 해상 케이블카 + 아쿠아토피아 워터파크 + 점심 뷔페 + 키스브릿지 (1인 최저 114,380원~ · 3인 약 <b>343,140원</b>)</td>
+            <td class="amt" data-label="금액 (3인)">343,140원</td>
+          </tr>
+          <tr>
+            <td><b>DAY 3</b><br>(식비)</td>
+            <td data-label="내용">저녁·간식 (3인)</td>
+            <td class="amt" data-label="금액 (3인)">80,000원</td>
           </tr>
           <tr>
             <td><b>DAY 4</b><br>1/22(금)</td>
@@ -721,13 +703,13 @@ footer b{color:var(--navy)}
           <tr class="best">
             <td><b>합계</b><br>(보증금 제외)</td>
             <td data-label="내용">현지 경비 793,140원 포함</td>
-            <td data-label="금액 (3인)"><span class="amt-opt" data-f="VJ">비엣젯 4,367,897원<br><small>1인 약 145.6만 원</small></span><br><br><span class="amt-opt" data-f="LJ">진에어 4,921,097원<br><small>1인 약 164.0만 원</small></span></td>
+            <td class="amt" data-label="금액 (3인)">4,367,897원<br><small style="color:var(--muted)">1인 약 145.6만 원</small></td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
-  <p class="note calc-foot"><b>참고</b> · 항공 3인 총액(비엣젯 Trip.com 확정 1,234,200원 / 진에어 참고 1,787,400원) + 숙소 3박(확정 ₫45,581,347.50 ≈ 2,340,557원 · 1 VND = 0.051349원) + 현지 경비(220,000 + 423,140 + 150,000 = 793,140원). DAY 3 올인원 콤보 3인 약 343,140원(1인 최저 114,380원~, Trip.com 타임 특가 표시가 기준 · 날짜별 변동) 포함이며, 해양공원·썬베드·샤워 등 소액(약 1.5~3.5천 원)은 별도입니다. DAY 2 스파는 현지 경비 안에서 조절하세요. 현지 경비는 예상치이니 여유분을 조금 더 두세요. · 환율·투어 요금은 변동됩니다.</p>
+  <p class="note calc-foot"><b>참고</b> · 항공 3인 총액(비엣젯 Trip.com 확정 1,234,200원 · 위탁 20kg 포함) + 숙소 3박(확정 ₫45,581,347.50 ≈ 2,340,557원 · 1 VND = 0.051349원) + 현지 경비(220,000 + 423,140 + 150,000 = 793,140원). DAY 3 올인원 콤보 3인 약 343,140원(1인 최저 114,380원~, Trip.com 타임 특가 표시가 기준 · 날짜별 변동) 포함이며, 해양공원·썬베드·샤워 등 소액(약 1.5~3.5천 원)은 별도입니다. DAY 2 스파는 현지 경비 안에서 조절하세요. 현지 경비는 예상치이니 여유분을 조금 더 두세요. · 환율·투어 요금은 변동됩니다.</p>
 
   <!-- FX / USD -->
   <div id="fx" class="fx-block">
@@ -796,7 +778,7 @@ footer b{color:var(--navy)}
 <!-- ============================ 07. SHARE ============================ -->
 <section id="share" class="wrap">
   <div class="sec-head"><span class="sec-no">07</span><h2>일정표 복사 · 링크 공유</h2></div>
-  <p class="sub">위에서 고른 항공 기준으로 텍스트 요약을 만들어 복사합니다. 카톡 가족방에 링크와 함께 붙여 넣기 좋습니다.</p>
+  <p class="sub">확정 일정(비엣젯 항공 기준)의 텍스트 요약을 만들어 복사합니다. 카톡 가족방에 링크와 함께 붙여 넣기 좋습니다.</p>
   <div class="actions">
     <button class="btn pri" id="btnCopyPlan" type="button">일정표 복사</button>
     <button class="btn" id="btnShare2" type="button">공유 링크 복사</button>
@@ -807,7 +789,7 @@ footer b{color:var(--navy)}
 
 <footer class="wrap">
   <p><b>푸꾸옥 가족여행 3박 4일 플래너 · 2027.01.19(화)~22(금) · 인천 출발 · 성인 3인</b></p>
-  <p>항공: 비엣젯 Trip.com 예약 확정 1,234,200원(2026-12-29) · 진에어는 Google Flights 2026-12-29 참고 조회 · 숙소: 세일링 클럽 시그니처 공식 예약엔진 예약 확정(₫45,581,347.50 ≈ 2,340,557원) · Agoda·Booking.com 2026-12-29 참고 조회 · 3일차 투어: Trip.com 올인원 콤보 2026-12-29 표시가 기준 · 환율: 100,000 VND = 5,135원 · 평점·이동 시간·거리: Google Maps 실측. 요금·운영 시간·환율·무비자 정책은 변동될 수 있으니 출발 전 공식 채널에서 다시 확인하세요.</p>
+  <p>항공: 비엣젯 Trip.com 예약 확정 1,234,200원(2026-12-29 · 위탁 20kg 포함) · 숙소: 세일링 클럽 시그니처 공식 예약엔진 예약 확정(₫45,581,347.50 ≈ 2,340,557원) · Agoda·Booking.com 2026-12-29 참고 조회 · 3일차 투어: Trip.com 올인원 콤보 2026-12-29 표시가 기준 · 환율: 100,000 VND = 5,135원 · 평점·이동 시간·거리: Google Maps 실측. 요금·운영 시간·환율·무비자 정책은 변동될 수 있으니 출발 전 공식 채널에서 다시 확인하세요.</p>
   <p>사진: Sailing Club Signature Resort Phu Quoc 공식 홈페이지(sc-signaturephuquoc.com).</p>
 </footer>
 
@@ -850,118 +832,63 @@ footer b{color:var(--navy)}
   };
 
   /* ---------- flight data ---------- */
-  var FLIGHT = {
-    VJ: { name:"비엣젯", air:1234200, stay:2340557, local:793140, pickup:"07:00", drop:"15:00" },
-    LJ: { name:"진에어", air:1787400, stay:2340557, local:793140, pickup:"23:00", drop:"18:00" }
-  };
+  var FLIGHT = { name:"비엣젯", air:1234200, stay:2340557, local:793140, pickup:"07:00", drop:"15:00" };
 
-  /* ---------- DAY 1 / DAY 4 per flight ---------- */
+  /* ---------- DAY 1 / DAY 4 (확정 항공 — 비엣젯 VJ979 / VJ978 기준) ---------- */
   var DAY1 = {
-    VJ: {
-      head: "1일차 · 1/19(화) · 비엣젯 새벽 출발 → 오전 도착",
-      lead: "<b>비엣젯 VJ979</b> 02:20 인천 출발 → <b>06:00 푸꾸옥 도착</b>. 무료 셔틀 07:00 픽업으로 아침 일찍 리조트에 도착해 첫날 오전부터 알차게 씁니다.",
-      items: [
-        { when:"06:00 · 현지 도착", what:"푸꾸옥 국제공항 (PQC)", star:"3.9",
-          desc:"인천 02:20 출발 → 06:00 도착(5시간 40분). 푸꾸옥은 <b>한국보다 2시간 느려</b> 현지 06:00 = 한국 시간 08:00입니다.",
-          meta:"입국심사 · 수하물 수취", map:MAP.pqc },
-        { when:"06:40–07:00", what:"입국 수속 · 무료 셔틀 승차",
-          desc:"입국 후 도착 게이트에서 무료 공항셔틀 기사가 <b>웰컴보드</b>로 기다립니다. <b>24시간 전 예약 필수</b>.",
-          meta:"공항 → 리조트 차량 <b>19분 · 10.1km</b> · 무료 셔틀 <b>07:00</b> 픽업" },
-        { when:"07:20–15:00", what:"세일링 클럽 시그니처 도착 · 짐 보관 · 조식·수영", star:"4.9",
-          desc:"체크인은 15:00. 프런트에 짐을 맡기고 조식(포함) 후 전용 풀에서 첫 수영을 합니다.",
-          meta:"무료 셔틀 07:00 픽업 · 리조트 차량 19분 · 10.1km", map:MAP.resort },
-        { when:"15:00–16:00", what:"체크인 — 시그니처 3베드룸 풀빌라 285㎡",
-          desc:"침실 3(킹 2 + 싱글 2) · 욕실 4 · 전용 풀 · 풀키친. <b>1인 1침실</b>로 사용합니다.",
-          meta:"체크인 15:00~24:00 · 보증금 2,000,000 VND 현금(약 102,700원) 환급" },
-        { when:"16:00–17:30", what:"애프터눈 티 &amp; 칵테일",
-          desc:"숙소 포함 혜택 — 애프터눈 티와 1인당 매일 칵테일 1잔. 장소·시간은 체크인 때 확인하세요.",
-          meta:"포함 혜택" },
-        { when:"18:00–21:00", what:"두옹동 야시장 투어 &amp; 해산물 맛집 저녁", star:"3.8",
-          desc:"푸꾸옥 시내 야시장을 돌며 해산물·분짱·꼬치 등 현지 음식을 맛봅니다(선택 일정). 그랩이나 차량으로 왕복하세요.",
-          meta:"차량 30분 · 14.2km · 예산은 DAY 3·4 식비와 함께 현지 경비에서 조절", map:MAP.night }
-      ],
-      note:"<b>비엣젯 도착일 기준</b> · 06:00 도착이라 첫날 오전부터 리조트를 씁니다. 원하면 저녁에 <b>두옹동 야시장 투어 &amp; 해산물 맛집</b>으로 나갑니다. 셔틀 시간이 안 맞거나 도착이 지연되면 전용차 7인승 400,000 VND(약 20,500원)를 요청하세요."
-    },
-    LJ: {
-      head: "1일차 · 1/19(화) · 진에어 저녁 출발 → 밤 도착",
-      lead: "<b>진에어 LJ135</b> 17:05 인천 출발 → <b>21:00 푸꾸옥 도착</b>. 무료 셔틀 23:00 픽업으로 리조트에 도착해 자정 전에 체크인합니다.",
-      items: [
-        { when:"21:00 · 현지 도착", what:"푸꾸옥 국제공항 (PQC)", star:"3.9",
-          desc:"인천 17:05 출발 → 21:00 도착(5시간 55분). 푸꾸옥은 <b>한국보다 2시간 느려</b> 현지 21:00 = 한국 시간 23:00입니다.",
-          meta:"입국심사 · 수하물 수취", map:MAP.pqc },
-        { when:"21:00–22:50", what:"입국 수속 · 공항 대기",
-          desc:"수하물을 찾고 도착 홀에서 셔틀을 기다립니다. 간단한 간식·환전은 공항에서.",
-          meta:"무료 셔틀 <b>23:00</b> 픽업 (24시간 전 예약 필수) · 또는 전용차" },
-        { when:"23:00–23:20", what:"무료 공항셔틀 → 리조트 (또는 전용차)",
-          desc:"23:00 정기 셔틀을 탑니다. 시간이 안 맞으면 유료 전용차 7인승 400,000 VND(약 20,500원 · 22:00~06:00 야간 600,000 VND ≈ 30,800원).",
-          meta:"공항 → 리조트 차량 <b>19분 · 10.1km</b>", map:MAP.resort },
-        { when:"23:20–24:00", what:"세일링 클럽 시그니처 체크인", star:"4.9",
-          desc:"자정 전 체크인(체크인 15:00~24:00). 시그니처 3베드룸 풀빌라 285㎡ — 침실 3 · 욕실 4 · 전용 풀. 도착하면 바로 휴식합니다.",
-          meta:"보증금 2,000,000 VND 현금(약 102,700원) 환급" }
-      ],
-      note:"<b>진에어 도착일 기준</b> · 첫날 밤은 이동과 체크인으로 마무리합니다. <b>두옹동 야시장 투어 &amp; 해산물 맛집</b>은 비엣젯 도착일(06:00)에만 선택 일정으로 넣었습니다(원하면 다른 날 저녁으로 옮길 수 있습니다)."
-    }
+    head: "1일차 · 1/19(화) · 비엣젯 새벽 출발 → 오전 도착",
+    lead: "<b>비엣젯 VJ979</b> 02:20 인천 출발 → <b>06:00 푸꾸옥 도착</b>. 무료 셔틀 07:00 픽업으로 아침 일찍 리조트에 도착해 첫날 오전부터 알차게 씁니다.",
+    items: [
+      { when:"06:00 · 현지 도착", what:"푸꾸옥 국제공항 (PQC)", star:"3.9",
+        desc:"인천 02:20 출발 → 06:00 도착(5시간 40분). 푸꾸옥은 <b>한국보다 2시간 느려</b> 현지 06:00 = 한국 시간 08:00입니다.",
+        meta:"입국심사 · 수하물 수취", map:MAP.pqc },
+      { when:"06:40–07:00", what:"입국 수속 · 무료 셔틀 승차",
+        desc:"입국 후 도착 게이트에서 무료 공항셔틀 기사가 <b>웰컴보드</b>로 기다립니다. <b>24시간 전 예약 필수</b>.",
+        meta:"공항 → 리조트 차량 <b>19분 · 10.1km</b> · 무료 셔틀 <b>07:00</b> 픽업" },
+      { when:"07:20–15:00", what:"세일링 클럽 시그니처 도착 · 짐 보관 · 조식·수영", star:"4.9",
+        desc:"체크인은 15:00. 프런트에 짐을 맡기고 조식(포함) 후 전용 풀에서 첫 수영을 합니다.",
+        meta:"무료 셔틀 07:00 픽업 · 리조트 차량 19분 · 10.1km", map:MAP.resort },
+      { when:"15:00–16:00", what:"체크인 — 시그니처 3베드룸 풀빌라 285㎡",
+        desc:"침실 3(킹 2 + 싱글 2) · 욕실 4 · 전용 풀 · 풀키친. <b>1인 1침실</b>로 사용합니다.",
+        meta:"체크인 15:00~24:00 · 보증금 2,000,000 VND 현금(약 102,700원) 환급" },
+      { when:"16:00–17:30", what:"애프터눈 티 &amp; 칵테일",
+        desc:"숙소 포함 혜택 — 애프터눈 티와 1인당 매일 칵테일 1잔. 장소·시간은 체크인 때 확인하세요.",
+        meta:"포함 혜택" },
+      { when:"18:00–21:00", what:"두옹동 야시장 투어 &amp; 해산물 맛집 저녁", star:"3.8",
+        desc:"푸꾸옥 시내 야시장을 돌며 해산물·분짱·꼬치 등 현지 음식을 맛봅니다(선택 일정). 그랩이나 차량으로 왕복하세요.",
+        meta:"차량 30분 · 14.2km · 예산은 DAY 3·4 식비와 함께 현지 경비에서 조절", map:MAP.night }
+    ],
+    note:"<b>비엣젯 도착일 기준</b> · 06:00 도착이라 첫날 오전부터 리조트를 씁니다. 원하면 저녁에 <b>두옹동 야시장 투어 &amp; 해산물 맛집</b>으로 나갑니다. 셔틀 시간이 안 맞거나 도착이 지연되면 전용차 7인승 400,000 VND(약 20,500원)를 요청하세요."
   };
 
   var DAY4 = {
-    VJ: {
-      head: "4일차 · 1/22(금) · 비엣젯 18:05 출발 → 1/23 새벽 인천",
-      lead: "<b>비엣젯 VJ978</b> 18:05 푸꾸옥 출발 → <b>1/23(토) 01:20 인천 도착</b>. 마지막 수영·체크아웃 → <b>로컬 점심/카페 &amp; 킹콩마트 시장/기념품 쇼핑</b> → 무료 셔틀 <b>15:00 드롭</b>으로 귀국합니다.",
-      items: [
-        { when:"08:00–10:00", what:"조식 · 마지막 수영",
-          desc:"리조트 조식 후 전용 풀에서 마지막 수영. 짐은 전날 밤에 대부분 싸 두세요.", meta:"포함 혜택" },
-        { when:"10:00–12:00", what:"짐 정리 · 샤워 · 체크아웃 준비",
-          desc:"여권·탑승권·보조배터리는 기내 가방에. 냉장고·풀키친에 남은 음식은 정리합니다.", meta:"체크아웃 12:00" },
-        { when:"12:00", what:"체크아웃 — 보증금 환급 확인",
-          desc:"보증금 <b>2,000,000 VND(약 102,700원)</b> 환급을 꼭 확인하세요. 짐을 챙겨 바로 이동합니다.",
-          meta:"보증금 2,000,000 VND ≈ 약 102,700원" },
-        { when:"12:15–12:40", what:"차량 23분 (11.3km) → 킹콩마트", star:"4.4",
-          desc:"푸꾸옥 시내 대형 마트. 그랩이나 차량으로 23분.",
-          meta:"차량 23분 · 11.3km · 운영 08:00~23:30", map:MAP.kingkong },
-        { when:"12:40–14:00", what:"킹콩마트 시장/기념품 쇼핑 &amp; 로컬 점심/카페",
-          desc:"정찰제 대형 마트에서 선물용 기념품 쇼핑(추천 BEST 6는 아래 05번 참고). 마트 안 식당·주변 로컬 식당이나 카페에서 점심.",
-          meta:"예산 80,000원 · 운영 08:00~23:30" },
-        { when:"14:00–14:25", what:"킹콩마트 → 리조트 복귀 (약 25분)",
-          desc:"리조트로 돌아와 짐을 찾고 셔틀 승차 준비.", meta:"리조트 복귀 약 25분" },
-        { when:"15:00–15:20", what:"무료 셔틀 → 푸꾸옥 공항",
-          desc:"리조트 → 공항 <b>15:00 드롭</b> 무료 셔틀(19분). 18:00 드롭은 18:05 출발편에는 늦습니다.",
-          meta:"무료 셔틀 15:00 · 19분" },
-        { when:"15:20–18:05", what:"공항 체크인 · 탑승",
-          desc:"탑승 수속, 면세점, 남은 동(VND) 정리.", meta:"비엣젯 VJ978" },
-        { when:"18:05 → 01:20(+1)", what:"푸꾸옥 출발 → 인천 1/23(토) 새벽 01:20 도착",
-          desc:"5시간 15분 비행. 인천 도착은 1/23(토) 새벽입니다.", meta:"인천 귀국 1/23 새벽" }
-      ],
-      note:"<b>비엣젯 18:05 출발 기준</b> · 무료 셔틀은 15:00 한 편만 쓸 수 있어 마지막 날 일정이 짧습니다. 쇼핑은 12:00~14:00에 몰아서 하세요."
-    },
-    LJ: {
-      head: "4일차 · 1/22(금) · 진에어 22:10 출발 → 1/23 새벽 인천",
-      lead: "<b>진에어 LJ136</b> 22:10 푸꾸옥 출발 → <b>1/23(토) 05:20 인천 도착</b>. 마지막 수영·체크아웃 → <b>로컬 점심/카페 &amp; 킹콩마트 시장/기념품 쇼핑</b> → 무료 셔틀 <b>18:00 드롭</b>이라 마지막 날 오전·오후를 온전히 씁니다.",
-      items: [
-        { when:"08:00–10:00", what:"조식 · 마지막 수영",
-          desc:"리조트 조식 후 전용 풀에서 마지막 수영. 레이트 체크아웃 가능 여부는 프런트에 문의하세요.", meta:"포함 혜택" },
-        { when:"10:00–12:00", what:"짐 정리 · 샤워",
-          desc:"짐은 체크아웃 후 프런트에 보관. 여권·탑승권·보조배터리는 기내 가방에.", meta:"체크아웃 12:00" },
-        { when:"12:00", what:"체크아웃 — 보증금 환급 확인 · 짐 보관",
-          desc:"보증금 <b>2,000,000 VND(약 102,700원)</b> 환급을 꼭 확인하세요. 짐은 프런트에 맡깁니다.",
-          meta:"보증금 2,000,000 VND ≈ 약 102,700원" },
-        { when:"12:30–12:55", what:"차량 23분 (11.3km) → 킹콩마트", star:"4.4",
-          desc:"푸꾸옥 시내 대형 마트. 그랩이나 차량으로 23분.",
-          meta:"차량 23분 · 11.3km · 운영 08:00~23:30", map:MAP.kingkong },
-        { when:"12:55–15:00", what:"킹콩마트 시장/기념품 쇼핑 &amp; 로컬 점심/카페",
-          desc:"정찰제 대형 마트에서 선물용 기념품 쇼핑(추천 BEST 6는 아래 05번 참고). 마트 안 식당·주변 로컬 식당이나 카페에서 점심.",
-          meta:"예산 80,000원 · 운영 08:00~23:30" },
-        { when:"15:00–15:30", what:"킹콩마트 → 리조트 복귀 (약 25분)",
-          desc:"리조트로 돌아와 짐 정리, 남는 시간은 풀·카페에서 마지막 여유.", meta:"리조트 복귀 약 25분" },
-        { when:"18:00–18:20", what:"무료 셔틀 → 푸꾸옥 공항",
-          desc:"리조트 → 공항 <b>18:00 드롭</b> 무료 셔틀(19분). 21:00 드롭은 22:10 출발편에 늦습니다.",
-          meta:"무료 셔틀 18:00 · 19분" },
-        { when:"18:20–22:10", what:"공항 체크인 · 저녁",
-          desc:"탑승 수속, 면세점, 저녁 식사, 남은 동(VND) 정리.", meta:"진에어 LJ136" },
-        { when:"22:10 → 05:20(+1)", what:"푸꾸옥 출발 → 인천 1/23(토) 새벽 05:20 도착",
-          desc:"5시간 10분 비행. 인천 도착은 1/23(토) 새벽입니다.", meta:"인천 귀국 1/23 새벽" }
-      ],
-      note:"<b>진에어 22:10 출발 기준</b> · 무료 셔틀 18:00 드롭이라 마지막 날 오후까지 여유롭습니다. 18:00 전에는 리조트에서 짐을 찾아 출발 준비를 마치세요."
-    }
+    head: "4일차 · 1/22(금) · 비엣젯 18:05 출발 → 1/23 새벽 인천",
+    lead: "<b>비엣젯 VJ978</b> 18:05 푸꾸옥 출발 → <b>1/23(토) 01:20 인천 도착</b>. 마지막 수영·체크아웃 → <b>로컬 점심/카페 &amp; 킹콩마트 시장/기념품 쇼핑</b> → 무료 셔틀 <b>15:00 드롭</b>으로 귀국합니다.",
+    items: [
+      { when:"08:00–10:00", what:"조식 · 마지막 수영",
+        desc:"리조트 조식 후 전용 풀에서 마지막 수영. 짐은 전날 밤에 대부분 싸 두세요.", meta:"포함 혜택" },
+      { when:"10:00–12:00", what:"짐 정리 · 샤워 · 체크아웃 준비",
+        desc:"여권·탑승권·보조배터리는 기내 가방에. 냉장고·풀키친에 남은 음식은 정리합니다.", meta:"체크아웃 12:00" },
+      { when:"12:00", what:"체크아웃 — 보증금 환급 확인",
+        desc:"보증금 <b>2,000,000 VND(약 102,700원)</b> 환급을 꼭 확인하세요. 짐을 챙겨 바로 이동합니다.",
+        meta:"보증금 2,000,000 VND ≈ 약 102,700원" },
+      { when:"12:15–12:40", what:"차량 23분 (11.3km) → 킹콩마트", star:"4.4",
+        desc:"푸꾸옥 시내 대형 마트. 그랩이나 차량으로 23분.",
+        meta:"차량 23분 · 11.3km · 운영 08:00~23:30", map:MAP.kingkong },
+      { when:"12:40–14:00", what:"킹콩마트 시장/기념품 쇼핑 &amp; 로컬 점심/카페",
+        desc:"정찰제 대형 마트에서 선물용 기념품 쇼핑(추천 BEST 6는 아래 05번 참고). 마트 안 식당·주변 로컬 식당이나 카페에서 점심.",
+        meta:"예산 80,000원 · 운영 08:00~23:30" },
+      { when:"14:00–14:25", what:"킹콩마트 → 리조트 복귀 (약 25분)",
+        desc:"리조트로 돌아와 짐을 찾고 셔틀 승차 준비.", meta:"리조트 복귀 약 25분" },
+      { when:"15:00–15:20", what:"무료 셔틀 → 푸꾸옥 공항",
+        desc:"리조트 → 공항 <b>15:00 드롭</b> 무료 셔틀(19분). 18:00 드롭은 18:05 출발편에는 늦습니다.",
+        meta:"무료 셔틀 15:00 · 19분" },
+      { when:"15:20–18:05", what:"공항 체크인 · 탑승",
+        desc:"탑승 수속, 면세점, 남은 동(VND) 정리.", meta:"비엣젯 VJ978" },
+      { when:"18:05 → 01:20(+1)", what:"푸꾸옥 출발 → 인천 1/23(토) 새벽 01:20 도착",
+        desc:"5시간 15분 비행. 인천 도착은 1/23(토) 새벽입니다.", meta:"인천 귀국 1/23 새벽" }
+    ],
+    note:"<b>비엣젯 18:05 출발 기준</b> · 무료 셔틀은 15:00 한 편만 쓸 수 있어 마지막 날 일정이 짧습니다. 쇼핑은 12:00~14:00에 몰아서 하세요."
   };
 
   function tlHtml(items){
@@ -975,10 +902,8 @@ footer b{color:var(--navy)}
     }).join("");
   }
 
-  var state = { flight: "VJ" };
-
-  function renderDay(f){
-    var d1 = DAY1[f], d4 = DAY4[f];
+  function renderDay(){
+    var d1 = DAY1, d4 = DAY4;
     $("#day1Head").textContent = d1.head;
     $("#day1Lead").innerHTML = d1.lead;
     $("#day1Tl").innerHTML = tlHtml(d1.items);
@@ -989,15 +914,15 @@ footer b{color:var(--navy)}
     $("#day4Note").innerHTML = d4.note;
   }
 
-  function renderShuttle(f){
-    var F = FLIGHT[f];
+  function renderShuttle(){
+    var F = FLIGHT;
     $$("#shIn .sh-time").forEach(function(el){ el.classList.toggle("cur", el.getAttribute("data-t") === F.pickup); });
     $$("#shOut .sh-time").forEach(function(el){ el.classList.toggle("cur", el.getAttribute("data-t") === F.drop); });
-    $("#shNow").innerHTML = "지금 선택한 항공은 <b>" + F.name + "</b> — 공항→리조트 <b>" + F.pickup + "</b> 픽업 · 리조트→공항 <b>" + F.drop + "</b> 드롭";
+    $("#shNow").innerHTML = "확정 항공 <b>" + F.name + " VJ979 / VJ978</b> — 공항→리조트 <b>" + F.pickup + "</b> 픽업 · 리조트→공항 <b>" + F.drop + "</b> 드롭";
   }
 
-  function renderCost(f){
-    var F = FLIGHT[f];
+  function renderCost(){
+    var F = FLIGHT;
     var total = F.air + F.stay + F.local;
     $("#statTotal").textContent = wonW(total);
     $("#statTotalNote").textContent = F.name + " 기준 3인 · 1인 약 " + (total / 3 / 10000).toFixed(1) + "만 원";
@@ -1005,27 +930,7 @@ footer b{color:var(--navy)}
     $("#sumTotal").textContent = wonW(total);
     $("#sumPer").textContent = "1인 약 " + won(total / 3) + " (" + (total / 3 / 10000).toFixed(1) + "만 원)";
     $("#sumAir").textContent = wonW(F.air);
-    $$(".amt-opt").forEach(function(el){ el.classList.toggle("on", el.getAttribute("data-f") === f); });
   }
-
-  function selectFlight(f, silent){
-    state.flight = f;
-    $$("#flightCards .fcard").forEach(function(x){
-      var on = x.getAttribute("data-flight") === f;
-      x.classList.toggle("selected", on);
-      x.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    renderCost(f);
-    renderDay(f);
-    renderShuttle(f);
-    if(!silent){
-      var F = FLIGHT[f];
-      toast(F.name + " 선택 → 3인 총예산 " + wonW(F.air + F.stay + F.local));
-    }
-  }
-  $$("#flightCards .fcard").forEach(function(b){
-    b.addEventListener("click", function(){ selectFlight(b.getAttribute("data-flight")); });
-  });
 
   /* ---------- day tabs ---------- */
   var tabs = $$(".tab");
@@ -1097,51 +1002,33 @@ footer b{color:var(--navy)}
   });
 
   /* ---------- copy plan / share ---------- */
-  var PLAN = {
-    VJ: [
-      "푸꾸옥 가족여행 3박 4일 (2027.01.19(화)~22(금) · 인천 출발 · 성인 3인 · 1인 1침실)",
-      "항공: 비엣젯 VJ979/VJ978 왕복 3인 1,234,200원 (1인 411,400원 · Trip.com 예약 확정 · 위탁 20kg 포함)",
-      "  가는 편 1/19 02:20 인천(1/18 밤 출발) → 06:00 푸꾸옥 / 오는 편 1/22 18:05 푸꾸옥 → 01:20(+1, 1/23) 인천",
-      "숙소: Sailing Club Signature Resort — 시그니처 3베드룸 풀빌라 285㎡, 3박 2,340,557원 (₫45,581,347.50 완납 · 예약 확정)",
-      "  조식·애프터눈 티·Sandals 웰컴 칵테일(18:00~20:00)·무료 공항셔틀·정수/커피머신 포함 · 특가 취소불가 (12/29)",
-      "공항 셔틀: 07:00 픽업 / 15:00 드롭 (24시간 전 예약 필수 · 19분·10.1km)",
-      "총예산(보증금 제외): 4,367,897원 · 1인 약 1,455,966원 (145.6만 원)",
-      "",
-      "DAY 1 · 1/19(화): 06:00 푸꾸옥 공항 도착 → 07:00 무료 셔틀 → 리조트(19분·10.1km) → 짐 보관·조식·수영 → 15:00 체크인 → 애프터눈 티·칵테일 → 18:00 두옹동 야시장 투어 & 해산물 맛집(차량 30분·14.2km, 선택)",
-      "DAY 2 · 1/20(수): 온종일 풀빌라 휴양 — 전용 풀·애프터눈 티·칵테일 → 버기 5분(800m, 매시 09~21시) 세일링 클럽 비치 레스토랑 선셋·파이어쇼 → 비치 저녁(12만) → 마사지/스파(10만)",
-      "DAY 3 · 1/21(목): 07:30~08:00 세일링 클럽 호텔 픽업(남부·중부 무료 픽업) → 09:30~12:30 스피드보트 3섬 호핑(산호공원·메이룻응오아이 무료 드론촬영·천연 산호초 스노클링) → 12:30~16:00 혼똔섬 뷔페 점심 + 아쿠아토피아 워터파크(약 3.5시간) → 16:00~16:30 혼똔섬 3선 해상 케이블카로 안토이 복귀 → 16:45~17:45 선셋타운 & 키스브릿지 산책 → 18:00~18:30 리조트 복귀 · 저녁·간식 80,000원 (Trip.com 올인원 콤보 1인 최저 114,380원~ / 3인 약 343,140원~ · 사용일 1일 전 09:00까지 무료취소 · 여권 사본 사전 제출 필수)",
-      "DAY 4 · 1/22(금): 조식·마지막 수영 → 12:00 체크아웃(보증금 2,000,000 VND ≈ 102,700원 환급 확인) → 차량 23분(11.3km) 킹콩마트 시장/기념품 쇼핑 & 로컬 점심/카페(8만) → 15:00 무료 셔틀 → 18:05 출발 → 01:20(+1) 인천 (1/23 새벽)",
-      "",
-      "환전: 현금 400만~500만 VND(약 20.5만~25.7만 원, 보증금 200만 동 포함) + 수수료 무료 카드 병행 · $100 신권 2~3장은 현지에서 VND로 이중환전", 
-      "",
-      "환율: 100,000 VND = 5,135원 (2026-12-29) · 웹 플래너: https://jongringer.github.io/asset-monitor/phuquoc/"
-    ],
-    LJ: [
-      "푸꾸옥 가족여행 3박 4일 (2027.01.19(화)~22(금) · 인천 출발 · 성인 3인 · 1인 1침실)",
-      "항공: 진에어 LJ135/LJ136 자사 왕복 3인 1,787,400원 (1인 595,800원 · 비교 참고·미예약)",
-      "  가는 편 1/19 17:05 인천 → 21:00 푸꾸옥 / 오는 편 1/22 22:10 푸꾸옥 → 05:20(+1, 1/23) 인천",
-      "숙소: Sailing Club Signature Resort — 시그니처 3베드룸 풀빌라 285㎡, 3박 2,340,557원 (₫45,581,347.50 완납 · 예약 확정)",
-      "  조식·애프터눈 티·Sandals 웰컴 칵테일(18:00~20:00)·무료 공항셔틀·정수/커피머신 포함 · 특가 취소불가 (12/29)",
-      "공항 셔틀: 23:00 픽업 / 18:00 드롭 (24시간 전 예약 필수 · 19분·10.1km · 전용차 약 20,500원, 야간 약 30,800원)",
-      "총예산(보증금 제외): 4,921,097원 · 1인 약 1,640,366원 (164.0만 원)",
-      "",
-      "DAY 1 · 1/19(화): 21:00 푸꾸옥 공항 도착 → 입국 → 23:00 무료 셔틀(또는 전용차) → 리조트(19분·10.1km) → 자정 전 체크인 후 휴식",
-      "DAY 2 · 1/20(수): 온종일 풀빌라 휴양 — 전용 풀·애프터눈 티·칵테일 → 버기 5분(800m, 매시 09~21시) 세일링 클럽 비치 레스토랑 선셋·파이어쇼 → 비치 저녁(12만) → 마사지/스파(10만)",
-      "DAY 3 · 1/21(목): 07:30~08:00 세일링 클럽 호텔 픽업(남부·중부 무료 픽업) → 09:30~12:30 스피드보트 3섬 호핑(산호공원·메이룻응오아이 무료 드론촬영·천연 산호초 스노클링) → 12:30~16:00 혼똔섬 뷔페 점심 + 아쿠아토피아 워터파크(약 3.5시간) → 16:00~16:30 혼똔섬 3선 해상 케이블카로 안토이 복귀 → 16:45~17:45 선셋타운 & 키스브릿지 산책 → 18:00~18:30 리조트 복귀 · 저녁·간식 80,000원 (Trip.com 올인원 콤보 1인 최저 114,380원~ / 3인 약 343,140원~ · 사용일 1일 전 09:00까지 무료취소 · 여권 사본 사전 제출 필수)",
-      "DAY 4 · 1/22(금): 조식·마지막 수영 → 12:00 체크아웃(보증금 2,000,000 VND ≈ 102,700원 환급 확인) → 차량 23분(11.3km) 킹콩마트 시장/기념품 쇼핑 & 로컬 점심/카페(8만) → 리조트 복귀 → 18:00 무료 셔틀 → 22:10 출발 → 05:20(+1) 인천 (1/23 새벽)",
-      "",
-      "환전: 현금 400만~500만 VND(약 20.5만~25.7만 원, 보증금 200만 동 포함) + 수수료 무료 카드 병행 · $100 신권 2~3장은 현지에서 VND로 이중환전",
-      "",
-      "환율: 100,000 VND = 5,135원 (2026-12-29) · 웹 플래너: https://jongringer.github.io/asset-monitor/phuquoc/"
-    ]
-  };
+  var PLAN = [
+    "푸꾸옥 가족여행 3박 4일 (2027.01.19(화)~22(금) · 인천 출발 · 성인 3인 · 1인 1침실)",
+    "항공: 비엣젯 VJ979/VJ978 왕복 3인 1,234,200원 (1인 411,400원 · Trip.com 예약 확정 · 위탁 20kg 포함)",
+    "  가는 편 1/19 02:20 인천(1/18 밤 출발) → 06:00 푸꾸옥 / 오는 편 1/22 18:05 푸꾸옥 → 01:20(+1, 1/23) 인천",
+    "숙소: Sailing Club Signature Resort — 시그니처 3베드룸 풀빌라 285㎡, 3박 2,340,557원 (₫45,581,347.50 완납 · 예약 확정)",
+    "  조식·애프터눈 티·Sandals 웰컴 칵테일(18:00~20:00)·무료 공항셔틀·정수/커피머신 포함 · 특가 취소불가 (12/29)",
+    "공항 셔틀: 07:00 픽업 / 15:00 드롭 (24시간 전 예약 필수 · 19분·10.1km)",
+    "총예산(보증금 제외): 4,367,897원 · 1인 약 1,455,966원 (145.6만 원)",
+    "",
+    "DAY 1 · 1/19(화): 06:00 푸꾸옥 공항 도착 → 07:00 무료 셔틀 → 리조트(19분·10.1km) → 짐 보관·조식·수영 → 15:00 체크인 → 애프터눈 티·칵테일 → 18:00 두옹동 야시장 투어 & 해산물 맛집(차량 30분·14.2km, 선택)",
+    "DAY 2 · 1/20(수): 온종일 풀빌라 휴양 — 전용 풀·애프터눈 티·칵테일 → 버기 5분(800m, 매시 09~21시) 세일링 클럽 비치 레스토랑 선셋·파이어쇼 → 비치 저녁(12만) → 마사지/스파(10만)",
+    "DAY 3 · 1/21(목): 07:30~08:00 세일링 클럽 호텔 픽업(남부·중부 무료 픽업) → 09:30~12:30 스피드보트 3섬 호핑(산호공원·메이룻응오아이 무료 드론촬영·천연 산호초 스노클링) → 12:30~16:00 혼똔섬 뷔페 점심 + 아쿠아토피아 워터파크(약 3.5시간) → 16:00~16:30 혼똔섬 3선 해상 케이블카로 안토이 복귀 → 16:45~17:45 선셋타운 & 키스브릿지 산책 → 18:00~18:30 리조트 복귀 · 저녁·간식 80,000원 (Trip.com 올인원 콤보 1인 최저 114,380원~ / 3인 약 343,140원~ · 사용일 1일 전 09:00까지 무료취소 · 여권 사본 사전 제출 필수)",
+    "DAY 4 · 1/22(금): 조식·마지막 수영 → 12:00 체크아웃(보증금 2,000,000 VND ≈ 102,700원 환급 확인) → 차량 23분(11.3km) 킹콩마트 시장/기념품 쇼핑 & 로컬 점심/카페(8만) → 15:00 무료 셔틀 → 18:05 출발 → 01:20(+1) 인천 (1/23 새벽)",
+    "",
+    "환전: 현금 400만~500만 VND(약 20.5만~25.7만 원, 보증금 200만 동 포함) + 수수료 무료 카드 병행 · $100 신권 2~3장은 현지에서 VND로 이중환전", 
+    "",
+    "환율: 100,000 VND = 5,135원 (2026-12-29) · 웹 플래너: https://jongringer.github.io/asset-monitor/phuquoc/"
+  ];
   function shareLink(){ copyText(location.href, "공유 링크를 복사했습니다"); }
-  $("#btnCopyPlan").addEventListener("click", function(){ copyText(PLAN[state.flight].join("\n"), "일정표를 복사했습니다"); });
+  $("#btnCopyPlan").addEventListener("click", function(){ copyText(PLAN.join("\n"), "일정표를 복사했습니다"); });
   $("#btnShare").addEventListener("click", shareLink);
   $("#btnShare2").addEventListener("click", shareLink);
 
   /* init */
-  selectFlight("VJ", true);
+  renderCost();
+  renderDay();
+  renderShuttle();
 })();
 </script>
 </body>
