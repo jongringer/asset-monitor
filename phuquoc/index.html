@@ -287,6 +287,23 @@ footer b{color:var(--navy)}
 .echips{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 8px}
 .echip{display:inline-block; font-size:14px; font-weight:800; color:var(--navy); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; white-space:nowrap}
 .echip b{color:var(--gold-deep)}
+.eprods{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:10px}
+.eprod{background:var(--paper); border:1.5px solid var(--line); border-radius:16px; padding:12px; min-width:0; display:flex; flex-direction:column; gap:6px}
+.eprod.best{background:#FFFDF8; border:2px solid var(--gold)}
+.eprod-top{display:flex; align-items:center; flex-wrap:wrap; gap:6px}
+.erank{display:inline-block; font-size:12.5px; font-weight:800; border-radius:999px; padding:2px 9px; background:var(--gold-soft); color:var(--gold-deep); white-space:nowrap; line-height:1.5}
+.erank.alt{background:#E8EEF6; color:var(--navy)}
+.ename{font-size:16.5px; font-weight:800; color:var(--navy); line-height:1.35; letter-spacing:-.02em}
+.espec{margin:0; font-size:14px; color:var(--muted); line-height:1.5}
+.espec b{color:var(--navy)}
+.eprice{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.eprice div{background:var(--card); border:1px solid var(--line-2); border-radius:12px; padding:7px 9px; min-width:0}
+.eprice span{display:block; font-size:12px; font-weight:800; color:var(--gold-deep); line-height:1.4}
+.eprice b{display:block; font-size:20px; font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.25; font-variant-numeric:tabular-nums}
+.eterm{margin:0; font-size:13px; color:var(--muted); line-height:1.5}
+.eterm b{color:var(--navy)}
+.eterm .enw{white-space:nowrap}
+.eprod .btn{margin-top:auto; width:100%; padding:10px 12px; font-size:14.5px}
 .enote{margin:0 0 10px; font-size:14.5px; color:var(--muted); line-height:1.55}
 .enote b{color:var(--navy)}
 b.ekeys{display:inline-block; font-size:18px; font-weight:800; color:#fff; background:var(--navy); border-radius:8px; padding:1px 10px; letter-spacing:.04em; vertical-align:1px; font-variant-numeric:tabular-nums}
@@ -315,6 +332,7 @@ b.ekeys{display:inline-block; font-size:18px; font-weight:800; color:#fff; backg
 @container (max-width:620px){
   .esim-grid{grid-template-columns:minmax(0,1fr)}
   .etime{grid-template-columns:minmax(0,1fr)}
+  .eprods{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ---------- responsive ---------- */
@@ -996,44 +1014,79 @@ body{overflow:hidden; display:flex; align-items:center; justify-content:center; 
   <section class="slide" id="s-esim" role="tabpanel" aria-labelledby="tb4" aria-label="eSIM">
 <section id="esim" class="wrap" style="padding-top:4px">
   <div class="sec-head"><span class="sec-no">PREP</span><h2>📶 eSIM 신청 · 갤럭시/아이폰 등록 · 로밍 주의</h2></div>
-  <p class="sub">가족 누구나 그대로 따라 하면 됩니다. <b>출발 3~7일 전 구매 → 출발 하루 전 한국 Wi-Fi에서 QR 등록</b> 순서만 기억하세요.</p>
+  <p class="sub">가족 누구나 그대로 따라 하면 됩니다. <b>1/12~16 구매 → 1/17~18 저녁 한국 Wi-Fi에서 QR 등록 → 1/19 도착 후 켜기</b> 순서만 기억하세요.</p>
 
   <div class="esim-grid">
 
     <!-- ① 언제 신청? -->
     <div class="ecard full hot">
-      <div class="ehead"><span class="eno">1</span><h3>언제 신청? — 3~7일 전 구매 · 하루 전 QR 등록</h3></div>
+      <div class="ehead"><span class="eno">1</span><h3>언제 신청? — 1/12~16 구매 · 1/17~18 QR 등록 · 1/19 켜기</h3></div>
       <div class="etime">
         <div class="et">
           <span class="etlbl">구매</span>
           <span class="etbig">1/12(화) ~ 1/16(토)</span>
-          <small>출발 3~7일 전 · Trip.com에서 <b>Viettel 5G eSIM (매일 5GB)</b> 구매</small>
+          <small>출발 3~7일 전 · Trip.com에서 <b>Viettel 5G eSIM (매일 5GB · 4일권)</b> 3장</small>
         </div>
         <div class="et">
           <span class="etlbl">QR 등록</span>
-          <span class="etbig">1/17(일) ~ 1/18(월)</span>
-          <small>출발 하루 전 · <b>한국 Wi-Fi</b>에서 미리 QR 등록</small>
+          <span class="etbig">1/17(일) ~ 1/18(월) 저녁</span>
+          <small><b>한국 Wi-Fi</b>에서 미리 QR 등록 (도착 전엔 켜지 않기)</small>
+        </div>
+        <div class="et">
+          <span class="etlbl">켜기</span>
+          <span class="etbig">1/19(화) 도착 후</span>
+          <small>푸꾸옥 도착 → <b>베트남 eSIM</b> 데이터 ON</small>
         </div>
       </div>
       <div class="echips">
-        <span class="echip">1인 최저 <b>3,794원~</b></span>
-        <span class="echip">3인 약 <b>11,400원~</b></span>
-        <span class="echip">Viettel 5G · 매일 5GB</span>
+        <span class="echip">Viettel 1인 <b>5,187원</b></span>
+        <span class="echip">3인 <b>15,561원</b></span>
+        <span class="echip">3명 각자 구매 추천</span>
       </div>
-      <p class="enote">AI 통역 · 카카오톡 · Grab · 지도 정도 쓰면 하루 <b>1GB</b>면 충분해요.</p>
-      <a class="btn pri" href="https://kr.trip.com/things-to-do/experiences/phuquocisland-simcard/" target="_blank" rel="noopener">Trip.com eSIM 보기 ↗</a>
+      <p class="enote">AI 통역 · 카카오톡 · Grab · 구글맵 정도 쓰면 하루 <b>1GB</b>면 충분하고, <b>매일 5GB</b>면 넉넉해요.</p>
     </div>
 
-    <!-- ② 공통 확인 -->
+    <!-- ② 추천 상품 2종 (12/30 실가격) -->
     <div class="ecard full">
-      <div class="ehead"><span class="eno">2</span><h3>출발 전 공통 확인 — 내 폰 EID 번호</h3></div>
+      <div class="ehead"><span class="eno">2</span><h3>추천 상품 2종 — 12/30 실가격 · 직링크</h3></div>
+      <div class="eprods">
+        <div class="eprod best">
+          <div class="eprod-top"><span class="erank">🥇 1순위</span><b class="ename">베트남 Viettel 5G eSIM</b></div>
+          <p class="espec"><b>매일 5GB · 4일권</b> · 자연일 기준</p>
+          <div class="eprice">
+            <div><span>1인</span><b>5,187원</b></div>
+            <div><span>3인</span><b>15,561원</b></div>
+          </div>
+          <p class="eterm">12/30 기준 · <b>취소 불가</b> · 유효기간 <b class="enw">2027-04-06</b></p>
+          <a class="btn pri" href="https://kr.trip.com/things-to-do/detail/70663932/" target="_blank" rel="noopener">Viettel 5G eSIM 보기 ↗</a>
+        </div>
+        <div class="eprod">
+          <div class="eprod-top"><span class="erank alt">🥈 대안</span><b class="ename">베트남 VinaPhone 5G eSIM</b></div>
+          <p class="espec"><b>매일 5GB · 4일권</b> · 24시간 기준</p>
+          <div class="eprice">
+            <div><span>1인</span><b>6,645원</b></div>
+            <div><span>3인</span><b>19,935원</b></div>
+          </div>
+          <p class="eterm">12/30 기준 · <b>유효기간 1일 전까지 무료 취소</b> · 예약 후 30일 유효</p>
+          <a class="btn" href="https://kr.trip.com/things-to-do/detail/81471035/" target="_blank" rel="noopener">VinaPhone 5G eSIM 보기 ↗</a>
+        </div>
+      </div>
+      <div class="etip"><span class="etip-h">✅ 공통 포인트</span>
+        둘 다 <b>베트남 현지 IP(로밍 아님)</b> → 제미나이 · 구글맵 · 카카오톡 · AI 앱 정상 작동<br>
+        <b>3명 각자 구매 추천</b> — 핫스팟 공유 시 배터리 소모 · 발열 · 조금만 떨어져도 끊김 · 대량 사용 시 FUP 속도 저하
+      </div>
+    </div>
+
+    <!-- ③ 공통 확인 -->
+    <div class="ecard full">
+      <div class="ehead"><span class="eno">3</span><h3>출발 전 공통 확인 — 내 폰 EID 번호</h3></div>
       <p class="ebody">전화 키패드에 <b class="ekeys">*#06#</b> 입력 → 화면에 뜨는 <b>EID</b> 번호를 확인하세요. eSIM 신청·등록 때 필요합니다.</p>
       <p class="ewarn">⚠️ <b>QR 코드 삭제 금지!</b> — QR 코드는 한 번 등록한 뒤 삭제하면 재등록이 안 되는 상품이 많습니다. 등록해도 QR 캡처·사진은 지우지 말고 보관하세요.</p>
     </div>
 
-    <!-- ③ 갤럭시 -->
+    <!-- ④ 갤럭시 -->
     <div class="ecard">
-      <div class="ehead"><span class="eno">3</span><h3>갤럭시(삼성) 등록 · 데이터 로밍 OFF</h3></div>
+      <div class="ehead"><span class="eno">4</span><h3>갤럭시(삼성) 등록 · 데이터 로밍 OFF</h3></div>
       <div class="eitem first">
         <span class="elbl">등록 · 한국에서</span>
         <div class="epath">설정 → 연결 → SIM 관리자 → eSIM 추가 → QR 스캔</div>
@@ -1047,9 +1100,9 @@ body{overflow:hidden; display:flex; align-items:center; justify-content:center; 
       <div class="etip"><span class="etip-h">💡 갤럭시 팁</span>갤럭시는 <b>데이터 로밍</b> 스위치가 <b>공통 1개</b>인 모델이 많아요 → 도착 후 <b>모바일 데이터 = 베트남 eSIM</b> 선택 + <b>데이터 로밍 ON</b>. 확실히 막으려면 출발 전 통신사 앱에서 무료 <b>해외 데이터 로밍 차단</b>을 신청하세요. (문자는 정상 수신!)</div>
     </div>
 
-    <!-- ④ 아이폰 -->
+    <!-- ⑤ 아이폰 -->
     <div class="ecard">
-      <div class="ehead"><span class="eno">4</span><h3>아이폰 등록 · 데이터 로밍 OFF</h3></div>
+      <div class="ehead"><span class="eno">5</span><h3>아이폰 등록 · 데이터 로밍 OFF</h3></div>
       <div class="eitem first">
         <span class="elbl">등록 · 한국에서</span>
         <div class="epath">설정 → 셀룰러 → eSIM 추가 → QR 스캔</div>
@@ -1062,9 +1115,9 @@ body{overflow:hidden; display:flex; align-items:center; justify-content:center; 
       </div>
     </div>
 
-    <!-- ⑤ 도착 후 · 귀국 후 · 전화요금 -->
+    <!-- ⑥ 도착 후 · 귀국 후 · 전화요금 -->
     <div class="ecard full">
-      <div class="ehead"><span class="eno">5</span><h3>도착 후 · 귀국 후 · 전화요금 주의</h3></div>
+      <div class="ehead"><span class="eno">6</span><h3>도착 후 · 귀국 후 · 전화요금 주의</h3></div>
       <div class="egrid3">
         <div class="ebox"><span class="ebh">📡 안 잡히면</span><p>비행기 모드 <b>10초</b> 켰다 끄기</p></div>
         <div class="ebox alarm"><span class="ebh">📞 전화요금 주의</span><p>한국 번호로 <b>일반 전화 수신·발신 금지</b> (분당 수백~2천 원대 부과)<br>문자(카드 승인·인증 SMS)는 <b>무료 수신</b><br>통화는 무조건 <b>카카오톡 보이스톡</b> (eSIM 데이터로 무료!)</p></div>
