@@ -1500,6 +1500,8 @@
   .row.kbbuy .pct.down{color:var(--down)}
   html[data-theme="day"] .row.kbbuy .pct.down{color:#2563EB}
   .row.kbbuy .ath b{color:#C3CEDB}
+  /* v62 라이트 모드 서브줄 숫자 대비 — 흰 바탕에서 연회색(#C3CEDB)이 흐려 보여 진회색으로 또렷하게(수급 주황·KB 파랑은 그대로) */
+  html[data-theme="day"] .row.kbbuy .ath b{color:#3A342B}
   /* v61 미니 그래프 2선 범례 — 왼쪽 수급(R-ONE 앰버) · KB 매수우위(파랑) */
   .row.kbbuy .ath .kl{font-weight:800}
   .row.kbbuy .ath .kl-r{color:#F5A623}
@@ -2054,7 +2056,7 @@
         <button type="button" data-cp="3y">3년</button>
       </div>
       <!-- 서울 매수우위 전용 — 차트 보기 탭(KB 단독 · KB+R-ONE 비교). 이 큰 차트에서만 보인다(2026-12-30 v60) -->
-      <div class="cvseg" id="cvKbSeg" role="group" aria-label="서울 매수우위 차트 보기" hidden>
+      <div class="cvseg" id="cvKbSeg" role="group" aria-label="서울수급지수 차트 보기" hidden>
         <button type="button" data-kv="kb">KB 단독</button>
         <button type="button" data-kv="both">KB+R-ONE 비교</button>
       </div>
@@ -2662,7 +2664,7 @@
        같은 주간 축으로 겹쳐 — KB 최근 12주 최저점 기준 관심(≤20) · 매수 시그널(20 이하 저점 뒤 반등) · 접근(20~35) · 중립(>35)에
        **본격 하락 = R-ONE ≤ 95 AND KB ≤ 30** 복합 시그널을 더한다(우선순위 매수 시그널 > 관심 > 본격 하락 > 접근 > 중립).
        2초 시세가 아니라 주 1회 발표 통계라 정적 JSON만 다시 읽는다(sw.js network-first no-store). */
-    {id:"kbbuy", name:"서울 매수우위", kind:"kbbuy", mkt:"kb", dec:1, cur:"", suf:"", chgLabel:"전주", ath:0, athDate:""},
+    {id:"kbbuy", name:"서울수급지수", kind:"kbbuy", mkt:"kb", dec:1, cur:"", suf:"", chgLabel:"전주", ath:0, athDate:""},
     {id:"eth",   name:"이더리움",         yahoo:null,    mkt:"coin", histSym:"ETH-USD", ath:4953.73, athDate:"25.08.24 장중", dec:2, cur:"$", chgLabel:"24h"},
     {id:"krw",   name:"원/달러 환율",     yahoo:"KRW=X", mkt:"fx",   ath:1587.70,  athDate:"26.07.09 장중", dec:2, cur:"",  chgLabel:"전일"},
     /* 달러/엔(JPY=X) · 엔/원(JPYKRW=X): 인베스팅 '달러/엔'·'엔/원' 행. 3년내 최고 달러/엔 163.979 (26.07.23)·엔/원 10.2554 (25.04.09) */
@@ -5002,7 +5004,7 @@
       pxEl.textContent = "—"; pxEl.style.color = "";
       pEl.className = "pct kbchg flat"; pEl.textContent = "—";
       dcEl.textContent = "대기"; dcEl.className = "dc";
-      athEl.textContent = "KB 서울 매수우위 조회 중…";
+      athEl.textContent = "서울수급지수 조회 중…";
       try{ drawKbBuySpark(a); }catch(e){}
       return;
     }
@@ -5144,7 +5146,7 @@
   /* ── 큰 차트 안 범례(5단계) · 지금 위치 설명 ── */
   function kbbLegend(lv){
     var seg = [["buy", "20↓ 반등"], ["watch", "≤20"], ["drop", "R≤95·K≤30"], ["near", "20~35"], ["neutral", ">35"]];
-    var h = '<div class="stl s5 kbleg" role="group" aria-label="서울 매수우위 시그널 기준">', i, k, c, on;
+    var h = '<div class="stl s5 kbleg" role="group" aria-label="서울수급지수 시그널 기준">', i, k, c, on;
     for(i = 0; i < seg.length; i++){
       k = seg[i][0]; c = kbbColor(k); on = (lv === k);
       h += '<span class="sc" style="background:' + rgbaOf(c, on ? .18 : .07) +
@@ -5156,7 +5158,7 @@
     return h + '</div>';
   }
   function kbbHeadline(lv, sn){
-    if(!sn) return "서울 매수우위 — 20 이하 관심 · 반등 시 매수 시그널 · 본격 하락(R-ONE≤95 & KB≤30)";
+    if(!sn) return "서울수급지수 — 20 이하 관심 · 반등 시 매수 시그널 · 본격 하락(R-ONE≤95 & KB≤30)";
     var gapN = Math.abs(Math.round((sn.v - KBB_WATCH) * 10) / 10);
     if(lv === "buy")   return "🟢 매수 시그널 — 20 이하 저점 뒤 반등 확인";
     if(lv === "watch") return "🟡 관심 — 20 이하 구간 (반등 확인 전)";
@@ -5175,7 +5177,7 @@
   function kbbExplain(a, sn){
     var day = themeName() === "day";
     if(!sn || !KBB.v.length){
-      return '<div class="jn corrj kbj"><span class="hd">서울 매수우위 — 20 이하 관심 · 반등 시 매수 시그널 · 본격 하락(R-ONE≤95 &amp; KB≤30)</span>데이터를 불러오는 중…</div>';
+      return '<div class="jn corrj kbj"><span class="hd">서울수급지수 — 20 이하 관심 · 반등 시 매수 시그널 · 본격 하락(R-ONE≤95 &amp; KB≤30)</span>데이터를 불러오는 중…</div>';
     }
     var lv = sn.lv, col = kbbColor(lv), hot = (lv === "buy" || lv === "drop");
     var hdCol = hot ? (day && lv === "buy" ? "#047857" : col) : col;
@@ -5253,7 +5255,7 @@
       box.classList.add("on");
     }
     var per = document.getElementById("cvPer");
-    if(per) per.textContent = "서울 매수우위 · 주간";
+    if(per) per.textContent = "서울수급지수 · 주간";
   }
   /* 큰 차트 위쪽 봉 정보 줄 — 날짜·R-ONE 수급·12주 최저·전주·매수우위·상태 */
   function kbbStrip(){
@@ -5440,7 +5442,7 @@
     svg.innerHTML = out;
     cvLoad(false);
     var per = document.getElementById("cvPer");
-    if(per) per.textContent = "서울 매수우위" + (both ? " · KB+R-ONE" : " · KB 단독") + " · 주간 " + vs + "주" + (vs < n ? " / " + n : "") +
+    if(per) per.textContent = "서울수급지수" + (both ? " · KB+R-ONE" : " · KB 단독") + " · 주간 " + vs + "주" + (vs < n ? " / " + n : "") +
       " · " + ymd2(sn.t) + " KB " + nf(sn.v, 1) + (sn.ron != null ? " · 수급 " + nf(sn.ron, 1) : "");
     try{ kbbFillCvCards(a, i0, i1); }catch(e){}
     try{ kbbStrip(); }catch(e){}
@@ -5461,7 +5463,7 @@
       if(!CV_OPEN || CV.id !== a.id) return;
       cvLoad(false);
       if(KBB.v.length < 12){
-        cvHint("KB 서울 매수우위 시계열을 받지 못했습니다 · 잠시 후 다시 열어 주세요", true);
+        cvHint("서울수급지수 시계열을 받지 못했습니다 · 잠시 후 다시 열어 주세요", true);
         return;
       }
       cvStrip(); cvDraw();
@@ -10063,7 +10065,7 @@
       var ksn = kbbSnap();
       if(!ksn){
         cvSet("cvPx", "—"); cvSet("cvPct", "—", "cvchg flat");
-        cvSet("cvAth", "KB 서울 매수우위 조회 중…"); cvSet("cvChg", "전주 —", "cvchg2");
+        cvSet("cvAth", "서울수급지수 조회 중…"); cvSet("cvChg", "전주 —", "cvchg2");
       }else{
         cvSet("cvPx", nf(ksn.v, 1));
         var kce = document.getElementById("cvPct");
