@@ -59,6 +59,19 @@ a{color:inherit}
 .hero-fig figcaption{position:absolute; left:14px; right:14px; bottom:12px; display:flex; justify-content:space-between; gap:10px; align-items:end; color:#fff; font-size:13px; text-shadow:0 1px 10px rgba(0,0,0,.6); z-index:2}
 .hero-fig .cap-t{font-weight:800; font-size:14px}
 .hero-fig:after{content:""; position:absolute; inset:auto 0 0 0; height:42%; background:linear-gradient(to top, rgba(8,18,34,.7), rgba(8,18,34,0))}
+/* ---------- 리조트 유튜브 영상 ---------- */
+.vid-fig{margin:0 0 16px; padding:10px 10px 12px; border-radius:22px;
+  background:linear-gradient(155deg, #1E3158 0%, #14213D 55%, #0C162C 100%);
+  border:1.5px solid var(--gold); box-shadow:0 14px 34px rgba(20,33,61,.26); min-width:0}
+.vid-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 4px 9px; min-width:0}
+.vid-tag{font-size:15px; font-weight:800; color:var(--gold-2); letter-spacing:.01em; white-space:nowrap}
+.vid-src{font-size:12.5px; font-weight:700; color:#B7C4DA; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.vid-frame{position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000;
+  border:1px solid rgba(232,206,144,.55)}
+.vid-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block}
+.vid-cap{margin:9px 4px 0; font-size:14px; font-weight:800; color:#fff; line-height:1.45}
+.vid-cap small{display:block; margin-top:2px; font-size:12.5px; font-weight:600; color:#B7C4DA; line-height:1.45}
+.vid-cap a{color:var(--gold-2); text-decoration:underline}
 .badges{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px}
 .badge{display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 14px; font-size:14.5px; font-weight:800; color:var(--navy)}
 .badge:before{content:""; width:8px; height:8px; border-radius:50%; background:var(--gold); flex:0 0 auto}
@@ -526,6 +539,19 @@ body{overflow:hidden; display:flex; align-items:center; justify-content:center; 
 <div class="wrap hero">
   <div class="kicker">2027. 01. 19(화) ~ 01. 22(금) · 3박 4일 (인천 귀국 1/23 새벽)</div>
   <h1>푸꾸옥 3박 4일,<br><em>2027. 1. 19(화)</em> ~<br><em>1. 22(금)</em></h1>
+  <figure class="vid-fig" aria-label="세일링 클럽 시그니처 리조트 푸꾸옥 — 유튜브 리조트 영상">
+    <div class="vid-head">
+      <span class="vid-tag">🎬 리조트 영상</span>
+      <span class="vid-src">YouTube · 피크타임 PEAKTIME</span>
+    </div>
+    <div class="vid-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/CyQ5af0aAmI?rel=0&amp;playsinline=1"
+        title="푸꾸옥 세일링클럽 시그니처 리조트 신상 풀빌라! 객실, 부대시설, 조식영상 포함 [4K 직캠] SailingClub Signature Resort Phú Quốc Việt Nam"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <figcaption class="vid-cap">세일링클럽 시그니처 리조트 풀빌라 — 객실·부대시설·조식 [4K 직캠]<small>탭하면 이 자리에서 바로 재생<br><a href="https://youtu.be/CyQ5af0aAmI" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></small></figcaption>
+  </figure>
   <p class="lede">베트남 푸꾸옥 서남부 롱비치의 <b>세일링 클럽 시그니처 리조트</b>, 285㎡ 3베드룸 전용 풀빌라에서 보내는 가족여행입니다. <b>성인 3인 · 1인 1침실</b>로 사용하며, 일정은 <b>거의 숙소 안에서 휴양</b>하고 3일차에는 <b>안토이 3섬 스피드보트 호핑 + 혼똔섬 해상 케이블카 + 아쿠아토피아 워터파크 + 점심 뷔페 + 선셋타운 키스브릿지</b> 올인원 콤보로 나갑니다. 비엣젯 항공(예약 확정 · 부가 옵션 포함 실결제) 기준 3인 총예산은 <b>4,636,377원</b>(1인 약 154.5만 원)이고, 인천공항 출발은 <b>1/18(월) 밤</b>, 귀국은 <b>1/23(토) 새벽 01:20</b>입니다.</p>
 
   <figure class="hero-fig">
