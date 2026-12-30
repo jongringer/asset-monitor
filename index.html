@@ -1508,6 +1508,38 @@
   .cvsp .jn.kbj .note{display:block;margin-top:.3em;font-weight:800;color:#F3D58A}
   html[data-theme="day"] .cvsp .jn.kbj .note{color:#7A5A14}
 
+  /* ═════ R-ONE 매매수급지수 통합 · 본격 하락 복합 시그널 (v60, 2026-12-30) ═════
+     본격 하락 = R-ONE 최신 ≤ 95.0 AND KB 최신 ≤ 30.0 (둘 다 충족) — 레드 #ef4444 강조
+     배지 우선순위: 매수 시그널 > 관심(KB ≤20) > 본격 하락 > 접근(20<KB≤35) > 중립 */
+  .spbadge.kb-drop{color:#FFFFFF;background:#EF4444;border-color:#FCA5A5;
+    box-shadow:0 0 0 1px rgba(239,68,68,.6),0 0 12px rgba(239,68,68,.55);
+    animation:kbDropGlow 1.5s ease-in-out infinite}
+  html[data-theme="day"] .spbadge.kb-drop{color:#FFFFFF;background:#DC2626;border-color:#B91C1C;box-shadow:0 0 0 1px rgba(220,38,38,.45)}
+  @keyframes kbDropGlow{
+    0%,100%{box-shadow:0 0 0 1px rgba(239,68,68,.6),0 0 8px rgba(239,68,68,.42)}
+    50%{box-shadow:0 0 0 1px rgba(239,68,68,.95),0 0 16px rgba(239,68,68,.76)}}
+  .row.kb-drop{box-shadow:inset 0 0 0 1.8px rgba(239,68,68,.9),inset 0 0 22px rgba(239,68,68,.16);
+    animation:kbRowDrop 1.5s ease-in-out infinite}
+  html[data-theme="day"] .row.kb-drop{box-shadow:inset 0 0 0 1.8px rgba(220,38,38,.85),inset 0 0 20px rgba(220,38,38,.1)}
+  @keyframes kbRowDrop{
+    0%,100%{box-shadow:inset 0 0 0 1.8px rgba(239,68,68,.9),inset 0 0 22px rgba(239,68,68,.16)}
+    50%{box-shadow:inset 0 0 0 1.8px rgba(239,68,68,.5),inset 0 0 10px rgba(239,68,68,.05)}}
+  @media (prefers-reduced-motion: reduce){ .spbadge.kb-drop,.row.kb-drop{animation:none} }
+  /* 상단 요약 박스 — KB / R-ONE 수급 / 본격 하락 조건 3칸 (390px에서 한 줄에 들어오게 작게) */
+  .cvsp.kb3{gap:.26em}
+  .cvsp.kb3 .c{flex:1 1 30%;padding:.26em .28em}
+  .cvsp.kb3 .c span{font-size:.66em}
+  .cvsp.kb3 .c b{font-size:1.02em}
+  .cvsp.kb3 .c .dt{font-size:.58em;line-height:1.22;letter-spacing:-.01em}
+  .cvsp .c.cond b{font-size:.98em}
+  .cvsp .c.cond.met{background:rgba(239,68,68,.16);box-shadow:inset 0 0 0 1.5px rgba(239,68,68,.6)}
+  .cvsp .c.cond.met b{color:#FF8A8C}
+  .cvsp .c.cond.no b{color:#AEB9C6}
+  html[data-theme="day"] .cvsp .c.cond.met b{color:#B32427}
+  html[data-theme="day"] .cvsp .c.cond.no b{color:#7A6F60}
+  .cvsp .stl.s5.kbleg .sc b{font-size:.68em;white-space:nowrap}
+  .cvsp .stl.s5.kbleg .sc em{font-size:.54em;white-space:nowrap}
+
   /* 확대 차트의 스프레드 정보칸 — 고점·저점·현재를 한 줄 카드로 크게 */
   .cvsp{display:none;margin:.1em 0 .5em;padding:.5em .55em;border-radius:.55em;gap:.34em;
     background:#161C23;border:1px solid rgba(150,185,225,.22);flex-wrap:wrap}
@@ -2014,6 +2046,11 @@
         <button type="button" data-cp="6m">6개월</button>
         <button type="button" data-cp="1y">1년</button>
         <button type="button" data-cp="3y">3년</button>
+      </div>
+      <!-- 서울 매수우위 전용 — 차트 보기 탭(KB 단독 · KB+R-ONE 비교). 이 큰 차트에서만 보인다(2026-12-30 v60) -->
+      <div class="cvseg" id="cvKbSeg" role="group" aria-label="서울 매수우위 차트 보기" hidden>
+        <button type="button" data-kv="kb">KB 단독</button>
+        <button type="button" data-kv="both">KB+R-ONE 비교</button>
       </div>
       <div class="cvmiv" id="cvMiv" role="group" aria-label="분봉 간격" hidden>
         <button type="button" data-miv="1">1분</button>
@@ -2613,10 +2650,12 @@
        상태 배지(안정·경계·주의·위험·발작)는 DXY 수준 · 60일 r · BTC 고점 대비 낙폭 세 축의 가장 높은 단계(CORR_TH).
        2026-12-24 실측: DXY 106.06(3년 p89) · BTC $49,187(고점 대비 −60.6%) · 60일 r(수익률) −0.156 · 60일 r(가격) −0.957 */
     {id:"dxybtc", name:"DXY vs BTC",      kind:"corr", mkt:"corr", dec:2, cur:"", suf:"", chgLabel:"전일", ath:0, athDate:""},
-    /* ── KB 서울 매수우위지수 (KB부동산 주간 매수우위지수 · 서울) — 2026-12-30 v59 사용자 요청 ──
-       data/kb_buy_index.json (KB부동산 데이터허브 maktTrnd · 2016.12.26~2026.12.21 주 502주 · 2026.12.21 40.2)을 읽어
-       최근 12주 최저점 기준으로 관심(≤20) · 매수 시그널(20 이하 저점 뒤 반등 확인) · 접근(20~35) · 중립(>35) 배지를 띄운다.
-       2초 시세가 아니라 주 1회(금요일) 발표 통계라 정적 JSON만 다시 읽는다(sw.js network-first no-store). */
+    /* ── KB 서울 매수우위지수 + R-ONE 매매수급지수 (v59→v60, 2026-12-30) ──
+       data/kb_buy_index.json (KB부동산 데이터허브 maktTrnd · 2016.12.26~2026.12.21 주 502주 · 2026.12.21 40.2)와
+       data/rone_supply_index.json (한국부동산원 R-ONE (주) 매매수급동향 서울 · 2020.12.28~2026.12.21 주 311주 · 2026.12.21 100.8)을
+       같은 주간 축으로 겹쳐 — KB 최근 12주 최저점 기준 관심(≤20) · 매수 시그널(20 이하 저점 뒤 반등) · 접근(20~35) · 중립(>35)에
+       **본격 하락 = R-ONE ≤ 95 AND KB ≤ 30** 복합 시그널을 더한다(우선순위 매수 시그널 > 관심 > 본격 하락 > 접근 > 중립).
+       2초 시세가 아니라 주 1회 발표 통계라 정적 JSON만 다시 읽는다(sw.js network-first no-store). */
     {id:"kbbuy", name:"서울 매수우위", kind:"kbbuy", mkt:"kb", dec:1, cur:"", suf:"", chgLabel:"전주", ath:0, athDate:""},
     {id:"eth",   name:"이더리움",         yahoo:null,    mkt:"coin", histSym:"ETH-USD", ath:4953.73, athDate:"25.08.24 장중", dec:2, cur:"$", chgLabel:"24h"},
     {id:"krw",   name:"원/달러 환율",     yahoo:"KRW=X", mkt:"fx",   ath:1587.70,  athDate:"26.07.09 장중", dec:2, cur:"",  chgLabel:"전일"},
@@ -4816,7 +4855,8 @@
   var KBB_NEAR = 35;         // 접근: 20 < v <= 35
   var KBB_PREV_UP = 0.5;     // 반등 조건 — 전주 대비 최소 상승폭(p)
   var KBB_LOW_RISE = 2.0;    // 반등 조건 — 저점 대비 최소 반등폭(p)
-  var KBB_TXT = { neutral: "중립", near: "접근", watch: "관심", buy: "매수 시그널" };
+  var KBB_TXT = { neutral: "중립", near: "접근", watch: "관심", buy: "매수 시그널", drop: "본격 하락" };
+  var KBB_LEG = { neutral: "중립", near: "접근", watch: "관심", buy: "매수 시그널", drop: "본격하락" };   // 5단계 범례 칸용 짧은 이름
   var KBB = { at: 0, busy: 0, d: [], v: [], updated: "", lo: null };
   var KBB_TRY = 0;
 
@@ -4824,6 +4864,7 @@
     var day = themeName() === "day";
     if(lv === "buy")   return day ? "#047857" : "#34D399";
     if(lv === "watch") return day ? "#B4650A" : "#FFC061";
+    if(lv === "drop")  return day ? "#DC2626" : "#EF4444";
     if(lv === "near")  return day ? "#1E56A8" : "#8FB8EA";
     return day ? "#6E655A" : "#A9B6C6";
   }
@@ -4831,8 +4872,10 @@
     var day = themeName() === "day";
     if(lv === "buy")   return day ? "#047857" : "#34D399";
     if(lv === "watch") return day ? "#B4650A" : "#F5A623";
-    return day ? "#1D4ED8" : "#6FA8FF";
+    return day ? "#1D4ED8" : "#6FA8FF";          // KB 매수우위 선 — 기본은 파랑(본격 하락 포함)
   }
+  function ronColor(){ return themeName() === "day" ? "#B4650A" : "#F5A623"; }       // R-ONE 매매수급 선 — 앰버
+  function ronDropColor(){ return themeName() === "day" ? "#DC2626" : "#EF4444"; }  // 95 하락선 · 본격 하락 강조 — 레드
   /* JSON → {d: [유닉스 초], v: [...]} (오름차순 · 0보다 큰 값만) */
   function kbbJoin(j){
     if(!j || !Array.isArray(j.dates) || !Array.isArray(j.values)) return null;
@@ -4902,6 +4945,7 @@
     try{ renderKbBuyRow(BY[KBB_ID]); }catch(e){}
     if(CV_OPEN && CV.id === KBB_ID){ try{ cvHead(); cvStrip(); cvDraw(); }catch(e){} }
     if(bigEl && bigCur === KBB_ID){ try{ bigShow(KBB_ID); }catch(e){} }
+    if(RON.v.length < 12 && !RON.busy) try{ ronLoad(); }catch(e){}       // v60 R-ONE 수급은 KB 시계열이 들어오면 함께 받아 온다
   }
   /* 그 주(k)의 신호 스냅 — 최근 12주 최저 · 전주 대비 · 저점 대비 · 상승 연속주 · 시그널 단계 */
   function kbbSnapAt(k){
@@ -4916,11 +4960,18 @@
     var streak = 0;
     for(i = k; i > 0; i--){ if(KBB.v[i] > KBB.v[i - 1]) streak++; else break; }
     var rebounded = !!(low <= KBB_WATCH && v > low && prev != null && v >= prev + KBB_PREV_UP && (v - low) >= KBB_LOW_RISE);
-    var lv = rebounded ? "buy" : (v <= KBB_WATCH ? "watch" : (v <= KBB_NEAR ? "near" : "neutral"));
+    var kbLv = rebounded ? "buy" : (v <= KBB_WATCH ? "watch" : (v <= KBB_NEAR ? "near" : "neutral"));
+    /* v60 — R-ONE 매매수급과 합친 본격 하락: R-ONE ≤ 95 AND KB ≤ 30 (둘 다 충족)
+         우선순위: 매수 시그널 > 관심(KB≤20) > 본격 하락 > 접근 > 중립 */
+    var rx = ronAtK(k);
+    var ron = rx ? rx.v : null, ronT = rx ? rx.t : null;
+    var ronChg = (rx && rx.j > 0) ? Math.round((rx.v - RON.v[rx.j - 1]) * 10) / 10 : null;
+    var drop = !!(ron != null && ron <= RON_DROP && v <= KBB_DROP);
+    var lv = (kbLv === "buy" || kbLv === "watch") ? kbLv : (drop ? "drop" : kbLv);
     var since = k - lowI;
     return { k: k, t: KBB.d[k], v: v, prev: prev, chg: chg, low: low, lowI: lowI, lowT: KBB.d[lowI], w0: w0,
              rise: rise, streak: streak, since: since, up3: (low <= KBB_WATCH && since >= 3 && v > low),
-             rebounded: rebounded, lv: lv };
+             rebounded: rebounded, kbLv: kbLv, ron: ron, ronT: ronT, ronChg: ronChg, drop: drop, lv: lv };
   }
   function kbbSnap(){ return kbbSnapAt(KBB.v.length - 1); }
   function kbbPts(v, d){
@@ -4936,7 +4987,7 @@
         nmEl = el.querySelector(".nm .nl") || el.querySelector(".nm"),
         nmsbEl = el.querySelector(".nm .nmsb"), ind = el.querySelector(".ind");
     var sn = kbbSnap();
-    el.classList.remove("open", "ext", "kb-watch", "kb-buy", "sp-warnrow", "sp-riskrow", "sp-panic");
+    el.classList.remove("open", "ext", "kb-watch", "kb-buy", "kb-drop", "sp-warnrow", "sp-riskrow", "sp-panic");
     if(nmEl && nmEl.textContent !== a.name) nmEl.textContent = a.name;
     if(!sn){
       if(nmsbEl){ nmsbEl.hidden = true; nmsbEl.textContent = ""; }
@@ -4959,20 +5010,24 @@
     if(ind) ind.style.background = kbbColor(lv);
     el.classList.toggle("kb-watch", lv === "watch");
     el.classList.toggle("kb-buy", lv === "buy");
-    /* 3번째 칸 — 현재 지수 */
+    el.classList.toggle("kb-drop", lv === "drop");
+    /* 3번째 칸 — KB 현재 지수 */
     pxEl.textContent = nf(sn.v, 1);
     pxEl.style.color = kbbColor(lv);
-    /* 4번째 칸 — 직전 주 대비 변동(p) */
+    /* 4번째 칸 — KB 직전 주 대비 변동(p) */
     if(sn.chg == null){
       pEl.className = "pct kbchg flat"; pEl.textContent = a.chgLabel;
     }else{
       pEl.className = "pct kbchg " + (sn.chg > 0.05 ? "up" : (sn.chg < -0.05 ? "down" : "flat"));
       pEl.textContent = kbbPts(sn.chg, 1);
     }
-    /* 아래 줄 — 12주 최저(·저점 대비 반등폭) · 20선까지 거리 */
-    athEl.innerHTML = (sn.rise > 0)
-      ? ('12주 최저 <b>' + nf(sn.low, 1) + '</b> · 반등 <b>' + kbbPts(sn.rise, 1) + '</b>')
-      : ('12주 최저 <b>' + nf(sn.low, 1) + '</b> · ' + ymd2(sn.lowT));
+    /* 아래 줄 왼쪽 — 수급(R-ONE) · 100 대비 + KB 현재값 (v60) */
+    if(sn.ron != null){
+      var g100 = Math.round((sn.ron - 100) * 10) / 10;
+      athEl.innerHTML = '수급 <b>' + nf(sn.ron, 1) + '</b> (' + kbbPts(g100, 1) + ') · KB <b>' + nf(sn.v, 1) + '</b>';
+    }else{
+      athEl.innerHTML = '수급 <b>—</b> · KB <b>' + nf(sn.v, 1) + '</b>';
+    }
     var gap = Math.round((sn.v - KBB_WATCH) * 10) / 10;
     dcEl.innerHTML = '<small>20선</small>' + kbbPts(gap, 1);
     dcEl.className = keepFlash(dcEl, "dc");
@@ -5045,78 +5100,103 @@
         '<circle cx="' + xf(n - 1).toFixed(2) + '" cy="' + yf(KBB.v[i0 + n - 1]).toFixed(2) + '" r="2.6" fill="' + kbbColor(sn ? sn.lv : "neutral") + '"/>' +
       '</svg>';
   }
-  /* ── 큰 차트 안 범례(4단계) · 지금 위치 설명 ── */
+  /* ── 큰 차트 안 범례(5단계) · 지금 위치 설명 ── */
   function kbbLegend(lv){
-    var seg = [["buy", "20↓ 후 반등"], ["watch", "≤20"], ["near", "20~35"], ["neutral", ">35"]];
-    var h = '<div class="stl s4" role="group" aria-label="서울 매수우위 시그널 기준">', i, k, c, on;
+    var seg = [["buy", "20↓ 반등"], ["watch", "≤20"], ["drop", "R≤95·K≤30"], ["near", "20~35"], ["neutral", ">35"]];
+    var h = '<div class="stl s5 kbleg" role="group" aria-label="서울 매수우위 시그널 기준">', i, k, c, on;
     for(i = 0; i < seg.length; i++){
       k = seg[i][0]; c = kbbColor(k); on = (lv === k);
       h += '<span class="sc" style="background:' + rgbaOf(c, on ? .18 : .07) +
            ';border-color:' + rgbaOf(c, on ? .95 : .28) + '">' +
            '<i style="background:' + c + '"></i>' +
-           '<b style="color:' + c + '">' + KBB_TXT[k] + '</b>' +
+           '<b style="color:' + c + '">' + (KBB_LEG[k] || KBB_TXT[k]) + '</b>' +
            '<em>' + seg[i][1] + '</em></span>';
     }
     return h + '</div>';
   }
   function kbbHeadline(lv, sn){
-    if(!sn) return "서울 매수우위 — 20 이하 관심 · 반등 시 매수 시그널";
+    if(!sn) return "서울 매수우위 — 20 이하 관심 · 반등 시 매수 시그널 · 본격 하락(R-ONE≤95 & KB≤30)";
     var gapN = Math.abs(Math.round((sn.v - KBB_WATCH) * 10) / 10);
     if(lv === "buy")   return "🟢 매수 시그널 — 20 이하 저점 뒤 반등 확인";
     if(lv === "watch") return "🟡 관심 — 20 이하 구간 (반등 확인 전)";
+    if(lv === "drop")  return "🔴 본격 하락 — R-ONE ≤ 95 & KB ≤ 30 동시 충족";
     if(lv === "near")  return "접근 — 20선까지 " + nf(gapN, 1) + "p";
     return "중립 — 20선까지 " + nf(gapN, 1) + "p";
   }
   function kbbWhy(sn){
     if(sn.lv === "buy") return "12주 최저 " + nf(sn.low, 1) + " (" + ymd2(sn.lowT) + ") ≤ 20 → " + nf(sn.v, 1) +
       " · 저점 대비 " + kbbPts(sn.rise, 1) + " · 전주 대비 " + kbbPts(sn.chg, 1);
-    if(sn.lv === "watch") return nf(sn.v, 1) + " ≤ 20 (12주 최저 " + nf(sn.low, 1) + ") — 반등 조건(전주 +0.5p↑ &amp; 저점 +2.0p↑) 미충족";
-    if(sn.lv === "near") return nf(sn.v, 1) + " — 20~35 구간 · 20선까지 " + nf(sn.v - KBB_WATCH, 1) + "p";
-    return nf(sn.v, 1) + " > 35 — 20선까지 " + nf(sn.v - KBB_WATCH, 1) + "p 남음";
+    if(sn.lv === "watch") return nf(sn.v, 1) + " ≤ 20 (12주 최저 " + nf(sn.low, 1) + ") — 반등 조건(전주 +0.5p↑ &amp; 저점 +2.0p↑) 미충족" + (sn.drop ? " · 본격 하락 조건도 충족(관심 우선)" : "");
+    if(sn.lv === "drop") return "R-ONE " + nf(sn.ron, 1) + " ≤ 95 · KB " + nf(sn.v, 1) + " ≤ 30 — 둘 다 충족";
+    if(sn.lv === "near") return nf(sn.v, 1) + " — 20~35 구간 · 20선까지 " + nf(sn.v - KBB_WATCH, 1) + "p" + (sn.drop ? " · 본격 하락 조건 충족" : "");
+    return nf(sn.v, 1) + " > 35 — 20선까지 " + nf(sn.v - KBB_WATCH, 1) + "p 남음" + (sn.drop ? " · 본격 하락 조건 충족" : "");
   }
   function kbbExplain(a, sn){
     var day = themeName() === "day";
     if(!sn || !KBB.v.length){
-      return '<div class="jn corrj kbj"><span class="hd">서울 매수우위 — 20 이하 관심 · 반등 시 매수 시그널</span>데이터를 불러오는 중…</div>';
+      return '<div class="jn corrj kbj"><span class="hd">서울 매수우위 — 20 이하 관심 · 반등 시 매수 시그널 · 본격 하락(R-ONE≤95 &amp; KB≤30)</span>데이터를 불러오는 중…</div>';
     }
-    var lv = sn.lv, col = kbbColor(lv), hot = (lv === "buy");
-    var hdCol = hot ? (day ? "#047857" : "#34D399") : col;
-    var hl = KBB.lo;
+    var lv = sn.lv, col = kbbColor(lv), hot = (lv === "buy" || lv === "drop");
+    var hdCol = hot ? (day && lv === "buy" ? "#047857" : col) : col;
+    var hl = KBB.lo, amber = ronColor(), red = ronDropColor();
+    var ronOk = sn.ron != null && sn.ron <= RON_DROP, kbOk = sn.v <= KBB_DROP;
+    var gap100 = (sn.ron == null) ? null : Math.round((sn.ron - 100) * 10) / 10;
     var h = '<div class="jn corrj kbj" style="border-color:' + rgbaOf(col, hot ? .85 : .34) +
       ';background:' + rgbaOf(col, hot ? .18 : .10) + '">';
     h += '<span class="hd" style="color:' + hdCol + '">' + kbbHeadline(lv, sn) + '</span>';
-    h += '<b>' + nf(sn.v, 1) + '</b> (' + ymd2(sn.t) + ') · 전주 대비 <b>' + kbbPts(sn.chg, 1) + '</b>' +
+    h += '<b>KB</b> <b>' + nf(sn.v, 1) + '</b> (' + ymd2(sn.t) + ') · 전주 대비 <b>' + kbbPts(sn.chg, 1) + '</b>' +
          ' · 12주 최저 <b>' + nf(sn.low, 1) + '</b> (' + ymd2(sn.lowT) + ')' +
          ' · 저점 대비 <b>' + kbbPts(sn.rise, 1) + '</b>';
+    h += '<div class="row2"><b>R-ONE 수급</b> <b style="color:' + amber + '">' + (sn.ron == null ? '—' : nf(sn.ron, 1)) + '</b>' +
+         (sn.ron == null ? ' — 불러오는 중' : (' (' + ymd2(sn.ronT) + ') · 100 대비 <b>' + kbbPts(gap100, 1) + '</b> · 전주 대비 <b>' + kbbPts(sn.ronChg, 1) + '</b>')) + '</div>';
+    h += '<br><b>본격 하락 조건</b> — R-ONE ≤ 95 ' + (ronOk ? '<span style="color:' + red + '">✓</span>' : '✗') +
+         ' (' + (sn.ron == null ? '—' : nf(sn.ron, 1)) + ') &amp; KB ≤ 30 ' + (kbOk ? '<span style="color:' + red + '">✓</span>' : '✗') +
+         ' (' + nf(sn.v, 1) + ') → <span class="tag" style="color:' + (sn.drop ? red : (day ? "#6E655A" : "#A9B6C6")) + '">' + (sn.drop ? '충족' : '미충족') + '</span>' +
+         ((sn.drop && (lv === "watch" || lv === "buy")) ? ' · <span class="tag" style="color:' + hdCol + '">' + KBB_TXT[lv] + ' 우선</span>' : '');
     h += '<br><b>현재 위치</b> — ' + kbbWhy(sn) + ' → <span class="tag" style="color:' + hdCol + '">' + KBB_TXT[lv] + '</span>';
     if(hl) h += ' · 사상 최저 <b>' + nf(hl.v, 1) + '</b> (' + ymd2(hl.t) + ')';
     h += '<details class="cdet"><summary>시그널 규칙 · 기준 보기 ▾</summary><div class="dbody">' +
-         '최근 12주 최저가 <b>20 이하</b>인데 아직 반등 전 → <b>관심</b><br>' +
+         'KB 최근 12주 최저가 <b>20 이하</b>인데 아직 반등 전 → <b>관심</b><br>' +
          '20 이하 저점 뒤 <b>현재 &gt; 저점 · 전주 대비 +0.5p↑ · 저점 대비 +2.0p↑</b> 확인되면 <b>매수 시그널</b><br>' +
-         '20~35 = <b>접근</b> · 35 초과 = <b>중립</b><br>' +
+         '<b>본격 하락</b> = R-ONE 수급 최신 <b>≤ 95.0</b> AND KB 최신 <b>≤ 30.0</b> 둘 다 충족 (KB ≤20이면 더 강한 바닥 신호인 관심·매수 시그널을 우선)<br>' +
+         '20~35 = <b>접근</b> · 35 초과 = <b>중립</b> · 우선순위 매수 시그널 &gt; 관심 &gt; 본격 하락 &gt; 접근 &gt; 중립<br>' +
          '저점 이후 경과 <b>' + sn.since + '주</b> · 상승 연속 <b>' + sn.streak + '주</b> · 3주 이상 반등 ' +
          (sn.low <= KBB_WATCH ? (sn.up3 ? '<b>예</b>' : '<b>아니오</b>') : '— (20 이하 저점 없음)') +
          '</div></details>';
-    h += '<span class="note">※ 20 이하 진입 시 관심 → 바닥을 찍고 반등하면 매수 시그널 · 실제 가격 저점은 심리 바닥보다 6~9개월 후행 가능</span>';
+    h += '<span class="note">※ KB 금요일 · R-ONE 목요일 발표 · 실제 가격 저점은 6~9개월 후행 가능</span>';
     return h + '</div>';
   }
   var KBB_CARDS_SIG = "";
+  /* 3번째 요약 칸 — 본격 하락 조건 체크 상태(언제나 표시) */
+  function kbbCondCard(sn){
+    var met = !!sn.drop;
+    var ronOk = sn.ron != null && sn.ron <= RON_DROP, kbOk = sn.v <= KBB_DROP;
+    return '<div class="c cond ' + (met ? 'met' : 'no') + '"><span>본격 하락 조건</span>' +
+      '<b>' + (met ? '충족' : '미충족') + '</b>' +
+      '<span class="dt">R-ONE≤95 ' + (ronOk ? '✓' : '✗') + ' · KB≤30 ' + (kbOk ? '✓' : '✗') + '</span></div>';
+  }
   function kbbFillCvCards(a, i0, i1){
     var box = document.getElementById("cvSp"); if(!box) return;
     var sn = kbbSnapAt(i1);
     if(!sn){ kbbIdleCards(a); return; }
-    var sig = [sn.k, sn.lv, sn.low, sn.lowI, sn.v, sn.rise, i0, i1, themeName()].join("|");
+    var sig = [sn.k, sn.lv, sn.low, sn.lowI, sn.v, sn.rise, sn.ron, sn.drop, i0, i1, themeName()].join("|");
     if(sig === KBB_CARDS_SIG && box.classList.contains("on")) return;
     KBB_CARDS_SIG = sig;
-    var lv = sn.lv;
+    var lv = sn.lv, day = themeName() === "day";
+    var amber = ronColor();
+    var gap100 = (sn.ron == null) ? null : Math.round((sn.ron - 100) * 10) / 10;
     box.innerHTML =
-      '<div class="c hi"><span>서울 매수우위지수</span><b style="color:' + kbbColor(lv) + '">' + nf(sn.v, 1) + '</b>' +
-        '<span class="dt">' + ymd2(sn.t) + ' · 전주 ' + kbbPts(sn.chg, 1) + '</span></div>' +
-      '<div class="c lo"><span>12주 최저</span><b>' + nf(sn.low, 1) + '</b>' +
-        '<span class="dt">' + ymd2(sn.lowT) + ' · 저점 대비 ' + kbbPts(sn.rise, 1) + '</span></div>' +
-      '<div class="lg kblg"><span><i style="background:' + kbbLineColor(lv) + '"></i>지수</span>' +
-        '<span><i style="background:' + kbbColor("watch") + '"></i>20 관심선</span>' +
-        '<span><i style="background:' + kbbColor("buy") + '"></i>100 매수우위선</span>' +
+      '<div class="c hi"><span>KB 매수우위</span><b style="color:' + kbbColor(lv) + '">' + nf(sn.v, 1) + '</b>' +
+        '<span class="dt">전주 ' + kbbPts(sn.chg, 1) + '</span></div>' +
+      '<div class="c lo"><span>R-ONE 수급</span><b style="color:' + amber + '">' + (sn.ron == null ? '—' : nf(sn.ron, 1)) + '</b>' +
+        '<span class="dt">' + (sn.ron == null ? '불러오는 중…' : '100 대비 ' + kbbPts(gap100, 1)) + '</span></div>' +
+      kbbCondCard(sn) +
+      '<div class="lg kblg">' +
+        '<span><i style="background:' + (day ? "#1D4ED8" : "#69A9FF") + '"></i>KB</span>' +
+        '<span><i style="background:' + amber + '"></i>R-ONE 수급</span>' +
+        '<span><i style="background:' + (day ? "#8A7B66" : "#9AA7B8") + '"></i>100 기준</span>' +
+        '<span><i style="background:' + ronDropColor() + '"></i>95 하락</span>' +
+        '<span><i style="background:' + kbbColor("watch") + '"></i>20 관심</span>' +
         '<span style="margin-left:auto">사상 최저 ' + (KBB.lo ? nf(KBB.lo.v, 1) + ' (' + ymd2(KBB.lo.t) + ')' : '—') + '</span></div>' +
       kbbLegend(lv) + kbbExplain(a, sn);
     box.classList.add("on");
@@ -5125,23 +5205,25 @@
     var box = document.getElementById("cvSp");
     if(box){
       box.innerHTML =
-        '<div class="c hi"><span>서울 매수우위지수</span><b>—</b><span class="dt">불러오는 중…</span></div>' +
-        '<div class="c lo"><span>12주 최저</span><b>—</b><span class="dt"> </span></div>' +
+        '<div class="c hi"><span>KB 매수우위</span><b>—</b><span class="dt">불러오는 중…</span></div>' +
+        '<div class="c lo"><span>R-ONE 수급</span><b>—</b><span class="dt">불러오는 중…</span></div>' +
+        '<div class="c cond no"><span>본격 하락 조건</span><b>—</b><span class="dt">R-ONE≤95 · KB≤30</span></div>' +
         kbbLegend(null) + kbbExplain(a, null);
       box.classList.add("on");
     }
     var per = document.getElementById("cvPer");
     if(per) per.textContent = "서울 매수우위 · 주간";
   }
-  /* 큰 차트 위쪽 봉 정보 줄 — 날짜·매수우위·전주·12주 최저·저점 대비·상태 */
+  /* 큰 차트 위쪽 봉 정보 줄 — 날짜·R-ONE 수급·12주 최저·전주·매수우위·상태 */
   function kbbStrip(){
     var a = BY[CV.id];
     if(!a || a.kind !== "kbbuy") return;
-    var L = ["날짜", "전주", "12주 최저", "저점 대비", "매수우위", "상태"], j;
+    var L = ["날짜", "R-ONE 수급", "12주 최저", "전주", "매수우위", "상태"], j;
     for(j = 0; j < 6; j++) cvSet("cvLb" + (j + 1), L[j]);
-    var eL = document.getElementById("cvL"), eC = document.getElementById("cvC");
+    var eL = document.getElementById("cvL"), eC = document.getElementById("cvC"), eO = document.getElementById("cvO");
     if(eL) eL.style.color = "";
     if(eC) eC.style.color = "";
+    if(eO) eO.style.color = "";
     var n = KBB.v.length;
     if(!n){
       for(j = 0; j < 6; j++) cvSet("cv" + (j === 0 ? "D" : (j === 1 ? "O" : (j === 2 ? "H" : (j === 3 ? "L" : (j === 4 ? "C" : "V"))))), "—");
@@ -5150,16 +5232,14 @@
     var k = (CV.sel >= 0 && CV.sel < n) ? CV.sel : ((CV.g && CV.g.i1 < n) ? CV.g.i1 : n - 1);
     var sn = kbbSnapAt(k); if(!sn) return;
     cvSet("cvD", ymd2(sn.t));
-    var e1 = document.getElementById("cvC");
-    if(e1){ e1.textContent = nf(sn.v, 1); e1.style.color = kbbColor(sn.lv); }
-    var e2 = document.getElementById("cvO");
-    if(e2){ e2.textContent = (sn.chg == null ? "—" : kbbPts(sn.chg, 1)); e2.style.color = sn.chg == null ? "" : (sn.chg > 0.05 ? "#FF7476" : (sn.chg < -0.05 ? "#7DBEFF" : "")); }
+    if(eO){ eO.textContent = (sn.ron == null ? "—" : nf(sn.ron, 1)); eO.style.color = sn.ron == null ? "" : ronColor(); }
     cvSet("cvH", nf(sn.low, 1));
-    cvSet("cvL", kbbPts(sn.rise, 1));
+    if(eL){ eL.textContent = (sn.chg == null ? "—" : kbbPts(sn.chg, 1)); eL.style.color = sn.chg == null ? "" : (sn.chg > 0.05 ? "#FF7476" : (sn.chg < -0.05 ? "#7DBEFF" : "")); }
+    if(eC){ eC.textContent = nf(sn.v, 1); eC.style.color = kbbColor(sn.lv); }
     var eV = document.getElementById("cvV");
     if(eV){ eV.textContent = KBB_TXT[sn.lv] || "—"; eV.style.color = kbbColor(sn.lv); }
   }
-  /* ── 큰 차트(더블탭): 전체 주간 시계열 + 20 관심선 + 100 매수우위선 + 역대 최저 마커 ── */
+  /* ── 큰 차트(더블탭): KB 매수우위 + R-ONE 매매수급(공통 주간 축) · 100 기준선 · 95 하락선 · 20 관심선 ── */
   function cvDrawKbBuy(a){
     var boxEl = document.getElementById("cvBox"), svg = document.getElementById("cvSvg");
     if(!boxEl || !svg) return;
@@ -5182,11 +5262,17 @@
     var i1 = CV.ve, i0 = Math.max(0, i1 - CV.vs + 1);
     var vs = i1 - i0 + 1; CV.vs = vs;
 
-    var padL = 40, padR = 48, padT = 10, padB = 24;
+    var both = (cvKbViewKey() === "both") && RON.v.length >= 12;
+    var ronA = both ? ronAlignKbb() : null;
+
+    var padL = 40, padR = 50, padT = 10, padB = 24;
     var pw = Math.max(40, W - padL - padR);
     var ph = Math.max(60, H - padT - padB);
     var i, v, mn = Infinity, mx = -Infinity;
-    for(i = i0; i <= i1; i++){ v = KBB.v[i]; if(v < mn) mn = v; if(v > mx) mx = v; }
+    for(i = i0; i <= i1; i++){
+      v = KBB.v[i]; if(v < mn) mn = v; if(v > mx) mx = v;
+      if(ronA && ronA[i] != null){ if(ronA[i] < mn) mn = ronA[i]; if(ronA[i] > mx) mx = ronA[i]; }
+    }
     mn = Math.min(mn, KBB_WATCH); mx = Math.max(mx, 100);
     var span = mx - mn; if(!(span > 0)) span = 10;
     var top = mx + span * 0.08, bot = Math.max(0, mn - span * 0.08);
@@ -5198,10 +5284,11 @@
 
     var P2 = pal(), day = themeName() === "day";
     var gold = day ? "#B4650A" : "#F5A623";
-    var emer = day ? "#0F7A46" : "#34D399";
     var blue = day ? "#1D4ED8" : "#69A9FF";
+    var amber = ronColor(), red = ronDropColor();
+    var base = day ? "#8A7B66" : "#9AA7B8";
     var out = "";
-    var y20 = yOf(KBB_WATCH), y35 = yOf(KBB_NEAR), y100 = yOf(100);
+    var y20 = yOf(KBB_WATCH), y35 = yOf(KBB_NEAR), y95 = yOf(RON_DROP), y100 = yOf(100);
 
     /* 구간 색 띠 — 20 이하 = 관심(골드), 20~35 = 접근(푸른 슬레이트) */
     out += '<rect x="' + padL + '" y="' + y20.toFixed(1) + '" width="' + pw + '" height="' +
@@ -5221,15 +5308,36 @@
       out += '<rect x="' + (xOf(CV.sel) - step / 2).toFixed(1) + '" y="' + padT + '" width="' + Math.max(1, step).toFixed(1) +
              '" height="' + ph + '" fill="' + P2.cvSel + '"/>';
     }
-    /* 기준선 — 20 관심선(골드 점선) · 100 매수우위선(에메랄드 점선) */
+    /* 기준선 — 100 기준선(회색 점선) · 95 하락선(레드 점선) · 20 관심선(골드 점선) */
+    out += '<line x1="' + padL + '" y1="' + y100.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + y100.toFixed(1) +
+           '" stroke="' + base + '" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/>';
+    out += '<line x1="' + padL + '" y1="' + y95.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + y95.toFixed(1) +
+           '" stroke="' + red + '" stroke-width="1.3" stroke-dasharray="5 4" opacity=".9"/>';
     out += '<line x1="' + padL + '" y1="' + y20.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + y20.toFixed(1) +
            '" stroke="' + gold + '" stroke-width="1.2" stroke-dasharray="5 4" opacity=".9"/>';
-    out += '<line x1="' + padL + '" y1="' + y100.toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + y100.toFixed(1) +
-           '" stroke="' + emer + '" stroke-width="1.2" stroke-dasharray="5 4" opacity=".8"/>';
-    /* 매수우위지수 선 */
+    /* KB 매수우위 선 — 비교 모드에선 파란 선 고정, KB 단독은 기존처럼 상태 색 */
+    var snEnd = kbbSnapAt(i1);
+    var kbLine = both ? blue : kbbLineColor(snEnd.lv);
     var d = "", j;
     for(j = i0; j <= i1; j++) d += (j === i0 ? "M" : "L") + xOf(j).toFixed(2) + "," + yOf(KBB.v[j]).toFixed(2);
-    out += '<path d="' + d + '" fill="none" stroke="' + blue + '" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
+    out += '<path d="' + d + '" fill="none" stroke="' + kbLine + '" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
+
+    /* R-ONE 매매수급 선 (앰버) — 비교 모드에서만, 값이 있는 구간만 */
+    if(both){
+      var rd = "", started = false, firstK = -1;
+      for(j = i0; j <= i1; j++){
+        if(ronA[j] == null){ started = false; continue; }
+        rd += (started ? "L" : "M") + xOf(j).toFixed(2) + "," + yOf(ronA[j]).toFixed(2);
+        started = true;
+        if(firstK < 0) firstK = j;
+      }
+      if(firstK >= 0) out += '<path d="' + rd + '" fill="none" stroke="' + amber + '" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
+      /* 본격 하락 충족 주간 표시(작은 빨간 점) — 하단 */
+      for(j = i0; j <= i1; j++){
+        if(ronA[j] != null && ronA[j] <= RON_DROP && KBB.v[j] <= KBB_DROP)
+          out += '<circle cx="' + xOf(j).toFixed(1) + '" cy="' + (padT + ph - 3).toFixed(1) + '" r="2.5" fill="' + red + '"/>';
+      }
+    }
 
     /* 역대 최저 마커 (전체 시계열 최저 — 2022.11.28 15.8) */
     var hl = KBB.lo;
@@ -5246,15 +5354,27 @@
 
     /* 기준선 글자 · 마지막 값 점·라벨 */
     var labs = "";
-    labs += '<text x="' + (padL + 5) + '" y="' + (y20 - 4).toFixed(1) + '" font-size="10.5" font-weight="900" fill="' + gold +
+    labs += '<text x="' + (padL + 5) + '" y="' + Math.max(padT + 9, y20 - 4).toFixed(1) + '" font-size="10.5" font-weight="900" fill="' + gold +
             '" stroke="' + P2.spLabBg + '" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">20 관심선 (이하 관심)</text>';
-    labs += '<text x="' + (padL + pw - 4) + '" y="' + (y100 - 4).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="900" fill="' + emer +
-            '" stroke="' + P2.spLabBg + '" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">100 매수우위선</text>';
-    var sn = kbbSnapAt(i1), lc = kbbColor(sn.lv);
-    out += '<circle cx="' + xOf(i1).toFixed(1) + '" cy="' + yOf(sn.v).toFixed(1) + '" r="4" fill="' + lc +
+    labs += '<text x="' + (padL + 5) + '" y="' + Math.max(padT + 9, y95 - 4).toFixed(1) + '" font-size="10.5" font-weight="900" fill="' + red +
+            '" stroke="' + P2.spLabBg + '" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">95 하락선</text>';
+    labs += '<text x="' + (padL + pw - 4) + '" y="' + Math.max(padT + 18, y100 - 4).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="900" fill="' + base +
+            '" stroke="' + P2.spLabBg + '" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">100 기준선</text>';
+    var sn = snEnd, lc = kbbColor(sn.lv);
+    var kbY = yOf(sn.v);
+    out += '<circle cx="' + xOf(i1).toFixed(1) + '" cy="' + kbY.toFixed(1) + '" r="4" fill="' + lc +
            '" stroke="' + P2.dotStroke + '" stroke-width="1.4"/>';
-    labs += '<text x="' + (padL + pw + 4) + '" y="' + Math.max(padT + 10, Math.min(padT + ph, yOf(sn.v) + 4)).toFixed(1) +
-            '" font-size="12" font-weight="900" fill="' + lc + '">' + nf(sn.v, 1) + '</text>';
+    var kbLabY = Math.max(padT + 10, Math.min(padT + ph, kbY + 4));
+    labs += '<text x="' + (padL + pw + 4) + '" y="' + kbLabY.toFixed(1) + '" font-size="12" font-weight="900" fill="' + lc + '">' + nf(sn.v, 1) + '</text>';
+    if(both && ronA[i1] != null){
+      var rY = yOf(ronA[i1]);
+      out += '<circle cx="' + xOf(i1).toFixed(1) + '" cy="' + rY.toFixed(1) + '" r="4" fill="' + amber +
+             '" stroke="' + P2.dotStroke + '" stroke-width="1.4"/>';
+      var rLabY = Math.max(padT + 10, Math.min(padT + ph, rY + 4));
+      if(Math.abs(rLabY - kbLabY) < 15) rLabY = kbLabY + (rLabY >= kbLabY ? 15 : -15);
+      rLabY = Math.max(padT + 10, Math.min(padT + ph, rLabY));
+      labs += '<text x="' + (padL + pw + 4) + '" y="' + rLabY.toFixed(1) + '" font-size="12" font-weight="900" fill="' + amber + '">' + nf(ronA[i1], 1) + '</text>';
+    }
     out += labs;    // 기준선·값 글자는 선 위에 다시 얹어 가리지 않게
 
     /* X축 날짜 (보이는 구간의 시작·중간·끝) */
@@ -5271,22 +5391,28 @@
       out += '<line x1="' + sx.toFixed(1) + '" y1="' + padT + '" x2="' + sx.toFixed(1) + '" y2="' + (padT + ph) + '" stroke="' + P2.cross + '" stroke-width="1" stroke-dasharray="3 3"/>';
       out += '<line x1="' + padL + '" y1="' + yOf(sv).toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + yOf(sv).toFixed(1) + '" stroke="' + P2.crossH + '" stroke-width="1" stroke-dasharray="3 3"/>';
       out += '<circle cx="' + sx.toFixed(1) + '" cy="' + yOf(sv).toFixed(1) + '" r="3.6" fill="' + kbbColor(kbbSnapAt(CV.sel).lv) + '" stroke="' + P2.dotStroke + '" stroke-width="1.4"/>';
+      if(ronA && ronA[CV.sel] != null){
+        out += '<circle cx="' + sx.toFixed(1) + '" cy="' + yOf(ronA[CV.sel]).toFixed(1) + '" r="3.6" fill="' + amber + '" stroke="' + P2.dotStroke + '" stroke-width="1.4"/>';
+      }
     }
 
     svg.innerHTML = out;
     cvLoad(false);
     var per = document.getElementById("cvPer");
-    if(per) per.textContent = "서울 매수우위 · 주간 " + vs + "주" + (vs < n ? " / " + n : "") + " · " + ymd2(sn.t) + " " + nf(sn.v, 1);
+    if(per) per.textContent = "서울 매수우위" + (both ? " · KB+R-ONE" : " · KB 단독") + " · 주간 " + vs + "주" + (vs < n ? " / " + n : "") +
+      " · " + ymd2(sn.t) + " KB " + nf(sn.v, 1) + (sn.ron != null ? " · 수급 " + nf(sn.ron, 1) : "");
     try{ kbbFillCvCards(a, i0, i1); }catch(e){}
     try{ kbbStrip(); }catch(e){}
     if(CV_PEND) cvApplyPendLater();
   }
+
   /* 데이터가 없으면 받고, 있으면 바로 그린다 */
   function kbbEnsure(){
     var a = BY[CV.id];
     if(!a || a.kind !== "kbbuy") return;
     if(KBB.v.length >= 12){
       cvLoad(false); cvStrip(); cvDraw(); kbbLoad(false);
+      try{ ronLoad(false); }catch(e){}      // v60 R-ONE 수급(없거나 오래됐을 때만 받는다) — 들어오면 ronChanged가 다시 그린다
       return;
     }
     cvLoad(true); kbbStrip(); kbbIdleCards(a);
@@ -5299,6 +5425,110 @@
       }
       cvStrip(); cvDraw();
     });
+  }
+
+  /* ═════ R-ONE 서울 아파트 주간 매매수급지수 — KB 매수우위와 복합 시그널 (v60, 2026-12-30 사용자 요청) ═════
+     한국부동산원 R-ONE '(주) 매매수급동향' 서울 주간 실측(2020.12.28~2026.12.21 주 311개 · 100 기준)을
+     정적 JSON(data/rone_supply_index.json)으로 읽어 같은 주간 축에서 KB 서울 매수우위지수(파란 선)와 겹쳐 본다.
+       · 본격 하락 = R-ONE 최신 ≤ 95.0 AND KB 최신 ≤ 30.0 (둘 다 충족할 때만)
+       · 배지 우선순위: 매수 시그널 > 관심(KB ≤20) > 본격 하락 > 접근(20<KB≤35) > 중립
+     R-ONE 주간 통계는 매주 목요일 발표(월요일 기준 조사) · KB 주간 통계는 금요일 발표.
+     2026.12.21 실측: R-ONE 100.8(전주 102.3 · 100 대비 +0.8p) · KB 40.2 → 중립(본격 하락 조건 미충족). */
+  var RON_SRC = "data/rone_supply_index.json";
+  var RON_LS = "apm.rone.supply.v1";
+  var RON_TTL = 6*3600*1000;
+  var RON_DROP = 95.0;       // 본격 하락 — R-ONE 이 값 이하
+  var KBB_DROP = 30.0;       // 본격 하락 — KB 가 이 값 이하
+  var RON = { at: 0, busy: 0, d: [], v: [], updated: "" };
+  var RON_TRY = 0;
+  var KBB_VIEW = "both";    // 큰 차트 보기 — "kb"(KB 단독) | "both"(KB+R-ONE 비교)
+
+  /* JSON [{d,v}] → {d: [유닉스 초], v: [...]} (오름차순 · 0보다 큰 값만) */
+  function ronJoin(j){
+    if(!j || !Array.isArray(j.series)) return null;
+    var rows = [], i, r, s, t, x;
+    for(i = 0; i < j.series.length; i++){
+      r = j.series[i]; if(!r) continue;
+      s = String(r.d || "");
+      t = Math.floor(Date.parse(s + "T00:00:00Z") / 1000);
+      x = Number(r.v);
+      if(!isFinite(t) || !isFinite(x) || x <= 0) continue;
+      rows.push([t, Math.round(x * 10) / 10]);
+    }
+    if(rows.length < 12) return null;
+    rows.sort(function(a, b){ return a[0] - b[0]; });
+    var d = [], v = [];
+    for(i = 0; i < rows.length; i++){
+      if(d.length && rows[i][0] === d[d.length - 1]) continue;
+      d.push(rows[i][0]); v.push(rows[i][1]);
+    }
+    if(d.length < 12) return null;
+    return { d: d, v: v, updated: String(j.updated || "") };
+  }
+  function ronSave(){
+    try{ localStorage.setItem(RON_LS, JSON.stringify({ at: RON.at, d: RON.d, v: RON.v, updated: RON.updated })); }catch(e){}
+  }
+  function ronRestore(){
+    try{
+      var c = JSON.parse(localStorage.getItem(RON_LS) || "null");
+      if(c && c.d && c.v && c.d.length === c.v.length && c.d.length >= 12){
+        RON.d = c.d; RON.v = c.v; RON.at = c.at || 0; RON.updated = c.updated || "";
+        return true;
+      }
+    }catch(e){}
+    return false;
+  }
+  function ronLoad(force){
+    if(RON.busy) return RON.busy;
+    var fresh = RON.v.length >= 12 && RON.at && (Date.now() - RON.at) < RON_TTL;
+    if(!force && fresh) return Promise.resolve(1);
+    if(!force && RON_TRY && (Date.now() - RON_TRY) < 60000) return Promise.resolve(0);
+    RON_TRY = Date.now();
+    RON.busy = fetch(RON_SRC + "?_=" + Date.now(), { cache: "no-store", credentials: "same-origin" })
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(j){
+        var s = ronJoin(j);
+        if(!s) throw new Error("no rone data");
+        RON.d = s.d; RON.v = s.v; RON.updated = s.updated; RON.at = Date.now();
+        ronSave();
+        RON.busy = 0;
+        ronChanged();
+        return 1;
+      }, function(){ RON.busy = 0; if(DBG) dg("rone x"); return 0; });
+    return RON.busy;
+  }
+  function ronChanged(){
+    try{ renderKbBuyRow(BY[KBB_ID]); }catch(e){}
+    if(CV_OPEN && CV.id === KBB_ID){ try{ cvHead(); cvStrip(); cvDraw(); }catch(e){} }
+    if(bigEl && bigCur === KBB_ID){ try{ bigShow(KBB_ID); }catch(e){} }
+  }
+  function ronSnap(){
+    var n = RON.v.length;
+    if(!n) return null;
+    var v = RON.v[n - 1], prev = (n > 1) ? RON.v[n - 2] : null;
+    return { t: RON.d[n - 1], v: v, prev: prev,
+             chg: (prev != null) ? Math.round((v - prev) * 10) / 10 : null,
+             gap: Math.round((v - 100) * 10) / 10 };
+  }
+  /* KB 주간 축에 R-ONE 을 맞춘 배열 — 같은 날짜 우선, 조사 없는 주는 직전 값 유지(없으면 null) */
+  function ronAlignKbb(){
+    var n = KBB.d.length, m = RON.d.length, out = new Array(n), j = -1, i;
+    for(i = 0; i < n; i++){
+      while(j + 1 < m && RON.d[j + 1] <= KBB.d[i]) j++;
+      out[i] = (j >= 0) ? RON.v[j] : null;
+    }
+    return out;
+  }
+  /* k 주의 R-ONE — 그 주 날짜에 맞는 값. 최신 주에서는 R-ONE 이 KB 보다 새로우면 R-ONE 최신을 쓴다 */
+  function ronAtK(k){
+    var m = RON.d.length, n = KBB.d.length;
+    if(!m || !n) return null;
+    if(k == null) k = n - 1;
+    if(k >= n - 1 && RON.d[m - 1] >= KBB.d[k]) return { v: RON.v[m - 1], t: RON.d[m - 1], j: m - 1 };
+    var lo = 0, hi = m - 1, j = -1;
+    while(lo <= hi){ var mid = (lo + hi) >> 1; if(RON.d[mid] <= KBB.d[k]){ j = mid; lo = mid + 1; } else hi = mid - 1; }
+    if(j < 0) return null;
+    return { v: RON.v[j], t: RON.d[j], j: j };
   }
 
   /* ───────── 거래시간 · 휴장일 판정 ─────────
@@ -6549,6 +6779,7 @@
     spAssets().forEach(function(sa){ try{ spLoad(sa, tf); }catch(e){} });   // FR vs DE 10Y · JP vs KR 30Y 스프레드(두 금리 계열의 짝)
     if(corrAssets().length) try{ corrLoad(); }catch(e){}                   // DXY vs BTC: 3년 일별 60일 롤링 상관(6시간 캐시)
     if(kbbAssets().length) try{ kbbLoad(); }catch(e){}                     // v59 서울 매수우위: data/kb_buy_index.json(주 1회 통계 · 6시간 캐시)
+    if(kbbAssets().length) try{ ronLoad(); }catch(e){}                     // v60 R-ONE 서울 매매수급: data/rone_supply_index.json(주 1회 통계 · 6시간 캐시)
     custom.forEach(function(c, k){
       /* 야후 심볼이 붙은 종목(기본·국내주식 모두)은 위 묶음 요청에 이미 함께 실렸다.
           심볼이 없는 네이버 종목만 개별 수집(종목마다 한 번) — 지금 보고 있는 봉이면 기다리지 않고
@@ -9304,6 +9535,7 @@
     if(spAssets().length) push("sp", getSpreads, 20000);   // FR vs DE 10Y · JP vs KR 30Y 스프레드(두 종목을 받아 차를 낸다)
     if(corrAssets().length && !CORR.busy && (!CORR.d.length || (Date.now() - CORR.at) > CORR_TTL)) try{ corrLoad(); }catch(e){}   // DXY vs BTC 3년 일별(6시간 캐시 · 4분 재시도 간격)
     if(kbbAssets().length && !KBB.busy && (!KBB.v.length || (Date.now() - KBB.at) > KBB_TTL)) try{ kbbLoad(); }catch(e){}   // v59 서울 매수우위 주간 JSON(6시간 캐시 · 1분 재시도 간격)
+    if(kbbAssets().length && !RON.busy && (!RON.v.length || (Date.now() - RON.at) > RON_TTL)) try{ ronLoad(); }catch(e){}   // v60 R-ONE 서울 매매수급 주간 JSON(6시간 캐시 · 1분 재시도 간격)
     if(hasTe) push("te", getTeQuotes, 16000);
     push("k200", getK200, 11000);
     push("sa", tasiInvesting, 9000);
@@ -9776,6 +10008,7 @@
     if(spBox && !sp5On) spBox.removeAttribute("data-sp5");
     if(spBox && a.kind !== "spread" && a.kind !== "corr" && a.kind !== "kbbuy" && !sp5On) spBox.classList.remove("on");   // 스프레드·역상관·매수우위·5단계 정보칸은 그 종목에서만
     if(spBox && (a.kind === "spread" || a.kind === "corr" || a.kind === "kbbuy")) spBox.classList.add("on");
+    if(spBox) spBox.classList.toggle("kb3", a.kind === "kbbuy");          // v60 서울 매수우위: 상단 요약 3칸(KB · R-ONE · 본격 하락 조건)
     if(sp5On){ try{ cvSp5UI(a); }catch(e){} }
     try{ cvJpyUI(a); }catch(e){}                      // 달러/엔 엔 캐리 위험 칸(다른 종목에선 숨김)
     var playBox = document.getElementById("cvPlay");
@@ -10057,6 +10290,20 @@
     if(cRb) cRb.hidden = !!deleted[RB_ID];
     if(rpx == null) rbPrime();
   }
+  /* ── 서울 매수우위 큰 차트 보기 탭 — KB 단독 | KB+R-ONE 비교 (v60) ── */
+  function cvKbViewKey(){ return KBB_VIEW === "kb" ? "kb" : "both"; }
+  function cvKbSegUI(){
+    var box = document.getElementById("cvKbSeg"); if(!box) return;
+    var a = BY[CV.id], on = !!(a && a.kind === "kbbuy");
+    box.hidden = !on;
+    if(!on) return;
+    var bs = box.querySelectorAll("button[data-kv]"), i, k = cvKbViewKey();
+    for(i = 0; i < bs.length; i++){
+      var o = (bs[i].getAttribute("data-kv") === k);
+      bs[i].classList.toggle("on", o);
+      bs[i].setAttribute("aria-pressed", o ? "true" : "false");
+    }
+  }
   function cvSegUI(){
     var box = document.getElementById("cvSeg");
     if(!box) return;
@@ -10080,6 +10327,7 @@
       }
     }
     cvCorrSegUI();                                      // DXY vs BTC 기간 탭(3개월·6개월·1년·3년) — 다른 종목에선 숨김
+    cvKbSegUI();                                        // 서울 매수우위 보기 탭(KB 단독 · KB+R-ONE 비교) — 다른 종목에선 숨김
   }
   /* 봉 하나의 날짜·시가·고가·저가·종가·거래량을 위쪽 표에 크게 보여 준다 */
   function cvStrip(){
@@ -10090,9 +10338,10 @@
     if(a.kind === "kbbuy"){ return kbbStrip(); }
     var LN = ["날짜", "시가", "고가", "저가", "종가", "거래량"];      // 스프레드에서 바뀌었던 라벨을 되돌린다
     for(var q = 0; q < 6; q++) cvSet("cvLb" + (q + 1), LN[q]);
-    var elL = document.getElementById("cvL"), elC = document.getElementById("cvC");
+    var elL = document.getElementById("cvL"), elC = document.getElementById("cvC"), elO = document.getElementById("cvO");
     if(elL) elL.style.color = "";
     if(elC) elC.style.color = "";
+    if(elO) elO.style.color = "";                   // v60: 서울 매수우위에서 칠한 R-ONE 앰버 색을 되돌린다
     var b = cvView(a, CV.tf);            // 마지막 봉은 화면에 그린 값(현재가 반영) 그대로 보여 준다
     if(!b || !b.c || !b.c.length){
       cvSet("cvD", "—"); cvSet("cvO", "—"); cvSet("cvH", "—");
@@ -10711,6 +10960,18 @@
       try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
       CV.cp = cp; CV.sel = -1; CV.vs = 0; CV.ve = 0;      // 기간을 바꾸면 그 기간 전체가 보이게 폭을 맞춘다
       cvCorrSegUI();
+      cvStrip(); cvDraw();
+    });
+    var ksb = document.getElementById("cvKbSeg");
+    if(ksb) ksb.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("button[data-kv]") : null;
+      if(!b) return;
+      var kv = b.getAttribute("data-kv");
+      if(kv !== "kb" && kv !== "both") return;
+      if(kv === cvKbViewKey()) return;
+      try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
+      KBB_VIEW = kv; CV.sel = -1;
+      cvKbSegUI();
       cvStrip(); cvDraw();
     });
     var mb = document.getElementById("cvMiv");           // 확대 차트 안 분봉 간격
@@ -12179,11 +12440,22 @@
 
   if(DBG) window.__amKbb = function(){
     var s = kbbSnap();
+    var r = ronSnap();
     return { n: KBB.v.length, at: KBB.at, busy: !!KBB.busy, snap: s, lo: KBB.lo,
              dates: KBB.v.length ? [KBB.d[0], KBB.d[KBB.d.length - 1]] : [],
-             th: { look: KBB_LOOK, watch: KBB_WATCH, near: KBB_NEAR, prevUp: KBB_PREV_UP, lowRise: KBB_LOW_RISE },
+             th: { look: KBB_LOOK, watch: KBB_WATCH, near: KBB_NEAR, prevUp: KBB_PREV_UP, lowRise: KBB_LOW_RISE, dropRone: RON_DROP, dropKb: KBB_DROP },
              lvText: s ? KBB_TXT[s.lv] : null,
+             ron: { n: RON.v.length, at: RON.at, busy: !!RON.busy, updated: RON.updated, snap: r,
+                    dates: RON.v.length ? [RON.d[0], RON.d[RON.d.length - 1]] : [], view: cvKbViewKey(),
+                    aligned: RON.v.length && KBB.v.length ? (function(){ var A = ronAlignKbb(); return { first: A.findIndex(function(x){ return x != null; }), last: A[A.length - 1] }; })() : null },
              cv: { vs: CV.vs, ve: CV.ve, sel: CV.sel, g: CV.g ? {i0: CV.g.i0, i1: CV.g.i1, vs: CV.g.vs} : null } };
+  };
+  /* QA용 — KB·R-ONE 최신값을 바꿔 '본격 하락' 합성 상태를 화면에 그린다(새로고침하면 원래 실측값으로 돌아간다) */
+  if(DBG) window.__amKbbSim = function(kbv, ronv){
+    if(kbv != null && KBB.v.length) KBB.v[KBB.v.length - 1] = Number(kbv);
+    if(ronv != null && RON.v.length) RON.v[RON.v.length - 1] = Number(ronv);
+    ronChanged();
+    return kbbSnap();
   };
   if(DBG) window.__amKbbProbe = function(vals){
     if(!Array.isArray(vals) || vals.length < 2) return null;
@@ -12567,7 +12839,7 @@
   tfUI();
   spAssets().forEach(function(sa){ try{ spRestoreDaily(sa); }catch(e){} });   // FR vs DE 10Y · JP vs KR 30Y: 저장된 일별 계열로 고·저·그래프를 먼저 그린다
   try{ corrRestore(); renderCorrRow(BY[CORR_ID]); }catch(e){}                    // DXY vs BTC: 저장된 3년 일별로 60일 r·배지를 먼저 그린다
-  try{ kbbRestore(); renderKbBuyRow(BY[KBB_ID]); }catch(e){}                    // v59 서울 매수우위: 저장된 주간 시계열로 지수·시그널 배지를 먼저 그린다
+  try{ kbbRestore(); ronRestore(); renderKbBuyRow(BY[KBB_ID]); }catch(e){}      // v59·v60 서울 매수우위 + R-ONE 수급: 저장된 주간 시계열로 배지를 먼저 그린다
   ordRestore();                    // 저장된 사용자 순서가 있으면 먼저 되살리고 그 순서로 그린다
   buildList();
   /* 꺼 둔 캐시로 **네트워크를 기다리지 않고 0ms에 가깝게** 모든 행의 그래프를 먼저 그린다.

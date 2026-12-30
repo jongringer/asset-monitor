@@ -3,9 +3,9 @@
    - network-first: 항상 최신 HTML/아이콘을 먼저 받고, 실패했을 때만 캐시로 연다.
    - GitHub Pages 는 Cache-Control: max-age=600 을 주므로, 페이지(HTML)·precache 요청은
      cache: 'no-store' 로 브라우저 HTTP 캐시를 우회한다.
-   - CACHE 이름을 올리면 activate 단계에서 이전 캐시를 즉시 삭제한다(v1 → v59). */
-const CACHE = 'asset-monitor-v59';
-const PRECACHE = ['./', './index.html', './widget.html', './share-codec.js?v=23', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './data/kb_buy_index.json'];
+   - CACHE 이름을 올리면 activate 단계에서 이전 캐시를 즉시 삭제한다(v1 → v60). */
+const CACHE = 'asset-monitor-v60';
+const PRECACHE = ['./', './index.html', './widget.html', './share-codec.js?v=23', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './data/kb_buy_index.json', './data/rone_supply_index.json'];
 
 const INDEX_URL = new URL('./index.html', self.location.href).href;
 const ROOT_URL = new URL('./', self.location.href).href;
@@ -51,9 +51,9 @@ self.addEventListener('fetch', (event) => {
   /* 루트 문서(index.html)만 INDEX_URL 키로 모은다 — widget.html 은 자기 주소로 따로 저장해
      오프라인에서 두 페이지가 서로를 덮어쓰지 않게 한다(2026-12-09 widget 추가). */
   const isRootDoc = path.endsWith('/') || path.endsWith('/index.html');
-  /* v59 KB 서울 매수우위 주간 시계열 — 매주 금요일 갱신되는 정적 JSON이라 항상 network-first(no-store)로
+  /* v59·v60 KB 서울 매수우위 · R-ONE 매매수급 주간 시계열 — 매주 목/금요일 갱신되는 정적 JSON이라 항상 network-first(no-store)로
      최신을 먼저 받고, 실패(오프라인)일 때만 캐시로 연다. */
-  const isKbbData = path.endsWith('/data/kb_buy_index.json');
+  const isKbbData = path.endsWith('/data/kb_buy_index.json') || path.endsWith('/data/rone_supply_index.json');
 
   event.respondWith((async () => {
     let res = null;
