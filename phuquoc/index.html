@@ -140,9 +140,6 @@ h3{letter-spacing:-.02em}
 .s-tag{display:inline-block; font-size:13px; font-weight:800; padding:3px 10px; border-radius:999px; background:var(--gold-soft); color:var(--gold-deep)}
 .stay-top h3{margin:6px 0 2px; font-size:clamp(22px,3.2vw,28px); color:var(--navy)}
 .stay-sub{font-size:14.5px; color:var(--muted)}
-.rating{display:flex; gap:8px; flex-wrap:wrap}
-.rating span{background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:6px 11px; font-size:13.5px; color:var(--muted); font-weight:700; white-space:nowrap}
-.rating b{color:var(--navy); font-size:18px; margin-right:3px}
 .facts{list-style:none; margin:12px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
 .facts li{background:var(--paper); border:1px solid var(--line-2); border-radius:12px; padding:9px 12px; font-size:14.5px; line-height:1.45}
 .facts li b{display:block; color:var(--navy); font-size:15px}
@@ -167,7 +164,6 @@ td b{color:var(--navy)}
 tr:last-child td{border-bottom:0}
 tr.best td{background:var(--gold-soft)}
 .amt{font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:800; color:var(--navy)}
-.best-chip{display:inline-block; font-size:12px; font-weight:800; background:var(--navy); color:#fff; border-radius:999px; padding:1px 8px; margin-left:4px; vertical-align:1px}
 
 /* shuttle */
 .shuttle{margin-top:16px; scroll-margin-top:108px}
@@ -701,10 +697,6 @@ body{overflow:hidden; display:flex; align-items:center; justify-content:center; 
         <h3>Signature 3 Bedroom Pool Villa</h3>
         <div class="stay-sub">285㎡ · 구 Polaris Type B · 성인 3인 3박 (2027.01.19~22)</div>
       </div>
-      <div class="rating" aria-label="평점">
-        <span><b>9.2</b> Booking</span>
-        <span><b>8.9</b> Agoda</span>
-      </div>
     </div>
 
     <ul class="facts">
@@ -730,29 +722,7 @@ body{overflow:hidden; display:flex; align-items:center; justify-content:center; 
       </ul>
     </div>
 
-    <div class="tblwrap">
-      <table class="stack">
-        <thead><tr><th>판매처</th><th>3박 총액 (성인 3인 · 세금 포함)</th><th>포함 · 조건</th></tr></thead>
-        <tbody>
-          <tr class="best">
-            <td><b>공식 예약엔진</b> (리조트) <span class="best-chip">결제 완료</span></td>
-            <td class="amt" data-label="3박 총액">2,366,974원<br><small>₫45,581,347</small></td>
-            <td data-label="포함 · 조건">ONE STAY, BIG SAVE 특가 · 조식 · 애프터눈 티 · Sandals 웰컴 칵테일(18:00~20:00) · 무료 공항셔틀 · 정수 리필·커피머신 · <b>결제 완료 · 특가 취소불가</b></td>
-          </tr>
-          <tr>
-            <td><b>Agoda</b></td>
-            <td class="amt" data-label="3박 총액">2,438,238원</td>
-            <td data-label="포함 · 조건">조식 포함 · 환불불가 · 1채 남음 (1박당 812,746원 × 3박 환산)</td>
-          </tr>
-          <tr>
-            <td><b>Booking.com</b></td>
-            <td class="amt" data-label="3박 총액">2,730,369원</td>
-            <td data-label="포함 · 조건">정가 3,212,199원에서 15% 할인 · 조식 · 환불불가 · 1/12까지 1회 일정변경 · 숙소 결제 · 1채 남음</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note" style="margin-top:10px"><b>2026-12-29 공식 예약엔진에서 ONE STAY, BIG SAVE 특가로 예약, 2026-12-30 카드 결제 완료</b> — ₫45,581,347(VAT+SCV 포함) · 카드 실결제 <b>2,366,974원</b>(12/30 18:09 KST) · 특가 상품이라 취소·환불 불가 · 체크인 15:00~24:00 · 체크아웃 12:00(11:30~12:00) · <b>보증금 2,000,000 VND 현금(약 102,700원)</b>은 체크인 시 맡기고 체크아웃 때 환급 · 무료 공항셔틀은 <b>1/19 07:00 공항→리조트 · 1/22 15:00 리조트→공항</b>으로 리조트에 요청해 두었습니다(리조트 안내: 도착 게이트에서 <b>Sailing Club Signature Resort Phu Quoc</b> 웰컴보드 기사님을 만나고, 탑승 24시간 전까지 편명·연락처를 확정). · Agoda·Booking.com 금액은 2026-12-29 참고 조회가입니다.</p>
+    <p class="note" style="margin-top:14px"><b>2026-12-29 공식 예약엔진에서 ONE STAY, BIG SAVE 특가로 예약, 2026-12-30 카드 결제 완료</b> — ₫45,581,347(VAT+SCV 포함) · 카드 실결제 <b>2,366,974원</b>(12/30 18:09 KST) · 특가 상품이라 취소·환불 불가 · 체크인 15:00~24:00 · 체크아웃 12:00(11:30~12:00) · <b>보증금 2,000,000 VND 현금(약 102,700원)</b>은 체크인 시 맡기고 체크아웃 때 환급 · 무료 공항셔틀은 <b>1/19 07:00 공항→리조트 · 1/22 15:00 리조트→공항</b>으로 리조트에 요청해 두었습니다(리조트 안내: 도착 게이트에서 <b>Sailing Club Signature Resort Phu Quoc</b> 웰컴보드 기사님을 만나고, 탑승 24시간 전까지 편명·연락처를 확정).</p>
     <div class="pb-actions">
       <a class="btn pri" href="https://sc-signaturephuquoc.com/" target="_blank" rel="noopener">공식 사이트에서 보기 ↗</a>
       <a class="btn" href="https://maps.google.com/?cid=9019971226754622219" target="_blank" rel="noopener">구글맵에서 보기 ★4.9 ↗</a>
@@ -1284,7 +1254,7 @@ body{overflow:hidden; display:flex; align-items:center; justify-content:center; 
 
 <footer class="wrap">
   <p><b>푸꾸옥 가족여행 3박 4일 플래너 · 2027.01.19(화)~22(금) · 인천 출발 · 성인 3인</b></p>
-  <p>항공: 비엣젯 Trip.com 예약 확정 실결제 1,502,680원(기본 운임 1,234,200원 + 좌석 배정·보험 옵션 268,480원 · 2026-12-29 · 위탁 20kg 포함) · 숙소: 세일링 클럽 시그니처 공식 예약엔진 예약 · 2026-12-30 카드 결제 완료(₫45,581,347 · 실결제 2,366,974원) · Agoda·Booking.com 2026-12-29 참고 조회 · 3일차 투어: Trip.com 올인원 콤보 2026-12-29 표시가 기준 · 환율: 100,000 VND = 5,135원 · 평점·이동 시간·거리: Google Maps 실측. 요금·운영 시간·환율·무비자 정책은 변동될 수 있으니 출발 전 공식 채널에서 다시 확인하세요.</p>
+  <p>항공: 비엣젯 Trip.com 예약 확정 실결제 1,502,680원(기본 운임 1,234,200원 + 좌석 배정·보험 옵션 268,480원 · 2026-12-29 · 위탁 20kg 포함) · 숙소: 세일링 클럽 시그니처 공식 예약엔진 예약 · 2026-12-30 카드 결제 완료(₫45,581,347 · 실결제 2,366,974원) · 3일차 투어: Trip.com 올인원 콤보 2026-12-29 표시가 기준 · 환율: 100,000 VND = 5,135원 · 평점·이동 시간·거리: Google Maps 실측. 요금·운영 시간·환율·무비자 정책은 변동될 수 있으니 출발 전 공식 채널에서 다시 확인하세요.</p>
   <p>사진: Sailing Club Signature Resort Phu Quoc 공식 홈페이지(sc-signaturephuquoc.com).</p>
 </footer>
   </section>
